@@ -489,6 +489,8 @@ jobs:
       KOE_PACKAGE_OUT: ${{ github.workspace }}/packages
     defaults:
       run:
+        # Defaults of a job replace those of the workflow, and Windows's own is PowerShell.
+        shell: bash
         working-directory: desktop
     steps:
       # Git for Windows rewrites line endings by default: in the scripts, and in what the binaries embed.
@@ -537,6 +539,8 @@ jobs:
       KOE_PACKAGE_OUT: ${{ github.workspace }}/packages
     defaults:
       run:
+        # Defaults of a job replace those of the workflow, and Windows's own is PowerShell.
+        shell: bash
         working-directory: desktop
     # Azure trusts this environment, and only version tags reach it.
     environment: release
