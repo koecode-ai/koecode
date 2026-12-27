@@ -39,7 +39,7 @@ WATCH="${WATCH:-Apple Watch Series 11 (46mm)}"
 # Bundle id prefix: Config/Local.xcconfig's, or the neutral one of Config/Base.xcconfig.
 BUNDLE_PREFIX=$( (sed -n 's/^KOECODE_BUNDLE_ID_PREFIX *= *//p' Config/Local.xcconfig Config/Base.xcconfig 2>/dev/null || true) | head -1)
 IOS_BUNDLE=$BUNDLE_PREFIX.ios
-WATCH_BUNDLE=$BUNDLE_PREFIX.ios.watch
+WATCH_BUNDLE=$BUNDLE_PREFIX.ios.watchkitapp
 
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"

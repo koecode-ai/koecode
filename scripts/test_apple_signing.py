@@ -63,18 +63,18 @@ class AppleSigningTest(unittest.TestCase):
     def test_an_app_is_signed_with_the_profile_of_each_bundle(self):
         filtering = {"com.apple.developer.usernotifications.filtering": True}
         found = self.signing("setup", "Apple Distribution", profiles=[
-            self.profile("ai.koecode.ios", "U-1"), self.profile("ai.koecode.ios.watch", "U-2", entitlements=filtering)],
+            self.profile("ai.koecode.ios", "U-1"), self.profile("ai.koecode.ios.watchkitapp", "U-2", entitlements=filtering)],
             KOECODE_SPARKLE_FEED_URL="https://koecode.ai/appcast.xml", KOECODE_TELEMETRYDECK_APP_ID_IOS="")
         self.assertEqual(found.returncode, 0, found.stdout)
         config = (self.root / "apple/Config/Local.xcconfig").read_text().splitlines()
-        for line in ("KOECODE_PROFILE_ai_koecode_ios = U-1", "KOECODE_PROFILE_ai_koecode_ios_watch = U-2",
+        for line in ("KOECODE_PROFILE_ai_koecode_ios = U-1", "KOECODE_PROFILE_ai_koecode_ios_watchkitapp = U-2",
                      "KOECODE_NOTIFICATION_FILTERING = YES", "KOECODE_SPARKLE_FEED_URL = https:/$()/koecode.ai/appcast.xml",
                      '#include "ThinkBigLabs.xcconfig"'):
             self.assertIn(line, config)
         self.assertNotIn("KOECODE_TELEMETRYDECK_APP_ID_IOS = ", config)
         options = plistlib.loads((self.root / "temp/export-options.plist").read_bytes())
         self.assertEqual((options["method"], options["signingStyle"], options["teamID"], options["provisioningProfiles"]),
-                         ("app-store-connect", "manual", "TEAM", {"ai.koecode.ios": "U-1", "ai.koecode.ios.watch": "U-2"}))
+                         ("app-store-connect", "manual", "TEAM", {"ai.koecode.ios": "U-1", "ai.koecode.ios.watchkitapp": "U-2"}))
         installed = self.root / "Library/Developer/Xcode/UserData/Provisioning Profiles"
         self.assertEqual({p.name for p in installed.iterdir()}, {"U-1.mobileprovision", "U-2.mobileprovision"})
         exported = (self.root / "env").read_text()

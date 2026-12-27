@@ -74,6 +74,7 @@ final class VoiceCancelCaptureTests: XCTestCase {
     private func send(_ event: VoiceConversationEvent) {
         let before = delegate.executedEffects.count
         controller.send(event)
+        appState.voiceFSMState = controller.state
         for effect in delegate.executedEffects[before...] {
             switch effect {
             case .pauseVAD: capture.pauseProcessing()
@@ -110,6 +111,14 @@ final class VoiceCancelCaptureTests: XCTestCase {
         try await cancelThenSpeak(permission: true)
     }
 
+    func testCancelBeforeTheFirstWordRemovesTheMeter() async throws {
+        try hear(speech: true)
+        try await wait("speech starts") { starts == 1 }
+        XCTAssertTrue(LiveTranscript.shared.showsWave)
+        send(.userCancelled)
+        XCTAssertFalse(LiveTranscript.shared.isVisible)
+    }
+
     func testANoiseWithoutWordsListensAgainAndTheNextPhraseIsSent() async throws {
         try await noiseThenSpeak { capture.handleTranscriberResult(text: ".", isFinal: true) }
     }
@@ -122,9 +131,11 @@ final class VoiceCancelCaptureTests: XCTestCase {
     private func noiseThenSpeak(heard: () -> Void) async throws {
         try hear(speech: true)
         try await wait("the noise starts") { starts == 1 }
+        XCTAssertTrue(LiveTranscript.shared.showsWave)
         heard()
         try hear(speech: false)
         try await wait("listening again") { controller.state == .listeningReady }
+        XCTAssertFalse(LiveTranscript.shared.isVisible)
         XCTAssertFalse(delegate.executedEffects.contains(.pauseVAD), "the VAD stays open")
 
         capture.config.minSpeechDuration = 0

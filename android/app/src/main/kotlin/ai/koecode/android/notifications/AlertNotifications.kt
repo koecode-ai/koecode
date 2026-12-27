@@ -17,6 +17,7 @@ import ai.koecode.state.PermissionDecision
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.service.notification.StatusBarNotification
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -39,11 +40,17 @@ internal class AlertNotifications(
     /** The alert [alertId] of an engine in force in the app's state, if loaded. */
     private val inForce: (engineId: String, alertId: String) -> Alert?,
     private val logger: ConnectionLogger,
+    private val activeNotifications: () -> Array<StatusBarNotification> = {
+        context.getSystemService(NotificationManager::class.java).activeNotifications
+    },
 ) : AlertDisplay {
     private val manager = NotificationManagerCompat.from(context)
 
     /** The alerts up, by tag: what a failed answer shows again. */
     private val up = HashMap<String, Alert>()
+
+    // Android queues cancellations. A snapshot can still include several withdrawn children.
+    private val pendingCancellations = HashSet<String>()
 
     /** The tags whose answer is on its way, and those the engine withdrew meanwhile: these stay withdrawn. */
     private val answeringNow = HashSet<String>()
@@ -61,12 +68,42 @@ internal class AlertNotifications(
         val tag = tag(engineId, alertId)
         up.remove(tag)
         if (tag in answeringNow) withdrawnWhileAnswering += tag
+        cancelAlert(tag)
+    }
+
+    private fun cancelAlert(tag: String) {
         manager.cancel(tag, ID)
+        pendingCancellations += tag
+        // Cancelling the summary removes all children, including those posted by an earlier process.
+        val children = activeNotifications().mapNotNullTo(HashSet()) {
+            if (it.id == ID && it.notification.group == GROUP) it.tag else null
+        }
+        pendingCancellations.retainAll(children)
+        if (pendingCancellations.containsAll(children)) {
+            manager.cancel(GROUP, SUMMARY_ID)
+        }
+    }
+
+    // Android displays the child alone while the group has only one member.
+    private fun publish(tag: String, child: android.app.Notification): Boolean {
+        if (!manager.notifyIfAllowed(tag, ID, child, logger, KIND)) return false
+        pendingCancellations -= tag
+        val summary = notification(context, child.channelId, false, openLink(context, AppLink.Waiting))
+            .setContentTitle(context.getString(R.string.filter_inbox_sessions))
+            .setGroup(GROUP)
+            .setGroupSummary(true)
+            .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setAutoCancel(false)
+            .build()
+        manager.notifyIfAllowed(GROUP, SUMMARY_ID, summary, logger, KIND)
+        return true
     }
 
     override fun shown(engineId: String): Set<String> {
         val prefix = engineTagPrefix(engineId)
-        return context.getSystemService(NotificationManager::class.java).activeNotifications
+        return activeNotifications()
             .mapNotNullTo(HashSet()) { it.tag?.takeIf { tag -> it.id == ID && tag.startsWith(prefix) }?.removePrefix(prefix) }
     }
 
@@ -82,7 +119,7 @@ internal class AlertNotifications(
             .setProgress(0, 0, true)
             .setAutoCancel(false)
             .build()
-        if (manager.notifyIfAllowed(tag, ID, notification, logger, KIND)) {
+        if (publish(tag, notification)) {
             logger.log("notification_answering", "engine_id" to action.engineId)
         }
     }
@@ -98,7 +135,7 @@ internal class AlertNotifications(
         val tag = tag(engineId, action.alertId)
         answeringNow -= tag
         if (withdrawnWhileAnswering.remove(tag)) {
-            manager.cancel(tag, ID)
+            cancelAlert(tag)
             return
         }
         val alert = alertOf(action)
@@ -118,7 +155,7 @@ internal class AlertNotifications(
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
                 .build()
         }
-        if (manager.notifyIfAllowed(tag, ID, notification, logger, KIND)) {
+        if (publish(tag, notification)) {
             logger.log("notification_posted", "engine_id" to engineId, "outcome" to outcome::class.simpleName, "what" to "answered")
         }
     }
@@ -127,7 +164,7 @@ internal class AlertNotifications(
         alertOf(action, up[tag(action.engineId, action.alertId)]) { inForce(action.engineId, action.alertId) }
 
     private fun post(engineId: String, alert: Alert, notification: android.app.Notification, what: String) {
-        if (manager.notifyIfAllowed(tag(engineId, alert.id), ID, notification, logger, KIND)) {
+        if (publish(tag(engineId, alert.id), notification)) {
             logger.log("notification_posted", "engine_id" to engineId, "reason" to alert.reason.rawValue, "what" to what)
         }
     }
@@ -139,6 +176,7 @@ internal class AlertNotifications(
     private fun base(engineId: String, alert: Alert?, channel: String, quiet: Boolean): NotificationCompat.Builder {
         val tap = alert?.let { linkOf(engineId, it) }?.let { openLink(context, it) } ?: openLink(context, AppLink.Sessions)
         return notification(context, channel, channel == NotificationChannels.ATTENTION, tap)
+            .setGroup(GROUP)
             .setSubText(engineName(engineId))
             .setSilent(quiet)
     }
@@ -170,6 +208,8 @@ internal class AlertNotifications(
     companion object {
         /** Every alert's notification has this id; its tag tells them apart. */
         const val ID = 2
+        private const val GROUP = "engine-alerts"
+        private const val SUMMARY_ID = 3
 
         private const val KIND = "Alert"
 

@@ -12,7 +12,7 @@ DEVELOPMENT_TEAM =
 CODE_SIGN_IDENTITY[sdk=macosx*] = -
 
 // Prefix of every bundle identifier: <prefix>.mac, <prefix>.ios,
-// <prefix>.ios.watch and the extensions under it.
+// <prefix>.ios.watchkitapp and the extensions under it.
 KOECODE_BUNDLE_ID_PREFIX = org.example.koecode
 
 // CloudKit with silent pushes on Mac and iOS, alert

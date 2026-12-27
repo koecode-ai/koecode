@@ -7,6 +7,24 @@ import XCTest
 
 @MainActor
 final class DecisionRowTests: XCTestCase {
+    func testSendingKeepsOptionHeight() {
+        for recommended in [true, false] {
+            for size in [DynamicTypeSize.large, .accessibility1] {
+                let option = UserDecision.Option(label: "Use another payment provider for this project",
+                                                 detail: recommended ? "Keep the current account" : nil)
+                func height(sending: Bool) -> CGFloat {
+                    let view = DecisionOptionLabel(option: option, recommended: recommended, sending: sending)
+                        .frame(width: 300)
+                        .dynamicTypeSize(size)
+                    return UIHostingController(rootView: view).sizeThatFits(in: CGSize(width: 300, height: 2000)).height
+                }
+                let before = height(sending: false)
+                XCTAssertGreaterThan(before, 0)
+                XCTAssertEqual(before, height(sending: true))
+            }
+        }
+    }
+
     func testRecommendedOptionReceivesTouchesAllTheWayToTheNextRow() async throws {
         let detach = try AccessibilityProbe.attachAssistiveApp()
         defer { detach() }

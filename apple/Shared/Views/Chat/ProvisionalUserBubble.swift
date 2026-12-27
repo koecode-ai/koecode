@@ -5,17 +5,13 @@
 
 import SwiftUI
 
-/// What the user is saying in voice mode, written where it will stay: their bubble in a pale
-/// tint of its colour with a thin border, and «Transcribiendo…» where the time goes while the
-/// recognizer finishes it. While the user speaks nothing goes there: the waves of the bar's
-/// «Finalizar» already say it. It grows with the recognizer's text; once sent, the
-/// chat's own bubble takes its place in the same update. In the chat it is the last row; where
-/// there is no chat it floats above the bar (`floating`), with a background of its own over the
-/// content. Nothing shows while no word is recognized.
+/// The same bubble holds the meter and then the first words. Outside the chat it floats
+/// above the bar with an opaque backing.
 struct ProvisionalUserBubble: View {
     /// Over another tab's content rather than in the chat.
     var floating = false
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private var transcript = LiveTranscript.shared
 
     init(floating: Bool = false) {
@@ -23,29 +19,37 @@ struct ProvisionalUserBubble: View {
     }
 
     var body: some View {
-        if !transcript.text.isEmpty {
+        if transcript.isVisible {
             HStack {
                 Spacer(minLength: 60)
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text(transcript.text)
-                        .font(.callout)
-                        .foregroundStyle(.primary)
-                        .multilineTextAlignment(.leading)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                        .background {
-                            let shape = RoundedRectangle(cornerRadius: 18)
-                            ZStack {
-                                if floating {
-                                    shape.fill(Self.opaqueBackground)
-                                }
-                                shape.fill(Color.blue.opacity(0.14))
-                                // The border as a filled ring: a stroke leaves stray lines where
-                                // AppKit caches the view.
-                                shape.subtracting(shape.inset(by: 1)).fill(Color.blue.opacity(0.45))
-                            }
+                    ZStack(alignment: .trailing) {
+                        if transcript.showsWave {
+                            SpeechMeter(floating: floating)
+                        } else {
+                            Text(transcript.text)
                         }
-                        .shadow(color: floating ? .black.opacity(0.15) : .clear, radius: 8, y: 2)
+                    }
+                    .frame(minHeight: 18)
+                    .font(.callout)
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background {
+                        let shape = RoundedRectangle(cornerRadius: 18)
+                        ZStack {
+                            if floating {
+                                shape.fill(Self.opaqueBackground)
+                            }
+                            shape.fill(Color.blue.opacity(0.14))
+                            // The border as a filled ring: a stroke leaves stray lines where
+                            // AppKit caches the view.
+                            shape.subtracting(shape.inset(by: 1)).fill(Color.blue.opacity(0.45))
+                        }
+                    }
+                    .shadow(color: floating ? .black.opacity(0.15) : .clear, radius: 8, y: 2)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: transcript.showsWave)
                     if transcript.isTranscribing {
                         Label(L10n.chatBarTranscribing, systemImage: "waveform")
                             .labelStyle(.titleAndIcon)
@@ -70,6 +74,31 @@ struct ProvisionalUserBubble: View {
         #else
         Color(uiColor: .systemBackground)
         #endif
+    }
+}
+
+/// Observe the microphone only while the meter can be seen. The floating overlay
+/// lives outside the chat's scroll view.
+private struct SpeechMeter: View {
+    let floating: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var visible = false
+
+    var body: some View {
+        if floating {
+            meter
+        } else {
+            meter.onScrollVisibilityChange(threshold: 0.01) { visible = $0 }
+        }
+    }
+
+    private var meter: some View {
+        let active = (floating || visible) && scenePhase == .active && !reduceMotion
+        return VUMeterView(audioLevel: active ? AudioLevelState.shared.level : 0,
+                           isActive: active, color: .blue)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(L10n.contentOverlayStatusSpeaking)
     }
 }
 

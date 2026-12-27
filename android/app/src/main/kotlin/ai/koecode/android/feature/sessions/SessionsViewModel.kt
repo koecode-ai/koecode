@@ -327,6 +327,13 @@ class SessionsViewModel(
         _openDecision.value = item.copy(attempt = pendingAnswers[engineId to id] ?: openDecision.value?.attempt)
     }
 
+    fun openWaiting() {
+        openDecision(null)
+        openProject(null)
+        showEngines()
+        selectFilter(SessionListFilter.Inbox)
+    }
+
     fun openDecision(item: InboxItem?) {
         focus = item?.let { it.engineId to it.id }
         _openDecision.value = item?.copy(attempt = pendingAnswers[item.engineId to item.id])

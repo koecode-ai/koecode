@@ -232,7 +232,17 @@ fun KoeCodeNavHost(
     // shows beside the list. On a phone it opens on top, and back returns to Settings.
     fun openLink(route: Any) {
         val leaves = PaneLayout.showsSettings(paneLayout.value, navController.routes()) && route::class in PaneLayout.SESSION_SIDE
-        if (leaves) settings { it.select(route) } else open(route)
+        when {
+            leaves -> settings { it.select(route) }
+            route is ChatRoute && navController.currentDestination?.hasRoute<ChatRoute>() == true -> {
+                // SingleTop reuses the previous chat's saved pager position, which can select
+                // the old session again. Replace just that entry, keeping the stack below it.
+                if (graph.visibleSession.ref.value != SessionRef(route.engineId, route.sessionId)) {
+                    navController.navigate(route) { popUpTo<ChatRoute> { inclusive = true } }
+                }
+            }
+            else -> open(route)
+        }
     }
     LaunchedEffect(navController, links) {
         links.collect { link ->
@@ -240,6 +250,7 @@ fun KoeCodeNavHost(
                 backToList = { navController.popBackStack<SessionsRoute>(inclusive = false) },
                 open = ::openLink,
                 openEscalation = sessions::openEscalation,
+                openWaiting = sessions::openWaiting,
             )
         }
     }

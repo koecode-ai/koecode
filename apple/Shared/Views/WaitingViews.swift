@@ -436,20 +436,8 @@ struct EscalationDetailView: View {
 
     private func optionButton(_ option: UserDecision.Option, index: Int, recommended: Bool) -> some View {
         answerButton(.option(index)) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(option.label)
-                    if let detail = option.detail, !detail.isEmpty {
-                        Text(detail).font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-                Spacer(minLength: 8)
-                if recommended {
-                    Text(L10n.inboxAnswerRecommended)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.accentColor)
-                }
-            }
+            DecisionOptionLabel(option: option, recommended: recommended,
+                                sending: answer.sending && answer.attempt?.choice == .option(index))
         }
         #if os(iOS)
         // The form's separator intercepts touches in the last point of the row.
@@ -472,7 +460,7 @@ struct EscalationDetailView: View {
                 } else {
                     label()
                 }
-                if selected {
+                if selected && (!isOption || !answer.sending) {
                     if answer.sending {
                         HStack(spacing: 6) {
                             ProgressView().controlSize(.small)
@@ -514,6 +502,42 @@ struct EscalationDetailView: View {
         guard let session else { return }
         onClose()
         WaitingNavigation.shared.open(.session(engineID: item.engineID, sessionID: session))
+    }
+}
+
+struct DecisionOptionLabel: View {
+    let option: UserDecision.Option
+    let recommended: Bool
+    let sending: Bool
+
+    var body: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(option.label)
+                if let detail = option.detail, !detail.isEmpty {
+                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 8)
+            // Measure both badges even when the title wraps at a larger text size.
+            ZStack(alignment: .trailing) {
+                if recommended {
+                    Text(L10n.inboxAnswerRecommended)
+                        .opacity(sending ? 0 : 1)
+                        .accessibilityHidden(sending)
+                }
+                HStack(spacing: 4) {
+                    ProgressView().controlSize(.mini)
+                    Text(L10n.deliverySending)
+                }
+                .opacity(sending ? 1 : 0)
+                .accessibilityHidden(!sending)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Color.accentColor)
+            .fixedSize()
+        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

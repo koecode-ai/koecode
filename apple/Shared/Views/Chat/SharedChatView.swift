@@ -372,8 +372,8 @@ struct SharedChatView: View {
         }
         return ChatScrollView(position: $scrollPosition, follow: $follow, prepending: prepending,
                               onNearTop: { prepend(earlier) }, onPrepended: { prepending = false }) { thread }
-        // Outside the bubble, which is no view at all until the first word: mounted with it,
-        // the observer would miss the change that shows it.
+        // Keep scrolling to the first word. A discarded sound should never pull someone
+        // away from earlier messages. The bottom anchor already follows the meter.
         .background {
             if showsLiveTranscript {
                 LiveTranscriptStartObserver { follow.apply(.spoke, to: $scrollPosition) }
@@ -458,7 +458,7 @@ private struct SessionStartingView: View {
     }
 }
 
-/// Calls `onStart` when an utterance starts showing, as sending does, so the chat scrolls to it.
+/// Calls `onStart` when the first words arrive, as sending does, so the chat scrolls to it.
 /// A view of its own: it observes the transcript's text, which changes with every partial
 /// result, and the chat itself must not.
 private struct LiveTranscriptStartObserver: View {

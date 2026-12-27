@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Report
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -52,6 +54,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -232,12 +235,32 @@ private fun OptionCard(label: String, detail: String?, recommended: Boolean, att
     ) {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(text = label, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            if (recommended) {
-                Text(text = stringResource(R.string.inbox_answer_recommended), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+            val sending = attempt?.failed == false
+            val hidden = Modifier.alpha(0f).clearAndSetSemantics {}
+            // Measure both badges throughout delivery so wrapped titles keep the same width.
+            Box(contentAlignment = Alignment.TopEnd) {
+                if (recommended) {
+                    Text(
+                        text = stringResource(R.string.inbox_answer_recommended),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = if (sending) hidden else Modifier,
+                    )
+                }
+                Row(
+                    modifier = if (sending) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else hidden,
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    if (sending) CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
+                    else Box(Modifier.size(12.dp))
+                    Text(stringResource(R.string.delivery_sending), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
         if (!detail.isNullOrEmpty()) Text(text = detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (attempt != null) AnswerStatus(attempt, Modifier.padding(top = 6.dp))
+        if (attempt?.failed == true) AnswerStatus(attempt, Modifier.padding(top = 6.dp))
     }
 }
 

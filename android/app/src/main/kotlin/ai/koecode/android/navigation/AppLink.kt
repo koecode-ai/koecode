@@ -18,6 +18,7 @@ import java.net.URLEncoder
  * - `koecode://plan/<engineId>/<projectId>/<planId>`: a project's plan (what a plan's alert opens);
  * - `koecode://escalation/<engineId>/<decisionId>`: one of Koe's escalations, in its sheet over the list (what an
  *   escalation's alert opens);
+ * - `koecode://waiting`: the waiting list (the summary of the alerts);
  * - `koecode://sessions`: the list of sessions (what an alert opens when it names nothing the app can open).
  *
  * Parsed here, not with Navigation's deep links, because pairing needs the full link with whatever query it carries.
@@ -67,6 +68,11 @@ sealed interface AppLink {
         override val uri: String get() = sessionUri("escalation", engineId, decisionId)
     }
 
+    data object Waiting : AppLink {
+        override val route: Any get() = SessionsRoute
+        override val uri: String get() = "$SCHEME://waiting"
+    }
+
     data object Sessions : AppLink {
         override val route: Any get() = SessionsRoute
 
@@ -93,6 +99,7 @@ sealed interface AppLink {
                 }
                 "escalation" -> parsed.sessionIds()?.let { (engineId, decisionId) -> Escalation(engineId, decisionId) }
                 "plan" -> parsed.segments().takeIf { it.size == 3 && it.none(String::isBlank) }?.let { Plan(it[0], it[1], it[2]) }
+                "waiting" -> Waiting
                 "sessions" -> Sessions
                 else -> null
             }
@@ -130,8 +137,9 @@ sealed interface AppLink {
  * ([backToList], false when it is not in the stack) rather than [open] another copy on top; an escalation then opens
  * its sheet over the list ([openEscalation]), as a tap on it in «Lo que te espera» does.
  */
-fun AppLink.follow(backToList: () -> Boolean, open: (Any) -> Unit, openEscalation: (engineId: String, decisionId: String) -> Unit) {
-    val toList = this is AppLink.Sessions || this is AppLink.Escalation
+fun AppLink.follow(backToList: () -> Boolean, open: (Any) -> Unit, openEscalation: (engineId: String, decisionId: String) -> Unit, openWaiting: () -> Unit = {}) {
+    val toList = this is AppLink.Waiting || this is AppLink.Sessions || this is AppLink.Escalation
     if (!toList || !backToList()) open(route)
+    if (this is AppLink.Waiting) openWaiting()
     if (this is AppLink.Escalation) openEscalation(engineId, decisionId)
 }

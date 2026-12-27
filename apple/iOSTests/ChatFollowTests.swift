@@ -192,6 +192,14 @@ final class ChatFollowTests: XCTestCase {
         state.voiceFSMState = .listeningReady
         addTeardownBlock { @MainActor in LiveTranscript.shared.sent() }
         try await pause(400)
+        let scroll = try XCTUnwrap(chat)
+        let restingHeight = scroll.contentSize.height
+        state.voiceFSMState = .capturing
+        try await waitUntil("speech meter appears") { scroll.contentSize.height > restingHeight }
+        state.voiceFSMState = .listeningReady
+        try await waitUntil("discard leaves no gap") { scroll.contentSize.height == restingHeight }
+        state.voiceFSMState = .capturing
+        try await pause(300)
         for words in 1..<14 {
             LiveTranscript.shared.update(Array(repeating: "several words", count: words).joined(separator: " "))
             try await pause(50)

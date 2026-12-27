@@ -2,6 +2,7 @@
 // Copyright © 2026 Think Big Labs S.L.
 
 import KoeWire
+import SwiftUI
 import XCTest
 @testable import KoeCode
 
@@ -10,20 +11,38 @@ import XCTest
 /// are several, and the escalations' answers sent to their own engine.
 @MainActor
 final class EngineWaitingTests: XCTestCase {
+    func testSendingKeepsOptionHeight() {
+        for recommended in [true, false] {
+            for size in [DynamicTypeSize.large, .accessibility1] {
+                let option = UserDecision.Option(label: "Use another payment provider for this project",
+                                                 detail: recommended ? "Keep the current account" : nil)
+                func height(sending: Bool) -> CGFloat {
+                    let view = DecisionOptionLabel(option: option, recommended: recommended, sending: sending)
+                        .frame(width: 300)
+                        .dynamicTypeSize(size)
+                    return NSHostingView(rootView: view).fittingSize.height
+                }
+                let before = height(sending: false)
+                XCTAssertGreaterThan(before, 0)
+                XCTAssertEqual(before, height(sending: true))
+            }
+        }
+    }
+
 
     private func event(_ message: Message) -> EngineEvent {
         EngineEvent(seq: 1, message: message)
     }
 
     private func waiting(_ id: String, since: Int64, reason: AlertReason = .question,
-                         decision: String? = nil) -> Alert {
+                         decision: String? = nil) -> KoeWire.Alert {
         var alert = testAlert(id: id, reason: reason)
         alert.since = since
         alert.decisionID = decision
         return alert
     }
 
-    private func list(_ engine: String, _ alerts: [Alert]) -> EngineWaitingList {
+    private func list(_ engine: String, _ alerts: [KoeWire.Alert]) -> EngineWaitingList {
         EngineWaitingList(alerts: alerts, engineID: engine, engineName: engine.uppercased())
     }
 
@@ -66,7 +85,7 @@ final class EngineWaitingTests: XCTestCase {
         ]
         for (reason, bell) in cases {
             let board = EngineWaitingBoard()
-            let alerts: [Alert] = reason.map { reason -> [Alert] in
+            let alerts: [KoeWire.Alert] = reason.map { reason -> [KoeWire.Alert] in
                 var alert = waiting("a", since: 1, reason: reason, decision: reason == .escalation ? decision : nil)
                 alert.sessionID = EngineID.wire(session)
                 return [alert]

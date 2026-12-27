@@ -4,7 +4,19 @@
 package ai.koecode.android
 
 import ai.koecode.android.FakeHosts.HostPair
+import ai.koecode.android.feature.chat.page
+import ai.koecode.android.navigation.AppLink
+import ai.koecode.android.navigation.intent
 import ai.koecode.android.notifications.AlertNotifications
+import ai.koecode.android.notifications.openLink
+import ai.koecode.android.push.PushAlertContentBuilder
+import ai.koecode.android.text.engineTextRenderer
+import ai.koecode.testtags.ChatTestTags
+import ai.koecode.testtags.PlanTestTags
+import ai.koecode.testtags.SessionsTestTags
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
 import ai.koecode.koewire.Alert
 import ai.koecode.state.EngineStatus
 import ai.koecode.state.SessionRef
@@ -35,7 +47,10 @@ import org.junit.runners.Parameterized
 @RunWith(Parameterized::class)
 class NotificationActionTest(private val pair: HostPair?) {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val compose = createEmptyComposeRule()
+
+    @get:Rule(order = 1)
     val app = FakeHostsRule(pair, launch = false, setUp = ::allowNotifications)
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -84,6 +99,108 @@ class NotificationActionTest(private val pair: HostPair?) {
             shown == null || shown == context.getString(R.string.notification_answer_sent)
         }
         assertFalse("the app came to the foreground", graph.foreground.isForeground.value)
+    }
+
+    @Test
+    fun alertLinksReachTheirScreenOnLaunchResumeAndFromAnotherChat() {
+        val ui = UiWaits(compose)
+        val first = app.hosts.first.id
+        val second = app.hosts.second.id
+        val api = FakeHosts.ref(graph, first, "api")
+        val other = FakeHosts.ref(graph, first, "koecode")
+        val project = requireNotNull(graph.client.state.value.session(other)?.projectId)
+        waitForButtons("decision") { alertOf(second) { it.decisionId != null } }
+        val decision = requireNotNull(alertOf(second) { it.decisionId != null }?.decisionId)
+        val destinations = listOf(
+            AppLink.Session(first, api.sessionId) to ChatTestTags.page(api),
+            AppLink.Plan(first, project, "6a1b2c3d-0000-4a5b-8c6d-7e8f9a0b1c2d") to PlanTestTags.VIEW,
+            AppLink.Escalation(second, decision) to SessionsTestTags.DECISION_DETAIL,
+            AppLink.Waiting to SessionsTestTags.WAITING,
+        )
+        val chat = AppLink.Session(first, other.sessionId)
+        for ((target, tag) in destinations) {
+            ActivityScenario.launch<MainActivity>(target.intent(context)).use { ui.waitForTag(tag) }
+            for (background in listOf(false, true)) {
+                ActivityScenario.launch<MainActivity>(chat.intent(context)).use { activity ->
+                    ui.waitForTag(ChatTestTags.page(other))
+                    if (background) activity.moveToState(Lifecycle.State.CREATED)
+                    activity.onActivity { main ->
+                        // ActivityScenario tracks the activity by its launch intent even after onNewIntent.
+                        val launch = main.intent
+                        InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(main, target.intent(main))
+                        main.intent = launch
+                    }
+                    if (background) activity.moveToState(Lifecycle.State.RESUMED)
+                    ui.waitForTag(tag)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun withdrawingBothEnginesAtOnceClearsTheGroup() = withdrawBatch(staleSnapshot = false)
+
+    @Test
+    fun afterRestartWithdrawalsClearTheGroupEvenWithALaggingSystemSnapshot() = withdrawBatch(staleSnapshot = true)
+
+    private fun withdrawBatch(staleSnapshot: Boolean) {
+        val engines = listOf(app.hosts.first.id, app.hosts.second.id)
+        val posted = graph.alertNotifications
+        waitFor("both engines' four alerts and their summary") {
+            engines.all { posted.shown(it).size == 2 } &&
+                manager.activeNotifications.any { it.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 }
+        }
+        val batch = engines.flatMap { engine -> posted.shown(engine).map { engine to it } }
+        val snapshot = manager.activeNotifications
+        val group = requireNotNull(snapshot.first { it.id == AlertNotifications.ID }.notification.group)
+        // A new process inherits the posted notifications but has no in-memory history.
+        // Hold the system read at its pre-batch value while the real manager handles cancels.
+        val alerts = if (!staleSnapshot) posted else AlertNotifications(
+            context, PushAlertContentBuilder(context.resources.engineTextRenderer(), context.getString(R.string.push_test_alert_title)),
+            engineName = { null }, inForce = { _, _ -> null }, logger = graph.connectionLogger,
+            activeNotifications = { snapshot },
+        )
+        for ((engine, id) in batch) alerts.withdraw(engine, id)
+        waitFor("all children and the summary gone") {
+            manager.activeNotifications.none { it.notification.group == group }
+        }
+    }
+
+    @Test
+    fun groupedAlertsKeepTheirOwnTargetsAndOpenWaitingFromTheSummary() {
+        val engine = app.hosts.second.id
+        val child = waitForButtons("decision") { alertOf(engine) { it.decisionId != null } }
+        val id = requireNotNull(alertOf(engine) { it.decisionId != null }?.decisionId)
+        val session = FakeHosts.ref(graph, app.hosts.first.id, "api")
+        val permission = waitForPermission(session)
+        val summary = manager.activeNotifications.map { it.notification }.single {
+            it.group == child.group && it.flags and Notification.FLAG_GROUP_SUMMARY != 0
+        }
+        org.junit.Assert.assertNotNull(child.group)
+        assertEquals(child.group, permission.group)
+        assertEquals(Notification.GROUP_ALERT_CHILDREN, summary.groupAlertBehavior)
+        fun checkTap(link: AppLink, alert: Notification) {
+            assertEquals(openLink(context, link), alert.contentIntent)
+        }
+        checkTap(AppLink.Escalation(engine, id), child)
+        checkTap(AppLink.Session(session.engineId, session.sessionId), permission)
+        checkTap(AppLink.Waiting, summary)
+
+        val alerts = graph.alertNotifications
+        val last = requireNotNull(alertOf(engine) { it.decisionId == id })
+        for (host in listOf(app.hosts.first.id, engine)) {
+            for (alert in alerts.shown(host)) {
+                if (host != engine || alert != last.id) alerts.withdraw(host, alert)
+            }
+        }
+        waitFor("only the decision left") {
+            alerts.shown(app.hosts.first.id).isEmpty() && alerts.shown(engine) == setOf(last.id)
+        }
+        checkTap(AppLink.Escalation(engine, id), requireNotNull(notificationOf(engine, last)).notification)
+        alerts.withdraw(engine, last.id)
+        waitFor("the summary gone with its last child") {
+            manager.activeNotifications.none { it.notification.group == child.group }
+        }
     }
 
     @Test

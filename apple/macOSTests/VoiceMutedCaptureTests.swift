@@ -18,6 +18,16 @@ final class VoiceMutedCaptureTests: XCTestCase {
     private var appState: AppState!
     private var services = Services()
 
+    func testMuteBeforeTheFirstWordRemovesTheMeter() {
+        let capture = SharedAudioCapture()
+        defer { capture.stopAnalyzer() }
+        capture.onSpeechStart = { LiveTranscript.shared.follow(.capturing) }
+        capture.handleVadEvent(.init(kind: .speechStart, sampleIndex: 0))
+        XCTAssertTrue(LiveTranscript.shared.showsWave)
+        capture.inputMuted = true
+        XCTAssertFalse(LiveTranscript.shared.isVisible)
+    }
+
     func testMuteDiscardsLiveWordsBeforeNextSpeechStart() {
         let capture = SharedAudioCapture()
         defer { capture.stopAnalyzer() }

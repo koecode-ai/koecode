@@ -167,12 +167,45 @@ final class PromptOutboxTests: XCTestCase {
     }
 }
 
-/// What the user is saying in voice mode (`LiveTranscript`): shown from the first words, gone
+/// What the user is saying in voice mode (`LiveTranscript`): shown from speech detection, gone
 /// when sent or dropped, and dropped when the voice FSM goes back to listening without sending.
 @MainActor
 final class LiveTranscriptTests: XCTestCase {
     override func tearDown() async throws {
         LiveTranscript.shared.dropped()
+    }
+
+    func testSpeechStartsTheMeterUntilTheFirstWord() {
+        let state = AppState()
+        let transcript = LiveTranscript.shared
+        state.voiceFSMState = .listeningReady
+        XCTAssertFalse(transcript.isVisible)
+        state.voiceFSMState = .capturing
+        transcript.update(" ")
+        transcript.update(".")
+        XCTAssertTrue(transcript.showsWave)
+        XCTAssertTrue(transcript.isVisible)
+        XCTAssertFalse(state.showsLiveTranscript(settingOn: false))
+        XCTAssertTrue(state.showsLiveTranscript(settingOn: true))
+        transcript.update("Hello")
+        XCTAssertFalse(transcript.showsWave)
+        XCTAssertTrue(transcript.isVisible)
+        transcript.sent()
+        XCTAssertFalse(transcript.isVisible)
+    }
+
+    func testDiscardOrLeavingCaptureWithoutWordsRemovesTheMeter() {
+        let state = AppState()
+        let transcript = LiveTranscript.shared
+        for end in [VoiceConversationState.listeningReady, .inactive, .error, .transcribing] {
+            state.voiceFSMState = .capturing
+            XCTAssertTrue(transcript.showsWave)
+            state.voiceFSMState = end
+            XCTAssertFalse(transcript.isVisible)
+        }
+        state.voiceFSMState = .capturing
+        transcript.dropped()
+        XCTAssertFalse(transcript.isVisible)
     }
 
     func testItShowsTheRecognizedWordsTrimmed() {

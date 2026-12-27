@@ -13,7 +13,7 @@
  * Everything is the engines' state: what another device answers or closes leaves by itself when its engine says so.
  */
 import type { EngineId } from "@koe/koewire-client";
-import { Button, EmptyState, Dialog, Icon, type IconName, ListRow, type NavTarget, PLAN_TARGET_ID, type PlanTargetData, ProjectBadge, type SlotContribution, TextArea, engineName, slot, useApp, useClientState, useStateValue } from "@koe/shell";
+import { Button, Spinner, EmptyState, Dialog, Icon, type IconName, ListRow, type NavTarget, PLAN_TARGET_ID, type PlanTargetData, ProjectBadge, type SlotContribution, TextArea, engineName, slot, useApp, useClientState, useStateValue } from "@koe/shell";
 import { BLOCK_REASONS, WAITING_LIST, type BlockReasonShown, type ClientState, type ClientStore, type PermissionDecision, type WaitingAlerts, type WaitingItem, refKey, sessionBlock, sessionRef, waitingItems, waitingSession } from "@koe/state";
 import { useText, useTexts } from "@koe/texts";
 import { RpcMethods, type Session } from "@koecode/koewire";
@@ -299,6 +299,7 @@ export function DecisionDialog({ item, available = true, onClose }: { item: Inbo
           <>
             <div className="koe-decision-options">
               {decision.options.map((option, index) => {
+                const sending = busy && attempt?.option === index;
                 const recommended = decision.recommendation === index;
                 return (
                   <button
@@ -313,10 +314,16 @@ export function DecisionDialog({ item, available = true, onClose }: { item: Inbo
                   >
                     <span className="koe-decision-option-head">
                       <span className="koe-decision-option-label">{option.label}</span>
-                      {recommended && <span className="koe-decision-recommended">{t("inbox_answer_recommended")}</span>}
+                      <span className="koe-decision-badges">
+                        {recommended && <span aria-hidden={sending}>{t("inbox_answer_recommended")}</span>}
+                        <span aria-hidden={!sending} role={sending ? "status" : undefined} ref={sending ? status : undefined}>
+                          {sending ? <Spinner /> : <span className="koe-decision-placeholder" />}
+                          {t("delivery_sending")}
+                        </span>
+                      </span>
                     </span>
                     {option.detail !== undefined && option.detail !== "" && <span className="koe-decision-option-detail">{option.detail}</span>}
-                    {feedback(index)}
+                    {!busy && feedback(index)}
                   </button>
                 );
               })}
