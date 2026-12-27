@@ -13,7 +13,7 @@ require (
 	github.com/gitpod-io/xterm-go v0.0.0-20260907130418-dae5128cb6b3
 	github.com/godbus/dbus/v5 v5.2.2
 	github.com/mdp/qrterminal/v3 v3.2.1
-	github.com/miekg/dns v1.1.73
+	github.com/miekg/dns v1.1.74
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/tailscale/hujson v0.0.0-20260727124030-b80ff77dac4f
 	github.com/tailscale/tailcat v0.8.1-0.20261225025342-99a157626aa2
