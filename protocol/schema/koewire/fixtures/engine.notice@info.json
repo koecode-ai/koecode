@@ -1,0 +1,12 @@
+{
+  "type": "engine.notice",
+  "seq": 184,
+  "level": "info",
+  "message": {
+    "code": "update_available_notice",
+    "args": {
+      "version": "0.4.0"
+    },
+    "text": "Engine update available: 0.4.0"
+  }
+}

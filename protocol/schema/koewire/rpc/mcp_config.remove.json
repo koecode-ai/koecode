@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.remove.json",
+  "title": "mcp_config.remove",
+  "description": "Devices may only write user scope. Delete a server. `scope` `engine`: from the project's own. `local`: from each folder of the project, as `mcp_config.revert`. `project`: from the `.mcp.json` that defines it (`claude mcp remove`, as `local`). `user`: the user's, without `project_id`. Errors also: `invalid_params` for a `project_id` that does not match `scope`. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.remove`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string. Required for `engine`, `local` and `project`; absent for `user`."
+        },
+        "scope": {
+          "$ref": "../defs/McpServerOrigin.json",
+          "description": "Which server of that name."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        }
+      },
+      "required": [
+        "scope",
+        "name"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.remove`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DiffHunk.json",
+  "title": "DiffHunk",
+  "description": "One hunk of a diff.",
+  "type": "object",
+  "properties": {
+    "old_start": {
+      "type": "integer",
+      "description": "First line in the old file."
+    },
+    "old_lines": {
+      "type": "integer",
+      "description": "Lines in the old file."
+    },
+    "new_start": {
+      "type": "integer",
+      "description": "First line in the new file."
+    },
+    "new_lines": {
+      "type": "integer",
+      "description": "Lines in the new file."
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lines with their prefix: ` `, `-` or `+`."
+    }
+  },
+  "required": [
+    "old_start",
+    "old_lines",
+    "new_start",
+    "new_lines",
+    "lines"
+  ]
+}

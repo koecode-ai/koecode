@@ -1,0 +1,33 @@
+{
+  "name": "@koe/platform",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The platform's services for the desktop app, over the crate koe-platform: system notifications and their double, the app's files (data and cache), the system's language and OS.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/koewire-client": "*",
+    "@koe/shell": "*",
+    "@koe/state": "*",
+    "@koe/texts": "*",
+    "@tauri-apps/api": "2.12.4"
+  },
+  "devDependencies": {
+    "@koe/testing": "*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

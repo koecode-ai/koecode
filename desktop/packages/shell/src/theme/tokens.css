@@ -1,0 +1,745 @@
+/*
+ * The design tokens of the desktop app, taken from the Mac app (apple/). This is the only file that defines global
+ * `--koe-*` tokens; feature stylesheets use these names and never literal colours or px font sizes.
+ *
+ * Colours that differ between themes use light-dark(), so they follow `color-scheme`: the app's Appearance
+ * setting writes it on <html> (packages/organization/src/appearance/Appearance.ts), not only the media query.
+ * NSColor colours have no hex in apple/; their light and dark values are the ones macOS publishes for each name.
+ *
+ * Loaded first by the app entry, before theme/base.css and every feature sheet.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces. The dark values of window, content and sidebar are measured on a capture of the Mac window
+   * (dark, 1×, no colour profile, read as sRGB), "the Mac window capture" below; the light values of window and
+   * content on the Mac's whole-window capture in light (`mac-window-light.png` of apple/scripts/capture-mac-window-vm.sh,
+   * macOS 26, 2×, read as sRGB), "the light capture"; the rest of the light ones are not measured yet and keep the
+   * macOS values.
+   * The layers are the Mac's in both themes: the window and its content are one surface (the title row, the tab
+   * rail, the session's rows, the chat and the voice bar), and the sidebar card floats over it, a shade darker, with
+   * its shadow on the content (styles.css, `.koe-window-sidebar-frame`). So content is the window's colour, never a
+   * second, lighter layer.
+   * window:  dark #1e1e1e measured on the tab rail at (352, 600) of the Mac window capture, the same on the title
+   *          row and the voice bar; light #ffffff on the title row at (600, 25) of the light capture, the same on
+   *          the voice bar (#fdfdfd on the tab rail at (270, 450)).
+   * content: the window's surface: dark #1e1e1e measured on the session's status row at (800, 76) of the Mac window
+   *          capture; light #ffffff on the status row at (700, 71) and on the chat at (800, 450) of the light capture.
+   * sidebar: the solid fallback of the sidebar card (Linux, no window effect). Dark #1c1c1b measured inside the
+   *          card at (200, 600) of the Mac window capture (#1b1b1b in a second capture of the sidebar); the
+   *          material is translucent, so the wallpaper tints it where it shows (blue at the top of that capture).
+   * sidebar-card-border: the 1 px edge of the sidebar card; dark #3d3d3d measured at (330, 1000) of the Mac window
+   *          capture, i.e. white at 14 % over #1e1e1e. Light not measured.
+   * header:  NSColor.controlBackgroundColor at 50 % (apple/Shared/Views/PanelHeader.swift).
+   * bar:     NSColor.textBackgroundColor (the session's chat bar, `MacSessionChatBar` in
+   *          apple/macOS/Views/ContentViewPieces.swift).
+   * control: the fill of a bare .bordered push button (white in light, white 17 % in dark).
+   * field:   the fill of a .roundedBorder text field (textBackgroundColor in light, white 5 % in dark). */
+  --koe-window-bg: light-dark(#ffffff, #1e1e1e);
+  --koe-content-bg: var(--koe-window-bg);
+  --koe-sidebar-bg: light-dark(#f3f3f5, #1c1c1b);
+  --koe-sidebar-card-border: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+  --koe-control-bg-solid: light-dark(#ffffff, #1e1e1e);
+  --koe-header-bg: color-mix(in srgb, var(--koe-control-bg-solid) 50%, transparent);
+  --koe-bar-bg: var(--koe-content-bg);
+  --koe-control-bg: light-dark(#ffffff, rgb(255 255 255 / 0.17));
+  --koe-field-bg: light-dark(#ffffff, rgb(255 255 255 / 0.05));
+
+  /* Text: NSColor.labelColor / secondaryLabelColor / tertiaryLabelColor (SwiftUI .primary / .secondary /
+   * .tertiary); white on the accent (.borderedProminent). */
+  --koe-text: light-dark(rgb(0 0 0 / 0.85), rgb(255 255 255 / 0.85));
+  --koe-text-secondary: light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.55));
+  --koe-text-tertiary: light-dark(rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.25));
+  --koe-text-on-accent: #ffffff;
+
+  /* Lines: NSColor.separatorColor, what SwiftUI's Divider() draws. Dark checked on the Mac window capture: the
+   * separators under the session header (800, 58), between the tab rail and the terminal (375, 600) and over the
+   * voice bar are #343434, and inside the sidebar card (200, 1137) #323231; white at 10 % gives #343434 over
+   * #1e1e1e and #333332 over the card, so the value stays. border: not measured on a capture yet.
+   * control-border: the edge of a bordered button or rounded-border field. */
+  --koe-border: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --koe-separator: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --koe-control-border: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.12));
+
+  /* Accent: the Mac's AccentColor is empty, so it is the system blue
+   * (apple/macOS/Assets.xcassets/AccentColor.colorset/Contents.json). Interaction and selection use it.
+   * The orange is only the brand colour (Koe, the logo). */
+  --koe-accent: light-dark(#007aff, #0a84ff);
+  --koe-brand: light-dark(#e8743b, #f08a55);
+
+  /* States, as SwiftUI opacities of .primary and .accentColor.
+   * hover:    Color.primary.opacity(0.06) (apple/Shared/Views/SessionRowView.swift); not measured, since no Mac
+   *           capture shows a hovered row.
+   * pressed:  Color.primary.opacity(0.08) (apple/Shared/Views/SharedSessionTabBar.swift).
+   * selected: light, Color.accentColor.opacity(0.15). Dark measured on the Mac window capture: the selected Koe
+   *           row in the sidebar footer is #162f49 at (200, 1110) (#162e49 in a second capture of the sidebar).
+   *           Translucent so the card's material shows through: this value over the card #1c1c1b gives #162f49,
+   *           over #1e1e1e #17304b. secondary: .opacity(0.08) (apple/Shared/Views/SharedSessionTabBar.swift).
+   * fill-subtle: the 5 % fill of grouped forms and cards. */
+  --koe-hover: color-mix(in srgb, var(--koe-text) 6%, transparent);
+  --koe-pressed: color-mix(in srgb, var(--koe-text) 8%, transparent);
+  --koe-selected: light-dark(color-mix(in srgb, var(--koe-accent) 15%, transparent), rgb(8 91 180 / 0.3));
+  --koe-selected-secondary: color-mix(in srgb, var(--koe-accent) 8%, transparent);
+  --koe-fill-subtle: color-mix(in srgb, var(--koe-text) 5%, transparent);
+
+  /* System colours (NSColor.systemBlue … systemGray; also the projects' colours), light and dark as Apple
+   * publishes them. */
+  --koe-system-blue: light-dark(#007aff, #0a84ff);
+  --koe-system-purple: light-dark(#af52de, #bf5af2);
+  --koe-system-pink: light-dark(#ff2d55, #ff375f);
+  --koe-system-red: light-dark(#ff3b30, #ff453a);
+  --koe-system-orange: light-dark(#ff9500, #ff9f0a);
+  --koe-system-yellow: light-dark(#ffcc00, #ffd60a);
+  --koe-system-green: light-dark(#34c759, #30d158);
+  --koe-system-teal: light-dark(#30b0c7, #40c8e0);
+  --koe-system-gray: #8e8e93;
+  /* The rest of a task area's palette (apple/Shared/Tasks/Views/TaskBoardView.swift). */
+  --koe-system-indigo: light-dark(#5856d6, #5e5ce6);
+  --koe-system-brown: light-dark(#a2845e, #ac8e68);
+  --koe-system-mint: light-dark(#00c7be, #63e6e2);
+  --koe-system-cyan: light-dark(#32ade6, #64d2ff);
+
+  /* Terminal: the same in both themes. The background is #1a1a1e measured at (1000, 1150) of the Mac window
+   * capture (and at (1600, 1000) and (1200, 500)); it looks navy next to the #1e1e1e rail and header, not
+   * because it is bluer than this value. Foreground 0.898 grey
+   * (apple/Shared/Terminal/RendererAwareTerminalView.swift). The Mac sets no cursor or selection colour, so
+   * they are SwiftTerm's defaults: the caret is NSColor.selectedControlColor, here its dark-appearance value since
+   * the terminal is dark in both themes (SwiftTerm Mac/MacCaretView.swift), with the cell's text drawn in the
+   * foreground over it; the selection is the srgb(0, 166, 178) of SwiftTerm Mac/MacTerminalView.swift. */
+  --koe-terminal-bg: #1a1a1e;
+  --koe-terminal-fg: #e5e5e5;
+  --koe-terminal-cursor: #3f638b;
+  --koe-terminal-cursor-text: var(--koe-terminal-fg);
+  --koe-terminal-selection: #00a6b2;
+
+  /* Diff rows: Color.green / Color.red at 15 % (apple/Shared/Views/Chat/DiffView.swift). */
+  --koe-diff-added: color-mix(in srgb, var(--koe-system-green) 15%, transparent);
+  --koe-diff-removed: color-mix(in srgb, var(--koe-system-red) 15%, transparent);
+
+  /* Fonts: the system UI font (SF Pro on the Mac); the terminal and code use SF Mono / Menlo
+   * (apple/Shared/Terminal/RendererAwareTerminalView.swift). */
+  --koe-font-ui: system-ui, -apple-system, "Segoe UI", Cantarell, Ubuntu, "Inter", sans-serif;
+  --koe-font-mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type scale: macOS text styles, named after SwiftUI's so a style maps to its token without a table.
+   *   .caption, .caption2, .footnote → caption (10)    .subheadline → subheadline (11)
+   *   .callout → callout (12)    .body → body (13)    .headline → body + semibold
+   *   .title3 → title3 (15)    .title2 → title2 (17)    .title → title (22) */
+  --koe-text-caption: 10px;
+  --koe-text-subheadline: 11px;
+  --koe-text-callout: 12px;
+  --koe-text-body: 13px;
+  --koe-text-title3: 15px;
+  --koe-text-title2: 17px;
+  --koe-text-title: 22px;
+  --koe-line-height: 1.4;
+  /* One line at the Mac's own leading (SF's: .body 16, .caption2 12), for the rows that must be as tall as the
+   * Mac's; --koe-line-height adds the room a paragraph needs. The sidebar's foot: Koe's band 6 + 16 + 1 + 12 + 6
+   * (apple/Shared/Views/SessionRowView.swift), its devices row and «Ajustes» 8 + 16 + 8
+   * (DeviceConnectionIndicator.swift, SidebarBottomView.swift). */
+  --koe-line-body: 16px;
+  --koe-line-caption: 12px;
+
+  /* Weights: SwiftUI .medium / .semibold / .bold. */
+  --koe-weight-medium: 500;
+  --koe-weight-semibold: 600;
+  --koe-weight-bold: 700;
+
+  /* Spacing: the Mac's paddings are multiples of 2 and 4 (8/10 rows, 12 panel sides, 16 forms, 20 sheets).
+   * The index is px ÷ 2. */
+  --koe-space-1: 2px;
+  --koe-space-2: 4px;
+  --koe-space-3: 6px;
+  --koe-space-4: 8px;
+  --koe-space-5: 10px;
+  --koe-space-6: 12px;
+  /* The Mac's spacing 14 between groups of facts and sections (apple/Shared/Views/Plans/PlanTabView.swift,
+   * apple/Shared/MCPServers/ProjectMCPView.swift). */
+  --koe-space-7: 14px;
+  --koe-space-8: 16px;
+  --koe-space-10: 20px;
+  --koe-space-12: 24px;
+
+  /* Radii: 5 controls, 8 rows and tab cells (apple/Shared/Views/SharedSessionTabBar.swift,
+   * apple/Shared/Views/SessionRowView.swift), 10 tool pills and cards, 16 sheets; pill for capsules. */
+  --koe-radius-sm: 5px;
+  --koe-radius-md: 8px;
+  --koe-radius-lg: 10px;
+  --koe-radius-xl: 16px;
+  --koe-radius-pill: 999px;
+  /* The tasks board's smaller corners: 4 the resolution box (apple/Shared/Tasks/Views/TaskCardView.swift), 6 the
+   * detail's text editors (TaskCardView.swift), 7 the quick-add field and the column picker's segments
+   * (apple/Shared/Tasks/Views/TaskBoardView.swift). */
+  --koe-radius-xs: 4px;
+  --koe-radius-editor: 6px;
+  /* The sidebar footer's rows: Koe's band, the devices indicator and «Ajustes», radius 6
+   * (apple/Shared/Views/SessionRowView.swift, DeviceConnectionIndicator.swift, SidebarBottomView.swift). */
+  --koe-radius-sidebar-footer: 6px;
+  --koe-radius-field-inset: 7px;
+
+  /* Sizes.
+   * control-h-sm / control-h: a small and a regular single-line control.
+   * header-h: PanelHeaderMetrics.height (apple/Shared/Views/PanelHeader.swift).
+   * bar-h:    the chat bar at one line: its 28 px field with 10 above and below, 48 as the Mac's
+   *           (apple/Shared/Views/ChatBar.swift, `Metrics.rowHeight` and `verticalInset`).
+   * rail-w:   the session tab rail (apple/Shared/Views/SharedSessionTabBar.swift). */
+  --koe-control-h-sm: 22px;
+  --koe-control-h: 28px;
+  --koe-header-h: 36px;
+  --koe-bar-h: 48px;
+  --koe-rail-w: 44px;
+
+  /* Shadows. card: .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+   * (apple/Shared/Views/SharedPermissionPromptView.swift). popover and sheet: close to the system's menu
+   * and sheet shadows. */
+  --koe-shadow-popover: 0 6px 20px rgb(0 0 0 / 0.2);
+  --koe-shadow-sheet: 0 10px 40px rgb(0 0 0 / 0.3);
+  --koe-shadow-card: 0 4px 8px rgb(0 0 0 / 0.15);
+  /* The welcome's app icon: .shadow(color: .black.opacity(0.25), radius: 10, y: 4) (OnboardingView.swift), as a
+   * drop-shadow() so it follows the fox and the icon's corners; a SwiftUI radius is about twice the CSS blur. */
+  --koe-shadow-app-tile: 0 4px 5px rgb(0 0 0 / 0.25);
+  /* Hairlines drawn as shadows, so they take no room: a header's or toolbar's separator under it, a bar's over it
+   * (the Mac's Divider), the 1 px border around a sheet or a floating card, and the edge inside an engine's card. */
+  --koe-shadow-hairline-bottom: inset 0 -1px 0 var(--koe-separator);
+  --koe-shadow-hairline-top: inset 0 1px 0 var(--koe-separator);
+  --koe-shadow-outline: 0 0 0 1px var(--koe-border);
+  --koe-shadow-engine-card: inset 0 0 0 1px var(--koe-separator);
+  /* A drop target's edge: .strokeBorder(Color.accentColor.opacity(0.6), lineWidth: 1.5)
+   * (apple/Shared/Tasks/Views/TaskBoardView.swift). */
+  --koe-shadow-drop-target: inset 0 0 0 1.5px color-mix(in srgb, var(--koe-accent) 60%, transparent);
+  /* The edge of the chosen row of a table (the plan's steps): .strokeBorder(Color.accentColor, lineWidth: 1.5)
+   * (apple/Shared/Views/Plans/PlanStepTable.swift). */
+  --koe-shadow-row-selected: inset 0 0 0 1.5px var(--koe-accent);
+  /* The preview of a session tab dropped on the panels: the panel that will show it, the accent at 18 % with 2 px of it
+   * at 70 % inside its edge (apple/Shared/Views/PanelDropOverlay.swift). */
+  --koe-drop-preview-fill: color-mix(in srgb, var(--koe-accent) 18%, transparent);
+  --koe-shadow-drop-preview: inset 0 0 0 2px color-mix(in srgb, var(--koe-accent) 70%, transparent);
+  /* The focused panel's frame, with two panels or more: 1 px on its four sides, the accent at 50 %, inside the leaf's
+   * rectangle; it lies in the room every panel leaves around its content then
+   * (--koe-divider-reach), so it covers neither the content, the native page included, nor the dividers. */
+  --koe-shadow-panel-focus: inset 0 0 0 1px color-mix(in srgb, var(--koe-accent) 50%, transparent);
+  /* How far a divider's grab zone reaches into each panel beside its 1 px line, where the pointer turns into the
+   * resize cursor; a panel beside a divider leaves that much around its content, so no content, the native page
+   * included (which is drawn over the window's HTML), ever covers the zone. */
+  --koe-divider-reach: 5px;
+
+  /* Focus ring: the system's keyboard focus ring, 2 px of the accent separated 1 px from the control. */
+  --koe-focus-ring-width: 2px;
+  --koe-focus-ring-offset: 1px;
+  --koe-focus-ring-color: var(--koe-accent);
+
+  /* Control metrics: what the shared controls of packages/shell/src/ui/ need beyond the scales above.
+   * accent-fill / destructive-fill: the fill of a primary and a destructive button (.borderedProminent,
+   *   apple/macOS/Views/Settings/DevicesSettingsView.swift). The Mac paints the pure accent and system red; here
+   *   they are darkened just enough for white body text to reach WCAG AA (4.5:1) in each theme.
+   * switch:   the small .toggleStyle(.switch) (apple/Shared/MCPServers/ProjectMCPView.swift), the size the
+   *           base layer draws a bare switch at: a 26 × 15 track with a 13 px knob. The knob is white in both
+   *           themes, lifted by a hairline and a 1 px shadow; the off track is .primary at 16 %.
+   * checkbox: the Mac's 14 px check box, with its 4 px corner.
+   * dot:      the status dot, 8 × 8 (apple/Shared/Views/SessionRowView.swift).
+   * badge:    the tab rail's count, 1 × 5 padding (apple/Shared/Views/SharedSessionTabBar.swift).
+ * badge-corner: «Lo que te espera»'s count on its symbol (`WaitingCountBadge`, apple/Shared/Views/WaitingViews.swift:
+ *           175-189): .system(size: 9, weight: .bold), at least 14 × 14 with 4 px at the sides, 5 px out of the
+ *           symbol's top-trailing corner (apple/Shared/Views/SessionListFilterViews.swift).
+   * empty-symbol: the symbol of an empty panel, 40 px.
+   * empty-text-max: the widest an empty panel's footer runs (apple/Shared/Knowledge/KnowledgeBrowserView.swift).
+   * segmented: .pickerStyle(.segmented): a track of
+   *           .primary at 7 % and a raised thumb under the selected segment, white in light and a lighter grey in
+   *           dark, with the knob's hairline and shadow.
+   * progress: the linear ProgressView (apple/Shared/Views/Plans/PlanTabView.swift), a 6 px track of .primary
+   *           at 12 %, the height the base layer draws a bare <progress> at.
+   * pill:     a status capsule, 2 × 8 padding (apple/Shared/Views/Plans/PlanTabView.swift). */
+  --koe-accent-fill: light-dark(color-mix(in srgb, #007aff 92%, black), color-mix(in srgb, #0a84ff 88%, black));
+  --koe-destructive-fill: light-dark(color-mix(in srgb, #ff3b30 86%, black), color-mix(in srgb, #ff453a 84%, black));
+  --koe-switch-w: 26px;
+  --koe-switch-h: 15px;
+  --koe-switch-knob: 13px;
+  --koe-switch-knob-fill: #ffffff;
+  --koe-switch-knob-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.18), 0 1px 1px rgb(0 0 0 / 0.16);
+  --koe-switch-off: color-mix(in srgb, var(--koe-text) 16%, transparent);
+  --koe-checkbox-size: 14px;
+  --koe-checkbox-radius: 4px;
+  --koe-dot-size: 8px;
+  --koe-badge-padding: 1px 5px;
+  --koe-badge-corner-size: 14px;
+  --koe-badge-corner-padding: 0 4px;
+  --koe-badge-corner-text: 9px;
+  --koe-badge-corner-offset: 5px;
+  --koe-empty-symbol: 40px;
+  --koe-empty-text-max: 440px;
+  --koe-segmented-track: color-mix(in srgb, var(--koe-text) 7%, transparent);
+  --koe-segmented-thumb: light-dark(#ffffff, rgb(255 255 255 / 0.22));
+  --koe-segmented-thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.1);
+  --koe-progress-h: 6px;
+  --koe-progress-track: color-mix(in srgb, var(--koe-text) 12%, transparent);
+  --koe-pill-padding: 2px 8px;
+
+  /* Structure primitives: what the rows, headers, bars, tabs, dialogs, menus and forms of packages/shell/src/ui/
+   * need beyond the scales above. Heights that already have a token reuse it (36 → header-h, 22 → control-h-sm,
+   * 44 → rail-w).
+   * rail-tab-size:  a tab of the session rail, 36 × 36 (apple/Shared/Views/SharedSessionTabBar.swift).
+   * rail-divider-w: the rail's divider between groups, 24 wide (apple/Shared/Views/SharedSessionTabBar.swift).
+   * status-bar-h:   the session status bar (apple/Shared/Views/SharedStatusBarView.swift).
+   * project-bar-h:  the project bar, the compact status bar (apple/Shared/Processes/ProjectBarView.swift).
+   * tab-max-w:      a file tab's widest label (apple/Shared/FileExplorer/Views/FileExplorerView.swift).
+   * dialog-w:       a sheet's default width (apple/macOS/Views/NewSessionView.swift).
+   * popover-padding / radius-popover: the status bar's popovers (apple/Shared/Views/SharedStatusBarView.swift).
+   * settings-w:     the Settings column (apple/macOS/Views/Settings/SettingsView.swift).
+   * form-section-gap: between two sections of a grouped form, from the rows (or footer) to the next header, 30 as
+   *                 measured on the Mac's Settings › Conversation (macOS 26).
+   * dot-dirty:      a modified file's dot; dot-tab: a process tab's status dot
+   *                 (apple/Shared/Processes/ProjectProcessesPanel.swift).
+   * dot-unreviewed: a knowledge entry nobody has reviewed yet (apple/Shared/Knowledge/KnowledgeBrowserView.swift).
+   * menu-min-w:     the narrowest a menu gets, the width of a short AppKit context menu.
+   * sidebar-bell:   the circle of a session row's bell (apple/Shared/Views/SessionRowView.swift).
+   * theme-option-padding: an option of Settings › General's Appearance picker, 14 × 8
+   *                 (apple/Shared/Views/SharedGeneralSettingsView.swift).
+   * z-overlay:      the one stacking level of dialogs, menus and popovers, above everything else.
+   * backdrop:       the dim under the top dialog, the desktop's own (a Mac sheet
+   *                 slides out of its window's title bar and has none). */
+  --koe-rail-tab-size: 36px;
+  --koe-rail-divider-w: 24px;
+  --koe-status-bar-h: 28px;
+  --koe-project-bar-h: 26px;
+  --koe-tab-max-w: 160px;
+  --koe-dialog-w: 440px;
+  --koe-form-section-gap: 30px;
+  --koe-popover-padding: 14px;
+  --koe-radius-popover: 12px;
+  --koe-settings-w: 550px;
+  --koe-dot-dirty: 6px;
+  --koe-dot-tab: 7px;
+  --koe-dot-unreviewed: 7px;
+  --koe-menu-min-w: 180px;
+  --koe-sidebar-bell: 20px;
+  /* What a sidebar row ends in, after its dot: one column for its last element (a project's «›», a machine's arrow,
+     Koe's «⋯», nothing on a session), as wide in all of them, so the dots fall on one vertical. A small button is wider
+     than the column: it is centred in it. */
+  --koe-sidebar-row-end: 10px;
+  --koe-sidebar-machine-h: 34px;
+  --koe-sidebar-row-dot-inset: calc(var(--koe-space-5) + var(--koe-sidebar-row-end) + var(--koe-space-4));
+  --koe-sidebar-row-button-inset: calc(var(--koe-space-5) - (var(--koe-control-h-sm) - var(--koe-sidebar-row-end)) / 2);
+  --koe-sidebar-row-button-gap: calc(var(--koe-sidebar-row-dot-inset) - var(--koe-sidebar-row-button-inset) - var(--koe-control-h-sm));
+  --koe-theme-option-padding: 8px 14px;
+  --koe-z-overlay: 1000;
+  /* Whether a menu's items show their icons (ui/Menu): the Mac's (macOS 26) and Windows 11's (Fluent's MenuFlyout)
+   * draw an item's symbol before its text, in a column of their own so the texts line up; GNOME's (libadwaita, GTK 4's
+   * popover menus) are text only. Set per system below. */
+  --koe-menu-icon-display: inline-flex;
+  /* A menu item's highlight (ui/Menu): the Mac's is the accent, its text white. Set per system below. */
+  --koe-menu-highlight: var(--koe-accent-fill);
+  /* The sidebar card's frame stacks over the main column, so the card's shadow falls on the centre as on the Mac:
+   * above the separators (1) and under the bars that float in the centre (the terminal's, 2, comes later in the
+   * page, and the chat bar's notes, 5) and the overlays. */
+  --koe-z-sidebar-card: 2;
+  --koe-backdrop: rgb(0 0 0 / 0.3);
+
+  /* The project tabs (packages/project).
+   * side-panel-w:  the Files tree and the Git sidebar, 280 wide (apple/Shared/FileExplorer/Views/FileExplorerView.swift,
+   *                apple/Shared/GitDiff/Views/GitDiffSplitView.swift).
+   * side-panel-bg: their background, NSColor.controlBackgroundColor at 50 % (FileExplorerView.swift).
+   * tree-row-h:    a row of the file tree, 24 high with its 16 px icon (FileExplorerView.swift).
+   * tree-indent:   the indent of each level of the tree, the desktop's own.
+   * editor-tab-bar-bg: the strip of open files, the viewer's NSColor.textBackgroundColor at 60 %
+   *                (FileExplorerView.swift).
+   * image-bar-bg:  the info bar under an image, NSColor.windowBackgroundColor at 50 % (FileExplorerView.swift).
+   * checker-*:     the checkerboard behind an image, Color(white: 0.92) and Color(white: 0.82) in 12 pt tiles, the
+   *                same in light and dark (FileExplorerView.swift).
+   * git-pill-h:    the Git header's pickers, 20 high (apple/Shared/GitDiff/Views/GitDiffSplitView.swift).
+   * git-pill-max-w: the widest the scope capsule grows (GitDiffSplitView.swift).
+   * dock-bar-h:    the processes dock's first row, 30 high (apple/Shared/Processes/ProjectProcessesPanel.swift).
+   * dock-tools-w:  its column of actions, 34 wide (ProjectProcessesPanel.swift); dock-tools-separator-w: the
+   *                18 px line before «Editar» in it.
+   * dock-edge-h:   the strip of its top edge that resizes it, 8 high (ProjectProcessesPanel.swift).
+   * dock-content-min-h: the least the session's content keeps while the dock is open; desktop's own (the Mac's
+   *                window has a minimum size instead). */
+  --koe-side-panel-w: 280px;
+  --koe-side-panel-bg: color-mix(in srgb, var(--koe-control-bg-solid) 50%, transparent);
+  --koe-tree-row-h: 24px;
+  --koe-tree-indent: 14px;
+  --koe-editor-tab-bar-bg: color-mix(in srgb, var(--koe-content-bg) 60%, transparent);
+  --koe-image-bar-bg: color-mix(in srgb, var(--koe-window-bg) 50%, transparent);
+  --koe-checker-light: #ebebeb;
+  --koe-checker-dark: #d1d1d1;
+  --koe-checker-tile: 12px;
+  --koe-git-pill-h: 20px;
+  --koe-git-pill-max-w: 140px;
+  --koe-dock-bar-h: 30px;
+  --koe-dock-tools-w: 34px;
+  --koe-dock-tools-separator-w: 18px;
+  --koe-dock-edge-h: 8px;
+  --koe-dock-content-min-h: 120px;
+  /* A process in the project bar (apple/Shared/Processes/ProjectBarView.swift): chip-radius its 4 px rounded
+   * rectangle; process-chip-shown-bg its Color.primary.opacity(0.09) while shown;
+   * process-chip-toggle its 16 × 16 start or stop button; processes-min-w what long plan titles leave the
+   * processes (`minProcessesWidth`). */
+  --koe-chip-radius: 4px;
+  --koe-process-chip-shown-bg: color-mix(in srgb, var(--koe-text) 9%, transparent);
+  --koe-process-chip-toggle: 16px;
+  --koe-processes-min-w: 120px;
+  /* The fade at the end of a sliding row with more behind it (apple/Shared/Views/SlidingRow.swift, `fadeWidth`). */
+  --koe-row-fade-w: 24px;
+
+  /* Chat (apple/Shared/Views/Chat/).
+   * chat-max-w:      the chat's column on the Mac and iPad (SharedChatView.swift).
+   * bubble-padding / radius-bubble: a message bubble, 10 × 14 with an 18 corner (SharedChatBubbleView.swift).
+   * bubble-inset:    the room a bubble leaves on its other side, Spacer(minLength: 60) (SharedChatBubbleView.swift).
+   * radius-peer:     a message between sessions (SharedChatBubbleView.swift).
+   * radius-note:     a status, permission or error line of the chat (SharedChatBubbleView.swift).
+   * tool-pill-padding: a tool's pill, 5 × 10 on a 10 corner (SharedChatBubbleView.swift).
+   * tool-fill:       the grey 10 % of the tool pills and the subagent card; bubble-fill: the assistant's grey 15 %.
+   * diff-line-number-w: the line numbers of the diff card (DiffView.swift).
+   * spinner-size / spinner-stroke: the small activity spinner, 12 × 12 (ChatActivityIndicators.swift).
+   * thinking-dot:    one of the three «thinking» dots, 26 × 6 for the three (ChatActivityIndicators.swift). */
+  --koe-chat-max-w: 700px;
+  --koe-bubble-padding: 10px 14px;
+  --koe-radius-bubble: 18px;
+  --koe-bubble-inset: 60px;
+  --koe-radius-peer: 14px;
+  --koe-radius-note: 12px;
+  --koe-tool-pill-padding: 5px 10px;
+  --koe-thread-detail-bg: light-dark(#e4e4ea, #09090b);
+  --koe-thread-detail-secondary: light-dark(#505058, #b8b8c2);
+  --koe-thread-detail-added: light-dark(#105c32, #72df97);
+  --koe-thread-detail-removed: light-dark(#92202a, #ff938c);
+  --koe-thread-detail-file-hover: light-dark(#004a99, #83caff);
+  --koe-chat-plain-code-bg: rgb(9 9 11 / 20%);
+  --koe-tool-fill: color-mix(in srgb, var(--koe-system-gray) 10%, transparent);
+  --koe-bubble-fill: color-mix(in srgb, var(--koe-system-gray) 15%, transparent);
+  --koe-diff-line-number-w: 28px;
+  --koe-spinner-size: 12px;
+  --koe-spinner-stroke: 1.5px;
+  --koe-thinking-dot: 6px;
+
+  /* Prompt cards and «Lo que te espera» (apple/Shared/Views/).
+   * prompt-max-w:     a permission or question card, .frame(maxWidth: 400) (SharedPermissionPromptView.swift).
+   * prompt-option-padding / radius-prompt-option: a question's option, 10 × 14 on a 12 corner
+   *                   (SharedAskUserQuestionView.swift).
+   * prompt-choice-padding: a permission capsule, 12 high padding (SharedPermissionPromptView.swift).
+   * prompt-compact-pad-y: an inline answer's button in «Lo que te espera», 5 high.
+   * inbox-icon-box:   the 20 × 20 box of an inbox row's symbol. */
+  --koe-prompt-max-w: 400px;
+  --koe-prompt-option-padding: 10px 14px;
+  --koe-radius-prompt-option: 12px;
+  --koe-prompt-choice-padding: 12px;
+  --koe-prompt-compact-pad-y: 5px;
+  --koe-inbox-icon-box: 20px;
+
+  /* Passing notices of the window (@koe/sessions).
+   * notice-w: a notice's width over the bottom corner, the desktop's own (the Mac
+   *           shows these as system notifications, which have no width of the app's). */
+  --koe-notice-w: 360px;
+
+  /* Voice's level meter, the compact VUMeterView: 22 high with four bars 3 wide and 2 apart
+   * (apple/Shared/Views/VUMeterView.swift), in «Finalizar» as everywhere.
+   * voice-finish-h: «Finalizar», 34 high (the meter's 22 and 6 above and below), the Mac's
+   *                 (apple/Shared/Views/ChatBar.swift, FinishStyle): 12 to each side, 6 between meter and word, the
+   *                 word at 13 semibold.
+   * voice-notes-w: the notes over the chat bar, the desktop's own (the Mac shows them
+   *                as alerts and banners of its own). */
+  --koe-voice-meter-h: 22px;
+  --koe-voice-meter-bar-w: 3px;
+  --koe-voice-meter-gap: 2px;
+  --koe-voice-finish-h: 34px;
+  --koe-voice-notes-w: 460px;
+
+  /* The chat bar.
+   * chat-bar-field-h / radius-chat-bar: the field, 28 high at one line, a capsule (radius 14) that grows into a
+   *                      rounded rectangle.
+   * chat-bar-button:     send inside the field, 22 across.
+   * chat-bar-stop:       the turn's stop out of voice mode, a circle as high as the field.
+   * voice-control / voice-control-gap: voice's mic, speaker, stop and «Saltar» in voice mode:
+   *                      32 across, 8 apart (they take 2 of the bar's 10 above and below, so the bar keeps its 48).
+   * voice-wave / voice-wave-border: the voice button out of voice mode, the Mac's: a circle of 32 in the control
+   *                      background (it too takes 2 of the bar's 10 above and below), its border the secondary colour
+   *                      at 30 %.
+   * chat-bar-inset:      what is left around a button inside the frame's 1 px border: the frame's height less the
+   *                      button's, halved, less the border.
+   * chat-bar-bubble-w:   the widest the provisional message gets where it floats over a tab without chat.
+   * chat-bar-field-bg / chat-bar-field-border: the field's surface, white in light and white at 8 % over the bar in
+   *                      dark, and its 1 px border, black or white at 12 %; never the accent, focused or not
+   *                      («The look, platform by platform»).
+   * chat-bar-button-bg:  the turn's stop out of voice mode: the text colour at 10 %.
+   * chat-bar-notes-h:    the height of the notes floating above the bar; the bar sets it on the session's column
+   *                      while it shows some, and the chat keeps that much room at its end. */
+  --koe-chat-bar-field-h: 28px;
+  --koe-radius-chat-thumbnail: 6px;
+  --koe-chat-attachment-remove-bg: rgb(0 0 0 / 70%);
+  --koe-chat-attachment-remove-fg: white;
+  --koe-radius-chat-bar: 14px;
+  --koe-chat-bar-button: 22px;
+  --koe-chat-bar-stop: 28px;
+  --koe-voice-control: 32px;
+  --koe-voice-control-gap: 8px;
+  --koe-voice-wave: 32px;
+  --koe-voice-wave-border: color-mix(in srgb, var(--koe-text-secondary) 30%, transparent);
+  --koe-chat-bar-inset: calc((var(--koe-chat-bar-field-h) - var(--koe-chat-bar-button)) / 2 - 1px);
+  --koe-chat-bar-bubble-w: 480px;
+  --koe-chat-bar-notes-h: 0px;
+  --koe-chat-bar-field-bg: light-dark(#ffffff, rgb(255 255 255 / 0.08));
+  --koe-chat-bar-field-border: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+  --koe-chat-bar-button-bg: color-mix(in srgb, var(--koe-text) 10%, transparent);
+
+  /* «Vincular dispositivo», the pairing sheet (apple/macOS/Views/PairingSheetView.swift).
+   * pairing-sheet-w:  the sheet, 360 wide.
+   * qr-size / qr-padding / radius-qr / qr-bg / qr-fg: the QR, 168 × 168 black on white with 8 around it and an 8
+   *                   corner, the same in both themes so a camera reads it.
+   * pin-digit-w / pin-digit-h / pin-digit-gap / radius-pin-digit: one box per PIN digit, 40 × 52, 8 apart, with an
+   *                   8 corner; pin-digit-fill: Color.blue.opacity(0.1); pin-digit-size: the digit,
+   *                   .system(size: 32, weight: .bold, design: .monospaced).
+   * *-compact:        the QR and the PIN boxes in a short window (the app's 500 high minimum), where the Mac's sizes
+   *                   would push the PIN below the fold. No symbol on top: it took the room of the QR (639e2b11). */
+  --koe-pairing-sheet-w: 360px;
+  --koe-qr-size: 168px;
+  --koe-qr-padding: 8px;
+  --koe-radius-qr: 8px;
+  --koe-qr-bg: #ffffff;
+  --koe-qr-fg: #000000;
+  --koe-pin-digit-w: 40px;
+  --koe-pin-digit-h: 52px;
+  --koe-pin-digit-gap: 8px;
+  --koe-radius-pin-digit: 8px;
+  --koe-pin-digit-fill: color-mix(in srgb, var(--koe-accent) 10%, transparent);
+  --koe-pin-digit-size: 32px;
+  --koe-qr-size-compact: 120px;
+  --koe-pin-digit-w-compact: 32px;
+  --koe-pin-digit-h-compact: 40px;
+  --koe-pin-digit-size-compact: 24px;
+
+  /* The welcome and the voice test (apple/macOS/Views/OnboardingView.swift, apple/Shared/Views/VoiceTestView.swift).
+   * onboarding-title:       OnboardingStyle.titleFont, .system(size: 38, weight: .bold) (OnboardingView.swift,
+   *                         VoiceTestView.swift); the subtitle is .title2 (--koe-text-title2).
+   * onboarding-subtitle-w:  the subtitle's .frame(maxWidth: 540) (OnboardingView.swift).
+   * onboarding-symbol:      the 70 pt symbol over a page: AnimatedCheck(size: 70) (OnboardingView.swift) and the
+   *                         voice test's state icon (VoiceTestView.swift).
+   * onboarding-padding:     a page's .padding(40) (OnboardingView.swift).
+   * onboarding-bar-padding: the navigation bar, .padding(.horizontal, 40) and .padding(.bottom, 30).
+   * onboarding-dot / onboarding-dot-gap / onboarding-dot-off: one 8 pt circle per page, 8 apart, the others in
+   *                         Color.secondary.opacity(0.3).
+   * onboarding-transition:  the pages' .easeInOut(duration: 0.3) slide.
+   * requirement-w / requirement-padding / radius-requirement / requirement-mark: a requirement row, at most 450
+   *                         wide, 12 × 16 on .ultraThinMaterial with a 10 corner, its 24 pt mark.
+   * voice-test-card-w:      the transcription card, at most 400 wide (VoiceTestView.swift).
+   * control-h-lg:           a .controlSize(.large) button, «Empezar prueba»; value kept 4 above the
+   *                         regular control, as the Mac's large push button stands. */
+  --koe-onboarding-title: 38px;
+  --koe-onboarding-subtitle-w: 540px;
+  --koe-onboarding-symbol: 70px;
+  --koe-onboarding-padding: 40px;
+  --koe-onboarding-bar-padding: 0 40px 30px;
+  --koe-onboarding-dot: 8px;
+  --koe-onboarding-dot-gap: 8px;
+  --koe-onboarding-dot-off: color-mix(in srgb, var(--koe-text-secondary) 30%, transparent);
+  --koe-onboarding-transition: 300ms;
+  --koe-requirement-w: 450px;
+  --koe-requirement-padding: 12px 16px;
+  --koe-radius-requirement: 10px;
+  --koe-requirement-mark: 24px;
+  --koe-voice-test-card-w: 400px;
+  --koe-control-h-lg: 32px;
+
+  /* The empty home (window/Home.tsx).
+   * home-title / home-title-narrow: the title, 28 bold, 24 in a narrow window.
+   * home-lede-w:            the line under it, at most 460 wide.
+   * home-cards-w:           the row of cards, at most 880 wide (Home.css says the width under which they go one per
+   *                         row: a container query cannot read a token).
+   * home-art-narrow-w:      the drawing's column of a card in a narrow window.
+   * home-card-bg / home-card-art / shadow-home-card / radius-home-card: a card, white (white at 3.5 % in dark) with
+   *                         a faint shadow in light, its drawing on a ground a shade off it, 14 corner.
+   * shadow-home-card-edge(-hover) / shadow-home-card-main(-hover): its 1 px edge, darker under the pointer; the main
+   *                         way in's, 1.5 px in the accent at 55 %, the whole accent under the pointer.
+   * shadow-hairline-trailing: the separator at the trailing edge of a card's drawing in a narrow window.
+   * home-text-symbol / shadow-home-text-symbol: a button drawn in a line of text (the voice button), a 20 circle
+   *                         with the voice button's border.
+   * radius-home-tip:        «Or just ask Koe», 12 corner. */
+  --koe-home-title: 28px;
+  --koe-home-title-narrow: 24px;
+  --koe-home-lede-w: 460px;
+  --koe-home-cards-w: 880px;
+  --koe-home-art-narrow-w: 150px;
+  --koe-home-card-bg: light-dark(#ffffff, rgb(255 255 255 / 0.035));
+  --koe-home-card-art: light-dark(#f6f6f8, rgb(255 255 255 / 0.025));
+  --koe-shadow-home-card: 0 1px 3px light-dark(rgb(0 0 0 / 0.06), transparent);
+  --koe-shadow-home-card-edge: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.1));
+  --koe-shadow-home-card-edge-hover: inset 0 0 0 1px color-mix(in srgb, var(--koe-text) 22%, transparent);
+  --koe-shadow-home-card-main: inset 0 0 0 1.5px color-mix(in srgb, var(--koe-accent) 55%, transparent);
+  --koe-shadow-home-card-main-hover: inset 0 0 0 1.5px var(--koe-accent);
+  --koe-shadow-hairline-trailing: inset -1px 0 0 var(--koe-separator);
+  --koe-radius-home-card: 14px;
+  --koe-home-text-symbol: 20px;
+  --koe-shadow-home-text-symbol: inset 0 0 0 1px var(--koe-voice-wave-border);
+  --koe-radius-home-tip: 12px;
+
+  /* The window's frame, measured on the Mac window capture (dark, 1×; the window's edge at (3, 6) of the image).
+   * titlebar-h:             the traffic-light row, also the session header's: 52 (content header rows 7-57, its
+   *                         separator at 58). The sidebar card's top row and the strip over the centre are this high
+   *                         from the window's top.
+   * sidebar-card-inset:     the card's outer border at x = 11, y = 14 (the window's edge at 3, 6), and its bottom at
+   *                         1225 against the window's bottom edge at 1233 in a capture of the sidebar: 8 from the
+   *                         window's left, top and bottom edges.
+   * sidebar-card-radius:    its border reaches full strength 18 px from each corner on both axes.
+   * sidebar-card-shadow:    the window background outside the card goes from #1c1d1f next to it to #1e1e1e ≈ 20 px
+   *                         away: a soft dark shadow (≈ 10 % black at the edge, fading over 20 px).
+   * window-controls-leading: the room kept at the left of the top strip, while the sidebar is collapsed, for what
+   *                         the system draws there: the traffic lights end at x = 78 of the window (close at 19,
+   *                         pitch 23, 14 wide), so 86 with an 8 px gap; 0 where the page draws its own buttons (they
+   *                         take their own room) and in full screen (no traffic lights). Set below by the root's
+   *                         `data-window-controls` and `data-window-fullscreen` (window/WindowFrame.tsx).
+   * window-button-*:        the page's own window buttons (Windows and Linux): Windows 11's caption buttons are 46×32
+   *                         with a red close on hover (#c42b1c); Linux's are round, Adwaita-like, 24 px. */
+  --koe-titlebar-h: 52px;
+  --koe-sidebar-card-inset: 8px;
+  --koe-sidebar-card-radius: 18px;
+  --koe-sidebar-card-shadow: 0 0 20px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.2));
+  --koe-window-controls-leading: 0px;
+  --koe-window-button-w-windows: 46px;
+  --koe-window-button-h-windows: 32px;
+  --koe-window-button-linux: 24px;
+  --koe-window-button-close-hover: #c42b1c;
+  --koe-window-button-close-hover-text: #ffffff;
+  --koe-resize-edge: 5px;
+  --koe-resize-corner: 10px;
+}
+
+/* The system draws the traffic lights over the page (macOS): the strip keeps room for them, except in full screen. */
+:root[data-window-controls="system"] {
+  --koe-window-controls-leading: 86px;
+}
+
+:root[data-window-fullscreen="true"] {
+  --koe-window-controls-leading: 0px;
+}
+
+/* The islands of the session's title row and the menus they open (styles.css, «The islands' look» and «The menus
+ * the title's parts open»), by system. By default (macOS: only the tests and the harness) a plain pill and a popover
+ * with its arrow.
+ * island-part-radius:      a part of the title's island, 2 px inside the island's corner.
+ * island-pair-line/-inset: the line between the paired view and clear context buttons, short, 9 px off each end.
+ * menu-arrow:              a popover's arrow (ui/Menu.css), a 14 px square turned a quarter, its top corner rounded. */
+:root {
+  --koe-island-h: 28px;
+  --koe-island-radius: var(--koe-radius-pill);
+  --koe-island-part-radius: calc(var(--koe-island-radius) - 2px);
+  --koe-island-gap: var(--koe-space-4);
+  --koe-island-bg: var(--koe-fill-subtle);
+  --koe-island-hover: var(--koe-hover);
+  --koe-island-pressed: var(--koe-pressed);
+  --koe-island-border: transparent;
+  --koe-island-border-bottom: transparent;
+  --koe-island-checked: var(--koe-segmented-thumb);
+  --koe-island-pair-line: color-mix(in srgb, currentColor 18%, transparent);
+  --koe-island-pair-inset: 9px;
+  --koe-menu-arrow: 14px;
+  --koe-radius-menu-arrow: 2px 0 0 0;
+}
+
+/* libadwaita (1.6) header bar: buttons alpha(currentColor, .1), hover .15, pressed and checked .3; 34 px with the
+ * bar's padding; 6 px corners; linked groups joined. The menus are libadwaita's popover: 12 px corners, its edge and
+ * shadow, rows of 6 px corners. */
+:root[data-window-os="linux"] {
+  --koe-island-h: 34px;
+  --koe-island-radius: 6px;
+  --koe-island-gap: 6px;
+  --koe-island-bg: color-mix(in srgb, currentColor 10%, transparent);
+  --koe-island-hover: color-mix(in srgb, currentColor 15%, transparent);
+  --koe-island-pressed: color-mix(in srgb, currentColor 30%, transparent);
+  --koe-island-checked: color-mix(in srgb, currentColor 30%, transparent);
+  --koe-island-menu-border: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.36));
+  --koe-island-menu-radius: 12px;
+  --koe-island-menu-bg: light-dark(#ffffff, #36363a);
+  --koe-island-menu-shadow: 0 1px 5px 1px rgb(0 0 0 / 0.09), 0 2px 14px 3px rgb(0 0 0 / 0.05);
+  --koe-island-menu-item-radius: 6px;
+}
+
+/* Windows 11 (WinUI 3, Fluent): the standard button's ControlFillColorDefault, Secondary on hover and Tertiary
+ * pressed, ControlElevationBorder around it, 4 px corners, 32 px; an open part of the title carries that border. The
+ * pair's line is DividerStrokeColorDefault the full height, as a split button's. The menus are Fluent's flyout: 8 px
+ * corners, its edge and shadow, rows of 4 px corners under SubtleFillColorSecondary, the divider between groups. */
+:root[data-window-os="windows"] {
+  --koe-island-h: 32px;
+  --koe-island-radius: 4px;
+  --koe-island-gap: var(--koe-space-4);
+  --koe-island-bg: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.0605));
+  --koe-island-hover: light-dark(rgb(249 249 249 / 0.5), rgb(255 255 255 / 0.0837));
+  --koe-island-pressed: light-dark(rgb(249 249 249 / 0.3), rgb(255 255 255 / 0.0326));
+  --koe-island-border: light-dark(rgb(0 0 0 / 0.0578), rgb(255 255 255 / 0.093));
+  --koe-island-border-bottom: light-dark(rgb(0 0 0 / 0.1622), rgb(255 255 255 / 0.0698));
+  --koe-island-checked: light-dark(rgb(255 255 255), rgb(255 255 255 / 0.0837));
+  --koe-island-part-open-shadow: inset 0 0 0 1px var(--koe-island-border), inset 0 -1px 0 var(--koe-island-border-bottom);
+  --koe-island-pair-line: light-dark(rgb(0 0 0 / 0.0803), rgb(255 255 255 / 0.0837));
+  --koe-island-pair-inset: 0px;
+  --koe-island-menu-border: light-dark(rgb(0 0 0 / 0.0578), rgb(0 0 0 / 0.2));
+  --koe-island-menu-radius: 8px;
+  --koe-island-menu-bg: light-dark(#f9f9f9, #2c2c2c);
+  --koe-island-menu-shadow: 0 8px 16px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.26));
+  --koe-island-menu-item-radius: 4px;
+  --koe-island-menu-highlight: light-dark(rgb(0 0 0 / 0.0373), rgb(255 255 255 / 0.0605));
+  --koe-island-menu-separator: light-dark(rgb(0 0 0 / 0.0803), rgb(255 255 255 / 0.0837));
+}
+
+/* GNOME's menus (libadwaita 1.6, the popover menu's items) have no icons, and the item under the pointer or the
+ * keyboard takes the hover colour, currentColor at 7 %. The app follows GNOME on Linux, as its main menu does. */
+:root[data-window-os="linux"] {
+  --koe-menu-icon-display: none;
+  --koe-menu-highlight: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+/* Windows 11's menus (WinUI 3, Fluent's MenuFlyoutItem): icons, and SubtleFillColorSecondary under the item in
+ * the pointer's way, its text as it is. */
+:root[data-window-os="windows"] {
+  --koe-menu-highlight: light-dark(rgb(0 0 0 / 0.0373), rgb(255 255 255 / 0.0605));
+}
+
+.koe-thread-detail {
+  --koe-tool-fill: var(--koe-thread-detail-bg);
+  --koe-text-secondary: var(--koe-thread-detail-secondary);
+}
+
+/* With a window effect (vibrancy on macOS, Mica on Windows 11) the window is transparent and the effect shows only
+ * inside the sidebar card: the card takes a light tint of the measured colour instead of the solid one, so the
+ * material shows through and still follows the app's theme (the native window follows it too, applyTheme). Without
+ * an effect (Linux, Windows 10, the harness) the card keeps the solid measured colour above. */
+:root[data-window-effect="vibrancy"],
+:root[data-window-effect="mica"] {
+  --koe-sidebar-bg: light-dark(rgb(243 243 245 / 0.35), rgb(28 28 27 / 0.35));
+}
+
+/* The app's Appearance setting, forced against the system. applyTheme also writes `color-scheme` inline, which is
+ * enough where light-dark() is native; the production build's CSS minifier turns light-dark() into variables that
+ * only switch on a `color-scheme` it can see in a stylesheet, so these rules carry the choice there. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root {
+  --koe-connection-failed: light-dark(#c42b1c, #ff99a4);
+  --koe-connection-text: light-dark(#1b1b1b, white);
+  --koe-avatar-face: #5856d6;
+  --koe-connection-attempt: light-dark(#8a8a8a, #9d9d9d);
+  --koe-connection-flyout-bg: light-dark(#f9f9f9, #2c2c2c);
+  --koe-shadow-connection-flyout: 0 8px 24px rgb(0 0 0 / 18%);
+  --koe-shadow-connection-arrow: -1px -1px var(--koe-border);
+  --koe-text-connection-title: 13.5px;
+  --koe-text-connection-remedy: 12.5px;
+  --koe-radius-connection: 6px;
+}
+
+/* Keep the Fluent connection palette local to diagnostics, advice and settings. */
+.koe-engine-explanation,
+.koe-engine-page [data-group="connection"],
+.koe-engine-advanced,
+.koe-engine-page [data-part="connections"] {
+  --koe-text-secondary: light-dark(#5f5f5f, #c5c5c5);
+  --koe-accent: light-dark(#005fb8, #60cdff);
+  --koe-system-red: var(--koe-connection-failed);
+}
+
+.koe-engine-explanation {
+  --koe-accent-fill: var(--koe-accent);
+  --koe-text-on-accent: light-dark(white, black);
+  --koe-focus-ring-color: var(--koe-accent);
+}

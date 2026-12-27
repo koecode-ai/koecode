@@ -1,0 +1,9 @@
+# Swift (generated KoeWire package)
+.build/
+.swiftpm/
+
+# Kotlin (generated koewire library)
+.gradle/
+.kotlin/
+/clients/kotlin/koewire/build/
+node_modules/

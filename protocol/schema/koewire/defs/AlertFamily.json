@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertFamily.json",
+  "title": "AlertFamily",
+  "description": "Delivery category. The alert reason determines the individual switch.\n\n- `needs_you`: a permission, a question, a block, a plan that needs the user.\n- `informs_you`: the end of a turn, a plan finished, a message Koe sends to tell the user something.\n- `escalation`: an escalation of Koe's (a `Decision` open): it has no switch and always reaches the user. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "needs_you",
+    "informs_you",
+    "escalation"
+  ]
+}

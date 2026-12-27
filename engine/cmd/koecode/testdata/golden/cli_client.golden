@@ -1,0 +1,1606 @@
+### usage: koecode client
+--- stdout
+--- stderr
+Usage: koecode client <command> [arguments] [flags]
+
+Commands:
+  pair <koecode://pair?...> | --host <host[:port]> --pin <pin>                                           pair with an engine (link or PIN)
+  engines                                                                                                list the paired engines
+  info [--debug]                                                                                         engine.info; --debug adds goroutines, memory, descriptors and child processes
+  sessions                                                                                               list the sessions
+  projects                                                                                               list the projects
+  project create <name> <path>                                                                           create a project
+  session create <project> [--name] [--cwd] [--permission-mode] [--provider] [--model] | show <session>  create and start a session; show prints its provider, model and capabilities
+  send <session> <text> [--wait]                                                                         send a prompt; --wait prints the reply
+  permission <session> allow|deny [--always]                                                             answer the open permission prompt
+  answer <session> <option>                                                                              answer the open question (0-based option)
+  cancel <session>                                                                                       interrupt the session's turn
+  close <session>                                                                                        stop the session's agent (it stays saved)
+  restart <session>                                                                                      start the session's agent again, resuming its conversation
+  clear <session>                                                                                        clear the agent's context (/clear): a new conversation in the same agent
+  history <session> [--before <cursor>] [--after <cursor>] [--limit <n>]                                 print a page of the session's chat (chat.history)
+  attach <session> [--terminal] | --watch [<session>]                                                    interactive: the session's chat and terminal; --watch follows the engine's events
+  devices                                                                                                list the paired devices
+  revoke <device id>                                                                                     revoke a paired device
+  rpc <method> [<params as a JSON object>]                                                               call any KoeWire method; prints its result as JSON
+
+Flags of every command:
+  --engine <name|engine_id|host:port>  a paired engine over TCP+mTLS (default: the local socket)
+  --socket <path>, --data-dir <dir>    where the local engine's socket is
+  --config-dir <dir>                   the client's configuration (default koecode-client in the user's config dir, or $KOECODE_CLIENT_DIR)
+  --json                               print JSON on stdout
+  --timeout <duration>                 deadline of the command
+
+attach:
+  Keys: type a prompt and Enter to send · y/a/n answer a permission (allow/always/deny) · 0-9 pick an option of a question · Ctrl-] agent terminal (and back) · Ctrl-X interrupt the turn · Ctrl-D leave
+  --terminal starts in the agent's terminal, as a driver among several viewers. --json prints every
+  event as a JSON line. The connection comes back by itself and resyncs by seq and boot_id (after a
+  gap it reloads the session and its latest chat items); SIGUSR1 cuts it, to test that.
+--- exit 2
+
+### -h: koecode client -h
+--- stdout
+Usage: koecode client <command> [arguments] [flags]
+
+Commands:
+  pair <koecode://pair?...> | --host <host[:port]> --pin <pin>                                           pair with an engine (link or PIN)
+  engines                                                                                                list the paired engines
+  info [--debug]                                                                                         engine.info; --debug adds goroutines, memory, descriptors and child processes
+  sessions                                                                                               list the sessions
+  projects                                                                                               list the projects
+  project create <name> <path>                                                                           create a project
+  session create <project> [--name] [--cwd] [--permission-mode] [--provider] [--model] | show <session>  create and start a session; show prints its provider, model and capabilities
+  send <session> <text> [--wait]                                                                         send a prompt; --wait prints the reply
+  permission <session> allow|deny [--always]                                                             answer the open permission prompt
+  answer <session> <option>                                                                              answer the open question (0-based option)
+  cancel <session>                                                                                       interrupt the session's turn
+  close <session>                                                                                        stop the session's agent (it stays saved)
+  restart <session>                                                                                      start the session's agent again, resuming its conversation
+  clear <session>                                                                                        clear the agent's context (/clear): a new conversation in the same agent
+  history <session> [--before <cursor>] [--after <cursor>] [--limit <n>]                                 print a page of the session's chat (chat.history)
+  attach <session> [--terminal] | --watch [<session>]                                                    interactive: the session's chat and terminal; --watch follows the engine's events
+  devices                                                                                                list the paired devices
+  revoke <device id>                                                                                     revoke a paired device
+  rpc <method> [<params as a JSON object>]                                                               call any KoeWire method; prints its result as JSON
+
+Flags of every command:
+  --engine <name|engine_id|host:port>  a paired engine over TCP+mTLS (default: the local socket)
+  --socket <path>, --data-dir <dir>    where the local engine's socket is
+  --config-dir <dir>                   the client's configuration (default koecode-client in the user's config dir, or $KOECODE_CLIENT_DIR)
+  --json                               print JSON on stdout
+  --timeout <duration>                 deadline of the command
+
+attach:
+  Keys: type a prompt and Enter to send · y/a/n answer a permission (allow/always/deny) · 0-9 pick an option of a question · Ctrl-] agent terminal (and back) · Ctrl-X interrupt the turn · Ctrl-D leave
+  --terminal starts in the agent's terminal, as a driver among several viewers. --json prints every
+  event as a JSON line. The connection comes back by itself and resyncs by seq and boot_id (after a
+  gap it reloads the session and its latest chat items); SIGUSR1 cuts it, to test that.
+--- stderr
+--- exit 0
+
+### wrong: koecode client frobnicate
+--- stdout
+--- stderr
+unknown client command "frobnicate"
+Usage: koecode client <command> [arguments] [flags]
+
+Commands:
+  pair <koecode://pair?...> | --host <host[:port]> --pin <pin>                                           pair with an engine (link or PIN)
+  engines                                                                                                list the paired engines
+  info [--debug]                                                                                         engine.info; --debug adds goroutines, memory, descriptors and child processes
+  sessions                                                                                               list the sessions
+  projects                                                                                               list the projects
+  project create <name> <path>                                                                           create a project
+  session create <project> [--name] [--cwd] [--permission-mode] [--provider] [--model] | show <session>  create and start a session; show prints its provider, model and capabilities
+  send <session> <text> [--wait]                                                                         send a prompt; --wait prints the reply
+  permission <session> allow|deny [--always]                                                             answer the open permission prompt
+  answer <session> <option>                                                                              answer the open question (0-based option)
+  cancel <session>                                                                                       interrupt the session's turn
+  close <session>                                                                                        stop the session's agent (it stays saved)
+  restart <session>                                                                                      start the session's agent again, resuming its conversation
+  clear <session>                                                                                        clear the agent's context (/clear): a new conversation in the same agent
+  history <session> [--before <cursor>] [--after <cursor>] [--limit <n>]                                 print a page of the session's chat (chat.history)
+  attach <session> [--terminal] | --watch [<session>]                                                    interactive: the session's chat and terminal; --watch follows the engine's events
+  devices                                                                                                list the paired devices
+  revoke <device id>                                                                                     revoke a paired device
+  rpc <method> [<params as a JSON object>]                                                               call any KoeWire method; prints its result as JSON
+
+Flags of every command:
+  --engine <name|engine_id|host:port>  a paired engine over TCP+mTLS (default: the local socket)
+  --socket <path>, --data-dir <dir>    where the local engine's socket is
+  --config-dir <dir>                   the client's configuration (default koecode-client in the user's config dir, or $KOECODE_CLIENT_DIR)
+  --json                               print JSON on stdout
+  --timeout <duration>                 deadline of the command
+
+attach:
+  Keys: type a prompt and Enter to send · y/a/n answer a permission (allow/always/deny) · 0-9 pick an option of a question · Ctrl-] agent terminal (and back) · Ctrl-X interrupt the turn · Ctrl-D leave
+  --terminal starts in the agent's terminal, as a driver among several viewers. --json prints every
+  event as a JSON line. The connection comes back by itself and resyncs by seq and boot_id (after a
+  gap it reloads the session and its latest chat items); SIGUSR1 cuts it, to test that.
+--- exit 2
+
+### usage: koecode client info
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client info -h
+--- stdout
+--- stderr
+Usage of client info:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -debug
+    	add the engine's process figures: goroutines, resident memory, open descriptors, child processes
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client info extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client info`
+usage: koecode client info [--debug]
+--- exit 2
+
+### absent: koecode client info
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client info
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call engine.info; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client info
+--- stdout
+Engine: golden (engine_id engine-0001)
+Kind: headless, linux amd64
+Version: 1.2.3
+Protocol: 5 (min 5)
+Capabilities: sessions
+Connected over the local socket
+--- stderr
+--- exit 0
+
+### usage: koecode client info
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client info -h
+--- stdout
+--- stderr
+Usage of client info:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -debug
+    	add the engine's process figures: goroutines, resident memory, open descriptors, child processes
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client info --debug=maybe
+--- stdout
+--- stderr
+invalid boolean value "maybe" for -debug: parse error
+Usage of client info:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -debug
+    	add the engine's process figures: goroutines, resident memory, open descriptors, child processes
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### absent: koecode client info --debug
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client info --debug
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call engine.info; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client info --debug
+--- stdout
+Engine: golden (engine_id engine-0001)
+Kind: headless, linux amd64
+Version: 1.2.3
+Protocol: 5 (min 5)
+Capabilities: sessions
+Goroutines: 12
+Resident memory: 3.0 MiB (3145728 bytes)
+Open descriptors: 9
+Child processes: 1
+Connected over the local socket
+--- stderr
+--- exit 0
+
+### usage: koecode client sessions
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client sessions -h
+--- stdout
+--- stderr
+Usage of client sessions:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client sessions extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client sessions`
+usage: koecode client sessions 
+--- exit 2
+
+### absent: koecode client sessions
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client sessions
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client sessions
+--- stdout
+ID                                    NAME  STATE                  PROVIDER            PROJECT  PATH
+6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01  demo  waiting for an answer  claude_code (opus)  demo     /work/demo
+--- stderr
+--- exit 0
+
+### usage: koecode client sessions
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client sessions -h
+--- stdout
+--- stderr
+Usage of client sessions:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client sessions extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client sessions`
+usage: koecode client sessions 
+--- exit 2
+
+### absent: koecode client sessions --json
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client sessions --json
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client sessions --json
+--- stdout
+[
+  {
+    "id": "6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01",
+    "rev": 1,
+    "name": "demo",
+    "kind": "standard",
+    "project_id": "A3E0C4D2-7B5F-4C1A-8E2D-0F9B6C3A5D17",
+    "path": "/work/demo",
+    "full_path": "/work/demo",
+    "sort_order": 0,
+    "is_orchestrator": false,
+    "provider": "claude_code",
+    "provider_capabilities": [
+      "pty_terminal",
+      "resume"
+    ],
+    "model": "opus",
+    "status": "running",
+    "activity": "idle",
+    "active_subagent_ids": [],
+    "pending_permission": {
+      "request_id": "7b0c1a52-90de-4c1f-8a63-2f1d0c9b7e11",
+      "tool": "AskUserQuestion",
+      "message": {
+        "code": "",
+        "text": "Which colour?"
+      },
+      "allow_always": false,
+      "question": {
+        "questions": [
+          {
+            "question": "Which colour?",
+            "options": [
+              {
+                "label": "Red"
+              },
+              {
+                "label": "Blue"
+              }
+            ]
+          }
+        ],
+        "current_index": 0,
+        "answers": []
+      }
+    },
+    "holding_peer_message": false
+  }
+]
+--- stderr
+--- exit 0
+
+### usage: koecode client projects
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client projects -h
+--- stdout
+--- stderr
+Usage of client projects:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client projects extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client projects`
+usage: koecode client projects 
+--- exit 2
+
+### absent: koecode client projects
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client projects
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call project.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client projects
+--- stdout
+ID                                    NAME  PATH
+A3E0C4D2-7B5F-4C1A-8E2D-0F9B6C3A5D17  demo  /work/demo
+--- stderr
+--- exit 0
+
+### usage: koecode client project
+--- stdout
+--- stderr
+wrong arguments for `koecode client project`
+usage: koecode client project create <name> <path>
+--- exit 2
+
+### -h: koecode client project -h
+--- stdout
+--- stderr
+Usage of client project:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client project rename a b
+--- stdout
+--- stderr
+unknown project command "rename" (only create)
+--- exit 2
+
+### absent: koecode client project create web /work/web
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client project create web /work/web
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call project.create; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client project create web /work/web
+--- stdout
+Project «web» created: A3E0C4D2-7B5F-4C1A-8E2D-0F9B6C3A5D17
+--- stderr
+--- exit 0
+
+### usage: koecode client session
+--- stdout
+--- stderr
+wrong arguments for `koecode client session`
+usage: koecode client session create <project> [--name] [--cwd] [--permission-mode] [--provider] [--model] | show <session>
+--- exit 2
+
+### -h: koecode client session -h
+--- stdout
+--- stderr
+Usage of client session:
+  -config-dir string
+    	client's configuration directory
+  -cwd string
+    	working directory (default: the project's)
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -model string
+    	model the agent uses (default: the provider's), e.g. anthropic/claude-haiku-4-5 for opencode or gpt-6-luna for codex
+  -name string
+    	session name
+  -no-wait
+    	return without waiting for the agent to be ready
+  -permission-mode string
+    	permission mode: default, acceptEdits, plan, bypassPermissions…
+  -provider string
+    	agent provider: claude_code (default), opencode or codex
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client session create demo --provider nope
+--- stdout
+--- stderr
+unknown provider "nope" (claude_code, opencode or codex)
+--- exit 2
+
+### absent: koecode client session create demo --name second --no-wait
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client session create demo --name second --no-wait
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call project.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client session create demo --name second --no-wait
+--- stdout
+Session «second» created: 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 (starting)
+--- stderr
+--- exit 0
+
+### usage: koecode client session
+--- stdout
+--- stderr
+wrong arguments for `koecode client session`
+usage: koecode client session create <project> [--name] [--cwd] [--permission-mode] [--provider] [--model] | show <session>
+--- exit 2
+
+### -h: koecode client session -h
+--- stdout
+--- stderr
+Usage of client session:
+  -config-dir string
+    	client's configuration directory
+  -cwd string
+    	working directory (default: the project's)
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -model string
+    	model the agent uses (default: the provider's), e.g. anthropic/claude-haiku-4-5 for opencode or gpt-6-luna for codex
+  -name string
+    	session name
+  -no-wait
+    	return without waiting for the agent to be ready
+  -permission-mode string
+    	permission mode: default, acceptEdits, plan, bypassPermissions…
+  -provider string
+    	agent provider: claude_code (default), opencode or codex
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client session destroy demo
+--- stdout
+--- stderr
+unknown session command "destroy" (create or show)
+--- exit 2
+
+### absent: koecode client session show demo
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client session show demo
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client session show demo
+--- stdout
+Session «demo» (6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01)
+State: waiting for an answer
+Path: /work/demo
+Provider: claude_code (opus)
+Supports: pty_terminal, resume
+Lacks: hooks, tool_deny, cross_session_messaging, background_turns, ask_user_question, internal_messages
+--- stderr
+--- exit 0
+
+### usage: koecode client send 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+wrong arguments for `koecode client send`
+usage: koecode client send <session> <text> [--wait]
+--- exit 2
+
+### -h: koecode client send -h
+--- stdout
+--- stderr
+Usage of client send:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+  -wait
+    	wait for the end of the turn and print the reply
+--- exit 2
+
+### wrong: koecode client send
+--- stdout
+--- stderr
+wrong arguments for `koecode client send`
+usage: koecode client send <session> <text> [--wait]
+--- exit 2
+
+### absent: koecode client send demo hello there
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client send demo hello there
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client send demo hello there
+--- stdout
+Sent to «demo» (message <UUID>)
+--- stderr
+--- exit 0
+
+### usage: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+wrong arguments for `koecode client permission`
+usage: koecode client permission <session> allow|deny [--always]
+--- exit 2
+
+### -h: koecode client permission -h
+--- stdout
+--- stderr
+Usage of client permission:
+  -always
+    	allow always (only with allow)
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 maybe
+--- stdout
+--- stderr
+permission answer must be allow or deny, not "maybe"
+--- exit 2
+
+### absent: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 allow --always
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 allow --always
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 allow --always
+--- stdout
+Permission granted (always).
+--- stderr
+--- exit 0
+
+### usage: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+wrong arguments for `koecode client permission`
+usage: koecode client permission <session> allow|deny [--always]
+--- exit 2
+
+### -h: koecode client permission -h
+--- stdout
+--- stderr
+Usage of client permission:
+  -always
+    	allow always (only with allow)
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client permission 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 deny --always
+--- stdout
+--- stderr
+--always goes only with allow
+--- exit 2
+
+### absent: koecode client permission demo deny
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client permission demo deny
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client permission demo deny
+--- stdout
+Permission denied.
+--- stderr
+--- exit 0
+
+### usage: koecode client answer 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+wrong arguments for `koecode client answer`
+usage: koecode client answer <session> <option>
+--- exit 2
+
+### -h: koecode client answer -h
+--- stdout
+--- stderr
+Usage of client answer:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client answer 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 x
+--- stdout
+--- stderr
+the option must be a number from 0, not "x"
+--- exit 2
+
+### absent: koecode client answer demo 1
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client answer demo 1
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client answer demo 1
+--- stdout
+Answered option 1.
+--- stderr
+--- exit 0
+
+### usage: koecode client cancel
+--- stdout
+--- stderr
+wrong arguments for `koecode client cancel`
+usage: koecode client cancel <session>
+--- exit 2
+
+### -h: koecode client cancel -h
+--- stdout
+--- stderr
+Usage of client cancel:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client cancel 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client cancel`
+usage: koecode client cancel <session>
+--- exit 2
+
+### absent: koecode client cancel demo
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client cancel demo
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client cancel demo
+--- stdout
+Cancelled.
+--- stderr
+--- exit 0
+
+### usage: koecode client close
+--- stdout
+--- stderr
+wrong arguments for `koecode client close`
+usage: koecode client close <session>
+--- exit 2
+
+### -h: koecode client close -h
+--- stdout
+--- stderr
+Usage of client close:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client close 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client close`
+usage: koecode client close <session>
+--- exit 2
+
+### absent: koecode client close demo
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client close demo
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client close demo
+--- stdout
+Session «demo» closed.
+--- stderr
+--- exit 0
+
+### usage: koecode client restart
+--- stdout
+--- stderr
+wrong arguments for `koecode client restart`
+usage: koecode client restart <session>
+--- exit 2
+
+### -h: koecode client restart -h
+--- stdout
+--- stderr
+Usage of client restart:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client restart 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client restart`
+usage: koecode client restart <session>
+--- exit 2
+
+### absent: koecode client restart demo
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client restart demo
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client restart demo
+--- stdout
+Session «demo» restarted (ready).
+--- stderr
+--- exit 0
+
+### usage: koecode client clear
+--- stdout
+--- stderr
+wrong arguments for `koecode client clear`
+usage: koecode client clear <session>
+--- exit 2
+
+### -h: koecode client clear -h
+--- stdout
+--- stderr
+Usage of client clear:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client clear 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client clear`
+usage: koecode client clear <session>
+--- exit 2
+
+### absent: koecode client clear 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client clear 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client clear 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01
+--- stdout
+Session «demo» cleared.
+--- stderr
+--- exit 0
+
+### usage: koecode client history
+--- stdout
+--- stderr
+wrong arguments for `koecode client history`
+usage: koecode client history <session> [--before <cursor>] [--after <cursor>] [--limit <n>]
+--- exit 2
+
+### -h: koecode client history -h
+--- stdout
+--- stderr
+Usage of client history:
+  -after string
+    	the page after this cursor (an item id)
+  -before string
+    	the page before this cursor (an item id)
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -limit int
+    	items in the page (the engine's default when 0)
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client history 6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01 --limit many
+--- stdout
+--- stderr
+invalid value "many" for flag -limit: parse error
+Usage of client history:
+  -after string
+    	the page after this cursor (an item id)
+  -before string
+    	the page before this cursor (an item id)
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -limit int
+    	items in the page (the engine's default when 0)
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### absent: koecode client history demo --limit 2
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client history demo --limit 2
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call session.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client history demo --limit 2
+--- stdout
+[user] hello
+[assistant] hi there
+(more: --before item-0)
+--- stderr
+--- exit 0
+
+### usage: koecode client devices
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client devices -h
+--- stdout
+--- stderr
+Usage of client devices:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client devices extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client devices`
+usage: koecode client devices 
+--- exit 2
+
+### absent: koecode client devices
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client devices
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call device.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client devices
+--- stdout
+ID                                    NAME   KIND  STATE    PAIRED
+<DEVICE>  Phone        offline  <DATE>
+--- stderr
+--- exit 0
+
+### usage: koecode client devices
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### -h: koecode client devices -h
+--- stdout
+--- stderr
+Usage of client devices:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client devices extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client devices`
+usage: koecode client devices 
+--- exit 2
+
+### absent: koecode client devices --json
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client devices --json
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call device.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client devices --json
+--- stdout
+[
+  {
+    "device_id": "<DEVICE>",
+    "name": "Phone",
+    "paired_at": <MS>,
+    "connected": false
+  }
+]
+--- stderr
+--- exit 0
+
+### usage: koecode client revoke
+--- stdout
+--- stderr
+wrong arguments for `koecode client revoke`
+usage: koecode client revoke <device id>
+--- exit 2
+
+### -h: koecode client revoke -h
+--- stdout
+--- stderr
+Usage of client revoke:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client revoke a b
+--- stdout
+--- stderr
+wrong arguments for `koecode client revoke`
+usage: koecode client revoke <device id>
+--- exit 2
+
+### absent: koecode client revoke abc
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client revoke abc
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call device.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client revoke abc
+--- stdout
+--- stderr
+error: device abc does not exist
+--- exit 1
+
+### usage: koecode client revoke
+--- stdout
+--- stderr
+wrong arguments for `koecode client revoke`
+usage: koecode client revoke <device id>
+--- exit 2
+
+### -h: koecode client revoke -h
+--- stdout
+--- stderr
+Usage of client revoke:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client revoke a b
+--- stdout
+--- stderr
+wrong arguments for `koecode client revoke`
+usage: koecode client revoke <device id>
+--- exit 2
+
+### absent: koecode client revoke <DEVICE>
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client revoke <DEVICE>
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call device.list; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client revoke <DEVICE>
+--- stdout
+Device «Phone» (<DEVICE>) revoked.
+--- stderr
+--- exit 0
+
+### usage: koecode client rpc
+--- stdout
+--- stderr
+wrong arguments for `koecode client rpc`
+usage: koecode client rpc <method> [<params as a JSON object>]
+--- exit 2
+
+### -h: koecode client rpc -h
+--- stdout
+--- stderr
+Usage of client rpc:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client rpc no.such_method
+--- stdout
+--- stderr
+error: unknown KoeWire method no.such_method
+--- exit 2
+
+### absent: koecode client rpc engine.ping
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client rpc engine.ping
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call engine.ping; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client rpc engine.ping
+--- stdout
+{
+  "ts": <MS>
+}
+--- stderr
+--- exit 0
+
+### usage: koecode client rpc
+--- stdout
+--- stderr
+wrong arguments for `koecode client rpc`
+usage: koecode client rpc <method> [<params as a JSON object>]
+--- exit 2
+
+### -h: koecode client rpc -h
+--- stdout
+--- stderr
+Usage of client rpc:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client rpc engine.info [1]
+--- stdout
+--- stderr
+error: the params are not a JSON object: json: cannot unmarshal array into Go value of type map[string]interface {}
+--- exit 2
+
+### absent: koecode client rpc engine.info {"debug": true} --json
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode client rpc engine.info {"debug": true} --json
+--- stdout
+--- stderr
+error: the engine answered unauthorized: role "session" may not call engine.info; the engine refuses clients started inside one of its sessions (session_process)
+--- exit 1
+
+### works: koecode client rpc engine.info {"debug": true} --json
+--- stdout
+{
+  "capabilities": [
+    "sessions"
+  ],
+  "debug": {
+    "child_processes": 1,
+    "goroutines": 12,
+    "open_fds": 9,
+    "rss_bytes": 3145728
+  },
+  "engine": {
+    "arch": "amd64",
+    "engine_id": "engine-0001",
+    "engine_name": "golden",
+    "engine_version": "1.2.3",
+    "kind": "headless",
+    "os": "linux"
+  }
+}
+--- stderr
+--- exit 0
+
+### usage: koecode client attach
+--- stdout
+--- stderr
+give the session to attach to (or --watch to follow the whole engine)
+--- exit 2
+
+### -h: koecode client attach -h
+--- stdout
+--- stderr
+Usage of client attach:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -terminal
+    	start in the agent's terminal
+  -timeout duration
+    	deadline of the command
+  -watch
+    	follow every event of the engine (or of the session given) without taking part
+--- exit 2
+
+### wrong: koecode client attach --watch --terminal
+--- stdout
+--- stderr
+--watch does not take part: it cannot open the terminal
+--- exit 2
+
+### absent: koecode client attach demo
+--- stdout
+--- stderr
+error: cannot reach the engine at <ABSENT>: failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### usage: koecode client pair
+--- stdout
+--- stderr
+give either a koecode://pair link or --host and --pin
+--- exit 2
+
+### -h: koecode client pair -h
+--- stdout
+--- stderr
+Usage of client pair:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -host string
+    	engine's host[:port] (PIN pairing, as the iPhone)
+  -json
+    	print JSON on stdout
+  -pin koecode pair
+    	PIN shown by koecode pair
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### wrong: koecode client pair koecode://pair?x --pin 1234
+--- stdout
+--- stderr
+give either a koecode://pair link or --host and --pin
+--- exit 2
+
+### wrong: koecode client pair not-a-link
+--- stdout
+--- stderr
+error: bad pairing link: pairlink: not a pairing link
+--- exit 1
+
+### usage: koecode client engines extra
+--- stdout
+--- stderr
+wrong arguments for `koecode client engines`
+usage: koecode client engines 
+--- exit 2
+
+### -h: koecode client engines -h
+--- stdout
+--- stderr
+Usage of client engines:
+  -config-dir string
+    	client's configuration directory
+  -data-dir string
+    	engine's data directory (to find its local socket)
+  -device-name string
+    	name this client gives itself
+  -engine string
+    	paired engine to use over TCP+mTLS: name, engine_id or host:port
+  -json
+    	print JSON on stdout
+  -socket string
+    	engine's local socket (on Windows, a path or a pipe's name)
+  -timeout duration
+    	deadline of the command
+--- exit 2
+
+### works: koecode client engines
+--- stdout
+No engine paired.
+--- stderr
+--- exit 0
+
+### works: koecode client engines --json
+--- stdout
+[]
+--- stderr
+--- exit 0
+
+### wrong: koecode client info --engine nowhere
+--- stdout
+--- stderr
+error: no engine paired yet: run `koecode client pair` first
+--- exit 1
+

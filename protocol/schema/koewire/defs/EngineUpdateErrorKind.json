@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateErrorKind.json",
+  "title": "EngineUpdateErrorKind",
+  "description": "Why a check or an update of the engine failed. Every failure leaves the installed binary as it was.\n\n- `fetch`: the channel's manifest or its signature could not be downloaded (network, HTTP status).\n- `bad_signature`: the manifest's signature does not verify with the key embedded in the engine.\n- `bad_manifest`: the signed manifest cannot be used.\n- `wrong_channel`: the signed manifest declares another channel.\n- `no_platform`: the manifest has no binary for the engine's system and architecture.\n- `not_writable`: the binary's folder cannot be written.\n- `download`: the binary could not be downloaded or written (network, disk full).\n- `size`: the downloaded binary's size is not the manifest's.\n- `hash`: the downloaded binary's SHA-256 is not the manifest's.\n- `preflight`: the downloaded binary does not run or does not say the announced version.\n- `install`: the binary could not be swapped in.\n- `other`: anything else. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "fetch",
+    "bad_signature",
+    "bad_manifest",
+    "wrong_channel",
+    "no_platform",
+    "not_writable",
+    "download",
+    "size",
+    "hash",
+    "preflight",
+    "install",
+    "other"
+  ]
+}

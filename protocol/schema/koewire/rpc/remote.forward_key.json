@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.forward_key.json",
+  "title": "remote.forward_key",
+  "description": "The Tailcat client key of a local client, made on first use: the key the engine's forwards opened with that `identity` present to remote engines. A desktop app registers it with a remote engine (`remote.tailcat`) over the LAN, before or instead of a forward. The first identity to ask, when none has a key yet, takes the engine's legacy key (`RemoteStatus.forward_node_key`), which remote engines paired before already know. Keys are kept across restarts; a renewed certificate is a new identity with a new key. Accepted only over the engine's local Unix socket; any call over TCP or Tailcat gets `unauthorized`. Errors: `invalid_params` (an identity that is not 64 lower-case hex characters), `rate_limited` (a new identity beyond 64).",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.forward_key`.",
+      "properties": {
+        "identity": {
+          "type": "string",
+          "description": "The local client: the SHA-256 of the device certificate it presents to remote engines, 64 lower-case hex characters."
+        }
+      },
+      "required": [
+        "identity"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.forward_key`.",
+      "properties": {
+        "node_key": {
+          "type": "string",
+          "description": "The client's public node key, as `nodekey:` and 64 lower-case hexadecimal digits."
+        }
+      },
+      "required": [
+        "node_key"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/app.select_session.json",
+  "title": "app.select_session",
+  "description": "Device rpc: show another session in the client's UI, because the user asked the agent for it (open or create a session). Engine broadcasts never move a client's selection; this call is the explicit way. Device capability: `select_session`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "select_session",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `app.select_session`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "target_session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session to show. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id",
+        "target_session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `app.select_session`.",
+      "properties": {
+        "selected": {
+          "type": "boolean",
+          "description": "The client shows it now."
+        }
+      },
+      "required": [
+        "selected"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

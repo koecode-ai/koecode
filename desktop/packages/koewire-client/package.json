@@ -1,0 +1,23 @@
+{
+  "name": "@koe/koewire-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The KoeWire client of the desktop app: the transport to the Rust core, the connection to each engine, its continuity and its outbox.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire",
+    "@tauri-apps/api": "2.12.4"
+  },
+  "devDependencies": {
+    "@koe/testing": "*",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

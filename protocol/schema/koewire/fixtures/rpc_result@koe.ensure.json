@@ -1,0 +1,32 @@
+{
+  "type": "rpc_result",
+  "id": "r-koe.ensure",
+  "result": {
+    "session": {
+      "id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+      "rev": 1,
+      "name": "Koe",
+      "kind": "agent",
+      "path": "~/KoeCode/Koe",
+      "full_path": "/home/dev/KoeCode/Koe",
+      "sort_order": 0,
+      "is_orchestrator": true,
+      "role": "orchestrator",
+      "provider": "claude_code",
+      "provider_capabilities": [
+        "pty_terminal",
+        "hooks",
+        "tool_deny",
+        "cross_session_messaging",
+        "background_turns",
+        "ask_user_question",
+        "resume"
+      ],
+      "status": "running",
+      "activity": "idle",
+      "active_subagent_ids": [],
+      "holding_peer_message": false
+    },
+    "created": true
+  }
+}

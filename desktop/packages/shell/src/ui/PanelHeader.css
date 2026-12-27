@@ -1,0 +1,68 @@
+/*
+ * PanelHeader (apple/Shared/Views/PanelHeader.swift, PanelHeaderMetrics): 36 px high with 12 × 6
+ * padding and an 8 px gap, on NSColor.controlBackgroundColor at 50 %. The symbol is 12 px in the accent, the title
+ * 12 px medium. Back mode: chevron.left (semibold) and the title 4 px apart, both in the accent.
+ *
+ * The Mac's callers add a Divider under it; here the header draws it as an inset shadow, inside its 36 px.
+ */
+@layer koe-ui {
+  .koe-ui-panel-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-4);
+    box-sizing: border-box;
+    height: var(--koe-header-h);
+    min-width: 0;
+    padding: var(--koe-space-3) var(--koe-space-6);
+    background: var(--koe-header-bg);
+    box-shadow: var(--koe-shadow-hairline-bottom);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-callout);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-panel-header[data-divider="false"] {
+    box-shadow: none;
+  }
+
+  .koe-ui-panel-header-icon {
+    flex: none;
+    color: var(--koe-accent);
+  }
+
+  .koe-ui-panel-header-title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--koe-text-callout);
+    font-weight: var(--koe-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .koe-ui-panel-header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-2);
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--koe-radius-sm);
+    background: none;
+    color: var(--koe-accent);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-panel-header-back .koe-icon {
+    flex: none;
+  }
+
+  .koe-ui-panel-header-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-2);
+    margin-inline-start: auto;
+  }
+}

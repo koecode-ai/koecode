@@ -1,0 +1,12 @@
+{
+  "type": "loopback.ports_changed",
+  "seq": 517,
+  "ports": [
+    {
+      "port": 5173
+    },
+    {
+      "port": 8080
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "chat.upsert",
+  "seq": 192,
+  "item": {
+    "id": "plan-3",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 2,
+    "ts": 1762780808250,
+    "kind": "plan",
+    "plan": {
+      "entries": [
+        {
+          "content": "Read the session's diff code",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "content": "Compute the hunks in one place",
+          "status": "in_progress",
+          "priority": "medium"
+        },
+        {
+          "content": "Update protocol.md",
+          "status": "pending"
+        }
+      ]
+    }
+  }
+}

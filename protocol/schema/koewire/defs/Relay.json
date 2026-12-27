@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Relay.json",
+  "title": "Relay",
+  "description": "Relay selection for the tunnel. With none the tunnel stays off even when enabled.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "description": "KoeCode by default, a private relay or no relay.",
+      "enum": [
+        "koecode",
+        "own",
+        "none"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "description": "Required only for own and forbidden otherwise. HTTPS relay origin or map URL without credentials (up to 2048 characters).",
+      "minLength": 1,
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "kind"
+  ]
+}

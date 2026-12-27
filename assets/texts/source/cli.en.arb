@@ -1,0 +1,31 @@
+{
+  "@@locale": "en",
+  "cli_cancelled": "Pairing cancelled",
+  "cli_copy": "Press c to copy the link.",
+  "cli_expired": "The pairing window closed without pairing any device",
+  "cli_link": "Link",
+  "cli_network": "To pair with a PIN instead, open the engine to the local network: koecode local-network on",
+  "cli_paired": "Device «{device}» paired ({id})",
+  "@cli_paired": {
+    "placeholders": {
+      "device": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      }
+    }
+  },
+  "cli_relayfailed": "The relay could not start. You can link the device on your network.",
+  "cli_relaystarting": "Starting the relay…",
+  "cli_scan": "Scan this code with the KoeCode app, or open the link on the device:",
+  "cli_sent": "Copy requested. If pasting fails, copy the link manually.",
+  "cli_waiting": "Waiting for a device to pair (the window closes at {time})…",
+  "@cli_waiting": {
+    "placeholders": {
+      "time": {
+        "type": "string"
+      }
+    }
+  }
+}

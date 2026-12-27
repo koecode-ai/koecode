@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/alert.settings.json",
+  "title": "alert.settings",
+  "description": "The user's switches of alerts (`AlertSettings`).",
+  "type": "object",
+  "x-area": "alerts",
+  "x-auth": [
+    "device",
+    "desktop_app",
+    "mac_app",
+    "cli"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `alert.settings`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `alert.settings`.",
+      "properties": {
+        "settings": {
+          "$ref": "../defs/AlertSettings.json",
+          "description": "The switches."
+        }
+      },
+      "required": [
+        "settings"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

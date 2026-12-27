@@ -1,0 +1,5 @@
+{
+  "type": "close",
+  "code": "revoked",
+  "message": "device unpaired"
+}

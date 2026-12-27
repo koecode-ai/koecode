@@ -1,0 +1,60 @@
+{
+  "activeSessionId" : "session-1",
+  "activeSessionsOnly" : true,
+  "isMicMuted" : true,
+  "macName" : "Mac de pruebas",
+  "phoneConnectedToMac" : true,
+  "sessions" : [
+    {
+      "id" : "session-0",
+      "isProcessing" : false,
+      "isRunning" : false,
+      "isWaitingPermission" : false,
+      "name" : "Alfa",
+      "projectColor" : "orange",
+      "projectIcon" : "hammer.fill",
+      "projectName" : "Alfa"
+    },
+    {
+      "id" : "session-1",
+      "isProcessing" : false,
+      "isRunning" : true,
+      "isWaitingPermission" : false,
+      "name" : "ociosa",
+      "projectColor" : "orange",
+      "projectIcon" : "hammer.fill",
+      "projectName" : "Alfa"
+    },
+    {
+      "id" : "session-2",
+      "isProcessing" : false,
+      "isRunning" : false,
+      "isWaitingPermission" : false,
+      "name" : "parada",
+      "projectColor" : "orange",
+      "projectIcon" : "hammer.fill",
+      "projectName" : "Alfa"
+    },
+    {
+      "id" : "session-3",
+      "isProcessing" : false,
+      "isRunning" : false,
+      "isWaitingPermission" : false,
+      "name" : "Beta",
+      "projectColor" : "green",
+      "projectIcon" : "leaf.fill",
+      "projectName" : "Beta"
+    },
+    {
+      "id" : "session-4",
+      "isProcessing" : true,
+      "isRunning" : true,
+      "isWaitingPermission" : true,
+      "name" : "permiso",
+      "projectColor" : "green",
+      "projectIcon" : "leaf.fill",
+      "projectName" : "Beta"
+    }
+  ],
+  "voicePhase" : "speaking"
+}

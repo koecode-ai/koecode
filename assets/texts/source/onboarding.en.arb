@@ -1,0 +1,261 @@
+{
+  "@@locale": "en",
+  "all_ready": "All ready",
+  "all_setup": "All set",
+  "all_setup_subtitle": "You’re ready to start coding with your voice.",
+  "guide": "Guide",
+  "guide_open": "User Guide",
+  "@guide_open": {
+    "x-same-text-reason": "The menu item and the iPad's button that open the user guide."
+  },
+  "guide_open_help": "Open the KoeCode guide",
+  "guide_open_page": "Open “{page}” in the guide",
+  "@guide_open_page": {
+    "placeholders": {
+      "page": {"type": "string"}
+    }
+  },
+  "guide_title": "KoeCode Guide",
+  "guide_unavailable": "This page isn't available right now.",
+  "home_ask_koe_failed": "Koe could not open",
+  "home_ask_koe_lead": "Or just ask Koe:",
+  "home_ask_koe_quote": "“{prompt}”",
+  "@home_ask_koe_quote": {
+    "placeholders": {
+      "prompt": {"type": "string"}
+    }
+  },
+  "home_ask_koe_quoted": "“{request}”",
+  "@home_ask_koe_quoted": {
+    "placeholders": {
+      "request": {"type": "string"}
+    }
+  },
+  "home_ask_koe_request": "Create a project for my website and manage it for me.",
+  "home_koe_link": "What Koe can do",
+  "home_phone_action": "Show QR code",
+  "home_phone_link_another": "Pair another device",
+  "home_phone_linked_accessibility": "{name}, paired",
+  "@home_phone_linked_accessibility": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "home_phone_linked_more": "{name} and {others} more",
+  "@home_phone_linked_more": {
+    "placeholders": {
+      "name": {"type": "string"},
+      "others": {"type": "int"}
+    }
+  },
+  "home_phone_linked_text": "Paired. Carry on from your phone, wherever you are.",
+  "home_phone_text": "Carry on from your phone, anywhere.",
+  "home_phone_title": "Pair your phone",
+  "home_project_text": "Pick a folder and name it. That’s where you’ll start your agents’ sessions.",
+  "home_project_title": "Create your first project",
+  "home_subtitle": "Your coding agents, by voice. Pick a way to begin.",
+  "home_title": "Let’s get started",
+  "home_voice_accessibility_text": "In any session, use the voice button and talk.",
+  "home_voice_action": "How voice works",
+  "home_voice_button": "the voice button",
+  "home_voice_text": "In any session, click {button} and talk.",
+  "@home_voice_text": {
+    "placeholders": {
+      "button": {"type": "string"}
+    }
+  },
+  "home_voice_text_click": "In any session, click ![](sf:waveform) and talk.",
+  "home_voice_text_tap": "In any session, tap ![](sf:waveform) and talk.",
+  "home_voice_title": "Talk to your agents",
+  "loading": "Loading...",
+  "loading_conversation": "Loading conversation…",
+  "loading_terminal": "Loading terminal...",
+  "loading_voices": "Loading voices…",
+  "onboarding_feature_1": "Speak naturally, without pressing buttons",
+  "onboarding_feature_2": "Koe keeps you updated and asks about what matters",
+  "onboarding_feature_3": "Follow along on your phone wherever you are",
+  "onboarding_subtitle": "Tell Koe what you want and your agent will code it.",
+  "onboarding_title": "Put on your AirPods. Code without looking.",
+  "@onboarding_title": {
+    "x-platforms": ["mac", "ios", "watch"],
+    "x-platforms-reason": "Names AirPods, Apple's headphones, which the Apple apps' onboarding shows; the other platforms say headphones (onboarding_title_headphones)."
+  },
+  "onboarding_title_headphones": "Put on your headphones. Code without looking.",
+  "ready": "Ready",
+  "tips_title": "User Guide",
+  "@tips_title": {
+    "x-same-text-reason": "The tooltip of the session tab bar's «?» button, which shows or hides the tips."
+  },
+  "welcome_address": "Enter the address",
+  "welcome_address_example": "For example, 192.168.1.20 or studio.local. If the port isn’t 8765, add a colon followed by the port.",
+  "welcome_address_field": "Computer name or IP address",
+  "welcome_address_hint": "Find it in KoeCode on your computer:",
+  "welcome_address_path": "Settings › Engines",
+  "welcome_agents_another": "Installed another one?",
+  "welcome_agents_default": "Default",
+  "welcome_agents_default_hint": "You can change the default agent in {settings} › Agents or when you create each session.",
+  "@welcome_agents_default_hint": {
+    "placeholders": {
+      "settings": {"type": "string"}
+    }
+  },
+  "welcome_agents_found": "KoeCode works with the agents you already have on this computer.",
+  "welcome_agents_hide_others": "Hide other agents",
+  "welcome_agents_installed": "Already installed it?",
+  "welcome_agents_none": "KoeCode needs an agent to work. Install one to get started.",
+  "welcome_agents_recommended": "Recommended",
+  "@welcome_agents_recommended": {
+    "x-same-text-reason": "The mark on the agent the welcome recommends («Recomendado»: el agente)."
+  },
+  "welcome_agents_rescan": "Search again",
+  "welcome_agents_searching": "Looking for your agents…",
+  "welcome_agents_show_others": "See other agents ({count})",
+  "@welcome_agents_show_others": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "welcome_agents_title": "Your agents",
+  "welcome_alerts": "Notifications",
+  "welcome_alerts_android": "Android will now ask for permission to send you notifications.",
+  "welcome_alerts_done": "A task is done",
+  "welcome_alerts_done_hint": "When the agent finishes its turn.",
+  "welcome_alerts_hint": "KoeCode lets you know when a session needs you.",
+  "welcome_alerts_ipad": "Your iPad will now ask for permission to send you notifications.",
+  "welcome_alerts_iphone": "Your iPhone will now ask for permission to send you notifications.",
+  "welcome_alerts_mac": "Your Mac will now ask for permission to send you notifications.",
+  "@welcome_alerts_mac": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "Only macOS asks for notification permission in this Mac welcome step."
+  },
+  "welcome_alerts_permission": "A permission request",
+  "welcome_alerts_permission_hint": "Grant it right from the notification.",
+  "welcome_alerts_question": "A question",
+  "welcome_alerts_question_hint": "Choose your answer right from the notification.",
+  "welcome_alerts_title": "Don’t miss a thing",
+  "welcome_almost_ready": "Almost ready",
+  "welcome_camera": "Camera access needed",
+  "welcome_camera_allow": "KoeCode uses your camera to scan the QR code on your computer.",
+  "welcome_camera_settings": "Allow access in Settings to scan the QR code on your computer, or paste the link.",
+  "welcome_compatible": "Works with",
+  "welcome_connect": "Connect to your computer",
+  "welcome_connect_alternatives": "Can’t scan it?",
+  "welcome_connect_download": "Download it at koecode.ai",
+  "welcome_connect_hint": "Open KoeCode on your computer, click “Pair device” and scan the code.",
+  "welcome_connect_install": "Don’t have KoeCode on your computer yet?",
+  "welcome_connect_paste": "Paste the link",
+  "welcome_connect_scan": "Scan code",
+  "welcome_empty": "No sessions yet",
+  "welcome_empty_hint": "Sessions you open on your computer will appear here. You can also ask Koe to start one.",
+  "welcome_engine_failed": "The KoeCode engine couldn’t start",
+  "welcome_engine_retry_hint": "It’s the part that works with your agents. Try again. If it still fails, quit KoeCode and reopen it.",
+  "welcome_error_back": "Go back",
+  "welcome_error_connect": "Couldn’t connect",
+  "welcome_error_connect_hint": "Make sure your computer is on and KoeCode is open, then try again.",
+  "welcome_error_expired": "This code is no longer valid",
+  "welcome_error_expired_hint": "It’s already been used or has expired. Scan the code now shown on your computer.",
+  "welcome_error_link": "This isn’t a KoeCode link",
+  "welcome_error_link_hint": "Open “Pair device” on your computer and scan the code.",
+  "welcome_error_local": "The engine only accepts connections on your network. Allow local network access in Settings or turn on “From any network” on your computer.",
+  "welcome_follow": "You can now follow your sessions from here.",
+  "welcome_link_confirm": "Pair with this computer?",
+  "welcome_link_confirm_hint": "Only continue if you opened this link yourself.",
+  "welcome_link_phone_later": "It’s optional. You can do it later in {settings} › {devices}.",
+  "@welcome_link_phone_later": {
+    "placeholders": {
+      "settings": {"type": "string"},
+      "devices": {"type": "string"}
+    }
+  },
+  "welcome_link_phone_message": "Use your sessions from your phone: install KoeCode and scan the code.",
+  "welcome_link_phone_title": "Link your phone",
+  "welcome_linked": "Paired to {name}",
+  "@welcome_linked": {"placeholders": {"name": {"type": "string"}}},
+  "welcome_network": "Connect from anywhere",
+  "welcome_network_ipad": "Your iPad will now ask for local network access. If you decline, KoeCode will connect over the internet.",
+  "welcome_network_iphone": "Your iPhone will now ask for local network access. If you decline, KoeCode will connect over the internet.",
+  "welcome_network_local": "On the same network",
+  "welcome_network_local_hint": "A direct connection, the fastest option.",
+  "welcome_network_other": "On any other network",
+  "welcome_network_other_hint": "Over the internet, with end-to-end encryption.",
+  "welcome_page_indicator": "Page {page} of {count}",
+  "@welcome_page_indicator": {
+    "placeholders": {
+      "page": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
+  "welcome_pin": "Enter the PIN",
+  "welcome_pin_auto": "Pairing starts when you enter the last digit.",
+  "welcome_pin_error": "That PIN is incorrect. Check the PIN now shown on your computer.",
+  "welcome_pin_hint": "You’ll see it in the pairing window on your computer.",
+  "welcome_summary_agent": "Default agent",
+  "welcome_summary_alerts_off": "Off",
+  "welcome_summary_alerts_on": "On",
+  "welcome_summary_any": "Paired from any network",
+  "welcome_summary_hint": "You can turn them on anytime in Settings.",
+  "welcome_summary_linked": "Paired",
+  "welcome_summary_local": "Paired on your network",
+  "welcome_summary_mobile": "Phone",
+  "welcome_summary_no_agent": "None installed",
+  "welcome_summary_pending": "Not set up yet",
+  "welcome_summary_ready": "Tested and ready",
+  "welcome_summary_start": "You’re ready to start coding.",
+  "welcome_summary_unlinked": "Not paired",
+  "welcome_title": "Welcome to KoeCode",
+  "welcome_voice_linux": "The microphone is unavailable. Check your system sound settings.",
+  "welcome_voice_permission": "You’ll be asked for microphone access. Allow it to talk to Koe.",
+  "welcome_voice_preparing": "Getting voice ready",
+  "welcome_without_agent": "KoeCode needs an agent to work. Once you install one, it will appear in Settings › Agents.",
+  "whats_new_all_versions": "See all versions",
+  "whats_new_ask_koe": "Rather hear it? Ask Koe what's new.",
+  "whats_new_continue": "Continue",
+  "@whats_new_continue": {
+    "x-same-text-reason": "The button that closes the guide's What's new pages."
+  },
+  "whats_new_debug_show": "Show the What's New screen",
+  "whats_new_draft": "Draft",
+  "whats_new_empty": "There's nothing new to show yet.",
+  "whats_new_how_to": "How to use it",
+  "whats_new_menu": "What's New",
+  "@whats_new_menu": {
+    "x-same-text-reason": "The menu command that opens What's New, in title case as menu commands are."
+  },
+  "whats_new_more": "More changes",
+  "whats_new_none_yet": "This version has no notes of its own: these are the latest.",
+  "whats_new_open_guide": "In the guide: {page}",
+  "@whats_new_open_guide": {
+    "placeholders": {
+      "page": {"type": "string"}
+    }
+  },
+  "whats_new_platform_ipad": "iPad",
+  "@whats_new_platform_ipad": {
+    "x-same-text-reason": "The tag of a What's New entry that is about the iPad app."
+  },
+  "whats_new_platform_iphone": "iPhone",
+  "@whats_new_platform_iphone": {
+    "x-same-text-reason": "The tag of a What's New entry that is about the iPhone app."
+  },
+  "whats_new_platform_mac": "Mac",
+  "@whats_new_platform_mac": {
+    "x-same-text-reason": "The tag of a What's New entry that is about the Mac app."
+  },
+  "whats_new_subtitle": "What you can do now and how to use it.",
+  "whats_new_title": "What's new",
+  "@whats_new_title": {
+    "x-same-text-reason": "The title of the What's New page and Android's settings row that opens it."
+  },
+  "whats_new_version_heading": "KoeCode {version}",
+  "@whats_new_version_heading": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "whats_new_version_title": "What's new in KoeCode {version}",
+  "@whats_new_version_title": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/VoiceOptions.json",
+  "title": "VoiceOptions",
+  "description": "How a dictated prompt wants its answer spoken.",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string",
+      "description": "Language of the spoken answer, BCP 47 (`es-ES`)."
+    }
+  },
+  "required": [
+    "language"
+  ]
+}

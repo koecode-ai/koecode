@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/LegacyImportArea.json",
+  "title": "LegacyImportArea",
+  "description": "An area of the app's data that `legacy.import` copies.\n\n- `project`: the project's entry in `savedProjects`.\n- `sessions`: its sessions in `savedSessions`.\n- `tasks`: session task lists.\n- `decisions`: the open decisions.\n- `project_image`: a project's picture in the app's `ProjectIcons` folder. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "project",
+    "sessions",
+    "tasks",
+    "decisions",
+    "project_image"
+  ]
+}

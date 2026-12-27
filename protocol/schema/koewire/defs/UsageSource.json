@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/UsageSource.json",
+  "title": "UsageSource",
+  "description": "Where a `UsageWindow`'s figures come from.\n\n- `usage_query`: the engine asked the agent for its account's usage (Claude Code's `get_usage`, else `/usage`): the vendor's figure now, which replaces any other.\n- `status_line`: an interactive session's status line.\n- `rate_limit`: a rate limit report of a session or a plan agent (Claude Code's `rate_limit_event`, Codex's rate limits).\n- `cached`: the figures the agent itself last fetched and kept in its configuration, shown only until another source tells the window. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "usage_query",
+    "status_line",
+    "rate_limit",
+    "cached"
+  ]
+}

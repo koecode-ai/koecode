@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.list.json",
+  "title": "task.list",
+  "description": "The tasks of a scope and the areas the scope uses. A page at a time and without their long texts: first the open tasks (`pending`, `in_progress`) in the scope's order, then the finished ones, the last finished first; `cursor` asks for the next page. Errors: `invalid_params` for a malformed cursor.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.list`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "area": {
+          "type": "string",
+          "description": "Only the tasks of this area (case-insensitive, exact)."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "The `cursor` of the page before, with the same filters. Absent: the first page."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most tasks in the page (default 100, at most 200). A page may have fewer, to fit in a frame."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.list`.",
+      "properties": {
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Task.json",
+            "description": "A task."
+          },
+          "description": "The tasks, in the order of the method."
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The areas of the scope: those of its tasks and the `task_area` of its sessions, one spelling per area, sorted."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "What asks for the next page. Absent when there are no more tasks. Opaque."
+        },
+        "finished": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/TaskAreaCount.json",
+            "description": "An area's finished tasks."
+          },
+          "description": "How many finished tasks the scope has in each area, whatever the page and the filters have."
+        }
+      },
+      "required": [
+        "tasks",
+        "areas"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

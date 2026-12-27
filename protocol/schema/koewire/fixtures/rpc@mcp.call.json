@@ -1,0 +1,12 @@
+{
+  "type": "rpc",
+  "id": "r-mcp.call",
+  "method": "mcp.call",
+  "params": {
+    "tool": "create_task",
+    "arguments": {
+      "title": "Revisar el login",
+      "priority": "high"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/identity.import.json",
+  "title": "identity.import",
+  "description": "Internal: only for the Mac app's move to its engine. The Mac app hands its identity to its engine at the cut-over: its P-256 key, its self-signed certificate and its trusted devices. Accepted only over the engine's local Unix socket, from the Mac app (`mac_app`); any other caller, and any call over TCP, gets `unauthorized`.\n\nThe engine checks everything before it writes anything: the key must match the certificate, and every device must bring a certificate it can read; otherwise it answers `invalid_params`, naming the device or the field, and its identity, devices and TCP port stay as they were. It then keeps them in its own identity store (files `0600` in a `0700` folder); an import that fails changes nothing, and one cut short is finished when the engine starts again, never leaving a mix of the two. Every new TLS connection to its port gets the imported certificate, without restarting the engine; TLS connections opened before are closed, and so is an open pairing window. Connections over the Unix socket stay open. The engine's `engine_id` follows the new certificate.\n\nThe devices of `app_trusted_devices` are the app's: they replace those of an earlier import (a device no longer in the list is no longer trusted), the devices the engine paired itself stay, and when one of them has the certificate or the id of an app device, the app's entry wins.\n\nThe Mac app's own engine (`serve --embedded`) opens its TCP port only once it holds an imported identity: `tcp` says where it stands. It tries the address once per import, also one that comes while it is `awaiting_port`: when the address is taken, the import still succeeds and the port stays closed (`awaiting_port`) until the next import or a restart of the engine.",
+  "type": "object",
+  "x-internal": true,
+  "x-area": "pairing",
+  "x-auth": [
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `identity.import`.",
+      "properties": {
+        "private_key": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The P-256 private key in ANSI X9.63 form (`04 || X || Y || D`, 97 bytes), as `SecKeyCopyExternalRepresentation` and CryptoKit's `x963Representation` give it. MessagePack bin; base64 in JSON."
+        },
+        "certificate": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The X.509 certificate of that key, DER: the certificate paired devices have pinned. MessagePack bin; base64 in JSON."
+        },
+        "app_trusted_devices": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The app's `trusted_devices.json`, byte for byte as the app writes it: a JSON array of `CertificateService.TrustedDevice` (`id` upper-case UUID, `name`, `certificateDER` base64, `addedAt` seconds since 2001-01-01 UTC). Each device keeps its `id` as its `device_id`, its name, its certificate and when it was added. A device whose `id` or certificate comes again later in the file is replaced by the later one. Absent: the import leaves no app devices, and those of an earlier import go. MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "private_key",
+        "certificate"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `identity.import`.",
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "description": "The engine's id after the import, which follows the imported certificate."
+        },
+        "devices_added": {
+          "type": "integer",
+          "description": "Devices that were not trusted before, by certificate."
+        },
+        "devices": {
+          "type": "integer",
+          "description": "Devices trusted after the import, old and new."
+        },
+        "tcp": {
+          "$ref": "../defs/TcpStatus.json",
+          "description": "The engine's TCP port after the import."
+        }
+      },
+      "required": [
+        "engine_id",
+        "devices_added",
+        "devices",
+        "tcp"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

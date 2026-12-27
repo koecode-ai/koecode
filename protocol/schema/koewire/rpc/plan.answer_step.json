@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.answer_step.json",
+  "title": "plan.answer_step",
+  "description": "Answer a stopped step of a launched plan, as the user, so it goes on. Without `answer` it goes on as it is: a checkpoint is accepted, and a step whose agent was cut off, could not be run or whose git work failed is tried again, as is one whose agent said it cannot be done as asked, by a fresh agent told why it stopped; a question of the step's agent takes no answer without a text. With `answer` a fresh agent does the step again and is given the answer. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan or step, `conflict` for a plan that is not launched or a step that is not stopped, `invalid_params` for an `answer` over 20000 characters or none to a question.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.answer_step`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        },
+        "step_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The step. Lower-case UUID string."
+        },
+        "answer": {
+          "type": "string",
+          "description": "What its next agent must know to go on. Absent or empty: the step goes on as it is."
+        }
+      },
+      "required": [
+        "plan_id",
+        "step_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.answer_step`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan after the answer."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

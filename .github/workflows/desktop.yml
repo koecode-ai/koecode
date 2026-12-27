@@ -1,0 +1,158 @@
+# The desktop app's CI (desktop/): its check and its Linux packages, amd64 only. It publishes nothing: no release,
+# no tag, no update manifest; the packages stay as this workflow's artifacts. It uses no secret: the packages are
+# signed with a key made inside the build and gone with it.
+#
+# Every step runs a script of desktop/scripts/, the same ones used on a Mac with Docker (desktop/README.md):
+#   check     scripts/check-linux.sh: scripts/check.sh, every step, in the packages' build machine (Ubuntu 22.04)
+#   package   scripts/package.sh --ephemeral-key amd64 <version>: the .deb and the AppImage, with the engine built
+#             from engine/ in the same run; then scripts/check-package-deps.sh: the .deb installed in clean
+#             ubuntu:22.04 and ubuntu:24.04 containers, every library of every executable resolves
+#
+# arm64 is built and tried on Apple silicon with scripts/package-gate.sh; a row here would add it.
+name: Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      # The engine the packages carry, and its protocol schema (protocol/schema/).
+      - "engine/**"
+      - "protocol/**"
+      # What the check reads elsewhere (READS_OUTSIDE in desktop/scripts/check-linux.sh).
+      - "android/app/src/main/assets/**"
+      - "android/app/src/androidTest/assets/voice/**"
+      - "apple/Shared/Resources/**"
+      - "apple/Shared/FileExplorer/Services/FileIconProvider.swift"
+      # What the window's build takes from the Mac: its Monaco and file icons, and the guide's illustrations (also in
+      # scripts/package.sh's sources).
+      - "apple/Shared/Monaco/Resources/**"
+      - "apple/Shared/FileExplorer/Resources/FileIcons/**"
+      - "apple/Shared/Assets.xcassets/Guide/**"
+      - "apple/Shared/Assets.xcassets/koecode-icon.imageset/**"
+      # The guide's one source and its generator, which the window's build runs (also in scripts/package.sh's sources),
+      # and the engine's go.mod replaces koecode.ai/guide with it (app_guide).
+      - "assets/guide/**"
+      # The agent icons' source: the step agent-icons checks the images generated from it, and the engine's go.mod
+      # replaces koecode.ai/agenticons with it.
+      - "assets/agents/**"
+      # The signed objects: the engine's go.mod replaces koecode.ai/signed with this folder.
+      - "assets/signed/**"
+      # Shared text catalog and behavior tables read by the desktop checks.
+      - "assets/texts/**"
+      - "assets/chat-thread/**"
+      - "assets/connection-notice/**"
+      - "assets/connections/**"
+      - "assets/navigation/**"
+      - "assets/panel-layout/**"
+      - "assets/plan-table/**"
+      # The loopback URL cases the state and sessions tests read.
+      - "assets/loopback/**"
+      # The engine's folders and socket on each system, which the engine supervisor's tests read.
+      - "assets/engine-paths/**"
+      # The rule for «has Pro» and the services' facts, which koe-account takes in at build and @koe/account's tests read.
+      - "assets/pro/**"
+      # «Vincula tu móvil»'s stores, badges and illustration, which the window imports and the step mobile-apps checks.
+      - "assets/mobile-apps/**"
+      # The project icons' list, which the window imports and the step project-icons checks, and the engine's go.mod
+      # replaces koecode.ai/projecticons with.
+      - "assets/project-icons/**"
+      # The empty home's drawings, which the window imports.
+      - "assets/home/**"
+      - ".github/workflows/desktop.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "engine/**"
+      - "protocol/**"
+      # What the check reads elsewhere (READS_OUTSIDE in desktop/scripts/check-linux.sh).
+      - "android/app/src/main/assets/**"
+      - "android/app/src/androidTest/assets/voice/**"
+      - "apple/Shared/Resources/**"
+      - "apple/Shared/FileExplorer/Services/FileIconProvider.swift"
+      # What the window's build takes from the Mac: its Monaco and file icons, and the guide's illustrations (also in
+      # scripts/package.sh's sources).
+      - "apple/Shared/Monaco/Resources/**"
+      - "apple/Shared/FileExplorer/Resources/FileIcons/**"
+      - "apple/Shared/Assets.xcassets/Guide/**"
+      - "apple/Shared/Assets.xcassets/koecode-icon.imageset/**"
+      # The guide's one source and its generator, which the window's build runs (also in scripts/package.sh's sources),
+      # and the engine's go.mod replaces koecode.ai/guide with it (app_guide).
+      - "assets/guide/**"
+      # The agent icons' source: the step agent-icons checks the images generated from it, and the engine's go.mod
+      # replaces koecode.ai/agenticons with it.
+      - "assets/agents/**"
+      # The signed objects: the engine's go.mod replaces koecode.ai/signed with this folder.
+      - "assets/signed/**"
+      # Shared text catalog and behavior tables read by the desktop checks.
+      - "assets/texts/**"
+      - "assets/chat-thread/**"
+      - "assets/connection-notice/**"
+      - "assets/connections/**"
+      - "assets/navigation/**"
+      - "assets/panel-layout/**"
+      - "assets/plan-table/**"
+      # The loopback URL cases the state and sessions tests read.
+      - "assets/loopback/**"
+      # The engine's folders and socket on each system, which the engine supervisor's tests read.
+      - "assets/engine-paths/**"
+      # The rule for «has Pro» and the services' facts, which koe-account takes in at build and @koe/account's tests read.
+      - "assets/pro/**"
+      # «Vincula tu móvil»'s stores, badges and illustration, which the window imports and the step mobile-apps checks.
+      - "assets/mobile-apps/**"
+      # The project icons' list, which the window imports and the step project-icons checks, and the engine's go.mod
+      # replaces koecode.ai/projecticons with.
+      - "assets/project-icons/**"
+      # The empty home's drawings, which the window imports.
+      - "assets/home/**"
+      - ".github/workflows/desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # A pre-release of 0.0.0: these packages are never mistaken for a published version.
+  KOECODE_CI_VERSION: 0.0.0-ci.${{ github.run_number }}
+
+jobs:
+  check:
+    name: scripts/check.sh (Linux)
+    # GitHub's ubuntu-24.04, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-24.04' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: scripts/check-linux.sh
+        run: desktop/scripts/check-linux.sh
+
+  package:
+    name: Packages (amd64)
+    # GitHub's ubuntu-24.04, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-24.04' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: scripts/package.sh
+        run: desktop/scripts/package.sh --ephemeral-key amd64 "$KOECODE_CI_VERSION"
+
+      - name: scripts/check-package-deps.sh
+        run: desktop/scripts/check-package-deps.sh "desktop/dist/packages/amd64/koecode_${KOECODE_CI_VERSION}_amd64.deb"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: koecode-desktop-linux-amd64
+          path: desktop/dist/packages/amd64/
+          if-no-files-found: error

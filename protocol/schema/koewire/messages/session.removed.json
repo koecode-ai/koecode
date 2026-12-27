@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/session.removed.json",
+  "title": "session.removed",
+  "description": "A session was deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "session_id"
+  ]
+}

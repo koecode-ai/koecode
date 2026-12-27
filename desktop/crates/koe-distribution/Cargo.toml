@@ -1,0 +1,36 @@
+[package]
+name = "koe-distribution"
+description = "KoeCode desktop: how the installed app lives on Linux and Windows, its engine as a service of the user's session (a systemd user unit or a scheduled task, with the stable copy of the engine it runs), linger, the autostart entry and the app's updates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-distribution"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain service code, which its tests use.
+tauri = ["dep:tauri", "dep:tauri-plugin", "dep:tauri-plugin-updater", "koe-engine-supervisor/tauri"]
+# A build for the package tests: its updater may also take `http` (the local manifest server), with the test
+# configuration src-tauri/tauri.test-updates.conf.json and a test key (scripts/package.sh, KOE_UPDATER_TEST_PUBKEY).
+# Normal builds never enable it.
+test-updates = []
+
+[dependencies]
+koe-engine-supervisor = { path = "../koe-engine-supervisor" }
+# Whether an engine answers on the local socket (a Unix socket, or the engine's pipe on Windows).
+koe-platform = { path = "../koe-platform" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", optional = true }
+tauri-plugin-updater = { version = "2", optional = true }
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+# The autostart entry: a value of the user's `Run` key.
+windows-registry = "0.6"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"

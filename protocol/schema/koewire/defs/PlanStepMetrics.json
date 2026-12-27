@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepMetrics.json",
+  "title": "PlanStepMetrics",
+  "description": "What a step took, beside what its agents spent (`PlanStep.usage`: their time, their turns and the model each ran on). The engine keeps it from what it does itself and from what each agent tells by a structured path: nothing is worked out, and what no agent told is absent.",
+  "type": "object",
+  "properties": {
+    "agents": {
+      "type": "integer",
+      "description": "Agents launched for it: its first, and one more for each launch after a cut-off, a restart of the engine or an answer of its owner. 0 in a step that only holds others."
+    },
+    "agent": {
+      "type": "string",
+      "description": "The agent launched for it last, by its catalogue id. Absent: none was launched."
+    },
+    "tokens": {
+      "$ref": "../defs/PlanTokens.json",
+      "description": "The tokens its agents spent, as they split them. Absent: none of them told any."
+    },
+    "round": {
+      "type": "integer",
+      "description": "In a `review` step, its round: 1 for a review whoever planned put, 2 for the review of its first correction, and so on. Derived when sent, never stored. Absent: a step of another kind."
+    },
+    "findings": {
+      "$ref": "../defs/PlanFindingCounts.json",
+      "description": "In a `review` step with a verdict, how many findings of each kind it has. Derived when sent, never stored. Absent: no verdict yet, or a step of another kind."
+    },
+    "rounds": {
+      "type": "integer",
+      "description": "In a step whose contract a review judged, the corrections it needed so far: 0 when the first review found nothing blocking. Derived when sent, never stored. Absent: no review judged it yet."
+    },
+    "outdated": {
+      "type": "boolean",
+      "description": "In a `review` step with a verdict: the contract it judged was changed since by the plan's owner, so what `findings` counts is kept and covers nothing (`PlanStepVerdict.outdated`). Derived when sent, never stored. Absent: no."
+    }
+  },
+  "required": [
+    "agents"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.get.json",
+  "title": "knowledge.get",
+  "description": "An entry with its body and its attached files. Errors: `not_found` for an unknown project or entry.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.get`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project, when `scope` is `project`. Lower-case UUID string."
+        },
+        "entry_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The entry. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "scope",
+        "entry_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.get`.",
+      "properties": {
+        "entry": {
+          "$ref": "../defs/KnowledgeEntry.json",
+          "description": "The entry."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body, without the frontmatter."
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files attached to the entry, relative to its folder."
+        }
+      },
+      "required": [
+        "entry",
+        "body",
+        "files"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

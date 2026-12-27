@@ -1,0 +1,26 @@
+{
+  "type": "rpc_result",
+  "id": "r-project.reorder",
+  "result": {
+    "projects": [
+      {
+        "id": "9b2e6d1a-4f3c-4e8a-9d7b-1c2f3a4b5c6d",
+        "rev": 4,
+        "name": "Web",
+        "color": "blue",
+        "icon": "globe",
+        "sort_order": 1
+      },
+      {
+        "id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+        "rev": 11,
+        "name": "KoeCode",
+        "color": "purple",
+        "icon": "waveform",
+        "root_directory": "/home/dev/code/sample-app",
+        "main_session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "sort_order": 2
+      }
+    ]
+  }
+}

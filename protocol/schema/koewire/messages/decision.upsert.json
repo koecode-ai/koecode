@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/decision.upsert.json",
+  "title": "decision.upsert",
+  "description": "An escalation (or plan item) was posted or changed (answered, closed). A reader replaces the item.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "decisions",
+  "properties": {
+    "decision": {
+      "$ref": "../defs/Decision.json",
+      "description": "The item as it is now."
+    }
+  },
+  "required": [
+    "decision"
+  ]
+}

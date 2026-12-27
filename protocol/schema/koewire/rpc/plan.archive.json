@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.archive.json",
+  "title": "plan.archive",
+  "description": "Archive a plan: it leaves the open plans and is kept. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan, `conflict` for a plan that is running, paused or starting.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.archive`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.archive`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

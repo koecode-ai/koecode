@@ -1,0 +1,42 @@
+{
+  "type": "rpc_result",
+  "id": "r-session.queue",
+  "result": {
+    "entries": [
+      {
+        "id": "q-7c41",
+        "sender": {
+          "kind": "session",
+          "session_id": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+          "name": "lighthouse api"
+        },
+        "kind": "session",
+        "queued_at": 1764362040000,
+        "excerpt": "orbit docs: ¿puedes revisar la página 42 antes de publicar?",
+        "waiting": "user"
+      },
+      {
+        "id": "q-7c42",
+        "sender": {
+          "kind": "koe",
+          "session_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "name": "Koe"
+        },
+        "kind": "koe",
+        "queued_at": 1764362100000,
+        "excerpt": "El usuario pregunta cuándo estará listo el informe…",
+        "waiting": "behind"
+      },
+      {
+        "id": "q-7c43",
+        "sender": {
+          "kind": "engine"
+        },
+        "kind": "notice",
+        "queued_at": 1764362160000,
+        "excerpt": "KoeCode] Plan notice: step 3 is ready for review.",
+        "waiting": "behind"
+      }
+    ]
+  }
+}

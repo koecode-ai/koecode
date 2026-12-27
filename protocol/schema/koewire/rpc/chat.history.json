@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/chat.history.json",
+  "title": "chat.history",
+  "description": "A page of a session's chat. Without `before` and `after`: the newest page. With `before`: items older than the cursor. With `after`: items created or changed after the cursor (to fill a gap after a reconnection). Items come oldest first.",
+  "type": "object",
+  "x-area": "chat",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `chat.history`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "before": {
+          "type": "string",
+          "description": "Cursor from a previous page's `cursor`, going back."
+        },
+        "after": {
+          "type": "string",
+          "description": "Cursor from a previous page's `cursor`, going forward."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most items to return (default 50, at most 200)."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `chat.history`.",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/ChatItem.json"
+          },
+          "description": "The items, oldest first."
+        },
+        "has_more": {
+          "type": "boolean",
+          "description": "There are more items in the same direction, or older items on a reset."
+        },
+        "reset": {
+          "type": "boolean",
+          "description": "True when the cursor can no longer be continued. Replace the stored history with this newest page, keeping local prompts and drafts. Use has_more for older pages and the cursor for both directions."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Opaque cursor to continue in the same direction (or, for the newest page, to go back). Absent when the page is empty."
+        }
+      },
+      "required": [
+        "items",
+        "has_more"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

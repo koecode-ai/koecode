@@ -1,0 +1,299 @@
+== works/valid: list_projects {}
+ok:
+{
+  "available_colors": [
+    "blue",
+    "purple",
+    "pink",
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "teal",
+    "gray"
+  ],
+  "available_icons": [
+    "folder",
+    "code",
+    "terminal",
+    "app",
+    "gear",
+    "star",
+    "heart",
+    "bookmark",
+    "flag",
+    "bolt",
+    "leaf",
+    "globe",
+    "cloud",
+    "server",
+    "cpu",
+    "doc",
+    "cube",
+    "gamecontroller",
+    "music",
+    "photo"
+  ],
+  "projects": [
+    {
+      "color": "",
+      "icon": "",
+      "id": "0a000000-0000-4000-8000-000000000001",
+      "main_session": {
+        "id": "0b000000-0000-4000-8000-000000000002",
+        "name": "App"
+      },
+      "name": "App",
+      "root": "$TMP/001",
+      "session_count": 6
+    }
+  ]
+}
+
+== works/valid: create_project {"color":"Blue","context":"notes","icon":"leaf","name":"Docs","root":"$TMP/001"}
+ok:
+{
+  "id": "0a000000-0000-4000-8000-0000000000ff",
+  "main_session": {
+    "id": "<id1>",
+    "name": "Docs"
+  },
+  "name": "Docs",
+  "root": "$TMP/001",
+  "success": true
+}
+
+== works/missing: create_project {"name":"Docs"}
+error:
+Missing required parameter: root
+
+== works/exists: create_project {"name":"app","root":"$TMP/001"}
+error:
+create_project failed: a project named 'app' already exists
+
+== works/bad-color: create_project {"color":"mauve","name":"New","root":"$TMP/001"}
+error:
+create_project failed: unknown color 'mauve'; see list_projects
+
+== works/bad-root: create_project {"name":"New","root":"$TMP/001/other"}
+error:
+create_project failed: folder not found: $TMP/001/other
+
+== works/valid: update_project {"color":"green","context":"none","project":"App"}
+ok:
+{
+  "color": "green",
+  "has_context": true,
+  "has_custom_image": false,
+  "icon": "",
+  "id": "0a000000-0000-4000-8000-000000000001",
+  "name": "App",
+  "root": "$TMP/001",
+  "success": true
+}
+
+== works/missing: update_project {}
+error:
+Missing required parameter: project
+
+== works/not-found-uuid: update_project {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+update_project failed: project not found (use UUID or exact name from list_projects)
+
+== works/not-found-name: update_project {"project":"Nope"}
+error:
+update_project failed: project not found (use UUID or exact name from list_projects)
+
+== works/move-root: update_project {"project":"0a000000-0000-4000-8000-000000000001","root":"$TMP/001/x"}
+error:
+update_project failed: folder not found: $TMP/001/x
+
+== works/valid: update_session {"name":"Busy one","project":"none","session":"busy"}
+ok:
+{
+  "id": "0b000000-0000-4000-8000-000000000006",
+  "name": "Busy one",
+  "path": "$TMP/001/busy",
+  "success": true
+}
+
+== works/missing: update_session {}
+error:
+Missing required parameter: session
+
+== works/not-found-uuid: update_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+update_session failed: session not found (use UUID or exact name from list_sessions)
+
+== works/not-found-name: update_session {"session":"nope"}
+error:
+update_session failed: session not found (use UUID or exact name from list_sessions)
+
+== works/main: update_session {"project":"none","session":"0b000000-0000-4000-8000-000000000002"}
+error:
+update_session failed: 'App' is the main session of project 'App': it cannot leave it
+
+== works/path: update_session {"path":"/elsewhere","session":"perm"}
+error:
+update_session failed: moving a session to another folder (with its conversation) is not available in the KoeCode engine; create a new session in that folder instead
+
+== works/unknown-project: update_session {"project":"Nope","session":"perm"}
+error:
+update_session failed: project not found: Nope (create it with create_project first)
+
+== works/missing: delete_project {}
+error:
+Missing required parameter: project
+
+== works/not-found-uuid: delete_project {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+delete_project failed: project not found (use UUID or exact name from list_projects)
+
+== works/not-found-name: delete_project {"project":"Nope"}
+error:
+delete_project failed: project not found (use UUID or exact name from list_projects)
+
+== works/valid: delete_project {"project":"app"}
+ok:
+{
+  "name": "App",
+  "sessions_left_without_project": 4,
+  "success": true
+}
+
+== fails/valid: list_projects {}
+ok:
+{
+  "available_colors": [
+    "blue",
+    "purple",
+    "pink",
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "teal",
+    "gray"
+  ],
+  "available_icons": [
+    "folder",
+    "code",
+    "terminal",
+    "app",
+    "gear",
+    "star",
+    "heart",
+    "bookmark",
+    "flag",
+    "bolt",
+    "leaf",
+    "globe",
+    "cloud",
+    "server",
+    "cpu",
+    "doc",
+    "cube",
+    "gamecontroller",
+    "music",
+    "photo"
+  ],
+  "projects": [
+    {
+      "color": "",
+      "icon": "",
+      "id": "0a000000-0000-4000-8000-000000000001",
+      "main_session": {
+        "id": "0b000000-0000-4000-8000-000000000002",
+        "name": "App"
+      },
+      "name": "App",
+      "root": "$TMP/002",
+      "session_count": 6
+    }
+  ]
+}
+
+== fails/valid: create_project {"color":"Blue","context":"notes","icon":"leaf","name":"Docs","root":"$TMP/002"}
+error:
+create_project failed: the engine failed
+
+== fails/missing: create_project {"name":"Docs"}
+error:
+Missing required parameter: root
+
+== fails/exists: create_project {"name":"app","root":"$TMP/002"}
+error:
+create_project failed: a project named 'app' already exists
+
+== fails/bad-color: create_project {"color":"mauve","name":"New","root":"$TMP/002"}
+error:
+create_project failed: unknown color 'mauve'; see list_projects
+
+== fails/bad-root: create_project {"name":"New","root":"$TMP/002/other"}
+error:
+create_project failed: folder not found: $TMP/002/other
+
+== fails/valid: update_project {"color":"green","context":"none","project":"App"}
+error:
+update_project failed: the engine failed
+
+== fails/missing: update_project {}
+error:
+Missing required parameter: project
+
+== fails/not-found-uuid: update_project {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+update_project failed: project not found (use UUID or exact name from list_projects)
+
+== fails/not-found-name: update_project {"project":"Nope"}
+error:
+update_project failed: project not found (use UUID or exact name from list_projects)
+
+== fails/move-root: update_project {"project":"0a000000-0000-4000-8000-000000000001","root":"$TMP/002/x"}
+error:
+update_project failed: folder not found: $TMP/002/x
+
+== fails/valid: update_session {"name":"Busy one","project":"none","session":"busy"}
+error:
+update_session failed: the engine failed
+
+== fails/missing: update_session {}
+error:
+Missing required parameter: session
+
+== fails/not-found-uuid: update_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+update_session failed: session not found (use UUID or exact name from list_sessions)
+
+== fails/not-found-name: update_session {"session":"nope"}
+error:
+update_session failed: session not found (use UUID or exact name from list_sessions)
+
+== fails/main: update_session {"project":"none","session":"0b000000-0000-4000-8000-000000000002"}
+error:
+update_session failed: 'App' is the main session of project 'App': it cannot leave it
+
+== fails/path: update_session {"path":"/elsewhere","session":"perm"}
+error:
+update_session failed: moving a session to another folder (with its conversation) is not available in the KoeCode engine; create a new session in that folder instead
+
+== fails/unknown-project: update_session {"project":"Nope","session":"perm"}
+error:
+update_session failed: project not found: Nope (create it with create_project first)
+
+== fails/missing: delete_project {}
+error:
+Missing required parameter: project
+
+== fails/not-found-uuid: delete_project {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+delete_project failed: project not found (use UUID or exact name from list_projects)
+
+== fails/not-found-name: delete_project {"project":"Nope"}
+error:
+delete_project failed: project not found (use UUID or exact name from list_projects)
+
+== fails/valid: delete_project {"project":"app"}
+error:
+delete_project failed: the engine failed
+

@@ -1,0 +1,55 @@
+### usage: koecode update extra
+--- stdout
+--- stderr
+unexpected arguments: extra
+--- exit 2
+
+### -h: koecode update -h
+--- stdout
+--- stderr
+Usage of update:
+  -check
+    	only report: download and change nothing
+  -data-dir string
+    	engine data directory (overrides the default)
+  -now
+    	with the engine running, apply at once even with turns, permissions or plans under way
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode update --bogus
+--- stdout
+--- stderr
+flag provided but not defined: -bogus
+Usage of update:
+  -check
+    	only report: download and change nothing
+  -data-dir string
+    	engine data directory (overrides the default)
+  -now
+    	with the engine running, apply at once even with turns, permissions or plans under way
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### absent: koecode update
+--- stdout
+--- stderr
+error: this is a development build: it neither checks for nor applies updates
+--- exit 1
+
+### refused: koecode update
+--- stdout
+The engine is running at <SOCKET>: asking it to apply the update
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### works: koecode update
+--- stdout
+The engine is running at <SOCKET>: asking it to apply the update
+--- stderr
+error: the engine answered unavailable: The engine's update status is not available
+--- exit 1
+

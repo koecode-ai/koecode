@@ -1,0 +1,18 @@
+{
+  "type": "knowledge.upsert",
+  "seq": 222,
+  "scope": "project",
+  "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+  "entry": {
+    "id": "a0b1c2d3-e4f5-4a6b-8c7d-e8f9a0b1c2d3",
+    "kind": "note",
+    "slug": "por-que-msgpack",
+    "title": "Por qué MessagePack",
+    "description": "Antes de cambiar el códec del WebSocket.",
+    "tags": [],
+    "created_at": 1762694400000,
+    "updated_at": 1762788000000,
+    "author": "orchestrator",
+    "reviewed": false
+  }
+}

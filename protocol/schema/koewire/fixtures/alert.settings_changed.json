@@ -1,0 +1,9 @@
+{
+  "type": "alert.settings_changed",
+  "seq": 305,
+  "settings": {
+    "needs_you": true,
+    "turn_ended": true,
+    "turn_ended_at": 1762698000000
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "policy": {
+    "paused": true,
+    "rules": ["relay_user_answer"]
+  }
+}

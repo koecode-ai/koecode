@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-browse-engines"
+description = "Enables the browse_engines command without any pre-configured scope."
+commands.allow = ["browse_engines"]
+
+[[permission]]
+identifier = "deny-browse-engines"
+description = "Denies the browse_engines command without any pre-configured scope."
+commands.deny = ["browse_engines"]

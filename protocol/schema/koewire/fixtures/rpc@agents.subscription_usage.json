@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-agents.subscription_usage",
+  "method": "agents.subscription_usage",
+  "params": {
+    "refresh": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertReply.json",
+  "title": "AlertReply",
+  "description": "What it takes to answer an alert from the notification, by the usual methods (see `AlertReplyKind`). Absent from an alert that only opens: a question with several questions or more than 4 options, an escalation with 5 options, anything else that is not a permission, a question or an escalation. An answer from the notification follows the same rules as one from the app: a request or an escalation already settled gives `conflict`.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/AlertReplyKind.json",
+      "description": "How to answer it."
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The open request (`PendingPermission.request_id`), for `permission.answer` (`kind` `permission`) and `question.answer` (`kind` `question`). Always present with those two, absent with the rest."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/AlertReplyOption.json",
+        "description": "An option, by its index."
+      },
+      "description": "The options, 1 to 4, in order: the index of one is its `option_index`. With `question` and `decision`. Absent for `permission` (allow or deny) and `action` (done)."
+    }
+  },
+  "required": [
+    "kind"
+  ]
+}

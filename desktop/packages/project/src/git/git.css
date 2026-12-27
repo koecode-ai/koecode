@@ -1,0 +1,53 @@
+/* The Git tab (the Mac's GitDiffSplitView; its panes and status colours in common/panes.css). The pickers are 20 px, secondary; the scope a capsule on the accent at 12 % while filtered, on the secondary colour at 10 % for the whole repository. */
+.koe-git-picker, .koe-git-scope { height: var(--koe-git-pill-h); padding-inline: var(--koe-space-2); color: var(--koe-text-secondary); }
+.koe-git-picker .koe-ui-button-label, .koe-git-scope .koe-ui-button-label, .koe-git-section-toggle .koe-ui-button-label { display: inline-flex; align-items: center; gap: var(--koe-space-1); }
+.koe-git-scope { max-width: var(--koe-git-pill-max-w); border-radius: var(--koe-radius-pill); background: color-mix(in srgb, var(--koe-text-secondary) 10%, transparent); font-size: var(--koe-text-caption); }
+.koe-git-scope[data-scope="folder"] { color: var(--koe-accent); background: color-mix(in srgb, var(--koe-accent) 12%, transparent); }
+.koe-git-scope-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-git-section-header { display: flex; align-items: center; gap: var(--koe-space-3); padding: var(--koe-space-3) var(--koe-space-4) var(--koe-space-2) var(--koe-space-5); } /* The sections: a folding chevron, the count capsule and the uppercase caption title; the actions show on hover or keyboard focus. Rows are ListRows with the name, its folder and the status letter. */
+.koe-git-section-toggle .koe-ui-button-label { gap: var(--koe-space-3); }
+.koe-git-chevron { color: var(--koe-text-secondary); transition: transform 0.2s; }
+.koe-git-section-title { color: var(--koe-text-secondary); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); text-transform: uppercase; }
+.koe-git-files { display: flex; flex-direction: column; padding-inline: var(--koe-space-2); }
+.koe-git-row { gap: var(--koe-space-3); padding-inline: var(--koe-space-3) var(--koe-space-4); border-radius: var(--koe-radius-sm); }
+.koe-git-name { font-weight: var(--koe-weight-medium); }
+.koe-git-folder { color: var(--koe-text-tertiary); }
+.koe-git-row[data-kind="D"] :is(.koe-git-name, .koe-git-folder) { text-decoration: line-through; color: var(--koe-text-secondary); }
+.koe-git-actions { display: inline-flex; gap: var(--koe-space-1); opacity: 0; }
+.koe-git-row:is(:hover, :focus-visible) .koe-git-actions, .koe-git-section-header:hover .koe-git-actions, .koe-git-actions:focus-within { opacity: 1; }
+.koe-git-letter { flex: none; width: var(--koe-space-6); text-align: center; font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); }
+.koe-git-commit { flex: none; display: flex; flex-direction: column; gap: var(--koe-space-3); padding: var(--koe-space-4); border-top: 1px solid var(--koe-separator); } /* The commit box (Android's CommitBox), the notices' text, the scope's way out and «Copia de trabajo» as the Mac's accent capsule. */
+.koe-git-commit-error, .koe-git-notice .koe-ui-notice-body { white-space: pre-wrap; }
+.koe-git-link { padding: var(--koe-space-1) var(--koe-space-3); border-radius: var(--koe-radius-pill); background: color-mix(in srgb, var(--koe-accent) 12%, transparent); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); }
+.koe-git-empty[data-state="clean"] .koe-ui-empty-state-symbol { color: var(--koe-system-green); }
+.koe-git-commit-load-error { display: block; margin-top: var(--koe-space-2); }
+.koe-git-commit-banner { flex: none; display: flex; align-items: center; gap: var(--koe-space-3); padding: var(--koe-space-3) var(--koe-space-5); background: color-mix(in srgb, var(--koe-accent) 6%, transparent); } /* A past commit's banner: the accent at 6 %, its symbol, the mono title and the subject, and the way back. */
+.koe-git-commit-icon { flex: none; color: var(--koe-accent); }
+.koe-git-commit-heading { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-git-commit-title { font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); }
+.koe-git-commit-subject, .koe-git-path, .koe-git-renamed, .koe-git-summary-branch { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-git-commit-subject, .koe-git-renamed { color: var(--koe-text-secondary); font-size: var(--koe-text-caption); }
+.koe-git-detail-header { background: var(--koe-window-bg); } /* The file header, a PanelHeader on the window background: the callout mono path, the layout, previous / next and the +N −N in the system colours. */
+.koe-git-detail-header .koe-ui-panel-header-actions { gap: var(--koe-space-4); }
+.koe-git-detail-title { display: flex; flex-direction: column; min-width: 0; font-weight: normal; }
+.koe-git-file { display: flex; align-items: center; gap: var(--koe-space-4); min-width: 0; }
+.koe-git-unsaved { --koe-ui-dot-size: var(--koe-dot-dirty); }
+.koe-git-path { font-family: var(--koe-font-mono); font-size: var(--koe-text-callout); }
+.koe-git-new-file { color: var(--koe-system-green); font-family: var(--koe-font-mono); font-weight: var(--koe-weight-semibold); }
+.koe-git-navigation { display: inline-flex; align-items: center; gap: var(--koe-space-2); }
+.koe-git-position { min-width: calc(2 * var(--koe-space-8)); text-align: center; color: var(--koe-text-secondary); font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); }
+.koe-git-counts { display: inline-flex; gap: var(--koe-space-6); font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); }
+.koe-git-counts [data-count="added"], .koe-git-summary-added { color: var(--koe-system-green); }
+.koe-git-counts [data-count="removed"], .koe-git-summary-removed { color: var(--koe-system-red); }
+.koe-git-detail > .koe-git-notice { margin-bottom: var(--koe-space-4); }
+.koe-git-summary, .koe-git-summary .koe-ui-button-label { display: inline-flex; align-items: center; gap: var(--koe-space-2); color: var(--koe-text-secondary); font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); } /* The status bar chip (SharedStatusBarView.swift): 10 pt mono medium in the secondary colour, the chip on the secondary colour at 10 %; several repositories list in the popover. */
+.koe-git-summary { padding: var(--koe-space-1) var(--koe-space-3); background: color-mix(in srgb, var(--koe-text-secondary) 10%, transparent); }
+.koe-git-summary-branch { max-width: var(--koe-git-pill-max-w); }
+.koe-git-repos-list, .koe-git-repos-list-rows { display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-git-repos-list { gap: var(--koe-space-5); }
+.koe-git-repos-list-header { display: flex; justify-content: space-between; align-items: center; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-bold); }
+.koe-git-repos-list-row { color: var(--koe-text-secondary); }
+.koe-git-repos-list-name { color: var(--koe-text); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-bold); }
+.koe-git-repos-list-row :is(.koe-git-summary-branch, [data-count]) { font-family: var(--koe-font-mono); }
+.koe-git-repos-list-row [data-count] { font-size: var(--koe-text-caption); }
+.koe-git-repos-list-open { width: 100%; }

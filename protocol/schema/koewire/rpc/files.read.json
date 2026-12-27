@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/files.read.json",
+  "title": "files.read",
+  "description": "Read a file for the viewer, telling text, image and binary apart in one call. Text over 5 MB, an image over 10 MB, or a result that would not fit in a frame is `too_large`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`. A path outside the scope's folder fails with `invalid_params` and touches nothing. The one exception, with `session_id`, is a file that the session's agent opened for the user (`editor.open_file`), by the path of that call: that exact file and nothing else beside it.",
+  "type": "object",
+  "x-area": "files",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `files.read`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "path": {
+          "type": "string",
+          "description": "Absolute path, inside the scope's folder (the folder itself included). A symbolic link that leads outside it is refused with `invalid_params`."
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `files.read`.",
+      "properties": {
+        "kind": {
+          "$ref": "../defs/FileReadKind.json",
+          "description": "What the path is."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text, for `text`."
+        },
+        "data": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The image's bytes, for `image`. MessagePack bin; base64 in JSON."
+        },
+        "bytes": {
+          "type": "integer",
+          "description": "File size in bytes, for `image`, `binary` and `too_large`."
+        },
+        "version": {
+          "type": "string",
+          "description": "What the file's content was at this read, for `text`: `files.write` takes it as `if_version`. Compare it only for equality; it changes with the content alone, not with the file's date. Only an engine that announces `files_watch` sends it."
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

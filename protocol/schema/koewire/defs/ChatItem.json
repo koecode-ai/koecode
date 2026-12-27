@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatItem.json",
+  "title": "ChatItem",
+  "description": "One item of a session's chat, the same live (`chat.upsert`) and in the history (`chat.history`). Exactly the payload named by `kind` is present.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Item id, stable and unique within the session, the same live and in the history. For a user prompt it is the client's `message_id`."
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "rev": {
+      "type": "integer",
+      "description": "Revision of the item: grows each time the engine sends it again with changes. A reader replaces its copy when `rev` is higher."
+    },
+    "ts": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the item was created. Milliseconds since 1970-01-01 UTC."
+    },
+    "kind": {
+      "$ref": "../defs/ChatItemKind.json",
+      "description": "Kind of item; names the payload property."
+    },
+    "user": {
+      "$ref": "../defs/ChatUser.json",
+      "description": "Payload of `kind: user`."
+    },
+    "assistant": {
+      "$ref": "../defs/ChatAssistant.json",
+      "description": "Payload of `kind: assistant`."
+    },
+    "tool": {
+      "$ref": "../defs/ChatTool.json",
+      "description": "Payload of `kind: tool`."
+    },
+    "subagent": {
+      "$ref": "../defs/ChatSubagent.json",
+      "description": "Payload of `kind: subagent`."
+    },
+    "peer": {
+      "$ref": "../defs/ChatPeer.json",
+      "description": "Payload of `kind: peer`."
+    },
+    "permission": {
+      "$ref": "../defs/ChatPermission.json",
+      "description": "Payload of `kind: permission`."
+    },
+    "files": {
+      "$ref": "../defs/ChatFiles.json",
+      "description": "Payload of `kind: files`."
+    },
+    "status": {
+      "$ref": "../defs/ChatStatus.json",
+      "description": "Payload of `kind: status`."
+    },
+    "error": {
+      "$ref": "../defs/ChatError.json",
+      "description": "Payload of `kind: error`."
+    },
+    "plan": {
+      "$ref": "../defs/ChatPlan.json",
+      "description": "Payload of `kind: plan`."
+    },
+    "thought": {
+      "$ref": "../defs/ChatThought.json",
+      "description": "Payload of `kind: thought`."
+    }
+  },
+  "required": [
+    "id",
+    "session_id",
+    "rev",
+    "ts",
+    "kind"
+  ]
+}

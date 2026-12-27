@@ -1,0 +1,155 @@
+{
+  "@@locale": "en",
+  "process_actions": "Process actions",
+  "process_add": "Add process",
+  "process_command_placeholder": "npm run dev",
+  "process_delete_confirm": "Delete the process “{name}”? It will be stopped if it is running.",
+  "@process_delete_confirm": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "process_edit": "Edit process",
+  "process_error_command_required": "Type the command to run.",
+  "process_error_folder_missing": "The folder {path} does not exist.",
+  "@process_error_folder_missing": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "process_error_launch": "Could not launch “{command}”.",
+  "@process_error_launch": {
+    "placeholders": {
+      "command": {"type": "string"}
+    }
+  },
+  "process_error_name_required": "Give the process a name.",
+  "process_error_name_taken": "There is already a process called “{name}” in this project.",
+  "@process_error_name_taken": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "process_error_no_root": "The project has no root folder: use an absolute folder.",
+  "process_field_command": "Command",
+  "@process_field_command": {
+    "x-same-text-reason": "The command field of a project process in the process editor."
+  },
+  "process_field_folder": "Folder",
+  "@process_field_folder": {
+    "x-same-text-reason": "The working folder field of a project process in the process editor."
+  },
+  "process_field_name": "Name",
+  "@process_field_name": {
+    "x-same-text-reason": "The name field of a project process in the process editor."
+  },
+  "process_field_url": "URL",
+  "@process_field_url": {
+    "x-same-text-reason": "The URL field of the process editor, the address the process serves."
+  },
+  "process_folder_placeholder": "Relative to the project root (optional)",
+  "process_name_placeholder": "Web",
+  "@process_name_placeholder": {
+    "x-same-text-reason": "The example name in the empty name field of a new process."
+  },
+  "process_open_url": "Open in browser",
+  "process_open_webview": "Open in the web view",
+  "process_restart": "Restart",
+  "@process_restart": {
+    "x-same-text-reason": "The action that restarts one of the project's processes."
+  },
+  "process_start": "Start",
+  "@process_start": {
+    "x-same-text-reason": "The button that starts a project process («Arrancar»)."
+  },
+  "process_state_failed": "Failed (exit {code})",
+  "@process_state_failed": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+  "process_state_finished": "Finished",
+  "process_state_idle": "Not started",
+  "process_state_running": "Running",
+  "@process_state_running": {
+    "x-same-text-reason": "The state of one of the project's processes while it runs."
+  },
+  "process_state_stopped": "Stopped",
+  "@process_state_stopped": {
+    "x-same-text-reason": "The state of a project process that is not running («Parado»: el proceso)."
+  },
+  "process_state_stopping": "Stopping…",
+  "process_stop": "Stop",
+  "@process_stop": {
+    "x-same-text-reason": "The action that stops one of the project's processes («Parar»)."
+  },
+  "process_url_placeholder": "http://localhost:4200 (optional)",
+  "processes_close": "Close the processes panel",
+  "processes_empty": "This project has no processes yet: its long-running commands, like a dev server or a watcher. Ask the agent, e.g. “define a process to run the website”, or add one here.",
+  "processes_load_failed": "Couldn't load the processes.",
+  "processes_loading": "Loading the processes…",
+  "processes_resize": "Resize the processes panel",
+  "processes_running": "{count, plural, one {{count} process running} other {{count} processes running}}",
+  "@processes_running": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "processes_select_hint": "Pick a process to see its output.",
+  "processes_some_failed": "Some failed",
+  "shell_closed": "The shell closed",
+  "shell_open_new": "Open a new shell",
+  "web_address": "Page address",
+  "web_annotate": "Annotate the page",
+  "web_back": "Back",
+  "@web_back": {
+    "x-same-text-reason": "The button of a web preview that goes to the previous page of its history."
+  },
+  "web_close": "Close the page",
+  "web_forward": "Forward",
+  "web_go_back": "Previous page",
+  "web_go_forward": "Next page",
+  "web_invalid_address": "Enter an address that starts with http:// or https://",
+  "web_no_page": "This session has no page open. When its agent opens one, it shows here.",
+  "web_open_in_browser": "Open in the browser",
+  "web_preview_engine_offline_message": "This device isn't connected to the engine now, so pages from its computer can't load. Reload the page when it's connected again.",
+  "web_preview_engine_offline_title": "Engine not connected",
+  "web_preview_https_loopback_message": "Pages served over https on the engine's computer can't be shown on this device. Open the server's http address instead.",
+  "web_preview_https_loopback_title": "HTTPS pages can't be shown",
+  "web_preview_opening_message": "The page comes from the engine's computer.",
+  "web_preview_opening_title": "Opening {page}",
+  "@web_preview_opening_title": {
+    "placeholders": {
+      "page": {"type": "string"}
+    }
+  },
+  "web_preview_port_busy_message": "Port {port} is in use on this device by another app.",
+  "@web_preview_port_busy_message": {
+    "placeholders": {
+      "port": {"type": "string"}
+    }
+  },
+  "web_preview_port_busy_title": "Port in use",
+  "web_preview_port_not_served_message": "The engine doesn't serve port {port} to this device: no server of yours is listening on it, or it's a port the engine never serves (below 1024, its own or another user's). Start the server and reload the page.",
+  "@web_preview_port_not_served_message": {
+    "placeholders": {
+      "port": {"type": "string"}
+    }
+  },
+  "web_preview_port_not_served_title": "Port not served",
+  "web_preview_too_many_connections_message": "The page opened more connections to the engine's computer than it allows at once. Reload it in a moment.",
+  "web_preview_too_many_connections_title": "Too many connections",
+  "web_preview_unavailable_message": "This device can't show pages from the engine's computer.",
+  "web_preview_unavailable_title": "Not available on this device",
+  "web_preview_update_engine_message": "This engine can't show pages from its localhost on this device. Update it to the latest version of KoeCode.",
+  "web_preview_update_engine_title": "Update the engine",
+  "web_preview_update_webview_message": "This device's WebView can't show pages from the engine's computer. Update Android System WebView.",
+  "web_preview_waiting_for_engine_message": "Waiting for the connection to the engine. The page opens as soon as it connects.",
+  "web_reload": "Reload",
+  "@web_reload": {
+    "x-same-text-reason": "The button that reloads the page of a web preview."
+  },
+  "web_stop": "Stop loading",
+  "web_toolbar": "Page navigation",
+  "webview_load_failed": "The page failed to load"
+}

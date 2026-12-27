@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KnowledgeEntry.json",
+  "title": "KnowledgeEntry",
+  "description": "A knowledge entry: a procedure or a note, without its body.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Entry id. Lower-case UUID string."
+    },
+    "kind": {
+      "$ref": "../defs/KnowledgeKind.json",
+      "description": "Procedure or note."
+    },
+    "slug": {
+      "type": "string",
+      "description": "Folder and skill name: lower-case letters, digits and hyphens, unique in its scope across both kinds, at most 64 characters."
+    },
+    "title": {
+      "type": "string",
+      "description": "Title."
+    },
+    "description": {
+      "type": "string",
+      "description": "One line: when to use it."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags, lower case, without repeats."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was created. Milliseconds since 1970-01-01 UTC."
+    },
+    "updated_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it last changed. Milliseconds since 1970-01-01 UTC."
+    },
+    "author": {
+      "$ref": "../defs/KnowledgeAuthor.json",
+      "description": "Who wrote it last."
+    },
+    "author_session": {
+      "type": "string",
+      "description": "Name of the session that wrote it, when `author` is `session`."
+    },
+    "reviewed": {
+      "type": "boolean",
+      "description": "False after an agent wrote it; true once the user saved or marked it."
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "slug",
+    "title",
+    "description",
+    "tags",
+    "created_at",
+    "updated_at",
+    "author",
+    "reviewed"
+  ]
+}

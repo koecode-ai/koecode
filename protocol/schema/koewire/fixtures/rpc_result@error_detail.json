@@ -1,0 +1,16 @@
+{
+  "type": "rpc_result",
+  "id": "r-session.start",
+  "error": {
+    "code": "unavailable",
+    "message": "agent Codex did not start in time",
+    "detail": {
+      "code": "agent_start_timeout",
+      "args": {
+        "agent": "Codex",
+        "seconds": 30
+      },
+      "text": "Codex did not start within 30 s."
+    }
+  }
+}

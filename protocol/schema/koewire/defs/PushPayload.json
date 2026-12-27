@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PushPayload.json",
+  "title": "PushPayload",
+  "description": "The plaintext of a push alert, version 2: what the engine encrypts to each device's keys (RFC 8291) and sends through the push relay, which never sees it. It never travels over KoeWire; it is a type of the schema so that every app decodes the same shape. It carries the same `Alert`, with the same `id`, that the connection carries in `alert.upsert`; the engine sends each alert once to every device registered, whatever its settings, and withdraws it with a `PushResolved`. The engine keeps it within 1900 bytes of JSON (the relay's 2 KiB of ciphertext): when an alert does not fit it clips the string arguments of the alert's `title` and `body` and the labels of its reply's options first, at a character boundary with «…», then the English `text` of the title and of the body; ids, the family, the reason, codes and the number of options are never cut. Version 1, of the old engines, had the alert's fields loose (`kind`, `text`, `title`…).",
+  "type": "object",
+  "properties": {
+    "v": {
+      "type": "integer",
+      "description": "Version of the plaintext: 2. A device drops a version it does not know."
+    },
+    "engine_id": {
+      "type": "string",
+      "description": "The engine that sent it. A device shows only alerts of engines it is paired with, and only when the engine's own auth secret opened it."
+    },
+    "alert": {
+      "$ref": "../defs/Alert.json",
+      "description": "The alert, as `alert.upsert` carries it: its `id` is stable per event, so a device drops a duplicate, and `PushResolved` names it."
+    }
+  },
+  "required": [
+    "v",
+    "engine_id",
+    "alert"
+  ]
+}

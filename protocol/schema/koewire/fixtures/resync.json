@@ -1,0 +1,10 @@
+{
+  "type": "resync",
+  "last_seq": 150,
+  "boot_id": "b7f3c2d1e0a94f58",
+  "watch": {
+    "session_ids": [
+      "0b6f3c6e-6a43-4d8e-9a43-3f1d2c7a9e01"
+    ]
+  }
+}

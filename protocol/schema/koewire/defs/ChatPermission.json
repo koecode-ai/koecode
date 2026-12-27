@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatPermission.json",
+  "title": "ChatPermission",
+  "description": "A permission prompt and, once answered, its outcome.",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The request: `PendingPermission.request_id` while it is the one the session shows. Lower-case UUID string."
+    },
+    "tool": {
+      "type": "string",
+      "description": "Tool name."
+    },
+    "message": {
+      "$ref": "../defs/Text.json",
+      "description": "What the agent asks: a `permission_*` code with the command or the file as its argument, or the agent's own text in `permission_message`. Each of its texts is cut to 8 KiB, and then ends in `…`."
+    },
+    "tool_use_id": {
+      "type": "string",
+      "description": "The tool call that asks (`ChatTool.tool_use_id`), when the agent gives one. On a question the engine asks itself (its `ask_user` tool) it is an id of the engine's own, of no call in the chat."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "allowed_always",
+        "denied",
+        "closed"
+      ],
+      "description": "The answer. Absent while pending. `closed`: the request closed and the engine does not know how (answered in the agent's own terminal, dropped by the agent). Readers keep values they do not know."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PermissionOption.json"
+      },
+      "description": "The answers the request offered, the same as `PendingPermission.options`."
+    },
+    "option_id": {
+      "type": "string",
+      "description": "The option chosen, once answered with one (`permission.answer.option_id`, or the option of the decision's kind)."
+    }
+  },
+  "required": [
+    "request_id",
+    "tool",
+    "message"
+  ]
+}

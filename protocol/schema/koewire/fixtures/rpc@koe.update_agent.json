@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-koe.update_agent",
+  "method": "koe.update_agent",
+  "params": {
+    "agent": "codex"
+  }
+}

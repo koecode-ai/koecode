@@ -1,0 +1,10 @@
+{
+  "type": "rpc",
+  "id": "r-git.commit",
+  "method": "git.commit",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "repo_root": "/home/alex/code/koecode",
+    "message": "Describe KoeCode in the README"
+  }
+}

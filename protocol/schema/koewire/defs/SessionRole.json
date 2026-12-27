@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionRole.json",
+  "title": "SessionRole",
+  "description": "The role of a session.\n\n- `standard`: a session of the user's.\n- `orchestrator`: Koe, the engine's orchestrator: outside projects, with its own folder, prompt and tools. At most one per engine. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "standard",
+    "orchestrator"
+  ]
+}

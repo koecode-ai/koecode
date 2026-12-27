@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpContentType.json",
+  "title": "McpContentType",
+  "description": "The kind of a block of an MCP tool result.\n\n- `text`: `text`.\n- `image`: `data` (base64) and `mime_type`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "text",
+    "image"
+  ]
+}

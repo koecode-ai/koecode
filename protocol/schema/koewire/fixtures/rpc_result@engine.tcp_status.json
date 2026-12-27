@@ -1,0 +1,10 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.tcp_status",
+  "result": {
+    "tcp": {
+      "state": "awaiting_port",
+      "address": ":8765"
+    }
+  }
+}

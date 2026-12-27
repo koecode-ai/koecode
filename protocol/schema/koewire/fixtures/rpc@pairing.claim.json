@@ -1,0 +1,16 @@
+{
+  "type": "rpc",
+  "id": "r-pairing.claim",
+  "method": "pairing.claim",
+  "params": {
+    "token": "Zm9vYmFyYmF6cXV4",
+    "device_name": "Pixel 9 Pro",
+    "client": {
+      "kind": "android",
+      "device_name": "Pixel 9 Pro",
+      "app_version": "0.4.0",
+      "os_version": "Android 16 (API 36)",
+      "device_model": "Pixel 9 Pro"
+    }
+  }
+}

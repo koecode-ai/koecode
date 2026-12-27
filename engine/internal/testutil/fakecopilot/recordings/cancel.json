@@ -1,0 +1,92 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "1e95c132-ef2e-4167-9e32-1b779971240c",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "1e95c132-ef2e-4167-9e32-1b779971240c",
+      "prompt": "[slow]"
+    },
+    {
+      "hook_event_name": "PreToolUse",
+      "session_id": "1e95c132-ef2e-4167-9e32-1b779971240c",
+      "tool_name": "Bash",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "command": "sleep 30",
+        "description": "test"
+      }
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "1e95c132-ef2e-4167-9e32-1b779971240c",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=idle:app=copilot"
+  ],
+  "logs": {
+    "1e95c132-ef2e-4167-9e32-1b779971240c": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[slow]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": ""
+        }
+      },
+      {
+        "type": "tool.execution_start",
+        "data": {
+          "toolCallId": "call_1",
+          "toolName": "bash",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "abort",
+        "data": {
+          "reason": "user_initiated"
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "rpc",
+  "id": "r-pairing.pin_exchange",
+  "method": "pairing.pin_exchange",
+  "params": {
+    "sid": "oTU+K2QCheqTlyBQHTOqzg==",
+    "share": "/icafKIlkK8gY7PMmM4Sly+YGDP9lbr/IL0qW+JAtEU=",
+    "device_name": "Pixel 9 Pro",
+    "client": {
+      "kind": "android",
+      "device_name": "Pixel 9 Pro",
+      "app_version": "0.4.0",
+      "os_version": "Android 16 (API 36)",
+      "device_model": "Pixel 9 Pro"
+    }
+  }
+}

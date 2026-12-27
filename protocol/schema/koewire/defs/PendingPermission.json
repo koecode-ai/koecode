@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PendingPermission.json",
+  "title": "PendingPermission",
+  "description": "A permission prompt (or an `AskUserQuestion`) the agent waits on.",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The request's id, made by the engine when the request opens and never used again: what `permission.answer` and `question.answer` name, and Koe's `answer_question` and `pass_question`. A question keeps it through all its questions. Lower-case UUID string."
+    },
+    "tool_use_id": {
+      "type": "string",
+      "description": "The tool call that asks, when the agent gives one: `ChatTool.tool_use_id`. Two requests of one call share it. On a question the engine asks itself (its `ask_user` tool) it is an id of the engine's own, of no call in the chat."
+    },
+    "tool": {
+      "type": "string",
+      "description": "Tool name."
+    },
+    "message": {
+      "$ref": "../defs/Text.json",
+      "description": "What the agent asks, ready to show: the client shows its translation of the code, or `text`. Each of its texts is cut to 8 KiB, and then ends in `…`."
+    },
+    "allow_always": {
+      "type": "boolean",
+      "description": "Allow-always is offered: `options` has one of kind `allow_always`."
+    },
+    "question": {
+      "$ref": "../defs/Question.json",
+      "description": "Present when the prompt is an `AskUserQuestion`: answered with `question.answer`, not `permission.answer`."
+    },
+    "route": {
+      "$ref": "../defs/QuestionRoute.json",
+      "description": "Who gets the request first, set by the engine: the session's `attention_route` while the request is its reason for attention, so `user` for every permission. A client notifies the user for a `user` request, and when the route changes from `koe` to `user`; a change of `koe_note` alone is no new request."
+    },
+    "routed_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the route was last set: when the request became the one shown, or when it moved from `koe` to `user`. Milliseconds since 1970-01-01 UTC."
+    },
+    "koe_note": {
+      "type": "string",
+      "description": "Koe's recommendation or proposal on the question, shown with the user's card and alert. It is never sent to the agent."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PermissionOption.json"
+      },
+      "description": "The answers the request offers, at most 16: the agent's own, or the engine's (allow once, allow always when offered, reject once). Absent on a question. `permission.answer` names one with `option_id`."
+    }
+  },
+  "required": [
+    "request_id",
+    "tool",
+    "message",
+    "allow_always"
+  ]
+}

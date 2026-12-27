@@ -1,0 +1,30 @@
+{
+  "type": "rpc_result",
+  "id": "r-device.list",
+  "result": {
+    "devices": [
+      {
+        "device_id": "9f8e7d6c-5b4a-4321-9876-0fedcba98765",
+        "name": "Pixel 9 Pro",
+        "paired_at": 1762780800250,
+        "last_seen_at": 1762780860250,
+        "connected": true,
+        "client": {
+          "kind": "android",
+          "device_name": "Pixel 9 Pro",
+          "app_version": "0.4.0",
+          "os_version": "Android 16 (API 36)",
+          "device_model": "Pixel 9 Pro"
+        },
+        "device_capabilities": [
+          "webview",
+          "clipboard"
+        ],
+        "push": [
+          "fcm"
+        ],
+        "route": "tailcat_relay"
+      }
+    ]
+  }
+}

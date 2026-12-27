@@ -1,0 +1,8 @@
+{
+  "type": "rpc_result",
+  "id": "r-decision.pause",
+  "result": {
+    "koe_paused": true,
+    "changed": true
+  }
+}

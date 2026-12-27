@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-session.list",
+  "method": "session.list"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "chat.upsert",
+  "seq": 171,
+  "item": {
+    "id": "4d2c7a10-0f3b-4e2a-9c1d-7e8f9a0b1c2d",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780800250,
+    "kind": "user",
+    "user": {
+      "text": "Ejecuta los tests",
+      "voice": true,
+      "delivery": "received",
+      "device_name": "Pixel 9 Pro"
+    }
+  }
+}

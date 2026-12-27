@@ -1,0 +1,162 @@
+/*
+ * Onboarding: the welcome's frame, navigation bar and pages (apple/macOS/Views/OnboardingView.swift)
+ * and the voice test's column (apple/Shared/Views/VoiceTestView.swift).
+ */
+@layer koe-ui {
+  .koe-ui-onboarding {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 0;
+    background: var(--koe-content-bg);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+  }
+
+  /* The page takes the height left over the bar and scrolls inside it; a new page slides in (.clipped()). */
+  .koe-ui-onboarding-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* The page fills the height, and so does a page drawn inside a wrapper of the caller's (a contributed step). */
+  .koe-ui-onboarding-content > * {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+  }
+
+  .koe-ui-onboarding-content > * > .koe-ui-onboarding-page {
+    flex: 1 0 auto;
+  }
+
+  .koe-ui-onboarding-content[data-direction="forward"] > * {
+    animation: koe-ui-onboarding-from-end var(--koe-onboarding-transition) ease-in-out;
+  }
+
+  .koe-ui-onboarding-content[data-direction="back"] > * {
+    animation: koe-ui-onboarding-from-start var(--koe-onboarding-transition) ease-in-out;
+  }
+
+  @keyframes koe-ui-onboarding-from-end {
+    from {
+      opacity: 0;
+      transform: translateX(10%);
+    }
+  }
+
+  @keyframes koe-ui-onboarding-from-start {
+    from {
+      opacity: 0;
+      transform: translateX(-10%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .koe-ui-onboarding-content > * {
+      animation: none !important;
+    }
+  }
+
+  /* [Previous] · dots · forward: both ends as wide as each other, so the dots stay in the centre. */
+  .koe-ui-onboarding-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-8);
+    padding: var(--koe-onboarding-bar-padding);
+  }
+
+  .koe-ui-onboarding-bar-start,
+  .koe-ui-onboarding-bar-end {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .koe-ui-onboarding-bar-end {
+    justify-content: flex-end;
+  }
+
+  .koe-ui-onboarding-dots {
+    display: flex;
+    flex: none;
+    gap: var(--koe-onboarding-dot-gap);
+  }
+
+  .koe-ui-onboarding-dot {
+    width: var(--koe-onboarding-dot);
+    height: var(--koe-onboarding-dot);
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-onboarding-dot-off);
+  }
+
+  .koe-ui-onboarding-dot[data-current="true"] {
+    background: var(--koe-accent);
+  }
+
+  /* A page: centred both ways, 16 apart, 40 around it. */
+  .koe-ui-onboarding-page {
+    --koe-ui-tint: var(--koe-accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--koe-space-8);
+    box-sizing: border-box;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .koe-ui-onboarding-page[data-place="page"] {
+    padding: var(--koe-onboarding-padding);
+  }
+
+  .koe-ui-onboarding-symbol {
+    flex: none;
+    width: var(--koe-onboarding-symbol);
+    height: var(--koe-onboarding-symbol);
+    color: var(--koe-ui-tint);
+  }
+
+  .koe-ui-onboarding-title {
+    margin: 0;
+    max-width: 100%;
+    font-size: var(--koe-onboarding-title);
+    font-weight: var(--koe-weight-bold);
+    line-height: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-onboarding-subtitle {
+    margin: 0;
+    max-width: min(100%, var(--koe-onboarding-subtitle-w));
+    color: var(--koe-text-secondary);
+    font-size: var(--koe-text-title2);
+    overflow-wrap: anywhere;
+  }
+}
+
+.koe-welcome-features {
+  display: grid;
+  gap: var(--koe-space-10);
+  list-style: none;
+  padding: 0;
+  margin: var(--koe-space-12) 0;
+  text-align: start;
+  font-size: var(--koe-text-title3);
+}
+.koe-welcome-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-6);
+}
+.koe-welcome-features svg { color: var(--koe-accent); }

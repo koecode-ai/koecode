@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Plan.json",
+  "title": "Plan",
+  "description": "A project's plan and its tree of steps.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Plan id. Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Its project. Lower-case UUID string."
+    },
+    "number": {
+      "type": "integer",
+      "description": "Sequential per project, from 1."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short name."
+    },
+    "goal": {
+      "type": "string",
+      "description": "What it delivers and why. Empty when none."
+    },
+    "status": {
+      "$ref": "../defs/PlanStatus.json",
+      "description": "Where it is."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was created. Milliseconds since 1970-01-01 UTC."
+    },
+    "started_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was started. Milliseconds since 1970-01-01 UTC."
+    },
+    "finished_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it ended. Milliseconds since 1970-01-01 UTC."
+    },
+    "run": {
+      "$ref": "../defs/PlanRunInfo.json",
+      "description": "Its branch and worktrees, once started."
+    },
+    "agent_timeout_minutes": {
+      "type": "integer",
+      "description": "Time limit of each step agent (15–720). Absent: the engine's setting."
+    },
+    "sleep_ms": {
+      "type": "integer",
+      "description": "Time the machine slept while the plan ran, in milliseconds."
+    },
+    "last_sleep_started_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Start of the last such sleep. Milliseconds since 1970-01-01 UTC."
+    },
+    "last_sleep_ended_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "End of the last such sleep. Milliseconds since 1970-01-01 UTC."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanStep.json",
+        "description": "A step."
+      },
+      "description": "Its steps, each parent before its children and the children of a step in their order. In `plan.upsert`, only the steps that changed."
+    },
+    "unreviewed": {
+      "type": "boolean",
+      "description": "A step of it changed files that no review step covers: none comes after it, or it was skipped, or it was closed with blocking findings. Derived when sent, never stored. Absent: no."
+    },
+    "unreviewed_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Its steps whose changes no review covers, in plan order: what makes it `unreviewed`, and what whoever integrates it accepts (`plan.integrate`'s `accept_unreviewed`). Lower-case UUID strings. Derived when sent, never stored. Absent: none."
+    },
+    "spend": {
+      "$ref": "../defs/PlanSpend.json",
+      "description": "What its agents spent so far, added up over its steps. Derived when sent, never stored. Absent: no agent of it was launched."
+    },
+    "max_added_steps": {
+      "type": "integer",
+      "description": "The most steps its agents may add to it while it runs (`PlanStep.added_by`), 0–200: an agent that asks for more stops its step for the plan's owner (`growth`). Absent: the engine's default, 30."
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "number",
+    "title",
+    "goal",
+    "status",
+    "created_at"
+  ]
+}

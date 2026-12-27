@@ -1,0 +1,90 @@
+/* The Plan tab on a plan made of steps. What is around the table (PlanStepOverview.tsx): the header's facts, the cards of what waits for the person, the only orange, and the data folded below. */
+/* Only the title gives way: its state and its action are read whole, and in the narrow layout they have their own line. */
+.koe-plan-header[data-layout] > :is(.koe-plan-title-row, .koe-plan-state-row) > :not(.koe-plan-title, .koe-plan-spacer) { flex: none; }
+.koe-plan-state-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-4); }
+.koe-plan-waits { color: var(--koe-system-orange); }
+.koe-plan-all-reviewed { color: var(--koe-system-green); }
+.koe-plan-working-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--koe-system-blue); }
+.koe-plan-waiting-cards { display: flex; flex-direction: column; gap: var(--koe-space-5); }
+.koe-plan-waiting-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-5) var(--koe-space-6); padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--koe-system-orange) 45%, transparent); border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-system-orange) 9%, transparent); }
+.koe-plan-waiting-icon { flex: none; color: var(--koe-system-orange); }
+.koe-plan-waiting-body { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); font-size: var(--koe-text-callout); color: var(--koe-text-secondary); overflow-wrap: break-word; }
+.koe-plan-waiting-title { font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); color: var(--koe-text); }
+.koe-plan-waiting-says { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.koe-plan-waiting-since { font-weight: var(--koe-weight-medium); }
+.koe-plan-waiting-action { flex: none; margin-left: auto; }
+.koe-plan-waiting-action .koe-ui-button[data-variant="primary"] { background-color: var(--koe-system-orange); }
+.koe-plan-unreviewed-steps { margin: var(--koe-space-1) 0 0; padding-left: var(--koe-space-8); }
+.koe-plan-more { display: flex; flex-direction: column; gap: var(--koe-space-5); padding-top: var(--koe-space-5); border-top: 1px solid var(--koe-separator); font-size: var(--koe-text-callout); }
+.koe-plan-more-toggle { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--koe-space-3); padding: 0; border: 0; background: none; color: var(--koe-text-secondary); font: inherit; }
+.koe-plan-more-toggle .koe-icon { transition: transform 0.15s ease-in-out; }
+.koe-plan-more-toggle[aria-expanded="true"] .koe-icon { transform: rotate(90deg); }
+.koe-plan-data { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--koe-space-2) var(--koe-space-7); margin: 0; }
+.koe-plan-more .koe-plan-data { padding-left: 17px; }
+.koe-plan-data > div { display: contents; }
+.koe-plan-data dt { color: var(--koe-text-secondary); }
+.koe-plan-data dd { margin: 0; min-width: 0; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+/* The table of steps (PlanStepTable.tsx): a framed grid with a row per step, in three layouts by its own width. */
+.koe-plan-steps { display: flex; flex-direction: column; gap: var(--koe-space-5); min-width: 0; }
+.koe-plan-steps .koe-plan-title-row { align-items: baseline; gap: var(--koe-space-4); }
+.koe-plan-steps-fold { padding: 0; border: 0; background: none; color: var(--koe-accent); font: inherit; font-size: var(--koe-text-callout); white-space: nowrap; }
+.koe-plan-steps-fold:hover { text-decoration: underline; }
+.koe-plan-steps-table { border: 1px solid var(--koe-border); border-radius: var(--koe-radius-md); background: var(--koe-content-bg); overflow: hidden; font-size: var(--koe-text-callout); }
+.koe-plan-steps-columns, .koe-plan-step-row { display: grid; align-items: center; column-gap: var(--koe-space-5); box-sizing: border-box; padding: 6px var(--koe-space-6); }
+/* Share the intrinsic widths of the model and status across the heading and visible rows.
+   The title takes the rest. A model wider than the remaining space can shrink to zero. */
+.koe-plan-steps:not([data-layout="narrow"]) .koe-plan-steps-table { display: grid; column-gap: var(--koe-space-5); }
+.koe-plan-steps[data-layout="wide"] .koe-plan-steps-table { grid-template-columns: calc(14px + var(--koe-space-6)) 26px minmax(0, 1fr) 86px 46px minmax(0, max-content) max-content calc(106px + var(--koe-space-6)); }
+.koe-plan-steps[data-layout="medium"] .koe-plan-steps-table { grid-template-columns: calc(14px + var(--koe-space-6)) 26px minmax(0, 1fr) max-content calc(106px + var(--koe-space-6)); }
+.koe-plan-steps:not([data-layout="narrow"]) :is(.koe-plan-steps-columns, .koe-plan-step-row) { grid-column: 1 / -1; grid-template-columns: subgrid; }
+
+.koe-plan-steps[data-layout="narrow"] .koe-plan-step-row { grid-template-columns: 20px minmax(0, 1fr); align-items: start; padding: 9px var(--koe-space-6) 9px calc(var(--koe-space-6) + var(--koe-plan-step-depth) * 14px); }
+.koe-plan-steps-columns { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); color: var(--koe-text-secondary); white-space: nowrap; }
+.koe-plan-steps-columns > :nth-child(2), .koe-plan-steps-columns > :last-child, .koe-plan-step-last { text-align: right; }
+.koe-plan-step-row { min-height: 31px; }
+.koe-plan-step-row + .koe-plan-step-row, .koe-plan-steps-columns + .koe-plan-step-row { border-top: 1px solid var(--koe-separator); }
+.koe-plan-step-row[data-class="block"] { min-height: 35px; background: color-mix(in srgb, var(--koe-text) 3.5%, transparent); }
+.koe-plan-step-row[data-waits="person"] { background: color-mix(in srgb, var(--koe-system-orange) 11%, transparent); }
+.koe-plan-step-row[data-acts]:hover { background-image: linear-gradient(var(--koe-hover), var(--koe-hover)); }
+/* The row its detail shows: over the orange too, which the state and the time of what waits still have. */
+.koe-plan-step-row[data-selected] { background: color-mix(in srgb, var(--koe-accent) 16%, transparent); box-shadow: var(--koe-shadow-row-selected); }
+.koe-plan-step-disclosure { display: inline-flex; align-items: center; justify-content: center; min-height: 18px; color: var(--koe-text-secondary); }
+.koe-plan-step-chevron { display: inline-flex; padding: var(--koe-space-1); border: 0; background: none; color: inherit; }
+.koe-plan-step-chevron .koe-icon { transition: transform 0.15s ease-in-out; }
+.koe-plan-step-chevron[aria-expanded="true"] .koe-icon { transform: rotate(90deg); }
+.koe-plan-step-number { color: var(--koe-text-tertiary); font-size: var(--koe-text-caption); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.koe-plan-step-name, .koe-plan-step-narrow { display: flex; flex-direction: column; min-width: 0; gap: var(--koe-space-1); }
+.koe-plan-step-name { padding-left: calc(var(--koe-plan-step-depth) * 16px); }
+.koe-plan-step-first { display: flex; align-items: center; gap: var(--koe-space-4); min-width: 0; }
+.koe-plan-step-first > .koe-ui-pill { flex: none; margin-block: -2px; }
+.koe-plan-step-title { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.koe-plan-step-open { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; }
+.koe-plan-step-row[data-class="block"] .koe-plan-step-title, .koe-plan-step-row[data-class="parallel"] .koe-plan-step-title { font-weight: var(--koe-weight-semibold); }
+.koe-plan-step-row[data-class="parallel"] .koe-plan-step-title, .koe-plan-step-row[data-state="pending"] .koe-plan-step-title { color: var(--koe-text-secondary); }
+/* A label has the room of the columns it says nothing in, up to its time or to its own stop. */
+.koe-plan-steps[data-layout="wide"] [data-class="parallel"] .koe-plan-step-name { grid-column: 3 / span 4; }
+.koe-plan-steps:not([data-layout="narrow"]) [data-class="parallel"] .koe-plan-step-last { grid-column: -2; }
+.koe-plan-steps[data-layout="wide"] [data-class="parallel"]:not([data-waits]) .koe-plan-step-name { grid-column: 3 / -2; }
+.koe-plan-steps[data-layout="medium"] [data-class="parallel"]:not([data-waits]) .koe-plan-step-name { grid-column: 3 / -2; }
+.koe-plan-steps[data-layout="narrow"] .koe-plan-step-first { align-items: baseline; justify-content: space-between; }
+.koe-plan-steps[data-layout="narrow"] .koe-plan-step-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; overflow-wrap: break-word; }
+.koe-plan-steps[data-layout="narrow"] .koe-plan-step-narrow > .koe-ui-pill { align-self: flex-start; }
+.koe-plan-step-kind { display: flex; align-items: center; gap: var(--koe-space-2); min-width: 0; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); white-space: nowrap; }
+.koe-plan-step-model, .koe-plan-step-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-plan-step-cell, .koe-plan-step-state, .koe-plan-step-time { color: var(--koe-text-secondary); }
+.koe-plan-step-agent { display: inline-flex; vertical-align: middle; align-items: center; gap: 3px; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); }
+/* What the step is to run on, which no agent has told yet, is gray, as the title of a step to come. */
+.koe-plan-step-model { color: var(--koe-text); }
+.koe-plan-step-model[data-planned] { color: var(--koe-text-secondary); }
+.koe-plan-step-agent[data-planned] { opacity: 0.45; }
+.koe-plan-step-status { min-width: 0; }
+.koe-plan-step-state { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; }
+.koe-plan-step-says { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-plan-step-says [data-tone="good"] > span { color: var(--koe-system-green); }
+.koe-plan-step-says [data-tone="bad"] > span { color: var(--koe-system-red); }
+.koe-plan-step-says [data-tone="waiting"] > span, .koe-plan-step-time[data-waiting] { color: var(--koe-system-orange); }
+.koe-plan-step-bar { flex: none; width: 36px; height: 4px; }
+.koe-plan-steps[data-layout="wide"] .koe-plan-step-bar { width: 56px; }
+.koe-plan-step-icon { --koe-plan-tint: var(--koe-text-tertiary); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; color: var(--koe-plan-tint); }
+.koe-plan-step-fox { flex: none; width: 14px; height: 14px; }
+.koe-plan-step-time { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,183 @@
+KoeCode for Android
+Copyright © 2026 Think Big Labs S.L.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the License,
+or (at your option) any later version, with an additional permission for the Google Play services client
+libraries and Firebase Cloud Messaging (below). See LICENSE in this folder.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+License for more details.
+
+The pieces below are not KoeCode's own work, or are KoeCode's under another license. Each keeps its
+license; the full texts are in app/src/main/assets/licenses/ (shown in the app under Settings ›
+Licenses) and, for Termux, in third_party/termux-terminal/.
+
+
+Included in this folder
+-----------------------
+
+- Termux terminal-emulator and terminal-view (Apache-2.0), third_party/termux-terminal/
+  Copied from https://github.com/termux/termux-app, tag v0.118.3. Copyright the Termux developers;
+  based on Terminal Emulator for Android by Jack Palevich
+  (https://github.com/jackpal/Android-Terminal-Emulator). Modified for KoeCode by Think Big Labs S.L.
+  (2026): the local process and its native code were removed and a session for a remote terminal was
+  added. Its own LICENSE and NOTICE are in that folder, and its test data (capture.bin) comes with it.
+
+- Silero VAD model (MIT), app/src/main/assets/silero_vad.onnx
+  https://github.com/snakers4/silero-vad. Copyright (c) 2020-present Silero Team. The official model
+  file, unchanged.
+
+- Test WAVs (voice: MIT, trained on CC0 data), app/src/androidTest/assets/voice/*.wav
+  Spanish phrases synthesized by scripts/voice/generate_audio.py with the Piper text-to-speech engine
+  (https://github.com/OHF-Voice/piper1-gpl) and its voice es_ES-davefx-medium, from
+  https://huggingface.co/rhasspy/piper-voices (MIT). Per the voice's model card, it was trained on the
+  davefx dataset (CC0, https://github.com/OHF-Voice/voice-datasets) and finetuned from the rdh base model
+  (CC0). Only the generated audio is in this folder, not the voice nor Piper. The instrumented tests use
+  it; the app does not ship it.
+
+- Material icons (Apache-2.0), app/src/main/res/drawable/ic_*.xml except ic_launcher_* and ic_notification
+  https://github.com/google/material-design-icons. Copyright Google LLC. Vector paths copied into
+  Android drawables; the Compose icon libraries the app also uses are listed below under AndroidX.
+
+- Gradle wrapper (Apache-2.0), gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar
+  https://gradle.org. Copyright the Gradle authors. Build tooling only, not part of the app.
+
+- tailcat-kotlin (BSD-3-Clause), third_party/tailcat-kotlin/
+  Copied from https://github.com/slopus/tailcat-kotlin, commit 705a8682c5ff954b8758f8fa9d91168e9d4612d1.
+  Copyright (c) 2020 Tailscale Inc & contributors; copyright (c) 2026 slopus & contributors (Swift and
+  Kotlin ports). Modified for KoeCode by Think Big Labs S.L. (2026): its cryptography uses Bouncy Castle,
+  its parsers and buffers have memory limits, and its build targets the JVM only. Its LICENSE is in that
+  folder, and VENDORED.md lists every change.
+
+- swifty-diff (MIT), adapted in core/state/src/main/kotlin/ai/koecode/state/git/GitDiffParser.kt
+  https://github.com/michaelneale/swifty-diff. By Michael Neale. Its README places it under the MIT
+  License; the project has no license file or copyright line.
+
+- KoeWire client, koewire (MIT), built from ../protocol/clients/kotlin/koewire
+  Copyright (c) 2026 Think Big Labs S.L. The KoeWire protocol schema and its generated clients are MIT,
+  not GPL; their LICENSE is in that folder.
+
+
+Downloaded by the app on demand (not in this repository)
+--------------------------------------------------------
+
+- Parakeet TDT 0.6B v3 (CC-BY-4.0), https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  "parakeet-tdt-0.6b-v3" by NVIDIA Corporation, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Converted to ONNX and quantized to int8 by the
+  sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx); not otherwise modified.
+
+
+Names and logos
+---------------
+
+The names and logos of KoeCode, and of the agents the app identifies by their logos
+(app/src/main/res/drawable*/agent_icon_*.xml), are trademarks, not licensed under the GPL: see
+TRADEMARKS.md in this folder. The agents' icons are generated from the common source
+../assets/agents/icons/, whose attributions.json records the holder, the source and the brand
+guidelines of each logo; the generic agent icon is KoeCode's own work, under this folder's license.
+
+
+KoeCode's own art and fonts
+---------------------------
+
+The launcher icon (app/src/main/res/drawable/ic_launcher_*.xml and app/src/main/res/mipmap-anydpi/), the
+notification icon (app/src/main/res/drawable/ic_notification.xml), the Koe fox
+(core/ui/src/main/res/drawable/koe_fox.xml), the notice sounds (app/src/main/res/raw/notice_chime.wav and
+notice_soft.wav, two synthesized sine notes each) and the Play screenshots (docs/screenshots/play/) are
+KoeCode's own work, under this folder's license. The app ships no fonts: it uses the system's.
+
+
+Libraries the app is built with
+-------------------------------
+
+The release links these libraries. app/src/main/assets/licenses/catalog.json lists each artifact, and
+a JVM test fails if the release ships one that is not listed there.
+
+- sherpa-onnx (Apache-2.0), https://github.com/k2-fsa/sherpa-onnx
+  Copyright Xiaomi Corporation and the k2-fsa/sherpa-onnx authors.
+
+- ONNX Runtime (MIT), https://github.com/microsoft/onnxruntime
+  Copyright (c) Microsoft Corporation
+
+- OkHttp and Okio (Apache-2.0), https://square.github.io/okhttp/
+  Copyright Square, Inc. and Block, Inc.
+
+- Bouncy Castle (MIT), https://www.bouncycastle.org
+  Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)
+
+- TelemetryDeck Kotlin SDK (MIT), https://github.com/TelemetryDeck/KotlinSDK
+  Copyright (c) 2020-2021 Daniel Jilg
+  Anonymous usage statistics, started only in builds that have the publisher's TelemetryDeck app id.
+
+- Firebase Cloud Messaging (Apache-2.0), https://github.com/firebase/firebase-android-sdk
+  Copyright Google LLC
+  Push alerts, started only in builds that have the publisher's Firebase app and on phones with Google Play services.
+
+- Google Play In-App Updates and core-common (Play Core SDK Terms of Service),
+  https://developer.android.com/guide/playcore#license
+  Copyright Google LLC
+  Checks for updates available on Google Play.
+
+- Google Play services client libraries (Android Software Development Kit License, not a free software license),
+  https://developer.android.com/studio/terms
+  Copyright Google LLC
+  play-services-base, -basement, -cloud-messaging, -stats and -tasks, which FCM needs to receive its messages.
+  LICENSE grants, under section 7 of the GNU GPL version 3, an additional permission to convey KoeCode
+  linked or combined with these libraries and FCM without the source code of these libraries.
+
+- Error Prone annotations (Apache-2.0), https://github.com/google/error-prone
+  Copyright The Error Prone Authors
+
+- Ktor client (Apache-2.0), https://ktor.io
+  Copyright 2014-2025 JetBrains s.r.o and contributors.
+
+- SLF4J API (MIT), https://www.slf4j.org
+  Copyright (c) 2004-2022 QOS.ch Sarl (Switzerland). All rights reserved.
+
+- AndroidX and Jetpack Compose (Apache-2.0), https://developer.android.com/jetpack/androidx
+  Copyright The Android Open Source Project
+
+- CameraX (Apache-2.0), https://developer.android.com/media/camera/camerax
+  Copyright The Android Open Source Project
+
+- Protocol Buffers (BSD-3-Clause), https://github.com/protocolbuffers/protobuf
+  Copyright 2008 Google Inc. All rights reserved.
+
+- Kotlin (Apache-2.0), https://kotlinlang.org
+  Copyright JetBrains s.r.o. and Kotlin Programming Language contributors.
+
+- kotlinx (coroutines, serialization, io, atomicfu, collections-immutable) (Apache-2.0), https://github.com/Kotlin
+  Copyright JetBrains s.r.o. and contributors.
+
+- JetBrains Markdown (Apache-2.0), https://github.com/JetBrains/markdown
+  Copyright JetBrains s.r.o.
+
+- Multiplatform Markdown Renderer (Apache-2.0), https://github.com/mikepenz/multiplatform-markdown-renderer
+  Copyright Mike Penz
+
+- zxing-cpp (Apache-2.0), https://github.com/zxing-cpp/zxing-cpp
+  Copyright the ZXing authors and Axel Waggershauser.
+
+- MessagePack for Java (msgpack-core) (Apache-2.0), https://github.com/msgpack/msgpack-java
+  Copyright the MessagePack project (Sadayuki Furuhashi and contributors).
+
+- Apache Commons (Compress, IO, Lang, Codec) (Apache-2.0), https://commons.apache.org
+  Copyright The Apache Software Foundation. This product includes software developed at The Apache
+  Software Foundation (https://www.apache.org/).
+
+- Guava (Apache-2.0), https://github.com/google/guava
+  Copyright The Guava Authors
+
+- Dagger (Apache-2.0), https://github.com/google/dagger
+  Copyright The Dagger Authors
+
+- AutoValue annotations (Apache-2.0), https://github.com/google/auto
+  Copyright Google LLC
+
+- javax.inject and Jakarta Dependency Injection (Apache-2.0), https://github.com/jakartaee/inject
+  Copyright The JSR-330 Expert Group and the Eclipse Foundation.
+
+- JSpecify (Apache-2.0), https://jspecify.dev
+  Copyright The JSpecify Authors

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/agents.settings_changed.json",
+  "title": "agents.settings_changed",
+  "description": "The agent settings changed (`agents.settings`): a client changed or imported them, or the user removed an agent that had settings.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "settings": {
+      "$ref": "../defs/AgentSettings.json",
+      "description": "The whole new settings."
+    }
+  },
+  "required": [
+    "settings"
+  ]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged by Tauri into the app's Info.plist. The localized texts are in macos/{en,es}.lproj/InfoPlist.strings. -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+	</array>
+	<!-- Voice mode: macOS asks for the microphone with this text the first time voice captures. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used to capture your voice and send commands to the coding agent.</string>
+</dict>
+</plist>

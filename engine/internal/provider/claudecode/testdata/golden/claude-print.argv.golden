@@ -1,0 +1,34 @@
+[argv]
+$REC/recexe
+-p
+--input-format
+stream-json
+--append-system-prompt
+system it's "quoted" $HOME `date` \ -x\nsecond line
+--output-format
+stream-json
+--verbose
+--permission-mode
+dontAsk
+--settings
+{"disableAllHooks":true,"env":{"BASH_MAX_TIMEOUT_MS":"5400000"},"permissions":{"allow":["Bash","Edit","Skill"]}}
+--mcp-config
+{"mcpServers":{"koecode":{"args":["mcp"],"command":"/bin/koecode","env":{"KOECODE_SESSION_ROLE":"worker"}}}}
+--strict-mcp-config
+--no-session-persistence
+--add-dir
+/add/one
+--add-dir
+/add/it's
+--plugin-dir
+/plugins/p
+--model
+opus
+--name
+Builder it's "quoted" $HOME `date` \ -x\nsecond line
+[env]
+PATH=/build/bin:/it's/bin:/usr/bin:/bin:/usr/sbin:/sbin
+QUOTE=it's
+RUNNER=1
+TMPDIR=/jobs/tmp one
+-CLAUDE_CODE_ENTRYPOINT

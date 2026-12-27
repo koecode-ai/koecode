@@ -1,0 +1,42 @@
+{
+  "name": "@koe/voice",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The voice of the desktop app: the voice and audio route state machines translated from Android's core:voice, their clock and timers, the spoken answers, the adapter over the crate koe-voice, and voice mode (one machine per session fed by KoeWire, the bar, the handoff, the exchange with Koe, the settings and the voice test).",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testFixtures": "./testFixtures/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/organization": "*",
+    "@koe/koewire-client": "*",
+    "@koe/sessions": "*",
+    "@koe/shell": "*",
+    "@koe/state": "*",
+    "@koe/texts": "*",
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire",
+    "@tauri-apps/api": "2.12.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/parser": "8.1.2",
+    "@koe/testing": "*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

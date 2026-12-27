@@ -1,0 +1,50 @@
+/*
+ * Notice: the Mac's tinted notice panels. The MCP restart notice
+ * (apple/macOS/Views/MCPServers/MCPServerMacViews.swift) leads with a .title3 symbol in the tint, 10 apart,
+ * stacks its texts 4 apart and its buttons 2 below, on 10 %. Here: 10 px padding, radius 8, 10 % of the tone, and
+ * no coloured side bar.
+ */
+@layer koe-ui {
+  .koe-ui-notice {
+    --koe-ui-tint: var(--koe-accent);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--koe-space-5);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--koe-space-5);
+    border-radius: var(--koe-radius-md);
+    background: color-mix(in srgb, var(--koe-ui-tint) 10%, transparent);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-callout);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-notice-icon {
+    flex: none;
+    color: var(--koe-ui-tint);
+  }
+
+  .koe-ui-notice-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--koe-space-2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-notice-title {
+    font-size: var(--koe-text-body);
+    font-weight: var(--koe-weight-semibold);
+  }
+
+  .koe-ui-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--koe-space-4);
+    padding-top: var(--koe-space-1);
+  }
+}

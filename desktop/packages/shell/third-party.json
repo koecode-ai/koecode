@@ -1,0 +1,17 @@
+{
+  "format": "koe-third-party/1",
+  "of": "@koe/shell",
+  "fields": "name, version, kind (library, icon…), license (SPDX expression), attribution (the text the Licenses view shows), source (where the license was read), url, delivery (bundled: inside the app). The Mac's file icons (apple/Shared/FileExplorer/Resources/FileIcons), which the window's build copies in, have no lockfile here.",
+  "components": [
+    {
+      "name": "vscode-icons",
+      "version": "file icons of an earlier release, as the Mac app bundles them",
+      "kind": "icon",
+      "license": "MIT AND CC-BY-SA-4.0",
+      "attribution": "File type icons from vscode-icons, Copyright (c) 2016 Roberto Huertas and the vscode-icons contributors. The project's code is licensed under the MIT License; its icons under the Creative Commons Attribution-ShareAlike 4.0 International license. Branded icons (logos of languages and tools such as Swift, Docker or npm) remain under their owners' copyright and trademarks. The icons of the files in the project's file tree.",
+      "source": "apple/Shared/FileExplorer/Resources/FileIcons/LICENSE.txt and apple/THIRD_PARTY_NOTICES (https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE)",
+      "url": "https://github.com/vscode-icons/vscode-icons",
+      "delivery": "bundled"
+    }
+  ]
+}

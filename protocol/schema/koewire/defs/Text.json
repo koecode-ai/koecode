@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Text.json",
+  "title": "Text",
+  "description": "A text for a person, sent as a code with arguments plus its English rendering. The client translates `code` with its own catalog (`texts.yaml`, `docs/texts.md`) and shows `text` for a code it does not know.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Stable snake_case id of the text, from `texts.yaml`. A client keeps an unknown code as it comes and shows `text`."
+    },
+    "args": {
+      "type": "object",
+      "x-any": true,
+      "description": "The arguments, by name. Each value is one of the kinds `texts.yaml` declares: `string` and `int` as they are, `duration_ms` and `time_ms` (unix ms) as integers the client formats for its locale, `text` as a nested `Text` map, and `text_list` as an array of `Text` maps. Absent when the code has no arguments."
+    },
+    "text": {
+      "type": "string",
+      "description": "The English rendering of the code with its arguments: the fallback for a client that does not know the code, and the text for logs."
+    }
+  },
+  "required": [
+    "code",
+    "text"
+  ]
+}

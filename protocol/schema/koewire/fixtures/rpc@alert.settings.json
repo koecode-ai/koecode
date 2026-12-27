@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-alert.settings",
+  "method": "alert.settings"
+}

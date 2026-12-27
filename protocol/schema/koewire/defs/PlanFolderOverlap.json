@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanFolderOverlap.json",
+  "title": "PlanFolderOverlap",
+  "description": "Another plan of the same project whose folders overlap this one's (equal or one inside the other, links resolved).",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The other plan. Lower-case UUID string."
+    },
+    "number": {
+      "type": "integer",
+      "description": "Its number."
+    },
+    "title": {
+      "type": "string",
+      "description": "Its title."
+    },
+    "status": {
+      "$ref": "../defs/PlanStatus.json",
+      "description": "Its status."
+    },
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Its overlapping folders, ready to show."
+    }
+  },
+  "required": [
+    "plan_id",
+    "number",
+    "title",
+    "status",
+    "folders"
+  ]
+}

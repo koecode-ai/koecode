@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.stop.json",
+  "title": "process.stop",
+  "description": "Stop a process: Ctrl+C in its terminal, then, if it still runs after 4 s, SIGHUP and SIGTERM to its process group, and SIGKILL 5 s later. It answers once the process ended (`stopped`). A process that is not running is left as it is. The engine also sends `process.upsert`. Errors: `not_found` for a project or process that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.stop`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "process_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Process id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id",
+        "process_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.stop`.",
+      "properties": {
+        "process": {
+          "$ref": "../defs/ProjectProcess.json",
+          "description": "The process."
+        }
+      },
+      "required": [
+        "process"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

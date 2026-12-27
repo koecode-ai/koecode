@@ -1,0 +1,30 @@
+.koe-code-input {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--koe-pin-digit-gap);
+  cursor: text;
+}
+
+.koe-code-input input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.koe-code-input span {
+  display: grid;
+  place-items: center;
+  width: var(--koe-pin-digit-w);
+  height: var(--koe-pin-digit-h);
+  background: var(--koe-pin-digit-fill);
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-pin-digit);
+  font: bold var(--koe-pin-digit-size) var(--koe-font-mono);
+}
+
+.koe-code-input:focus-within span[data-active] { outline: 2px solid var(--koe-system-blue); }
+.koe-code-input:focus-within span[data-selected] { background: var(--koe-system-blue); color: white; }
+.koe-code-input[data-invalid] span { border-color: var(--koe-system-red); }

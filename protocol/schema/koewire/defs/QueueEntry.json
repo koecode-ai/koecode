@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QueueEntry.json",
+  "title": "QueueEntry",
+  "description": "One message waiting to reach a session (`session.queue`, `session.queue_changed`). The full text stays in the engine.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The entry's id, stable while it waits."
+    },
+    "sender": {
+      "$ref": "../defs/QueueSender.json",
+      "description": "Who sent it."
+    },
+    "kind": {
+      "$ref": "../defs/QueueEntryKind.json",
+      "description": "What kind of message it is."
+    },
+    "queued_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was queued. Milliseconds since 1970-01-01 UTC."
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "The start of its text, clipped by the engine (an ellipsis ends it when it was clipped). A line of the text that began with `[KoeCode` has lost its bracket, so an excerpt never reads as the engine's own header."
+    },
+    "waiting": {
+      "$ref": "../defs/QueueWaiting.json",
+      "description": "What it waits for."
+    }
+  },
+  "required": [
+    "id",
+    "sender",
+    "kind",
+    "queued_at",
+    "excerpt",
+    "waiting"
+  ]
+}

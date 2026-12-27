@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.start.json",
+  "title": "session.start",
+  "description": "Start a stopped session's agent (resuming its last agent session when the provider can).",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.start`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "if_open": {
+          "type": "boolean",
+          "description": "Wake only an already open session, without reopening a closed one."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.start`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

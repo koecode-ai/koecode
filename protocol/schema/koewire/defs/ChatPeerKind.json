@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatPeerKind.json",
+  "title": "ChatPeerKind",
+  "description": "Who a peer message comes from or goes to. Clients name it in their own language.\n\n- `session`: another session (cross-session messaging); `ChatPeer.session_name` names it when known.\n- `koe`: Koe, on the user's behalf (a delegated message).\n- `app`: the KoeCode app.\n- `background_task`: a background task of the agent that ended.\n- `subagent`: a subagent this session delegated to: its final report, or a message it sent while it worked. `text` is the report alone, without the agent's frame around it. Clients show it folded, as the subagent's report, never as the user's message. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "session",
+    "koe",
+    "app",
+    "background_task",
+    "subagent"
+  ]
+}

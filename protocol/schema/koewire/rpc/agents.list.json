@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.list.json",
+  "title": "agents.list",
+  "description": "The agent catalogue: the agents the engine can run as sessions, whether each is installed and signed in, and what is known about it. Each call looks for the agents' CLIs again, so an agent installed meanwhile shows up; a change it finds also reaches the clients as `agents.changed`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.list`.",
+      "properties": {
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/CatalogAgent.json"
+          },
+          "description": "The agents, in the catalogue's order: the native agents, the included ACP agents, then the user's."
+        }
+      },
+      "required": [
+        "agents"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

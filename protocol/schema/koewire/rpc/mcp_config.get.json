@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.get.json",
+  "title": "mcp_config.get",
+  "description": "The MCP servers a project's sessions get, whatever their agent, as they resolve in the project's root folder: its own (`engine`), Claude Code's local ones of the folder, the approved ones of its `.mcp.json` files and the user's, each turned off or not for the project. Each session gets that same resolution in its own folder. The project's folders are its root and the folders of its sessions, of every agent. An absent or unreadable `~/.claude.json` reads as empty. Errors: `not_found` for a project that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.get`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.get`.",
+      "properties": {
+        "folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The project's folders, the root first."
+        },
+        "servers": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/McpServer.json"
+          },
+          "description": "The servers, by name."
+        }
+      },
+      "required": [
+        "folders",
+        "servers"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

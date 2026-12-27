@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PushDelivery.json",
+  "title": "PushDelivery",
+  "description": "What became of an alert on one device registered with the push relay, in `alert.test`.",
+  "type": "object",
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "description": "The paired device."
+    },
+    "result": {
+      "type": "string",
+      "description": "The relay's result (`sent`, `unregistered`, `invalid_permit`, `rejected`, `failed`), or why nothing was sent to it: `no_permit` (the relay gave none yet), `not_entitled` (the relay does not admit this engine), `unreachable` (the relay could not be reached). Readers keep values they do not know."
+    }
+  },
+  "required": [
+    "device_id",
+    "result"
+  ],
+  "x-capability": "push_relay"
+}

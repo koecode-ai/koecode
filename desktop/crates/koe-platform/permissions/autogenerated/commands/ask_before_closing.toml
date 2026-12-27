@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-ask-before-closing"
+description = "Enables the ask_before_closing command without any pre-configured scope."
+commands.allow = ["ask_before_closing"]
+
+[[permission]]
+identifier = "deny-ask-before-closing"
+description = "Denies the ask_before_closing command without any pre-configured scope."
+commands.deny = ["ask_before_closing"]

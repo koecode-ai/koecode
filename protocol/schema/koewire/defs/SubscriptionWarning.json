@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SubscriptionWarning.json",
+  "title": "SubscriptionWarning",
+  "description": "A window of an agent's subscription close to its limit: past 90 %, or the agent itself said so (Claude Code's `allowed_warning`). The engine warns once per agent, window and period of the window (told apart by its `resets_at`).",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "The agent: an id of the agent catalogue (`agents.list`)."
+    },
+    "window": {
+      "$ref": "../defs/UsageWindow.json",
+      "description": "The window, as it was when the warning was raised."
+    },
+    "message": {
+      "$ref": "../defs/Text.json",
+      "description": "The warning for the user: the agent, the window, the percentage and when it resets."
+    }
+  },
+  "required": [
+    "agent_id",
+    "window",
+    "message"
+  ]
+}

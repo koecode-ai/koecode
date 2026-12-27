@@ -1,0 +1,26 @@
+{
+  "type": "welcome",
+  "protocol_version": 5,
+  "authenticated": true,
+  "engine": {
+    "engine_id": "5d1c9a2e-7b3f-8c4d-9e5f-0a1b2c3d4e5f",
+    "engine_name": "dev-box",
+    "kind": "linux",
+    "os": "linux",
+    "arch": "amd64",
+    "machine": "desktop",
+    "engine_version": "0.4.0"
+  },
+  "client_id": "c7",
+  "device_id": "9f8e7d6c-5b4a-4321-9876-0fedcba98765",
+  "capabilities": [
+    "device_rpc",
+    "localhost_tunnel",
+    "push_relay",
+    "session_move",
+    "files_watch"
+  ],
+  "max_frame_bytes": 1048576,
+  "last_seq": 160,
+  "boot_id": "b7f3c2d1e0a94f58"
+}

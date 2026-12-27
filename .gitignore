@@ -1,0 +1,13 @@
+# Local marketing material and shared build outputs
+/web/
+/review/
+/screenshots/
+/video/
+/docs/marketing
+/tools/marketing/
+/build/
+
+# Estado local
+/.claude/settings.local.json
+/.koecode/
+.DS_Store

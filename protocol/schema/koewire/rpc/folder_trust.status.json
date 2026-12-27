@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/folder_trust.status.json",
+  "title": "folder_trust.status",
+  "description": "The user's trust in a folder: whether the user said, and what. An app asks it when the user creates or opens a project, and asks the user only when it is `undecided`.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `folder_trust.status`.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The folder, an absolute path of the engine's computer."
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `folder_trust.status`.",
+      "properties": {
+        "decision": {
+          "$ref": "../defs/FolderTrustDecision.json",
+          "description": "The user's trust in the folder now."
+        }
+      },
+      "required": [
+        "decision"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

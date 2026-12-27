@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.save_to_project.json",
+  "title": "mcp_config.save_to_project",
+  "description": "«Save to the project»: a local server of Claude Code's configuration becomes one of the project's own, in one call. The engine takes the definition in effect at the root, saves it among the project's own with its name and its switch, then removes its local copies from every folder of the project (`claude mcp remove -s local`), so its values leave `~/.claude.json`. The project's own wins over a local server, so the project's sessions get the same server all the while. When the server is the project's own already and `McpServer.local_copy` marks a copy left under it, only the copies go: calling it again finishes what a failed call left. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `invalid_params` for a server with no local copy in the project; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice. When the copies cannot be removed after the save, the error says the server is the project's own already, and the next `mcp_config.get` marks it `local_copy`.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.save_to_project`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        }
+      },
+      "required": [
+        "project_id",
+        "name"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.save_to_project`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

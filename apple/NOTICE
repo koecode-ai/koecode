@@ -1,0 +1,121 @@
+KoeCode for macOS, iOS and watchOS
+Copyright © 2026 Think Big Labs S.L.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the License,
+or (at your option) any later version, with an additional permission for the Meta Wearables Device
+Access Toolkit (below). See LICENSE in this folder.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+License for more details.
+
+The pieces below are not KoeCode's own work, or are KoeCode's under another license. Each keeps its
+license. THIRD_PARTY_NOTICES in this folder has every one of them with its version and full license
+text; the app shows it in Settings › Licenses.
+
+
+Meta Wearables Device Access Toolkit (additional permission)
+------------------------------------------------------------
+
+- Meta Wearables Device Access Toolkit (Meta Wearables Developer Terms, not free software),
+  https://github.com/facebook/meta-wearables-dat-ios. Copyright Meta Platforms, Inc. and affiliates.
+  Used for video from Meta glasses on iOS. The Swift package is referenced by the Xcode project, but
+  the app links it only when the KOE_GLASSES compilation condition is on, and it is off by default
+  (README.md says how to turn it on). Using the toolkit requires accepting the Meta Wearables
+  Developer Terms (https://wearables.developer.meta.com/terms) and their Acceptable Use Policy.
+
+  LICENSE grants, under section 7 of the GNU GPL version 3, an additional permission to convey KoeCode
+  linked or combined with the toolkit without the toolkit's source code.
+
+
+Included in this folder
+-----------------------
+
+- Monaco Editor 0.55.1 (MIT), Shared/Monaco/Resources/vs/
+  https://github.com/microsoft/monaco-editor. Copyright (c) 2016 - present Microsoft Corporation.
+  The min/vs folder of the npm package, unchanged (npm pack monaco-editor@0.55.1). It bundles the
+  TypeScript language service (Apache-2.0), DOMPurify 3.2.7 (Apache-2.0 or MPL-2.0, (c) Cure53 and
+  other contributors) and other components; Microsoft's own notices for them are
+  in THIRD_PARTY_NOTICES.
+
+- swifty-diff (MIT), adapted in Shared/GitDiff/Services/GitDiffParser.swift and
+  Shared/GitDiff/Models/GitDiffModels.swift
+  https://github.com/michaelneale/swifty-diff. By Michael Neale. Its README places it under the MIT
+  License; the project has no license file or copyright line.
+
+- vscode-icons file icons (CC BY-SA 4.0), Shared/FileExplorer/Resources/FileIcons/
+  https://github.com/vscode-icons/vscode-icons. Copyright (c) 2016 Roberto Huertas and the
+  vscode-icons contributors. The icons are under CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/); the project's code license (MIT) is kept next to
+  them as LICENSE.txt. Branded icons stay under their owners' copyright and trademarks.
+
+- Agent logos, Shared/Assets.xcassets/AgentIcons/
+  Generated from the common source ../assets/agents/icons/, which ../assets/agents/README.md explains.
+  The logos of the agents are trademarks of their holders, used only to identify the agent a session
+  runs. They are not under the GPL: ../assets/agents/icons/attributions.json records the holder, the
+  source and the brand guidelines of each, and TRADEMARKS.md what a modified version must do with them. The generic agent icon is
+  KoeCode's own work, under this folder's license.
+
+
+- tailcat-swift (BSD-3-Clause), third_party/tailcat-swift/
+  https://github.com/slopus/tailcat-swift. Copyright (c) 2020 Tailscale Inc & contributors; Copyright
+  (c) 2026 slopus & contributors (Swift port). A Swift port of Tailcat (https://github.com/tailscale/tailcat,
+  BSD-3-Clause, Copyright (c) 2020 Tailscale Inc & contributors), built from a fork at revision 98ab0770
+  with its original LICENSE. The iPhone and iPad app reach an engine through it from any network.
+  third_party/tailcat-swift/VENDORED.md lists the fork's changes.
+
+
+In the engine bundled with the Mac app
+--------------------------------------
+
+The Mac app carries the koecode engine (../engine), whose own third-party licenses are in
+../engine/THIRD_PARTY_LICENSES. Its remote access uses Tailcat, and with it:
+
+- Tailcat and tailscale.com (BSD-3-Clause). Copyright (c) 2020 Tailscale Inc & contributors.
+- wireguard-go, Tailscale's fork (MIT). Copyright (C) 2017-2023 WireGuard LLC.
+- gVisor (Apache-2.0), its userspace network stack. Copyright 2018 The gVisor Authors.
+
+It also carries the spec, plan and tasks templates of spec-kit (MIT, https://github.com/github/spec-kit,
+tag v1.1.0). Copyright GitHub, Inc.
+
+THIRD_PARTY_NOTICES has these too, with their full license texts, so the Licenses screen shows them.
+
+Downloaded by the app on demand (not in this repository)
+--------------------------------------------------------
+
+- Silero VAD model (MIT), https://github.com/snakers4/silero-vad. Copyright (c) 2020-present Silero
+  Team. FluidAudio downloads its Core ML conversion (https://huggingface.co/FluidInference/silero-vad-coreml)
+  on first use, for voice activity detection.
+
+
+KoeCode's own work under another license
+----------------------------------------
+
+- KoeWire, the KoeWire client (MIT), built from ../protocol/clients/swift/KoeWire.
+  Copyright (c) 2026 Think Big Labs S.L. The protocol schema and its generated clients are MIT, not
+  GPL; their LICENSE is in that folder.
+
+
+Libraries the app is built with (Swift packages)
+------------------------------------------------
+
+Versions are pinned in KoeCode.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved. A
+unit test fails if a pinned package is missing from THIRD_PARTY_NOTICES.
+
+- Sparkle (MIT), macOS automatic updates. Copyright (c) 2006-2013 Andy Matuschak and others.
+- TelemetryDeck Swift SDK (MIT). Copyright (c) 2020 Daniel Jilg.
+- SwiftTerm (MIT). Copyright (c) 2019-2026 Miguel de Icaza and others.
+- HaishinKit and Logboard (BSD-3-Clause). Copyright (c) 2015, 2017 shogo4405.
+- FluidAudio (Apache-2.0), with fastcluster (BSD-2-Clause) and VBx (Apache-2.0). Copyright FluidInference.
+- swift-transformers, swift-huggingface and swift-jinja (Apache-2.0). Copyright Hugging Face.
+- EventSource (MIT). Copyright 2025 Mattt.
+- yyjson (MIT). Copyright (c) 2020 YaoYuan.
+- Swift Crypto, Swift ASN.1 and Swift Certificates (Apache-2.0). Copyright Apple Inc. and the project
+  authors.
+- Swift Collections (Apache-2.0 with the Swift runtime library exception). Copyright Apple Inc. and the
+  Swift project authors.
+- Swift Argument Parser (Apache-2.0 with the Swift runtime library exception), build
+  tools only. Copyright Apple Inc. and the Swift project authors.
+
+None of them is under the GPL or the LGPL.

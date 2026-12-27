@@ -1,0 +1,10 @@
+{
+  "type": "rpc",
+  "id": "r-task.list",
+  "method": "task.list",
+  "params": {
+    "scope": "project",
+    "scope_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "area": "web"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.delete.json",
+  "title": "task.delete",
+  "description": "Delete tasks of one scope; ids of tasks that do not exist there are ignored. The engine also sends `task.removed`. Errors: `not_found` when none of the tasks exists.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.delete`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the task. Absent: the engine looks for the task in every scope."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope; required with `scope`. Lower-case UUID string."
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "The tasks. Lower-case UUID strings. Absent `scope`: the scope of the first one that exists."
+        }
+      },
+      "required": [
+        "task_ids"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.delete`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "The tasks deleted."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id",
+        "task_ids"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

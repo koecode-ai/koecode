@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-session.set_koe_footprint",
+  "method": "session.set_koe_footprint",
+  "params": {
+    "session_id": "5d2b6f1e-3c4a-4b8e-9f10-2a3b4c5d6e7f",
+    "koe": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "auth_status",
+  "authenticated": true,
+  "device_name": "Pixel 9 Pro",
+  "protocol_version": 5,
+  "min_protocol_version": 5,
+  "app_version": "0.4.0",
+  "answers_history_requests": true,
+  "capabilities": [
+    "engine_identity",
+    "rpc",
+    "multi_viewer_terminals",
+    "agent_providers"
+  ],
+  "engine": {
+    "engine_id": "5d1c9a2e-7b3f-8c4d-9e5f-0a1b2c3d4e5f",
+    "engine_name": "dev-box",
+    "kind": "linux",
+    "os": "linux",
+    "arch": "amd64",
+    "engine_version": "0.4.0"
+  },
+  "client_id": "c7"
+}

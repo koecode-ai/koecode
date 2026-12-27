@@ -1,0 +1,13 @@
+{
+  "@@locale": "es",
+  "actual_size": "Tamaño original (100%)",
+  "apostrophe": "No me «cites», l'ami",
+  "at_start": "@menciona a alguien",
+  "click_to_open": "Haz clic para abrirla.",
+  "escapes": "A < B & C\nSiguiente línea",
+  "files_count": "{count, plural, one {{count} archivo en {folder}} many {# de archivos en {folder}} other {{count} archivos en {folder}}}",
+  "percent_used": "{value} % usado",
+  "question_start": "?Desconocido",
+  "spaces": "  dos  espacios ",
+  "two_args": "A {place} se movió {name}"
+}

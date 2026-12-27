@@ -1,0 +1,8 @@
+{
+  "type": "rpc_result",
+  "id": "r-koe.update_agent",
+  "result": {
+    "agent": "codex",
+    "changed": true
+  }
+}

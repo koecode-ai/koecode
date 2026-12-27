@@ -1,0 +1,34 @@
+{
+  "type": "agents.subscription_usage_changed",
+  "seq": 512,
+  "usage": {
+    "agent_id": "codex",
+    "windows": [
+      {
+        "id": "primary",
+        "label": {
+          "code": "usage_window_five_hour",
+          "text": "5 h"
+        },
+        "duration_mins": 300,
+        "used_percent": 42,
+        "resets_at": 1795140000000,
+        "reported_at": 1795130500000,
+        "source": "rate_limit"
+      },
+      {
+        "id": "secondary",
+        "label": {
+          "code": "usage_window_weekly",
+          "text": "weekly"
+        },
+        "duration_mins": 10080,
+        "used_percent": 80,
+        "resets_at": 1795600000000,
+        "reported_at": 1795130500000,
+        "source": "rate_limit"
+      }
+    ],
+    "binding_window": "secondary"
+  }
+}

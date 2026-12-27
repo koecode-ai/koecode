@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.image.json",
+  "title": "project.image",
+  "description": "A project's picture: the PNG that `Project.image` describes. Errors: `not_found` for an unknown project or one without a picture.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.image`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.image`.",
+      "properties": {
+        "image": {
+          "$ref": "../defs/ProjectImage.json",
+          "description": "What `Project.image` says of these bytes."
+        },
+        "data": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The PNG. MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "image",
+        "data"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

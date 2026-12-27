@@ -1,0 +1,1158 @@
+# The text catalog of KoeWire: every text the engine sends for a person, as a code
+# with arguments and an English fallback (a `Text`, defs/Text.json). It is the
+# single source of the codes: koegen generates from it the Go constructors, the
+# Swift and Kotlin enums and docs/texts.md, and checks it (`koegen -check`).
+#
+# Each entry, keyed by its code (snake_case):
+#   en:    the English template; {name} stands for an argument. Every declared
+#          argument appears in it, and it names no other. It has no literal
+#          braces.
+#   args:  the arguments, name (snake_case) → kind, in the order of the
+#          constructors' parameters. Kinds: string, int, duration_ms,
+#          time_ms (unix ms), text (a nested Text), text_list (a list of
+#          Text). Omitted when the text has none.
+#   where: the schema fields of type Text that may carry the code:
+#          <Def>.<field>, <message.type>.<field>, <method>.params.<field> or
+#          <method>.result.<field>. Omitted for a code that only travels as
+#          another text's argument.
+
+# Chat errors (ChatError.message).
+
+chat_command_unsupported:
+  en: "{agent} does not support the command {command}"
+  args: { agent: string, command: string }
+  where: [ChatStatus.message, ChatError.message]
+
+chat_voice_ended_by_agent:
+  en: "The agent turned voice mode off: {reason}"
+  args: { reason: string }
+  where: [ChatStatus.message]
+
+agent_error:
+  en: "{message}"
+  args: { message: string }
+  where: [ChatError.message]
+
+agent_not_acp:
+  en: "{agent} did not respond as an ACP agent. Check the command and its arguments."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_check_login:
+  en: "{agent} asks you to sign in before it can start."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_check_timeout:
+  en: "{agent} took too long to respond."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_not_found:
+  en: "{agent}'s {command} command was not found"
+  args: { agent: string, command: string }
+  where: [ChatError.message, CatalogAgent.unavailable, RpcError.detail]
+
+agent_version_too_old:
+  en: "{agent} {found} is too old: KoeCode needs {required} or later. Update it with {command}"
+  args: { agent: string, found: string, required: string, command: string }
+  where: [ChatError.message, CatalogAgent.unavailable, RpcError.detail]
+
+agent_version_unknown:
+  en: "The version of {agent} could not be read: KoeCode needs {required} or later. Update it with {command}"
+  args: { agent: string, required: string, command: string }
+  where: [ChatError.message, CatalogAgent.unavailable, RpcError.detail]
+
+agent_version_timeout:
+  en: "{agent} did not answer in time: KoeCode waited {timeout} for its version. Try again in a moment"
+  args: { agent: string, timeout: duration_ms }
+  where: [ChatError.message, CatalogAgent.unavailable, RpcError.detail]
+
+agent_removed:
+  en: "The agent {agent} is no longer in the engine's list of agents: add it again, or start a new session with another agent"
+  args: { agent: string }
+  where: [ChatError.message, RpcError.detail]
+
+acp_login_required:
+  en: "{agent} asks you to sign in: sign in with its own CLI ({command}), then start the session again"
+  args: { agent: string, command: string }
+  where: [ChatError.message]
+
+acp_protocol_version:
+  en: "{agent} speaks version {version} of the Agent Client Protocol, and the engine speaks version {supported}"
+  args: { agent: string, version: int, supported: int }
+  where: [ChatError.message, CatalogAgent.last_error]
+
+agent_server_disconnected:
+  en: "The connection to the {agent} server was lost: the session was stopped"
+  args: { agent: string }
+  where: [ChatError.message]
+
+agent_conversation_unknown:
+  en: "{agent} no longer has this session's conversation: a new one started"
+  args: { agent: string }
+  where: [ChatError.message]
+
+agent_server_exited:
+  en: "The {agent} server ended (exit status {exit_code})"
+  args: { agent: string, exit_code: int }
+  where: [ChatError.message]
+
+agent_terminal_untrusted:
+  en: "This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted."
+  args: { agent: string }
+  where: [ChatError.message]
+
+agent_start_failed:
+  en: "The {agent} server did not start: {error}"
+  args: { agent: string, error: string }
+  where: [ChatError.message]
+
+agent_start_timeout:
+  en: "The {agent} server did not answer within {timeout}: {error}"
+  args: { agent: string, timeout: duration_ms, error: string }
+  where: [ChatError.message]
+
+codex_model_unreachable:
+  en: "Codex cannot reach the model ({error}): the turn was stopped. Check the connection and try again"
+  args: { error: string }
+  where: [ChatError.message]
+
+codex_spend_limit_api_key:
+  en: "Codex reached the spend limit of its OpenAI API key: raise it on the OpenAI platform, then try again"
+  where: [ChatError.message]
+
+codex_spend_limit_project:
+  en: "Codex reached the spend limit of its OpenAI project: raise it on the OpenAI platform, then try again"
+  where: [ChatError.message]
+
+codex_spend_limit_organization:
+  en: "Codex reached the spend limit of its OpenAI organization: raise it on the OpenAI platform, then try again"
+  where: [ChatError.message]
+
+codex_usage_policy:
+  en: "OpenAI's usage policies blocked this request: the turn was stopped. Rephrase it or ask for something else"
+  where: [ChatError.message]
+
+codex_inference_hook_denied:
+  en: "Your workspace's inference hook denied this request: the turn was stopped. Ask the workspace's administrator"
+  where: [ChatError.message]
+
+# Permission prompts (ChatPermission.message, PendingPermission.message).
+
+permission_edit:
+  en: "Edit: {file}"
+  args: { file: string }
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_edit_file:
+  en: "Edit file"
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_message:
+  en: "{message}"
+  args: { message: string }
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_required:
+  en: "Permission required for {tool}"
+  args: { tool: string }
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_run:
+  en: "Run: {command}"
+  args: { command: string }
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_run_bash:
+  en: "Run bash command"
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_write:
+  en: "Write: {file}"
+  args: { file: string }
+  where: [ChatPermission.message, PendingPermission.message]
+
+permission_write_file:
+  en: "Write file"
+  where: [ChatPermission.message, PendingPermission.message]
+
+koe_agent_auto_mode_rules:
+  en: "{agent}'s auto mode follows fixed rules instead of judging each action, so it cannot run Koe."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_agent_auto_mode_sandbox:
+  en: "{agent}'s auto mode works in a sandbox instead of judging each action, so it cannot run Koe."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_agent_busy:
+  en: "Koe's agent can change only while Koe is idle or stopped, not while it works on a turn or waits for you."
+  where: [RpcError.detail]
+
+koe_agent_not_eligible:
+  en: "{agent} cannot run Koe: Koe needs KoeCode's tools, resuming a conversation and an auto mode that judges each action."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_agent_not_installed:
+  en: "Koe's agent {agent} is not installed on this engine."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_agent_signed_out:
+  en: "Koe's agent {agent} is signed out: sign in to it to use it."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_agent_unknown:
+  en: "There is no agent {agent} in this engine's catalogue."
+  args: { agent: string }
+  where: [RpcError.detail]
+
+koe_not_deletable:
+  en: "Koe cannot be deleted: every engine has its Koe. You can close it or clear its context."
+  where: [RpcError.detail]
+
+koe_permission_mode_fixed:
+  en: "Koe's permission mode is fixed: it always runs in its agent's auto mode."
+  where: [RpcError.detail]
+
+# Notices (engine.notice.message).
+
+session_action_failed:
+  en: "Could not complete the action: {error}"
+  args: { error: string }
+  where: [engine.notice.message]
+
+terminal_input_full:
+  en: "Input queue full: the process is not reading what you type"
+  where: [engine.notice.message, RpcError.detail]
+
+update_available_notice:
+  en: "Engine update available: {version}"
+  args: { version: string }
+  where: [engine.notice.message]
+
+# Plans.
+
+plan_agent_failure:
+  en: "{failure}"
+  args: { failure: string }
+  where: [PlanStop.text, Alert.body]
+
+# A plan made of steps: why a step is stopped (PlanStop.text), one code per
+# cause with what a client needs to say it in its own words. They name no
+# tool and no parameter: what answers a stop is in PlanStop.answers. The
+# words of the step's agent go as a string argument, as they are. A stop
+# recorded by an earlier engine carries plan_agent_failure.
+
+plan_stop_question:
+  en: "{question}"
+  args: { question: string }
+  where: [PlanStop.text]
+
+plan_stop_cannot:
+  en: "{reason}"
+  args: { reason: string }
+  where: [PlanStop.text]
+
+plan_stop_contract_written:
+  en: "It wrote the contract of step #{number} “{title}”, which waits for approval. Number of criteria: {criteria}."
+  args: { number: int, title: string, criteria: int }
+  where: [PlanStop.text]
+
+plan_stop_contract_changed:
+  en: "The plan's owner changed its contract, which waits for approval. Number of criteria: {criteria}."
+  args: { criteria: int }
+  where: [PlanStop.text]
+
+plan_stop_checkpoint:
+  en: "It is finished and is a checkpoint: it waits to be accepted before the plan goes on."
+  where: [PlanStop.text]
+
+plan_stop_cut_off:
+  en: "Its agent was interrupted twice without finishing the step. The last time: {reason}"
+  args: { reason: text }
+  where: [PlanStop.text]
+
+plan_stop_cut_off_silent:
+  en: "Its agent ended twice without finishing the step, and gave no reason."
+  where: [PlanStop.text]
+
+plan_step_agent_not_closed:
+  en: "its agent ended without closing the step"
+
+plan_step_agent_launch_failed:
+  en: "its agent could not be launched: {error}"
+  args: { error: string }
+
+plan_stop_agent_cannot_run:
+  en: "Its agent cannot be run. Detail: {error}"
+  args: { error: string }
+  where: [PlanStop.text]
+
+plan_stop_copy_not_made:
+  en: "Its working copy could not be made. Detail: {error}"
+  args: { error: string }
+  where: [PlanStop.text]
+
+plan_stop_git_failed:
+  en: "Git failed in its working copy, {path}. Detail: {error}"
+  args: { path: string, error: string }
+  where: [PlanStop.text]
+
+plan_stop_merge_unresolved:
+  en: "Its agent closed it with a merge still in conflict in {path}: {files}. Nothing was committed over it."
+  args: { path: string, files: string }
+  where: [PlanStop.text]
+
+plan_stop_merge_unresolved_more:
+  en: "Its agent closed it with a merge still in conflict in {path}: {files} and {more} more. Nothing was committed over it."
+  args: { path: string, files: string, more: int }
+  where: [PlanStop.text]
+
+plan_stop_merge_conflict:
+  en: "Its branch {branch} could not be merged into the plan branch: conflicts in {files}. Its working copy is {path}."
+  args: { branch: string, path: string, files: string }
+  where: [PlanStop.text]
+
+plan_stop_merge_conflict_more:
+  en: "Its branch {branch} could not be merged into the plan branch: conflicts in {files} and {more} more. Its working copy is {path}."
+  args: { branch: string, path: string, files: string, more: int }
+  where: [PlanStop.text]
+
+plan_stop_leftovers_not_set_aside:
+  en: "What it left uncommitted in {path} could not be set aside, so no step starts there. Detail: {error}"
+  args: { path: string, error: string }
+  where: [PlanStop.text]
+
+# The same of a copy that is not on its branch: place is where it is,
+# plan_copy_on_other_branch or plan_copy_detached.
+plan_stop_leftovers_off_branch:
+  en: "What it left uncommitted could not be set aside. {place}"
+  args: { place: text }
+  where: [PlanStop.text]
+
+plan_stop_rounds_spent:
+  en: "Its verdict still has blocking findings ({blocking}) after {rounds} rounds of corrections, so nothing more is corrected by itself."
+  args: { blocking: int, rounds: int }
+  where: [PlanStop.text]
+
+plan_stop_rounds_no_room:
+  en: "Its verdict has blocking findings ({blocking}), and the plan has no room for the steps of their correction: it is limited to {limit} steps."
+  args: { blocking: int, limit: int }
+  where: [PlanStop.text]
+
+plan_stop_others_files:
+  en: "Its working copy changed files that belong to other steps ({files} in all), so its changes are not incorporated. Files changed: {owners}."
+  args: { files: int, owners: text_list }
+  where: [PlanStop.text]
+
+plan_stop_files_of_step:
+  en: "{count} of step #{number} “{title}” ({files})"
+  args: { count: int, number: int, title: string, files: string }
+
+plan_stop_files_of_step_more:
+  en: "{count} of step #{number} “{title}” ({files} and {more} more)"
+  args: { count: int, number: int, title: string, files: string, more: int }
+
+plan_stop_growth:
+  en: "Its agent asked to add {asked} steps, and the plan allows {limit} added while it is running: its agents have already added {added}."
+  args: { asked: int, added: int, limit: int }
+  where: [PlanStop.text]
+
+# A working copy that is not on its branch: what stops a step, and what
+# refuses to integrate a plan.
+
+plan_copy_on_other_branch:
+  en: "The working copy {path} is on the branch {other} and not on its own, {branch}: no step starts there until it is back on {branch}."
+  args: { path: string, branch: string, other: string }
+  where: [PlanStop.text, RpcError.detail]
+
+plan_copy_detached:
+  en: "The working copy {path} is at the commit {commit} and not on its branch, {branch}: no step starts there until it is back on {branch}."
+  args: { path: string, branch: string, commit: string }
+  where: [PlanStop.text, RpcError.detail]
+
+# A plan made of steps: what refuses an answer to a step, skipping it,
+# reading it and integrating the plan (RpcError.detail).
+
+# The titles of the steps the engine adds after a review with blocking
+# findings (PlanStep.title_text): the step that corrects them and the review
+# of that correction.
+
+plan_step_correction_title:
+  en: "Correct what review #{review} found"
+  args: { review: int }
+  where: [PlanStep.title_text]
+
+plan_step_correction_review_title:
+  en: "Review the correction of what #{review} found"
+  args: { review: int }
+  where: [PlanStep.title_text]
+
+plan_step_ref:
+  en: "#{number} “{title}”"
+  args: { number: int, title: string }
+
+# The last element of a list that names only the first of what it is about:
+# how many more there are, which each client says in its language.
+plan_list_more:
+  en: "{more} more"
+  args: { more: int }
+
+plan_error_plan_not_found:
+  en: "That plan no longer exists."
+  where: [RpcError.detail]
+
+plan_error_plan_not_launched:
+  en: "The plan is no longer running."
+  where: [RpcError.detail]
+
+plan_error_no_steps:
+  en: "This plan has no steps yet: it can be launched once it has some."
+  where: [RpcError.detail]
+
+plan_error_step_not_found:
+  en: "The plan no longer has that step."
+  where: [RpcError.detail]
+
+plan_error_step_not_stopped:
+  en: "Step #{number} “{title}” is no longer stopped: there is nothing to answer."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_answer_too_long:
+  en: "The answer is longer than {limit} characters."
+  args: { limit: int }
+  where: [RpcError.detail]
+
+plan_error_answer_changed_contract:
+  en: "Step #{number} “{title}” waits for the approval of its changed contract, which no agent wrote: it takes no answer with a text."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_answer_holds_steps:
+  en: "Step #{number} “{title}” holds other steps, so it has no agent to give an answer to: it takes no answer with a text."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_answer_question_needs_text:
+  en: "Step #{number} “{title}” is stopped for a question of its agent: it takes an answer with a text, or it is skipped."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_step_already_done:
+  en: "Step #{number} “{title}” is already done."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_step_already_skipped:
+  en: "Step #{number} “{title}” is already skipped."
+  args: { number: int, title: string }
+  where: [RpcError.detail]
+
+plan_error_skip_contract_step:
+  en: "Step #{number} “{title}” writes the contract of step #{holder_number} “{holder_title}”, whose steps are not built without it: it is answered, or that step is skipped whole."
+  args: { number: int, title: string, holder_number: int, holder_title: string }
+  where: [RpcError.detail]
+
+plan_error_not_completed:
+  en: "Only a completed plan can be integrated."
+  where: [RpcError.detail]
+
+plan_error_unreviewed:
+  en: "The plan was not integrated: no review covers what these steps changed: {steps}. To integrate it, someone has to accept those unreviewed changes."
+  args: { steps: text_list }
+  where: [RpcError.detail]
+
+plan_error_integrate_wrong_branch:
+  en: "{repo} is on the branch {current}, not on {base}, where the plan is integrated: nothing was changed."
+  args: { repo: string, current: string, base: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_uncommitted:
+  en: "{repo} has uncommitted changes in files the plan changes ({files}): nothing was changed."
+  args: { repo: string, files: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_uncommitted_more:
+  en: "{repo} has uncommitted changes in files the plan changes ({files} and {more} more): nothing was changed."
+  args: { repo: string, files: string, more: int }
+  where: [RpcError.detail]
+
+plan_error_integrate_ignored:
+  en: "{repo} has files that Git ignores and the plan now adds ({files}): nothing was changed. Move or delete them, and then integrate the plan again."
+  args: { repo: string, files: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_ignored_more:
+  en: "{repo} has files that Git ignores and the plan now adds ({files} and {more} more): nothing was changed. Move or delete them, and then integrate the plan again."
+  args: { repo: string, files: string, more: int }
+  where: [RpcError.detail]
+
+plan_error_integrate_conflict:
+  en: "Conflicts in {files} between the branch {base} and the plan branch {branch}: nothing was integrated. They are resolved by hand in the plan's working copy, {worktree}, merging {base} there, and then the plan is integrated again."
+  args: { files: string, base: string, branch: string, worktree: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_conflict_more:
+  en: "Conflicts in {files} and {more} more between the branch {base} and the plan branch {branch}: nothing was integrated. They are resolved by hand in the plan's working copy, {worktree}, merging {base} there, and then the plan is integrated again."
+  args: { files: string, base: string, branch: string, worktree: string, more: int }
+  where: [RpcError.detail]
+
+plan_error_integrating:
+  en: "The plan is being integrated right now."
+  where: [RpcError.detail]
+
+plan_error_repo_unreadable:
+  en: "The repository {repo} could not be read. Nothing was changed."
+  args: { repo: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_no_branch:
+  en: "{repo} is not on a branch, so the plan was not integrated. Nothing was changed."
+  args: { repo: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_worktree_uncommitted:
+  en: "The plan's working copy {worktree} has uncommitted changes, so the plan was not integrated. Nothing was changed."
+  args: { worktree: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_not_undone:
+  en: "The plan was not integrated, and part of what had already been done could not be undone. Detail: {error}. Not undone: {left}"
+  args: { error: string, left: string }
+  where: [RpcError.detail]
+
+plan_error_integrate_failed:
+  en: "The plan could not be integrated. Detail: {error}"
+  args: { error: string }
+  where: [RpcError.detail]
+
+# The body of the test alert through the push relay (Alert.body, reason test).
+alerts_test_push:
+  en: "The engine “{engine}” can alert you on this device: if you see this, alerts work."
+  args: { engine: string }
+
+# An alert's title written as it is, not translated: a session's or a plan's
+# name, an escalation's topic or Koe's name, the test alert's English title
+# (Alert.title).
+push_title:
+  en: "{title}"
+  args: { title: string }
+
+# The body of an engine's alert (Alert.body), over the connection and in a
+# push alert alike. The title is the session's or the plan's name, or an
+# escalation's topic or Koe's name, written as it is (push_title). A question's words, a permission's request,
+# Koe's note and words, an escalation's title and an agent's name go as string
+# arguments, never translated.
+
+alert_permission:
+  en: "Asks for permission: {request}"
+  args: { request: string }
+  where: [Alert.body]
+
+alert_question:
+  en: "Asks: {question}"
+  args: { question: string }
+  where: [Alert.body]
+
+alert_question_note:
+  en: "Asks: {question} Koe's note: {note}"
+  args: { question: string, note: string }
+  where: [Alert.body]
+
+alert_blocked:
+  en: "Blocked: it needs you."
+  where: [Alert.body]
+
+alert_blocked_startup_dialog:
+  en: "Waits for you to answer a dialog in its terminal before it can start."
+  where: [Alert.body]
+
+alert_blocked_agent_dialog:
+  en: "Waits for you to answer a dialog in its terminal."
+  where: [Alert.body]
+
+alert_blocked_usage_limit:
+  en: "Blocked by the agent's usage limit."
+  where: [Alert.body]
+
+alert_blocked_credentials:
+  en: "The agent needs you to sign in again."
+  where: [Alert.body]
+
+alert_blocked_service:
+  en: "The agent's service failed or is overloaded."
+  where: [Alert.body]
+
+alert_blocked_agent_exited:
+  en: "The agent ended on its own."
+  where: [Alert.body]
+
+alert_blocked_message_not_delivered:
+  en: "A message could not be delivered to it."
+  where: [Alert.body]
+
+alert_blocked_auto_mode_denied:
+  en: "Its turn ended after the auto mode denied an action."
+  where: [Alert.body]
+
+alert_blocked_plan_needs_attention:
+  en: "A plan of this session needs you."
+  where: [Alert.body]
+
+alert_turn_ended:
+  en: "Finished its turn."
+  where: [Alert.body]
+
+alert_plan_agent_held:
+  en: "{agent} is held: {reason}"
+  args: { agent: string, reason: text }
+  where: [Alert.body]
+
+alert_plan_disk_paused:
+  en: "Plan paused for lack of disk: only {free_gb} GB free, and a build needs about {need_gb} GB over the {min_gb} GB minimum. Free some space and resume it."
+  args: { free_gb: int, need_gb: int, min_gb: int }
+  where: [Alert.body]
+
+alert_plan_finished:
+  en: "Plan completed. Review the branch and integrate it."
+  where: [Alert.body]
+
+alert_plan_step_stopped:
+  en: "Step #{number} “{title}” is stopped. {why}"
+  args: { number: int, title: string, why: text }
+  where: [Alert.body]
+
+alert_koe_message:
+  en: "{text}"
+  args: { text: string }
+  where: [Alert.body]
+
+alert_decision:
+  en: "Decide: {title}"
+  args: { title: string }
+  where: [Alert.body]
+
+alert_action:
+  en: "Your turn: {title}"
+  args: { title: string }
+  where: [Alert.body]
+
+# Status lines of a session (ChatError.message: a line of the agent's in the chat).
+
+acp_model_not_applied:
+  en: "{agent} does not offer the model {model}: the session uses the agent's own"
+  args: { agent: string, model: string }
+  where: [ChatError.message]
+
+mcp_invalid_name:
+  en: "Use letters A–Z, digits, underscores or hyphens for the MCP name."
+  where: [RpcError.detail]
+
+mcp_claude_missing:
+  en: "The engine needs Claude Code to change MCP servers. Check that it is installed and available on the PATH."
+  where: [RpcError.detail]
+
+mcp_claude_failed:
+  en: "Claude Code could not apply the MCP change. Check the server definition and file permissions."
+  where: [RpcError.detail]
+
+mcp_paste_invalid:
+  en: "Paste a command, an HTTP or SSE address, or a valid MCP configuration."
+  where: [RpcError.detail]
+
+mcp_paste_quotes:
+  en: "Close the quotes in the MCP command."
+  where: [RpcError.detail]
+
+mcp_paste_config:
+  en: "Check the MCP configuration. Each server needs a command or an HTTP or SSE address."
+  where: [RpcError.detail]
+
+mcp_server_skipped:
+  en: "{agent} cannot use the MCP server {server} ({transport}): this session runs without it"
+  args: { agent: string, server: string, transport: string }
+  where: [ChatError.message]
+
+acp_no_resume:
+  en: "{agent} cannot resume its conversations: this session starts a new one"
+  args: { agent: string }
+  where: [ChatError.message]
+
+acp_agent_restarted:
+  en: "{agent} did not stop when asked: it was restarted"
+  args: { agent: string }
+  where: [ChatError.message]
+
+# What is known not to work with an agent of the catalogue
+# (CatalogAgent.limitations).
+
+agent_limitations_antigravity:
+  en: "Multiple-choice questions may appear without buttons."
+  where: [CatalogAgent.limitations]
+
+agent_limitations_copilot:
+  en: "When you resume a session, it opens in chat without Copilot’s own commands."
+  where: [CatalogAgent.limitations]
+
+agent_limitations_grok:
+  en: "Grok Build only supports manual permissions in chat."
+  where: [CatalogAgent.limitations]
+
+agent_limitations_gemini_cli:
+  en: "Since June 2026, free accounts and Google AI Pro and Ultra use Antigravity; Gemini CLI is for Code Assist and paid API keys"
+  where: [CatalogAgent.limitations]
+
+# The reasons behind an rpc error's code (RpcError.detail).
+
+agent_adapter_rejected:
+  en: "{command} is a third-party adapter: add the agent's own command instead (Claude Code and Codex run natively)"
+  args: { command: string }
+  where: [RpcError.detail]
+
+agent_command_required:
+  en: "Type the agent's command."
+  where: [RpcError.detail]
+
+agent_id_taken:
+  en: "There is already an agent {id}: choose another name."
+  args: { id: string }
+  where: [RpcError.detail]
+
+agent_included_not_removable:
+  en: "{agent} comes with the engine and cannot be removed"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_launcher_rejected:
+  en: "{command} downloads and runs packages: add the agent's own installed command instead"
+  args: { command: string }
+  where: [RpcError.detail]
+
+agent_name_required:
+  en: "Type the agent's name."
+  where: [RpcError.detail]
+
+agent_provider_mismatch:
+  en: "The agent {agent} does not run as {provider}"
+  args: { agent: string, provider: string }
+  where: [RpcError.detail]
+
+agent_unknown:
+  en: "The engine has no agent {agent}"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_model_not_offered:
+  en: "{agent} does not offer the model {model}"
+  args: { agent: string, model: string }
+  where: [RpcError.detail]
+
+# A file that is not the one the client read (files.write, git.save with if_version).
+
+file_changed:
+  en: "The file changed since it was read"
+  where: [RpcError.detail]
+
+# Agent settings (agents.update_settings).
+
+agent_settings_mode_not_offered:
+  en: "{agent} does not offer the permission mode {mode}"
+  args: { agent: string, mode: string }
+  where: [RpcError.detail]
+
+agent_settings_model_not_offered:
+  en: "{agent} does not offer the model {model}"
+  args: { agent: string, model: string }
+  where: [RpcError.detail]
+
+engine_name_invalid:
+  en: "The engine's name must have 1 to {max} characters and no control characters"
+  args: { max: int }
+  where: [RpcError.detail]
+
+agent_settings_effort_not_offered:
+  en: "{agent} does not offer the effort {effort}"
+  args: { agent: string, effort: string }
+  where: [RpcError.detail]
+
+agent_settings_no_models:
+  en: "{agent} has no list of models to choose a default from"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_settings_default_hidden:
+  en: "{agent} is hidden in New session, so it cannot be the default agent of new sessions"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_settings_default_not_in_plans:
+  en: "{agent} is not allowed in plans, so it cannot be the default agent of plans"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+agent_settings_not_unattended:
+  en: "{agent} cannot run unattended, so it cannot be allowed in plans"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+alerts_unavailable:
+  en: "Pushes to the devices are not available on this engine: it could not open their registrations (see its log)"
+  where: [RpcError.detail]
+
+device_not_found:
+  en: "Device {device} does not exist"
+  args: { device: string }
+  where: [RpcError.detail]
+
+device_unpaired:
+  en: "This device has been unpaired"
+  where: [RpcError.detail]
+
+pairing_unavailable:
+  en: "Pairing is not available on this engine"
+  where: [RpcError.detail]
+
+process_error_command_required:
+  en: "Type the command to run."
+  where: [RpcError.detail]
+
+process_error_folder_missing:
+  en: "The folder {folder} does not exist."
+  args: { folder: string }
+  where: [RpcError.detail]
+
+process_error_id_taken:
+  en: "There is already a process with that id in another project."
+  where: [RpcError.detail]
+
+process_error_launch:
+  en: "Could not launch “{command}”."
+  args: { command: string }
+  where: [RpcError.detail]
+
+process_error_name_required:
+  en: "Give the process a name."
+  where: [RpcError.detail]
+
+process_error_name_taken:
+  en: "There is already a process called “{name}” in this project."
+  args: { name: string }
+  where: [RpcError.detail]
+
+process_error_no_root:
+  en: "The project has no root folder: use an absolute folder."
+  where: [RpcError.detail]
+
+process_error_not_found:
+  en: "That process does not exist."
+  where: [RpcError.detail]
+
+process_error_slot_busy:
+  en: "Another process, renamed, still runs as “{name}”: stop it first."
+  args: { name: string }
+  where: [RpcError.detail]
+
+# Choosing a project's folder (folders.list).
+
+folder_not_found:
+  en: "The folder {path} does not exist"
+  args: { path: string }
+  where: [RpcError.detail]
+
+folder_not_a_folder:
+  en: "{path} is not a folder"
+  args: { path: string }
+  where: [RpcError.detail]
+
+folder_no_permission:
+  en: "KoeCode has no permission to read the folder {path}"
+  args: { path: string }
+  where: [RpcError.detail]
+
+project_bad_path:
+  en: "The folder {path} is not valid: {error}"
+  args: { path: string, error: string }
+  where: [RpcError.detail]
+
+project_name_not_allowed:
+  en: "That name cannot be a project's: its main session carries it. A name is one line of at most 80 characters, without ⟦ ⟧ 〚 〛, does not start with [KoeCode, and Koe is reserved for Koe."
+  where: [RpcError.detail]
+
+project_model_without_agent:
+  en: "A project's model is one of its agent's: choose the project's agent too"
+  where: [RpcError.detail]
+
+project_not_found:
+  en: "Project {project} does not exist"
+  args: { project: string }
+  where: [RpcError.detail]
+
+project_busy:
+  en: "The project {project} cannot be deleted while its session {session} is busy"
+  args: { project: string, session: string }
+  where: [RpcError.detail]
+
+project_main_not_its_session:
+  en: "The session {session} is not one of the project {project}'s sessions"
+  args: { session: string, project: string }
+  where: [RpcError.detail]
+
+project_order_mismatch:
+  en: "The new order must name each of the {count} projects once"
+  args: { count: int }
+  where: [RpcError.detail]
+
+provider_unavailable:
+  en: "This engine cannot run the agent {agent}"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+push_bad_environment:
+  en: "Unknown APNs environment: {environment} (development or production)"
+  args: { environment: string }
+  where: [RpcError.detail]
+
+push_no_environment:
+  en: "The APNs environment of the token is missing (development or production)"
+  where: [RpcError.detail]
+
+push_provider_unavailable:
+  en: "This engine does not send alerts through {provider}"
+  args: { provider: string }
+  where: [RpcError.detail]
+
+push_relay_bad_token:
+  en: "The push token is not one the push relay takes"
+  where: [RpcError.detail]
+
+push_relay_bad_keys:
+  en: "The push keys are not a P-256 public key and a 16-byte auth secret"
+  where: [RpcError.detail]
+
+push_relay_bad_permit:
+  en: "The push relay's permit is not JSON text of at most 8192 bytes"
+  where: [RpcError.detail]
+
+push_relay_save_failed:
+  en: "The engine couldn't save this device's push registration"
+  where: [RpcError.detail]
+
+session_empty_prompt:
+  en: "The message is empty"
+  where: [RpcError.detail]
+
+session_input_in_use:
+  en: "Message not sent. Check the draft in the agent terminal and try again."
+  where: [RpcError.detail]
+
+session_image_refused:
+  en: "The image can't go with the message: it must be a JPEG or PNG image"
+  where: [RpcError.detail]
+
+session_image_not_saved:
+  en: "The engine couldn't save the image that goes with the message"
+  where: [RpcError.detail, ChatError.message]
+
+session_image_channel_unsupported:
+  en: "This agent connection does not accept images"
+  where: [RpcError.detail, ChatError.message]
+
+session_mode_busy:
+  en: "Wait until the session is idle to change its mode"
+  where: [RpcError.detail]
+
+session_mode_koe:
+  en: "Koe's mode cannot be changed here"
+  where: [RpcError.detail]
+
+session_mode_not_offered:
+  en: "{agent} has no such mode"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+session_mode_unsupported:
+  en: "{agent} cannot change its mode while the session is open"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+session_start_failed:
+  en: "Could not start the session: {error}"
+  args: { error: string }
+  where: [RpcError.detail]
+
+terminal_chat_only:
+  en: "{agent} works in chat only"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+terminal_image_refused:
+  en: "The image can't be pasted: it must be a JPEG or PNG image that is not too large"
+  where: [RpcError.detail]
+
+terminal_image_not_saved:
+  en: "The engine couldn't save the pasted image"
+  where: [RpcError.detail]
+
+terminal_not_subscribed:
+  en: "You are not watching the {slot} terminal"
+  args: { slot: string }
+  where: [RpcError.detail]
+
+terminal_unknown_slot:
+  en: "The session has no {slot} terminal"
+  args: { slot: string }
+  where: [RpcError.detail]
+
+update_status_unavailable:
+  en: "The engine's update status is not available"
+  where: [RpcError.detail]
+
+# The agent of each role of a plan (plan_agents).
+
+plan_agent_waiting:
+  en: "The plan waits for {agent} ({role}): {reason}"
+  args: { agent: string, role: string, reason: text }
+
+plan_agent_not_allowed:
+  en: "{agent} is not allowed in plans: allow it in the agent settings or choose another agent"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+plan_agent_not_unattended:
+  en: "{agent} cannot run unattended, so plans cannot use it"
+  args: { agent: string }
+  where: [RpcError.detail]
+
+plan_model_not_offered:
+  en: "{agent} does not offer the model {model}"
+  args: { agent: string, model: string }
+  where: [RpcError.detail]
+
+# A plan's agent held by a failure that is not the task's (plan_holds).
+
+plan_hold_usage_limit:
+  en: "{agent} reached its usage limit: its jobs in this plan wait until it resets at {resets_at}, then the plan carries on by itself"
+  args: { agent: string, resets_at: time_ms }
+  where: [PlanAgentHold.text]
+
+plan_hold_usage_limit_unknown:
+  en: "{agent} reached its usage limit and did not say when it resets: the plan tries it again at {retry_at}"
+  args: { agent: string, retry_at: time_ms }
+  where: [PlanAgentHold.text]
+
+plan_hold_credentials:
+  en: "{agent} is not signed in or its session expired: sign in to that agent and the plan carries on by itself (next try at {retry_at})"
+  args: { agent: string, retry_at: time_ms }
+  where: [PlanAgentHold.text]
+
+plan_hold_not_allowed:
+  en: "{agent} is not allowed in plans: its jobs in this plan wait until it is allowed again in the agent settings or the role gets another agent"
+  args: { agent: string }
+  where: [PlanAgentHold.text]
+
+plan_hold_other:
+  en: "{agent} could not work ({reason}): the plan tries it again at {retry_at}"
+  args: { agent: string, reason: text, retry_at: time_ms }
+  where: [PlanAgentHold.text]
+
+session_name_not_allowed:
+  en: "That name cannot be used. A session's name is one line of at most 80 characters, without ⟦ ⟧ 〚 〛, does not start with [KoeCode, and Koe is reserved for Koe."
+  where: [RpcError.detail]
+
+# Local network discovery during pairing.
+
+announcement_denied:
+  en: "The system denied permission to announce the engine on the local network."
+  where: [Announcement.reason]
+
+announcement_conflict:
+  en: "Another service on the local network is using this name."
+  where: [Announcement.reason]
+
+announcement_unavailable:
+  en: "The engine cannot announce itself on the local network."
+  where: [Announcement.reason]
+
+# Remote access through Tailcat: why it failed, what it waits for while it
+# starts, or what it waits for while off and on by default
+# (RemoteStatus.reason, remote.changed.reason).
+
+remote_no_relay:
+  en: "“From any network” is off because no relay is selected."
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_waiting_for_device:
+  en: "“From any network” starts when you pair a device or open pairing."
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_awaiting_identity:
+  en: "“From any network” starts once the KoeCode app on the engine's computer hands its identity to the engine."
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_relay_unreachable:
+  en: "No relay server answers. The engine keeps trying."
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_relay_map_unavailable:
+  en: "The list of relay servers could not be read from {url}. The engine keeps trying."
+  args: { url: string }
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_keys_unreadable:
+  en: "The keys of the remote address cannot be read. Change the remote address to make new ones."
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_start_failed:
+  en: "“From any network” could not start: {error}. The engine keeps trying."
+  args: { error: string }
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+remote_retrying:
+  en: "Trying again after a failure: {reason}"
+  args: { reason: text }
+  where: [RemoteStatus.reason, remote.changed.reason]
+
+# The subscription meter (subscription_usage): the windows' short labels and
+# the warning near the limit.
+
+usage_window_five_hour:
+  en: "5 h"
+  where: [UsageWindow.label]
+
+usage_window_monthly:
+  en: "monthly"
+  where: [UsageWindow.label]
+
+usage_window_weekly:
+  en: "weekly"
+  where: [UsageWindow.label]
+
+usage_window_weekly_model:
+  en: "weekly · {model}"
+  args: { model: string }
+  where: [UsageWindow.label]
+
+usage_window_other:
+  en: "limit"
+  where: [UsageWindow.label]
+
+usage_window_duration:
+  en: "{duration}"
+  args: { duration: duration_ms }
+  where: [UsageWindow.label]
+
+subscription_usage_warning:
+  en: "{agent} has used {percent}% of its {window} limit; it resets at {resets_at}"
+  args: { agent: string, window: text, percent: int, resets_at: time_ms }
+  where: [SubscriptionWarning.message]
+
+subscription_usage_warning_near:
+  en: "{agent} is close to its {window} limit; it resets at {resets_at}"
+  args: { agent: string, window: text, resets_at: time_ms }
+  where: [SubscriptionWarning.message]

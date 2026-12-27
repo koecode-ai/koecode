@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/CatalogAgent.json",
+  "title": "CatalogAgent",
+  "description": "An agent the engine can run as a session: an entry of the agent catalogue (`agents.list`).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable id: the `AgentProvider` value of a native agent (`claude_code`), the id of an included ACP agent (`gemini`), or `user-` and the name of one the user added. What `session.create.agent` takes."
+    },
+    "name": {
+      "type": "string",
+      "description": "The product's name (`Gemini CLI`), never translated."
+    },
+    "provider": {
+      "$ref": "../defs/AgentProvider.json",
+      "description": "Its type: a native provider, or `acp`."
+    },
+    "origin": {
+      "$ref": "../defs/AgentOrigin.json",
+      "description": "Included with the engine, or added by the user."
+    },
+    "installed": {
+      "type": "boolean",
+      "description": "Its CLI is found on this engine's machine now, also when the engine cannot run it (`unavailable`). An ACP agent installed while the engine runs shows up at the next `agents.list`; a native one, when the engine restarts."
+    },
+    "login": {
+      "$ref": "../defs/AgentLogin.json",
+      "description": "Whether it is signed in, as far as the engine knows."
+    },
+    "login_command": {
+      "type": "string",
+      "description": "Interactive sign-in command for an included agent, for the user to copy and run on the engine's computer. Clients must never run it automatically. Absent for user-added agents or when unknown."
+    },
+    "version": {
+      "type": "string",
+      "description": "The version its CLI declares, as it names it and nothing else (`2.1.4`, `0.168.0-alpha.1`), also when it is too old to run. Absent: the engine does not read it for this agent, or could not."
+    },
+    "preview": {
+      "type": "boolean",
+      "description": "It is a preview or a beta (or its ACP support is). Absent: false."
+    },
+    "install_url": {
+      "type": "string",
+      "description": "The official page that tells how to install it (https), for a client to open while it is not installed. Absent: none known, as for an agent the user added."
+    },
+    "limitations": {
+      "$ref": "../defs/Text.json",
+      "description": "What is known not to work with it in KoeCode. Absent: nothing known."
+    },
+    "unavailable": {
+      "$ref": "../defs/Text.json",
+      "description": "Why the engine cannot run it now (not installed, too old). Absent when it can."
+    },
+    "last_error": {
+      "$ref": "../defs/Text.json",
+      "description": "The error of its last session that failed to start because of the agent (a protocol version the engine does not speak), kept in memory until the engine restarts. Absent: none."
+    },
+    "command": {
+      "type": "string",
+      "description": "Only `acp`: the executable the engine runs (`gemini`)."
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Only `acp`: the arguments after `command` (`--acp`)."
+    },
+    "permission_modes": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PermissionMode.json"
+      },
+      "description": "The KoeCode permission modes its sessions apply. Absent: the session takes no mode."
+    },
+    "default_permission_mode": {
+      "$ref": "../defs/PermissionMode.json",
+      "description": "The mode a new session takes when none is chosen: the default mode the user saved in the agent settings while the agent offers it (`AgentConfig.effective_permission_mode`), else the agent's own. Absent: `default`."
+    },
+    "auto_kind": {
+      "$ref": "../defs/AgentAutoKind.json",
+      "description": "How its `autoMode` decides what runs without asking. Absent when it has no Auto mode."
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanModelOption.json"
+      },
+      "description": "The models it offers, what `session.create.model` and the agent settings take. Absent: none known, so its model is not chosen in KoeCode."
+    },
+    "default_model": {
+      "type": "string",
+      "description": "The model a new session takes when none is chosen: the default model the user saved in the agent settings while the agent offers it (`AgentConfig.effective_model`). Absent: the agent's own choice."
+    },
+    "efforts": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanModelOption.json"
+      },
+      "description": "The effort levels it offers (the agent's own ids, with their names), what `AgentConfigUpdate.effort` takes. Absent: it has no effort to choose."
+    },
+    "default_effort": {
+      "type": "string",
+      "description": "The effort its sessions run with: the one the user saved in the agent settings while the agent offers it (`AgentConfig.effective_effort`). Absent: the agent's own."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "provider",
+    "origin",
+    "installed",
+    "login"
+  ]
+}

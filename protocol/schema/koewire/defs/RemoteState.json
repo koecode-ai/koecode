@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/RemoteState.json",
+  "title": "RemoteState",
+  "description": "Where the engine's remote access through Tailcat stands (`RemoteStatus`).\n\n- `off`: the engine serves no tunnel: no relay is selected (`remote_no_relay`), the user turned it off (`remote.set`), or, on by default, no device is paired nor pairing (`enabled` with `reason` `remote_waiting_for_device`), and the engine opens no socket for it.\n- `starting`: it is turned on and the engine is bringing up its tunnel: at start, after a rotation, while the Mac app's own engine waits for the app's identity, or before trying again after a failure (`reason` says which).\n- `running`: devices can reach the engine through its address.\n- `failed`: it is turned on but the engine cannot serve it (`reason` says why); the engine tries again on its own when the failure may pass. Readers take a value they do not know as `failed`.",
+  "type": "string",
+  "enum": [
+    "off",
+    "starting",
+    "running",
+    "failed"
+  ]
+}

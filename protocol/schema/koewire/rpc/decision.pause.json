@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/decision.pause.json",
+  "title": "decision.pause",
+  "description": "Turns «Pause Koe» on or off: while paused, Koe is not woken and what it queued for other sessions is dropped, logged; the user's answers still reach Koe.",
+  "type": "object",
+  "x-area": "decisions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `decision.pause`.",
+      "properties": {
+        "paused": {
+          "type": "boolean",
+          "description": "`true` pauses Koe, `false` resumes it."
+        }
+      },
+      "required": [
+        "paused"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `decision.pause`.",
+      "properties": {
+        "koe_paused": {
+          "type": "boolean",
+          "description": "The switch now."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "It was not already so."
+        }
+      },
+      "required": [
+        "koe_paused",
+        "changed"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

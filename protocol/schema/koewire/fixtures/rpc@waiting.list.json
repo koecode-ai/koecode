@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-waiting.list",
+  "method": "waiting.list"
+}

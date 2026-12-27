@@ -1,0 +1,41 @@
+{
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "icon-layer-k-1024.png",
+          "name" : "icon-layer-k-1024"
+        },
+        {
+          "blend-mode" : "normal",
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "icon-layer-core-1024.png",
+          "name" : "icon-layer-core-1024"
+        },
+        {
+          "image-name" : "icon-layer-background-1024.png",
+          "name" : "icon-layer-background-1024"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

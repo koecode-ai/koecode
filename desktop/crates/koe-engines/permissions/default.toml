@@ -1,0 +1,10 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Where the client identity is kept (the system's secret store or the fallback file) and whether it can be read, and another one in place of a lost one; the certificate an engine presents, read before pairing by PIN."
+permissions = [
+    "allow-identity-status",
+    "allow-replace-lost-identity",
+    "allow-browse-engines",
+    "allow-probe-certificate",
+]

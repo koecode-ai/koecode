@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.set_web_view.json",
+  "title": "session.set_web_view",
+  "description": "Show a web page next to a session's chat, or stop showing it. Every client sees the change in `Session.web_view`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.set_web_view`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "web_view": {
+          "$ref": "../defs/WebView.json",
+          "description": "The page. Absent: none."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.set_web_view`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

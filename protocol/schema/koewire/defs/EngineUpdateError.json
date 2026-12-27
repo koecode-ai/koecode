@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateError.json",
+  "title": "EngineUpdateError",
+  "description": "The last failure of the engine's update check or update. Clients show their own localized text for `kind`.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/EngineUpdateErrorKind.json",
+      "description": "What failed."
+    },
+    "message": {
+      "type": "string",
+      "description": "Detail in English, for logs."
+    },
+    "at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it failed."
+    }
+  },
+  "required": [
+    "kind",
+    "message",
+    "at"
+  ]
+}

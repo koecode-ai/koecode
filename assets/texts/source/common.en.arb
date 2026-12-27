@@ -1,0 +1,277 @@
+{
+  "@@locale": "en",
+  "activate_microphone": "Activate microphone",
+  "activate_voice_mode": "Activate voice mode",
+  "add_mac": "Add engine",
+  "@add_mac": {
+    "x-same-text-reason": "The title of the add-engine sheet and dialog on every platform, and the iPhone's button that opens it."
+  },
+  "allow": "Allow",
+  "always": "Always",
+  "@always": {
+    "x-same-text-reason": "The permission card's answer that allows a tool from now on."
+  },
+  "app_name": "KoeCode",
+  "@app_name": {
+    "x-same-text-reason": "The app's name: window, About, Live Activity and notification titles, and the sender of the app's own messages."
+  },
+  "awaiting_reply": "Unread answer",
+  "back": "Back",
+  "@back": {
+    "x-same-text-reason": "The back arrow of the Android app's top bar, which leaves the screen."
+  },
+  "back_to": "Back to {place}",
+  "@back_to": {
+    "description": "The back button of Settings, its label and its tooltip: where back takes you, one level down the app's navigation stack.",
+    "placeholders": {
+      "place": {"type": "string", "description": "The place back leads to: a section or page of Settings, a session's name, Koe or the home.", "example": "Engines"}
+    }
+  },
+  "back_to_shortcut": "Back to {place} (Esc or {shortcut})",
+  "@back_to_shortcut": {
+    "description": "The tooltip of Settings' back button with its other shortcut: ⌘[ on the Mac, Alt+← on the desktop.",
+    "placeholders": {
+      "place": {"type": "string", "description": "The place back leads to.", "example": "Engines"},
+      "shortcut": {"type": "string", "description": "The platform's other back shortcut.", "example": "⌘["}
+    }
+  },
+  "cancel": "Cancel",
+  "choose": "Choose...",
+  "choose_project_root_folder": "Choose folder…",
+  "@choose_project_root_folder": {
+    "x-same-text-reason": "The button of a project's tab that picks the project's root folder."
+  },
+  "clear_context": "Clear context",
+  "clear_short": "Clear",
+  "collapsed": "Collapsed",
+  "copy_message": "Copy",
+  "@copy_message": {
+    "x-same-text-reason": "The item of a chat message's menu that copies the message."
+  },
+  "could_not_transcribe": "Could not transcribe. Please try again.",
+  "create": "Create",
+  "create_session": "Create session",
+  "create_session_failed_title": "Could not create the session",
+  "delete": "Delete",
+  "@delete": {
+    "x-same-text-reason": "The immediate delete action, also used to confirm deletion. The Android Parakeet button opens a confirmation and takes an ellipsis."
+  },
+  "delete_project": "Delete project",
+  "delete_project_and_sessions": "Delete all",
+  "delete_project_confirm": "The main session is deleted with the project. The project's tasks and knowledge base go to the Trash and its processes are removed, even if you keep the other sessions. What do you want to do with them?",
+  "delete_project_keep_sessions": "Keep the others",
+  "deny": "Deny",
+  "done": "Done",
+  "@done": {
+    "x-same-text-reason": "The button that closes a sheet or dialog when its work is finished («Listo»)."
+  },
+  "download_voices_hint": "Download more voices in Settings › Accessibility.",
+  "downloading_voice_models": "Downloading voice models...",
+  "drag_announce_cancel": "Moving {item} was cancelled.",
+  "@drag_announce_cancel": {
+    "placeholders": {
+      "item": {"type": "string"}
+    }
+  },
+  "drag_announce_drop_item": "{item} was dropped in {zone}, before {before}.",
+  "@drag_announce_drop_item": {
+    "placeholders": {
+      "item": {"type": "string"},
+      "zone": {"type": "string"},
+      "before": {"type": "string"}
+    }
+  },
+  "drag_announce_drop_zone": "{item} was dropped in {zone}.",
+  "@drag_announce_drop_zone": {
+    "placeholders": {
+      "item": {"type": "string"},
+      "zone": {"type": "string"}
+    }
+  },
+  "drag_announce_outside": "{item} is not over a place where it can be dropped.",
+  "@drag_announce_outside": {
+    "placeholders": {
+      "item": {"type": "string"}
+    }
+  },
+  "drag_announce_over_item": "{item} is over {zone}, before {before}.",
+  "@drag_announce_over_item": {
+    "placeholders": {
+      "item": {"type": "string"},
+      "zone": {"type": "string"},
+      "before": {"type": "string"}
+    }
+  },
+  "drag_announce_over_zone": "{item} is over {zone}.",
+  "@drag_announce_over_zone": {
+    "placeholders": {
+      "item": {"type": "string"},
+      "zone": {"type": "string"}
+    }
+  },
+  "drag_announce_start": "Picked up {item}.",
+  "@drag_announce_start": {
+    "placeholders": {
+      "item": {"type": "string"}
+    }
+  },
+  "drag_instructions": "To move this item, press it, drag it with the pointer to another place and release it. Press Escape to cancel.",
+  "edit": "Edit",
+  "@edit": {
+    "x-same-text-reason": "The action that edits an item (a knowledge entry, a project, a file, an MCP server); Spanish the verb «Editar»."
+  },
+  "edit_copy": "Copy",
+  "@edit_copy": {
+    "x-same-text-reason": "The desktop's Copy command of the Edit menu and of the text fields' context menu."
+  },
+  "edit_cut": "Cut",
+  "edit_menu": "Edit",
+  "@edit_menu": {
+    "x-same-text-reason": "The name of the desktop's Edit menu; Spanish the menu's noun «Edición», not the verb."
+  },
+  "edit_paste": "Paste",
+  "edit_redo": "Redo",
+  "edit_select_all": "Select All",
+  "edit_undo": "Undo",
+  "@edit_undo": {
+    "x-same-text-reason": "Undo in the desktop app's Edit menu, which undoes the last edit of a text field."
+  },
+  "error_starting_audio": "Error starting audio: {error}",
+  "@error_starting_audio": {
+    "placeholders": {
+      "error": {"type": "string"}
+    }
+  },
+  "expanded": "Expanded",
+  "filter_active_sessions": "Active",
+  "@filter_active_sessions": {
+    "x-same-text-reason": "The session list's filter of the active sessions («Activas», feminine plural: las sesiones)."
+  },
+  "filter_inbox_sessions": "Waiting for you",
+  "@filter_inbox_sessions": {
+    "x-same-text-reason": "The session list's filter of the sessions waiting for the user («Lo que te espera»)."
+  },
+  "finish": "Finish",
+  "finish_voice_mode": "Finish voice mode",
+  "help": "Help",
+  "hide_sidebar": "Hide Sidebar",
+  "install": "Install",
+  "key_shift": "Shift",
+  "keyboard_shortcuts": "Keyboard Shortcuts",
+  "last_connected": "Last connected: {when}",
+  "@last_connected": {
+    "placeholders": {
+      "when": {"type": "string"}
+    }
+  },
+  "main_menu": "Main Menu",
+  "main_session_badge": "Main",
+  "make_main_session": "Make main session",
+  "move_to_project": "Move to project",
+  "name": "Name:",
+  "@name": {
+    "x-same-text-reason": "The visible label of the name row in the Mac's New session form, written with the colon of a Mac form label."
+  },
+  "navigation_home": "Home",
+  "@navigation_home": {
+    "description": "The empty home as a place in the navigation: «Back to Home» and the back button's menu."
+  },
+  "never_connected": "No connections yet",
+  "new_name": "New name",
+  "no_engines": "No engine available",
+  "none": "None",
+  "@none": {
+    "x-same-text-reason": "The «no project» choice of the Mac's «Move to project» menu; feminine in Spanish."
+  },
+  "not_now": "Not now",
+  "ok": "OK",
+  "organization_action_failed": "It could not be done.",
+  "organization_action_unavailable": "This engine does not allow it.",
+  "organization_error_conflict": "It changed in the meantime. Try again.",
+  "organization_error_invalid_params": "The engine did not accept the data.",
+  "organization_error_not_found": "It no longer exists.",
+  "organization_error_unauthorized": "This connection is not allowed to do it.",
+  "organization_error_unavailable": "The engine cannot do it now.",
+  "other_sessions": "Other sessions",
+  "overlay_style_toggle": "Switch overlay style",
+  "paused": "Paused",
+  "@paused": {
+    "x-same-text-reason": "The voice's state in the Live Activity while the microphone is paused; masculine in Spanish («Pausado»)."
+  },
+  "pending": "Pending",
+  "@pending": {
+    "x-same-text-reason": "The state of something that waits for its turn or for an answer, out of the plans."
+  },
+  "provider": "Provider",
+  "reading": "Reading...",
+  "remove_custom_image": "Remove custom image",
+  "retry": "Retry",
+  "retry_test": "Try again",
+  "@retry_test": {
+    "x-same-text-reason": "The button that runs the voice test again («Probar de nuevo»)."
+  },
+  "save": "Save",
+  "saving_take_progress": "Saving the take…",
+  "shortcuts_general": "General",
+  "@shortcuts_general": {
+    "x-same-text-reason": "The title of the general group of the keyboard shortcuts window."
+  },
+  "shortcuts_or": "or",
+  "shortcuts_panels": "Panels",
+  "shortcuts_terminal_copy": "Copy in a terminal",
+  "shortcuts_terminal_paste": "Paste in a terminal",
+  "show_sidebar": "Show Sidebar",
+  "sidebar_divider": "Sidebar width",
+  "skip": "Skip",
+  "start": "Start",
+  "@start": {
+    "x-same-text-reason": "The button that begins the welcome («Empezar»)."
+  },
+  "status": "Status",
+  "@status": {
+    "x-same-text-reason": "A generic Status heading: the column of a plan's steps and the iPhone's connection status section."
+  },
+  "stop": "Stop",
+  "@stop": {
+    "x-same-text-reason": "The button that stops the agent's turn or the voice being spoken («Detener»)."
+  },
+  "store_update": "A new version of KoeCode is available.",
+  "store_update_open": "View update",
+  "system": "System",
+  "@system": {
+    "x-same-text-reason": "The System group of General settings (start at login, keep awake) and Android's system speech recognizer."
+  },
+  "tray_needs_you_count": "{label} ({count})",
+  "@tray_needs_you_count": {
+    "placeholders": {
+      "label": {"type": "string"},
+      "count": {"type": "int"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The tray icon of Windows and Linux, which only the desktop app has."
+  },
+  "tray_open": "Open {app}",
+  "@tray_open": {
+    "placeholders": {
+      "app": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The tray icon of Windows and Linux, which only the desktop app has.",
+    "x-same-text-reason": "The menu item of the desktop's tray icon that brings the app's window forward."
+  },
+  "tray_session_on_engine": "{session} · {engine}",
+  "@tray_session_on_engine": {
+    "placeholders": {
+      "session": {"type": "string"},
+      "engine": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The tray icon of Windows and Linux, which only the desktop app has."
+  },
+  "view_terminal": "View terminal",
+  "will_detect_automatically": "Will detect when you stop speaking",
+  "window_maximize": "Maximize",
+  "window_menu": "Window",
+  "window_minimize": "Minimize",
+  "window_restore": "Restore"
+}

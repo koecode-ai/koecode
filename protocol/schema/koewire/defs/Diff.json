@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Diff.json",
+  "title": "Diff",
+  "description": "Diff of a file edit.",
+  "type": "object",
+  "properties": {
+    "file_path": {
+      "type": "string",
+      "description": "Edited file: relative to the session's folder when it is inside it, otherwise absolute and clean."
+    },
+    "is_new_file": {
+      "type": "boolean",
+      "description": "The edit created the file."
+    },
+    "hunks": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/DiffHunk.json"
+      },
+      "description": "Hunks, in order."
+    },
+    "truncated": {
+      "type": "boolean",
+      "description": "The engine cut the diff (a file too large, or a diff too long to compute or to send): `hunks` holds only its first part."
+    }
+  },
+  "required": [
+    "file_path",
+    "is_new_file",
+    "hunks"
+  ]
+}

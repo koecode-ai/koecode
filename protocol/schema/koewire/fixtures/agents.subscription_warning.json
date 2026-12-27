@@ -1,0 +1,31 @@
+{
+  "type": "agents.subscription_warning",
+  "seq": 514,
+  "warning": {
+    "agent_id": "codex",
+    "window": {
+        "id": "secondary",
+        "label": {
+          "code": "usage_window_weekly",
+          "text": "weekly"
+        },
+        "duration_mins": 10080,
+        "used_percent": 91,
+        "resets_at": 1795600000000,
+        "reported_at": 1795135000000
+      },
+    "message": {
+        "code": "subscription_usage_warning",
+        "args": {
+          "agent": "Codex",
+          "window": {
+            "code": "usage_window_weekly",
+            "text": "weekly"
+          },
+          "percent": 91,
+          "resets_at": 1795600000000
+        },
+        "text": "Codex has used 91% of its weekly limit; it resets at 2026-11-25 09:46:40 UTC"
+      }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "koecode-desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "KoeCode desktop app (Tauri 2): Linux first, then Windows.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "workspaces": [
+    "app",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "scripts/dev.sh",
+    "dev:web": "npm run dev -w @koe/app",
+    "build": "npm run build -w @koe/app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:real": "vitest run --config vitest.real.config.ts",
+    "check-texts": "node scripts/check-texts.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "tasks:webkit": "node scripts/tasks-webkit.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

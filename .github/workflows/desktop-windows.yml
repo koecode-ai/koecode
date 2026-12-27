@@ -1,0 +1,61 @@
+# The desktop app on Windows. Prepared, not active: it runs only when started by hand (workflow_dispatch). Windows
+# runners cost more minutes than Linux ones, so whether it joins desktop.yml's push and pull request triggers is the
+# owner's decision. It runs the Rust half of the check on Windows (fmt, clippy and the tests of every crate, the voice
+# with its prebuilt libraries included) and builds the whole app without bundling it, over the engine built from
+# engine/ in the same run. The TypeScript half is the same on every system and runs in desktop.yml.
+name: Desktop on Windows
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: desktop
+    shell: pwsh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows (clippy, Rust tests, the app's debug build)
+    # GitHub's windows-2025, or the repository's own Windows runner while KOECODE_RUNNER_WINDOWS is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_WINDOWS && fromJSON(vars.KOECODE_RUNNER_WINDOWS) || 'windows-2025' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+
+      - name: The engine (the sidecar)
+        shell: bash
+        run: scripts/build-engine.sh
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+      - name: cargo clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --locked --workspace
+
+      - name: npm ci
+        run: npm ci
+
+      # It builds the window first (its beforeBuildCommand).
+      - name: The app (tauri build --debug --no-bundle)
+        run: npx tauri build --debug --no-bundle --ci

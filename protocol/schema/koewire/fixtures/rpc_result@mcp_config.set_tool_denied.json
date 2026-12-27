@@ -1,0 +1,5 @@
+{
+  "type": "rpc_result",
+  "id": "r-mcp_config.set_tool_denied",
+  "result": {}
+}

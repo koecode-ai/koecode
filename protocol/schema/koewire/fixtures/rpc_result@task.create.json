@@ -1,0 +1,14 @@
+{
+  "type": "rpc_result",
+  "id": "r-task.create",
+  "result": {
+    "task": {
+      "id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+      "title": "Desplegar",
+      "status": "pending",
+      "priority": "none",
+      "created_at": 1762780800250,
+      "area": "Web"
+    }
+  }
+}

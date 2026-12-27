@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-remote.set",
+  "method": "remote.set",
+  "params": {
+    "enabled": false
+  }
+}

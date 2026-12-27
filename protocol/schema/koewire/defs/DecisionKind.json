@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionKind.json",
+  "title": "DecisionKind",
+  "description": "What an escalation asks of the user.\n\n- `decision`: choose among its options, or answer in free text.\n- `action`: something only the user can do (sign, approve, send); answered by marking it done. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "decision",
+    "action"
+  ]
+}

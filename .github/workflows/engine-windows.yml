@@ -1,0 +1,54 @@
+# The engine on Windows. Prepared, not active: it runs only when started by
+# hand (workflow_dispatch), on the repository's own Windows runner while
+# KOECODE_RUNNER_WINDOWS is set. It runs vet, the
+# build, every test of the module (`go test ./...`, the plans' included),
+# and the end-to-end tests of an update and of its rollback. The plans'
+# package alone takes about an hour there (git and the antivirus are slow
+# on Windows), hence its limits. The runner is elevated, as an
+# administrator's window is: the tests run the same there.
+name: Engine on Windows
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: engine
+    shell: pwsh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows (vet, build, tests)
+    # GitHub's windows-2025, or the repository's own Windows runner while KOECODE_RUNNER_WINDOWS is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_WINDOWS && fromJSON(vars.KOECODE_RUNNER_WINDOWS) || 'windows-2025' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go build
+        run: go build -o $env:RUNNER_TEMP\koecode.exe ./cmd/koecode
+
+      - name: go test
+        # Two packages at a time: their tests start real agents and
+        # shells, and on a machine of four processors running more at once
+        # leaves an agent's start or a CLI's version past the limits the
+        # tests wait for.
+        run: go test -count=1 -p 2 -timeout 120m ./...
+
+      - name: go test (end to end, update and rollback)
+        run: go test -tags e2e -count=1 -run '^TestUpdate' ./e2e

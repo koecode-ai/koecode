@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProcessWarning.json",
+  "title": "ProcessWarning",
+  "description": "A warning of `process.define`: the definition was saved anyway.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "$ref": "../defs/ProcessWarningCode.json",
+      "description": "What it is about."
+    },
+    "message": {
+      "type": "string",
+      "description": "What happened, in English."
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ]
+}

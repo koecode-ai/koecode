@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/resync_complete.json",
+  "title": "resync_complete",
+  "description": "End of a resync, to the requesting connection only.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "s2c",
+  "x-area": "connection",
+  "properties": {
+    "last_seq": {
+      "type": "integer",
+      "description": "The engine's current `seq`."
+    },
+    "replayed": {
+      "type": "integer",
+      "description": "Events replayed."
+    },
+    "gap": {
+      "type": "boolean",
+      "description": "`last_seq` is older than the engine's buffer, so nothing was replayed: the client reloads with `session.list`, `project.list` and `chat.history` (with `after`) for the sessions it shows."
+    }
+  },
+  "required": [
+    "last_seq",
+    "replayed",
+    "gap"
+  ]
+}

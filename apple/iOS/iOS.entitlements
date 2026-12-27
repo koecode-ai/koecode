@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Signed with these when KOECODE_APP_SERVICES = YES (Config/Base.xcconfig);
+	     without any entitlements otherwise. -->
+	<!-- Universal link back from the Meta Wearables toolkit: it needs the domain
+	     to serve /.well-known/apple-app-site-association for this app id, or
+	     the link opens the browser instead of the app. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:$(KOECODE_ASSOCIATED_DOMAIN)</string>
+	</array>
+	<!-- Pushes of KoeCode's relay. Xcode signs a TestFlight or App
+	     Store build with production. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- The app's own group first, so its other keychain items stay where they are;
+	     then the group it shares the push keys in with the notification service
+	     extension. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).ios</string>
+		<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).push</string>
+	</array>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>$(KOECODE_ICLOUD_CONTAINER)</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+</dict>
+</plist>

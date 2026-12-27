@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/task.removed.json",
+  "title": "task.removed",
+  "description": "Tasks were deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "tasks",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/TaskScope.json",
+      "description": "Owner of the list."
+    },
+    "scope_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project or session id of the scope. Lower-case UUID string."
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "The tasks deleted. Lower-case UUID strings."
+    },
+    "finished": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/TaskAreaCount.json",
+        "description": "An area's finished tasks."
+      },
+      "description": "How many finished tasks the scope has in each area after the change."
+    }
+  },
+  "required": [
+    "scope",
+    "scope_id",
+    "task_ids"
+  ]
+}

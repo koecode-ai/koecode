@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/webview.screenshot.json",
+  "title": "webview.screenshot",
+  "description": "Device rpc: capture the session's web view as it shows on the device. Fails when no web view is open for the session. Device capability: `screenshot`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "screenshot",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `webview.screenshot`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `webview.screenshot`.",
+      "properties": {
+        "image": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The image. MessagePack bin; base64 in JSON."
+        },
+        "mime_type": {
+          "type": "string",
+          "description": "Its type: `image/png`."
+        }
+      },
+      "required": [
+        "image",
+        "mime_type"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

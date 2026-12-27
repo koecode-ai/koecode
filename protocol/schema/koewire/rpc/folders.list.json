@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/folders.list.json",
+  "title": "folders.list",
+  "description": "The folders inside a folder of the engine's machine, for the user to choose a project's folder from any client. Only folders, in the natural order of `files.list` ignoring case: every one but the hidden ones (a name that starts with a dot) and symbolic links, also those `files.list` leaves out by their name, such as `build` or `node_modules`. A `path` may go through a symbolic link, or be one. It creates and changes nothing. At most 1000 folders, the first ones in that order; `truncated` says there are more. Each failure has its own localized `detail`: `not_found` for a path that does not exist (`folder_not_found`); `invalid_params` for one that is not a folder (`folder_not_a_folder`) and for a relative path or one the system refuses (`project_bad_path`); `unavailable` for a folder the engine may not read (`folder_no_permission`).",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `folders.list`.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The folder to list: absolute, or from a home with `~`. Absent or empty: the home of the user the engine runs as."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `folders.list`.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The absolute path of the folder listed, as asked and cleaned: symbolic links are not resolved."
+        },
+        "parent": {
+          "type": "string",
+          "description": "The absolute path of the folder above it. Absent at the root of the file system (of the drive, on Windows)."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose root the listed folder already is, as `FolderEntry.project_id`. Lower-case UUID string."
+        },
+        "folders": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/FolderEntry.json"
+          },
+          "description": "The folders inside it, 1000 at most."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "There are more folders than the ones given. Absent: these are all."
+        }
+      },
+      "required": [
+        "path",
+        "folders"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

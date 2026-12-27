@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.clear.json",
+  "title": "session.clear",
+  "description": "Clear the agent's context (`/clear`). The agent goes on in the same process with a new conversation, whose `agent_session_id` comes in a `session.patch`, and a `context_cleared` status item follows; nothing is restarted. A stopped session is started first, continuing its conversation, and then cleared.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.clear`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.clear`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

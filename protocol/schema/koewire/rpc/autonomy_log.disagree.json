@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/autonomy_log.disagree.json",
+  "title": "autonomy_log.disagree",
+  "description": "«I didn't agree»: leaves Koe a note with what it did and the user's comment, typed when Koe is free. Errors: `not_found` for an unknown item, `invalid_params` for an empty comment.",
+  "type": "object",
+  "x-area": "autonomy_log",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `autonomy_log.disagree`.",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "The item's `id`."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The user's comment."
+        }
+      },
+      "required": [
+        "item_id",
+        "comment"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `autonomy_log.disagree`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

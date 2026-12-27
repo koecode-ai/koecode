@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.create.json",
+  "title": "session.create",
+  "description": "Create a session in a project and start its agent. The engine also sends `session.upsert`. Errors: `not_found` (project), `invalid_params` (`cwd`), `conflict` (an `id` a session outside the project has), `unavailable` (a provider it cannot run, or an `agent` that is not installed).",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.create`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the new session, made by the client so that the call can be repeated: with the id of one it already made, the engine changes nothing and returns that one. Absent: the engine makes it. Lower-case UUID string."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name. Absent: from the folder."
+        },
+        "kind": {
+          "$ref": "../defs/SessionKind.json",
+          "description": "Absent: `agent`."
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Working directory, absolute or relative to the project root. Absent: the root."
+        },
+        "permission_mode": {
+          "$ref": "../defs/PermissionMode.json",
+          "description": "Only for this session, which keeps it. Absent: the agent's default mode in force at each launch and resume: the one the user saved in the agent settings (`agents.settings`), else the agent's own (`default` for Claude Code, `autoMode` for Codex, OpenCode and ACP agents). `CatalogAgent.default_permission_mode` is that mode."
+        },
+        "resume_agent_session_id": {
+          "type": "string",
+          "description": "Resume this agent session instead of starting a new one."
+        },
+        "provider": {
+          "$ref": "../defs/AgentProvider.json",
+          "description": "Absent: the type of `agent` when it is given; without `agent` either, the type of the project's agent (`Project.agent`) while it can run, else of the default agent of new sessions (`AgentSettings.session_agent`: Claude Code while it is installed and signed in, unless the user chose another)."
+        },
+        "model": {
+          "type": "string",
+          "description": "Only for this session, which keeps it. Absent: the project's model (`Project.model`) when the session runs the project's agent, which it keeps too; otherwise the agent's default model in force at each launch and resume: the one the user saved in the agent settings (`CatalogAgent.default_model`), else the agent's own choice."
+        },
+        "agent": {
+          "type": "string",
+          "description": "The agent to run: an id of the agent catalogue (`agents.list`). Absent: the provider's own agent; without `provider` either, the project's agent (`Project.agent`) while it can run, else the default agent of new sessions (`AgentSettings.session_agent`). Without `provider`, the engine takes the agent's type; with a `provider` that is not the agent's, or with an id it does not know, `invalid_params`; with an agent that is not installed, `unavailable`. An agent hidden in «New session» is still created."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.create`.",
+      "properties": {
+        "session": {
+          "$ref": "../defs/Session.json",
+          "description": "The new session."
+        }
+      },
+      "required": [
+        "session"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

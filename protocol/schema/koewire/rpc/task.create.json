@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.create.json",
+  "title": "task.create",
+  "description": "Create a task at the end of a scope's list: `pending`, created now. The engine also sends `task.upsert`. Errors: `invalid_params` for an empty title, `conflict` for an `id` a task of another list has.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.create`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the new task, made by the client so that the call can be repeated: with the id of one it already made, the engine changes nothing and returns that one. Absent: the engine makes it. Lower-case UUID string."
+        },
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "title": {
+          "type": "string",
+          "description": "What to do. Trimmed."
+        },
+        "priority": {
+          "$ref": "../defs/TaskPriority.json",
+          "description": "Priority. Absent: `none`."
+        },
+        "notes": {
+          "type": "string",
+          "description": "The requirement. Trimmed; blank means none."
+        },
+        "area": {
+          "type": "string",
+          "description": "Area. Trimmed; when the scope already uses it with another case, that spelling wins. Blank or absent: general."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id",
+        "title"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.create`.",
+      "properties": {
+        "task": {
+          "$ref": "../defs/Task.json",
+          "description": "The new task."
+        }
+      },
+      "required": [
+        "task"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

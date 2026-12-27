@@ -1,0 +1,87 @@
+{
+  "en": {
+    "terms": [
+      { "forbidden": "remote access", "preferred": "From any network" },
+      { "forbidden": "connections from the local network", "preferred": "Direct connection" },
+      { "forbidden": "Tailscale or other address", "preferred": "Additional address" }
+    ]
+  },
+  "es": {
+    "terms": [
+      { "forbidden": "acceso remoto", "preferred": "Desde cualquier red" },
+      { "forbidden": "conexiones desde la red local", "preferred": "Conexión directa" },
+      { "forbidden": "Tailscale u otra dirección", "preferred": "Dirección adicional" },
+      { "forbidden": "borrar", "preferred": "eliminar" },
+      { "forbidden": "borra", "preferred": "elimina" },
+      { "forbidden": "borrado", "preferred": "eliminado" },
+      { "forbidden": "borrada", "preferred": "eliminada" },
+      { "forbidden": "borrados", "preferred": "eliminados" },
+      { "forbidden": "borradas", "preferred": "eliminadas" },
+      { "forbidden": "borrarlo", "preferred": "eliminarlo" },
+      { "forbidden": "borrarla", "preferred": "eliminarla" },
+      { "forbidden": "borran", "preferred": "eliminan" },
+      { "forbidden": "borró", "preferred": "eliminó" },
+      { "forbidden": "borrarán", "preferred": "eliminarán" },
+      { "forbidden": "fichero", "preferred": "archivo" },
+      { "forbidden": "ficheros", "preferred": "archivos" },
+      { "forbidden": "denegar", "preferred": "rechazar" },
+      { "forbidden": "deniega", "preferred": "rechaza" },
+      { "forbidden": "denegado", "preferred": "rechazado" },
+      { "forbidden": "denegada", "preferred": "rechazada" },
+      { "forbidden": "denegados", "preferred": "rechazados" },
+      { "forbidden": "denegadas", "preferred": "rechazadas" },
+      { "forbidden": "denegó", "preferred": "rechazó" },
+      { "forbidden": "denegaste", "preferred": "rechazaste" },
+      { "forbidden": "configuración", "preferred": "ajustes" },
+      { "forbidden": "ordenador", "preferred": "equipo" },
+      { "forbidden": "ordenadores", "preferred": "equipos" },
+      { "forbidden": "máquina", "preferred": "equipo" },
+      { "forbidden": "máquinas", "preferred": "equipos" },
+      { "forbidden": "el terminal", "preferred": "la terminal" },
+      { "forbidden": "del terminal", "preferred": "de la terminal" },
+      { "forbidden": "al terminal", "preferred": "a la terminal" },
+      { "forbidden": "un terminal", "preferred": "una terminal" },
+      { "forbidden": "los terminales", "preferred": "las terminales" }
+    ],
+    "exceptions": [
+      { "key": "camera_usage_description_ios", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "local_network_usage_description_ios", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_address_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_camera_allow", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_camera_settings", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_connect", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_connect_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_connect_install", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_empty_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_error_connect_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_error_expired_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_error_link_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_pin_error", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "welcome_pin_hint", "term": "ordenador", "reason": "Mobile setup distinguishes the computer from the device in hand." },
+      { "key": "subagent_type_statusline_setup", "term": "configuración", "reason": "Names the setting up of the status line, the task of Claude Code's statusline-setup subagent, not the Settings screen." },
+      { "key": "mcp_claude_failed", "term": "configuración", "reason": "Refers to the server configuration supplied as MCP data." },
+      { "key": "mcp_paste_config", "term": "configuración", "reason": "Refers to the server configuration supplied as MCP data." },
+      { "key": "mcp_paste_invalid", "term": "configuración", "reason": "Refers to the server configuration supplied as MCP data." },
+      { "key": "mcp_global_remove_detail", "term": "configuración", "reason": "The data defining the MCP server." },
+      { "key": "mcp_import_text", "term": "configuración", "reason": "The data defining the MCP server." },
+      { "key": "mcp_destination_engine", "term": "configuración", "reason": "Names Claude Code's own configuration file (~/.claude.json), where an MCP server can be saved, not the Settings screen." },
+      { "key": "mcp_destination_local", "term": "configuración", "reason": "Names the user's private Claude Code configuration file (~/.claude.json), not the Settings screen." },
+      { "key": "mcp_destination_user", "term": "configuración", "reason": "Names Claude Code's user configuration file (~/.claude.json), not the Settings screen." },
+      { "key": "mcp_error_engine_config_unreadable", "term": "configuración", "reason": "Names Claude Code's configuration file (~/.claude.json) that the engine could not read, not the Settings screen." },
+      { "key": "mcp_error_engine_not_persisted", "term": "configuración", "reason": "Names Claude Code's configuration file, which another Claude Code process rewrote, not the Settings screen." },
+      { "key": "mcp_local_in_claude_config", "term": "configuración", "reason": "Names the Claude Code configuration of a folder (~/.claude.json), where the server is saved, not the Settings screen." },
+      { "key": "mcp_read_only", "term": "configuración", "reason": "Names the engine's MCP configuration (its servers and files), not the Settings screen." },
+      { "key": "mcp_tool_denied_elsewhere", "term": "configuración", "reason": "Names a Claude Code configuration file (settings.json) that holds the permission rule, not the Settings screen." }
+    ],
+    "notes": [
+      {
+        "terms": ["Iniciar", "Lanzar"],
+        "note": "«Iniciar» para sesiones y agentes; «Lanzar» para planes. Depende de qué se pone en marcha, así que la comprobación no lo evalúa."
+      },
+      {
+        "terms": ["Vuelve a intentarlo", "Reintentar"],
+        "note": "«Vuelve a intentarlo» en frases; «Reintentar» en botones. Depende de dónde va el texto, así que la comprobación no lo evalúa."
+      }
+    ]
+  }
+}

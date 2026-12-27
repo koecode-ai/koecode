@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.status.json",
+  "title": "git.status",
+  "description": "The git state of every changed file of the scope's repositories (or of the scope's folder itself when it has none), from `git status --porcelain=v1`. For the file explorer. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.status`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.status`.",
+      "properties": {
+        "statuses": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "../defs/GitFileStatus.json"
+          },
+          "description": "Absolute path of each changed file → its state."
+        }
+      },
+      "required": [
+        "statuses"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

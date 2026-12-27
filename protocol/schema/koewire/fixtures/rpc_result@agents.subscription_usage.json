@@ -1,0 +1,87 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.subscription_usage",
+  "result": {
+    "agents": [
+      {
+        "agent_id": "claude-code",
+        "windows": [
+          {
+            "id": "five_hour",
+            "label": {
+              "code": "usage_window_five_hour",
+              "text": "5 h"
+            },
+            "duration_mins": 300,
+            "used_percent": 23,
+            "resets_at": 1795142400000,
+            "reported_at": 1795131000000,
+            "source": "status_line"
+          },
+          {
+            "id": "seven_day",
+            "label": {
+              "code": "usage_window_weekly",
+              "text": "weekly"
+            },
+            "duration_mins": 10080,
+            "resets_at": 1795564800000,
+            "reported_at": 1795131000000,
+            "source": "usage_query"
+          },
+          {
+            "id": "seven_day_fable",
+            "label": {
+              "code": "usage_window_weekly_model",
+              "args": {
+                "model": "Fable"
+              },
+              "text": "weekly · Fable"
+            },
+            "duration_mins": 10080,
+            "used_percent": 12,
+            "resets_at": 1795564800000,
+            "reported_at": 1795131000000,
+            "model": "Fable",
+            "source": "usage_query"
+          }
+        ],
+        "binding_window": "five_hour",
+        "account": {
+          "id": "account-1/organization-1",
+          "label": "user@example.com"
+        },
+        "checked_at": 1795130900000
+      },
+      {
+        "agent_id": "codex",
+        "windows": [
+          {
+            "id": "primary",
+            "label": {
+              "code": "usage_window_five_hour",
+              "text": "5 h"
+            },
+            "duration_mins": 300,
+            "used_percent": 42,
+            "resets_at": 1795140000000,
+            "reported_at": 1795130500000,
+            "source": "rate_limit"
+          },
+          {
+            "id": "secondary",
+            "label": {
+              "code": "usage_window_weekly",
+              "text": "weekly"
+            },
+            "duration_mins": 10080,
+            "used_percent": 80,
+            "resets_at": 1795600000000,
+            "reported_at": 1795130500000,
+            "source": "rate_limit"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "rpc_result",
+  "id": "r-koe.agent",
+  "result": {
+    "agent": "claude_code",
+    "state": "available",
+    "agents": [
+      {
+        "agent": "claude_code",
+        "name": "Claude Code",
+        "provider": "claude_code",
+        "state": "available"
+      },
+      {
+        "agent": "codex",
+        "name": "Codex",
+        "provider": "codex",
+        "state": "signed_out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+# The engine's CI. Each job runs scripts/ci.sh, the same script used
+# locally, so a green `scripts/ci.sh` on a Mac plus `scripts/ci-linux.sh`
+# predict this workflow. Steps:
+#   1 gofmt and go vet   2 staticcheck   3 go test -race (and the guide's
+#     checks in assets/guide)
+#   4 schema checks (AsyncAPI, koegen -check, Swift, Kotlin and TypeScript
+#     fixtures)
+#   5 end-to-end tests   6 release binaries (dist/ with sizes.txt)
+#   7 security: govulncheck and golangci-lint (gosec, errcheck)
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "protocol/**"
+      - "assets/texts/**"
+      - "scripts/relay-map.py"
+      - "apple/Shared/Engine/BuiltInRelays.swift"
+      - "android/core/connection/src/main/kotlin/ai/koecode/connection/engine/BuiltInRelays.kt"
+      # The signed objects (go.mod replaces koecode.ai/signed with this folder).
+      - "assets/signed/**"
+      # The agent icons' source (go.mod replaces koecode.ai/agenticons with it for the coverage test).
+      - "assets/agents/**"
+      # The guide's source and generator (go.mod replaces koecode.ai/guide
+      # with it: app_guide serves its motor target, and step 3 runs its checks).
+      - "assets/guide/**"
+      # The project icons' list (go.mod replaces koecode.ai/projecticons with
+      # it: update_project's icons).
+      - "assets/project-icons/**"
+      - ".github/workflows/engine-ci.yml"
+  pull_request:
+  workflow_dispatch:
+  # release.yml runs these same jobs as the tests of a version.
+  workflow_call:
+    inputs:
+      github-runners:
+        description: Every job on GitHub's own runners, macOS included, whatever KOECODE_RUNNER_LINUX says
+        type: boolean
+        default: false
+
+defaults:
+  run:
+    working-directory: engine
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (steps 1–7)
+    # GitHub's ubuntu-latest, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ !inputs.github-runners && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    env:
+      KOE_BUILD_TARGETS: linux
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # build.sh stamps the version from `git describe`.
+          fetch-depth: 0
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+
+      # Java and Node are only needed by the schema checks (step 4): Gradle
+      # runs the Kotlin tests on JDK 17; Node runs the AsyncAPI CLI (npx) and
+      # the TypeScript tests of koewire (npm ci, tsc, vitest). The Swift
+      # toolchain comes with the Ubuntu runner image.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Toolchains
+        run: |
+          go version
+          java -version
+          node --version
+          swift --version
+
+      - name: scripts/ci.sh
+        run: scripts/ci.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engine-linux-build
+          path: engine/dist/
+          if-no-files-found: error
+
+  macos:
+    name: macOS (steps 3–7)
+    # There is no own macOS runner: while the other jobs run on the repository's own runners (KOECODE_RUNNER_LINUX
+    # set), this one is skipped, and the engine's macOS steps are run locally with scripts/ci.sh. A version runs it always.
+    if: ${{ inputs.github-runners || !vars.KOECODE_RUNNER_LINUX }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      KOE_BUILD_TARGETS: darwin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Toolchains
+        run: |
+          go version
+          java -version
+          node --version
+          swift --version
+
+      - name: scripts/ci.sh 3 4 5 6 7
+        run: scripts/ci.sh 3 4 5 6 7
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: koecode-darwin
+          path: engine/dist/
+          if-no-files-found: error

@@ -1,0 +1,2447 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F267EF742F278DB800C81D00 /* X509 in Frameworks */ = {isa = PBXBuildFile; productRef = F267EF732F278DB800C81D00 /* X509 */; };
+		F267EF762F278DC200C81D00 /* X509 in Frameworks */ = {isa = PBXBuildFile; productRef = F267EF752F278DC200C81D00 /* X509 */; };
+		F27DCE732F3282BF00EF662A /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = F27DCE722F3282BF00EF662A /* SwiftTerm */; };
+		F27DCE812F33554E00EF662A /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = F27DCE802F33554E00EF662A /* SwiftTerm */; };
+		F27DEC3A2F39458E00EF662A /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = F27DEC392F39458E00EF662A /* TelemetryDeck */; };
+		F27DEC3C2F3945B300EF662A /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = F27DEC3B2F3945B300EF662A /* TelemetryDeck */; };
+		F27DFC932F3B91A000EF662A /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F27DFC922F3B91A000EF662A /* Sparkle */; };
+		F2CC0E3F301B8C4B00721323 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = F2CC0E3E301B8C4B00721323 /* MWDATCamera */; };
+		F2CC0E41301B8C4B00721323 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = F2CC0E40301B8C4B00721323 /* MWDATCore */; };
+		F2CC0E43301B8C4B00721323 /* MWDATDisplay in Frameworks */ = {isa = PBXBuildFile; productRef = F2CC0E42301B8C4B00721323 /* MWDATDisplay */; };
+		F2CC0E45301B8C4B00721323 /* MWDATMockDevice in Frameworks */ = {isa = PBXBuildFile; productRef = F2CC0E44301B8C4B00721323 /* MWDATMockDevice */; };
+		F2CC0E47301B8C4B00721323 /* MWDATMockDeviceTestClient in Frameworks */ = {isa = PBXBuildFile; productRef = F2CC0E46301B8C4B00721323 /* MWDATMockDeviceTestClient */; };
+		F2CC18F3301E7DD300721323 /* HaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = F2AB5D02302200000000A002 /* HaishinKit */; };
+		F2CC18F4301E7DD300721323 /* RTMPHaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = F2AB5D03302200000000A003 /* RTMPHaishinKit */; };
+		F2DB9DC32F21A001001E01A2 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = F2DB9DC12F21A000001E01A2 /* FluidAudio */; };
+		F2F743122F22E31000D481BC /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = F2F743112F22E31000D481BC /* FluidAudio */; };
+		F2F747442F24539F00D481BC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2F747432F24539F00D481BC /* WidgetKit.framework */; };
+		F2F747462F24539F00D481BC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2F747452F24539F00D481BC /* SwiftUI.framework */; };
+		F2F747582F2453A000D481BC /* VoiceActivityWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F2F747422F24539F00D481BC /* VoiceActivityWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FA7C000E2F5000000000000E /* watchOS.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = FA7C00012F50000000000001 /* watchOS.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FB7C000E2F5100000000000E /* WatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FB7C00012F51000000000001 /* WatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1E000042F60000000000004 /* KoeWire in Frameworks */ = {isa = PBXBuildFile; productRef = B1E000022F60000000000002 /* KoeWire */; };
+		B1E000052F60000000000005 /* KoeWire in Frameworks */ = {isa = PBXBuildFile; productRef = B1E000032F60000000000003 /* KoeWire */; };
+		D7A100042F80000000000004 /* Tailcat in Frameworks */ = {isa = PBXBuildFile; productRef = D7A100022F80000000000002 /* Tailcat */; };
+		D7A100052F80000000000005 /* Tailcat in Frameworks */ = {isa = PBXBuildFile; productRef = D7A100032F80000000000003 /* Tailcat */; };
+		C110000E2F7000000000000E /* NotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C11000012F70000000000001 /* NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C11000122F70000000000012 /* KoeWire in Frameworks */ = {isa = PBXBuildFile; productRef = C11000112F70000000000011 /* KoeWire */; };
+		A7E1C0DE0000000000000001 /* THIRD_PARTY_NOTICES in Resources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE0000000000000003 /* THIRD_PARTY_NOTICES */; };
+		A7E1C0DE0000000000000002 /* THIRD_PARTY_NOTICES in Resources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE0000000000000003 /* THIRD_PARTY_NOTICES */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F2DB9D702F215E5B001E01A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2DB9D612F215E5A001E01A2;
+			remoteInfo = macOS;
+		};
+		F2F742B42F22D07600D481BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2F742A62F22D07400D481BC;
+			remoteInfo = iOS;
+		};
+		F2F747552F2453A000D481BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2F747412F24539F00D481BC;
+			remoteInfo = VoiceActivityWidgetExtension;
+		};
+		FA7C000C2F5000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA7C00022F50000000000002;
+			remoteInfo = watchOS;
+		};
+		FB7C000C2F5100000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FB7C00022F51000000000002;
+			remoteInfo = WatchWidgetExtension;
+		};
+		C110000C2F7000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2DB9D5A2F215E59001E01A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C11000022F70000000000002;
+			remoteInfo = NotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F2F747572F2453A000D481BC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F2F747582F2453A000D481BC /* VoiceActivityWidgetExtension.appex in Embed Foundation Extensions */,
+				C110000E2F7000000000000E /* NotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7C000F2F5000000000000F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				FA7C000E2F5000000000000E /* watchOS.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB7C000F2F5100000000000F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FB7C000E2F5100000000000E /* WatchWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F2DB9D622F215E5A001E01A2 /* KoeCode.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KoeCode.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2DB9D6F2F215E5B001E01A2 /* macOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = macOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2F742A72F22D07400D481BC /* iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2F742B32F22D07600D481BC /* iOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2F747422F24539F00D481BC /* VoiceActivityWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VoiceActivityWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2F747432F24539F00D481BC /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		F2F747452F24539F00D481BC /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		FA7C00012F50000000000001 /* watchOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = watchOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB7C00012F51000000000001 /* WatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C11000012F70000000000001 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A7E1C0DE0000000000000003 /* THIRD_PARTY_NOTICES */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_NOTICES; sourceTree = "<group>"; };
+		C0F1C0DE0000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		C0F1C0DE0000000000000002 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Local.xcconfig.example; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F20C88032F30B4C2008C5B22 /* Exceptions for "Shared" folder in "iOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FileExplorer/Resources/FileIcons,
+			);
+			target = F2F742A62F22D07400D481BC /* iOS */;
+		};
+		F27D1AF22F3BC0F300EF662A /* Exceptions for "macOS" folder in "macOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				LaunchAgents/ai.koecode.engine.plist,
+			);
+			target = F2DB9D612F215E5A001E01A2 /* macOS */;
+		};
+		F2F742EB2F22DC8C00D481BC /* Exceptions for "iOS" folder in "iOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F2F742A62F22D07400D481BC /* iOS */;
+		};
+		F2F7475C2F2453A000D481BC /* Exceptions for "VoiceActivityWidget" folder in "VoiceActivityWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F2F747412F24539F00D481BC /* VoiceActivityWidgetExtension */;
+		};
+		F2F747632F24580F00D481BC /* Exceptions for "Shared" folder in "VoiceActivityWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/LiveActivityActions.swift,
+				Models/LiveActivityIntents.swift,
+				Models/VoiceActivityAttributes.swift,
+				Generated/L10n.swift,
+			);
+			target = F2F747412F24539F00D481BC /* VoiceActivityWidgetExtension */;
+		};
+		FA7C00072F50000000000007 /* Exceptions for "Shared" folder in "watchOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/DemoText.swift,
+				Models/WatchProtocol.swift,
+				Generated/L10n.swift,
+				Utilities/Log.swift,
+			);
+			target = FA7C00022F50000000000002 /* watchOS */;
+		};
+		FB7C00072F51000000000007 /* Exceptions for "Shared" folder in "WatchWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Generated/L10n.swift,
+			);
+			target = FB7C00022F51000000000002 /* WatchWidgetExtension */;
+		};
+		FB7C00082F51000000000008 /* Exceptions for "watchOSWidget" folder in "WatchWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FB7C00022F51000000000002 /* WatchWidgetExtension */;
+		};
+		C11000082F70000000000008 /* Exceptions for "NotificationServiceExtension" folder in "NotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C11000022F70000000000002 /* NotificationServiceExtension */;
+		};
+		C11000072F70000000000007 /* Exceptions for "Shared" folder in "NotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Texts/PushAlertContentBuilder.swift,
+				Push/AlertReplies.swift,
+				Push/PushKeyStore.swift,
+				Push/PushMessage.swift,
+				Push/PushNotifications.swift,
+				Push/ShownAlerts.swift,
+				Push/WebPushDecrypter.swift,
+				Texts/EngineTextRenderer.swift,
+				Generated/L10n.swift,
+				Utilities/Log.swift,
+			);
+			target = C11000022F70000000000002 /* NotificationServiceExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F2DB9D642F215E5A001E01A2 /* macOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F27D1AF22F3BC0F300EF662A /* Exceptions for "macOS" folder in "macOS" target */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		F2DB9D722F215E5B001E01A2 /* macOSTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = macOSTests;
+			sourceTree = "<group>";
+		};
+		F2F742A82F22D07400D481BC /* iOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F2F742EB2F22DC8C00D481BC /* Exceptions for "iOS" folder in "iOS" target */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		F2F742B62F22D07600D481BC /* iOSTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iOSTests;
+			sourceTree = "<group>";
+		};
+		F2F743082F22E2CD00D481BC /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F20C88032F30B4C2008C5B22 /* Exceptions for "Shared" folder in "iOS" target */,
+				F2F747632F24580F00D481BC /* Exceptions for "Shared" folder in "VoiceActivityWidgetExtension" target */,
+				FA7C00072F50000000000007 /* Exceptions for "Shared" folder in "watchOS" target */,
+				FB7C00072F51000000000007 /* Exceptions for "Shared" folder in "WatchWidgetExtension" target */,
+				C11000072F70000000000007 /* Exceptions for "Shared" folder in "NotificationServiceExtension" target */,
+			);
+			explicitFolders = (
+				FileExplorer/Resources/FileIcons,
+				Monaco/Resources/vs,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F2F747472F24539F00D481BC /* VoiceActivityWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F2F7475C2F2453A000D481BC /* Exceptions for "VoiceActivityWidget" folder in "VoiceActivityWidgetExtension" target */,
+			);
+			path = VoiceActivityWidget;
+			sourceTree = "<group>";
+		};
+		FA7C00062F50000000000006 /* watchOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = watchOS;
+			sourceTree = "<group>";
+		};
+		FB7C00062F51000000000006 /* watchOSWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FB7C00082F51000000000008 /* Exceptions for "watchOSWidget" folder in "WatchWidgetExtension" target */,
+			);
+			path = watchOSWidget;
+			sourceTree = "<group>";
+		};
+		C11000062F70000000000006 /* NotificationServiceExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C11000082F70000000000008 /* Exceptions for "NotificationServiceExtension" folder in "NotificationServiceExtension" target */,
+			);
+			path = NotificationServiceExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F2DB9D5F2F215E5A001E01A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2DB9DC32F21A001001E01A2 /* FluidAudio in Frameworks */,
+				F27DFC932F3B91A000EF662A /* Sparkle in Frameworks */,
+				F27DCE732F3282BF00EF662A /* SwiftTerm in Frameworks */,
+				F27DEC3A2F39458E00EF662A /* TelemetryDeck in Frameworks */,
+				F267EF762F278DC200C81D00 /* X509 in Frameworks */,
+				B1E000042F60000000000004 /* KoeWire in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2DB9D6C2F215E5B001E01A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7A100052F80000000000005 /* Tailcat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742A42F22D07400D481BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2CC18F4301E7DD300721323 /* RTMPHaishinKit in Frameworks */,
+				F2CC18F3301E7DD300721323 /* HaishinKit in Frameworks */,
+				F2CC0E43301B8C4B00721323 /* MWDATDisplay in Frameworks */,
+				F2F743122F22E31000D481BC /* FluidAudio in Frameworks */,
+				F27DCE812F33554E00EF662A /* SwiftTerm in Frameworks */,
+				F267EF742F278DB800C81D00 /* X509 in Frameworks */,
+				F27DEC3C2F3945B300EF662A /* TelemetryDeck in Frameworks */,
+				F2CC0E47301B8C4B00721323 /* MWDATMockDeviceTestClient in Frameworks */,
+				F2CC0E3F301B8C4B00721323 /* MWDATCamera in Frameworks */,
+				F2CC0E45301B8C4B00721323 /* MWDATMockDevice in Frameworks */,
+				F2CC0E41301B8C4B00721323 /* MWDATCore in Frameworks */,
+				B1E000052F60000000000005 /* KoeWire in Frameworks */,
+				D7A100042F80000000000004 /* Tailcat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742B02F22D07600D481BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F7473F2F24539F00D481BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2F747462F24539F00D481BC /* SwiftUI.framework in Frameworks */,
+				F2F747442F24539F00D481BC /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7C00042F50000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB7C00042F51000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C11000042F70000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C11000122F70000000000012 /* KoeWire in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F2DB9D592F215E59001E01A2 = {
+			isa = PBXGroup;
+			children = (
+				F2F743082F22E2CD00D481BC /* Shared */,
+				F2DB9D642F215E5A001E01A2 /* macOS */,
+				F2DB9D722F215E5B001E01A2 /* macOSTests */,
+				F2F742A82F22D07400D481BC /* iOS */,
+				F2F742B62F22D07600D481BC /* iOSTests */,
+				F2F747472F24539F00D481BC /* VoiceActivityWidget */,
+				FA7C00062F50000000000006 /* watchOS */,
+				FB7C00062F51000000000006 /* watchOSWidget */,
+				C11000062F70000000000006 /* NotificationServiceExtension */,
+				A7E1C0DE0000000000000003 /* THIRD_PARTY_NOTICES */,
+				C0F1C0DE0000000000000003 /* Config */,
+				F2F743102F22E31000D481BC /* Frameworks */,
+				F2DB9D632F215E5A001E01A2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F2DB9D632F215E5A001E01A2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F2DB9D622F215E5A001E01A2 /* KoeCode.app */,
+				F2DB9D6F2F215E5B001E01A2 /* macOSTests.xctest */,
+				F2F742A72F22D07400D481BC /* iOS.app */,
+				F2F742B32F22D07600D481BC /* iOSTests.xctest */,
+				F2F747422F24539F00D481BC /* VoiceActivityWidgetExtension.appex */,
+				FA7C00012F50000000000001 /* watchOS.app */,
+				FB7C00012F51000000000001 /* WatchWidgetExtension.appex */,
+				C11000012F70000000000001 /* NotificationServiceExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F2F743102F22E31000D481BC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F2F747432F24539F00D481BC /* WidgetKit.framework */,
+				F2F747452F24539F00D481BC /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C0F1C0DE0000000000000003 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C0F1C0DE0000000000000001 /* Base.xcconfig */,
+				C0F1C0DE0000000000000002 /* Local.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F2DB9D612F215E5A001E01A2 /* macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2DB9D832F215E5B001E01A2 /* Build configuration list for PBXNativeTarget "macOS" */;
+			buildPhases = (
+				F2DB9D5E2F215E5A001E01A2 /* Sources */,
+				F2DB9D5F2F215E5A001E01A2 /* Frameworks */,
+				F2DB9D602F215E5A001E01A2 /* Resources */,
+				C6D1E0102F70000000000010 /* Generate the Texts */,
+				C6D1E0032F70000000000003 /* Generate the Engine's Texts */,
+				C6D1E0012F70000000000001 /* Generate the Guide */,
+				B1E000062F60000000000006 /* Build and Copy koecode Engine */,
+				A1B2C3D40000000000000001 /* Set Build Number from Git */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F2DB9D642F215E5A001E01A2 /* macOS */,
+				F2F743082F22E2CD00D481BC /* Shared */,
+			);
+			name = macOS;
+			packageProductDependencies = (
+				F2DB9DC12F21A000001E01A2 /* FluidAudio */,
+				F267EF752F278DC200C81D00 /* X509 */,
+				F27DCE722F3282BF00EF662A /* SwiftTerm */,
+				F27DEC392F39458E00EF662A /* TelemetryDeck */,
+				F27DFC922F3B91A000EF662A /* Sparkle */,
+				B1E000022F60000000000002 /* KoeWire */,
+			);
+			productName = macOS;
+			productReference = F2DB9D622F215E5A001E01A2 /* KoeCode.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2DB9D6E2F215E5B001E01A2 /* macOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2DB9D862F215E5B001E01A2 /* Build configuration list for PBXNativeTarget "macOSTests" */;
+			buildPhases = (
+				F2DB9D6B2F215E5B001E01A2 /* Sources */,
+				F2DB9D6C2F215E5B001E01A2 /* Frameworks */,
+				F2DB9D6D2F215E5B001E01A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2DB9D712F215E5B001E01A2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2DB9D722F215E5B001E01A2 /* macOSTests */,
+			);
+			name = macOSTests;
+			packageProductDependencies = (
+				D7A100032F80000000000003 /* Tailcat */,
+			);
+			productName = macOSTests;
+			productReference = F2DB9D6F2F215E5B001E01A2 /* macOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F2F742A62F22D07400D481BC /* iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F742C52F22D07600D481BC /* Build configuration list for PBXNativeTarget "iOS" */;
+			buildPhases = (
+				F2F742A32F22D07400D481BC /* Sources */,
+				F2F742A42F22D07400D481BC /* Frameworks */,
+				F2F742A52F22D07400D481BC /* Resources */,
+				C6D1E0112F70000000000011 /* Generate the Texts */,
+				C6D1E0042F70000000000004 /* Generate the Engine's Texts */,
+				C6D1E0022F70000000000002 /* Generate the Guide */,
+				F2F747572F2453A000D481BC /* Embed Foundation Extensions */,
+				FA7C000F2F5000000000000F /* Embed Watch Content */,
+				A1B2C3D40000000000000002 /* Set Build Number from Git */,
+				A1B2C3D40000000000000010 /* Strip Meta Glasses Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2F747562F2453A000D481BC /* PBXTargetDependency */,
+				C110000D2F7000000000000D /* PBXTargetDependency */,
+				FA7C000D2F5000000000000D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2F742A82F22D07400D481BC /* iOS */,
+				F2F743082F22E2CD00D481BC /* Shared */,
+			);
+			name = iOS;
+			packageProductDependencies = (
+				F2F743112F22E31000D481BC /* FluidAudio */,
+				F267EF732F278DB800C81D00 /* X509 */,
+				F27DCE802F33554E00EF662A /* SwiftTerm */,
+				F27DEC3B2F3945B300EF662A /* TelemetryDeck */,
+				F2CC0E3E301B8C4B00721323 /* MWDATCamera */,
+				F2CC0E40301B8C4B00721323 /* MWDATCore */,
+				F2CC0E42301B8C4B00721323 /* MWDATDisplay */,
+				F2CC0E44301B8C4B00721323 /* MWDATMockDevice */,
+				F2CC0E46301B8C4B00721323 /* MWDATMockDeviceTestClient */,
+				F2AB5D02302200000000A002 /* HaishinKit */,
+				F2AB5D03302200000000A003 /* RTMPHaishinKit */,
+				B1E000032F60000000000003 /* KoeWire */,
+				D7A100022F80000000000002 /* Tailcat */,
+			);
+			productName = iOS;
+			productReference = F2F742A72F22D07400D481BC /* iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2F742B22F22D07600D481BC /* iOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F742C82F22D07600D481BC /* Build configuration list for PBXNativeTarget "iOSTests" */;
+			buildPhases = (
+				F2F742AF2F22D07600D481BC /* Sources */,
+				F2F742B02F22D07600D481BC /* Frameworks */,
+				F2F742B12F22D07600D481BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2F742B52F22D07600D481BC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2F742B62F22D07600D481BC /* iOSTests */,
+			);
+			name = iOSTests;
+			packageProductDependencies = (
+			);
+			productName = iOSTests;
+			productReference = F2F742B32F22D07600D481BC /* iOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F2F747412F24539F00D481BC /* VoiceActivityWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F747592F2453A000D481BC /* Build configuration list for PBXNativeTarget "VoiceActivityWidgetExtension" */;
+			buildPhases = (
+				F2F7473E2F24539F00D481BC /* Sources */,
+				F2F7473F2F24539F00D481BC /* Frameworks */,
+				F2F747402F24539F00D481BC /* Resources */,
+				C6D1E0122F70000000000012 /* Generate the Texts */,
+				A1B2C3D40000000000000003 /* Set Build Number from Git */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F2F747472F24539F00D481BC /* VoiceActivityWidget */,
+			);
+			name = VoiceActivityWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = VoiceActivityWidgetExtension;
+			productReference = F2F747422F24539F00D481BC /* VoiceActivityWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FA7C00022F50000000000002 /* watchOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA7C000B2F5000000000000B /* Build configuration list for PBXNativeTarget "watchOS" */;
+			buildPhases = (
+				FA7C00032F50000000000003 /* Sources */,
+				FA7C00042F50000000000004 /* Frameworks */,
+				FA7C00052F50000000000005 /* Resources */,
+				C6D1E0132F70000000000013 /* Generate the Texts */,
+				FB7C000F2F5100000000000F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FB7C000D2F5100000000000D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FA7C00062F50000000000006 /* watchOS */,
+			);
+			name = watchOS;
+			packageProductDependencies = (
+			);
+			productName = watchOS;
+			productReference = FA7C00012F50000000000001 /* watchOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FB7C00022F51000000000002 /* WatchWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB7C000B2F5100000000000B /* Build configuration list for PBXNativeTarget "WatchWidgetExtension" */;
+			buildPhases = (
+				FB7C00032F51000000000003 /* Sources */,
+				FB7C00042F51000000000004 /* Frameworks */,
+				FB7C00052F51000000000005 /* Resources */,
+				C6D1E0142F70000000000014 /* Generate the Texts */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FB7C00062F51000000000006 /* watchOSWidget */,
+			);
+			name = WatchWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = WatchWidgetExtension;
+			productReference = FB7C00012F51000000000001 /* WatchWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C11000022F70000000000002 /* NotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C110000B2F7000000000000B /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */;
+			buildPhases = (
+				C11000032F70000000000003 /* Sources */,
+				C11000042F70000000000004 /* Frameworks */,
+				C11000052F70000000000005 /* Resources */,
+				C6D1E0152F70000000000015 /* Generate the Texts */,
+				C6D1E0052F70000000000005 /* Generate the Engine's Texts */,
+				C110000F2F7000000000000F /* Set Build Number from Git */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C11000062F70000000000006 /* NotificationServiceExtension */,
+			);
+			name = NotificationServiceExtension;
+			packageProductDependencies = (
+				C11000112F70000000000011 /* KoeWire */,
+			);
+			productName = NotificationServiceExtension;
+			productReference = C11000012F70000000000001 /* NotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2DB9D5A2F215E59001E01A2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					F2DB9D612F215E5A001E01A2 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					F2DB9D6E2F215E5B001E01A2 = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = F2DB9D612F215E5A001E01A2;
+					};
+					F2F742A62F22D07400D481BC = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					F2F742B22F22D07600D481BC = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = F2F742A62F22D07400D481BC;
+					};
+					F2F747412F24539F00D481BC = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					FA7C00022F50000000000002 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					FB7C00022F51000000000002 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					C11000022F70000000000002 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = F2DB9D5D2F215E59001E01A2 /* Build configuration list for PBXProject "KoeCode" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				es,
+			);
+			mainGroup = F2DB9D592F215E59001E01A2;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F2DB9DC22F21A000001E01A2 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+				F267EF722F278BF200C81D00 /* XCRemoteSwiftPackageReference "swift-certificates" */,
+				F27DCE712F3282BF00EF662A /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+				F27DEC382F39458E00EF662A /* XCRemoteSwiftPackageReference "SwiftSDK" */,
+				F27DFC912F3B91A000EF662A /* XCRemoteSwiftPackageReference "Sparkle" */,
+				F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */,
+				F2AB5D01302200000000A001 /* XCRemoteSwiftPackageReference "HaishinKit" */,
+				B1E000012F60000000000001 /* XCLocalSwiftPackageReference "../protocol/clients/swift/KoeWire" */,
+				D7A100012F80000000000001 /* XCLocalSwiftPackageReference "third_party/tailcat-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F2DB9D632F215E5A001E01A2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F2DB9D612F215E5A001E01A2 /* macOS */,
+				F2DB9D6E2F215E5B001E01A2 /* macOSTests */,
+				F2F742A62F22D07400D481BC /* iOS */,
+				F2F742B22F22D07600D481BC /* iOSTests */,
+				F2F747412F24539F00D481BC /* VoiceActivityWidgetExtension */,
+				FA7C00022F50000000000002 /* watchOS */,
+				FB7C00022F51000000000002 /* WatchWidgetExtension */,
+				C11000022F70000000000002 /* NotificationServiceExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F2DB9D602F215E5A001E01A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7E1C0DE0000000000000001 /* THIRD_PARTY_NOTICES in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2DB9D6D2F215E5B001E01A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742A52F22D07400D481BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7E1C0DE0000000000000002 /* THIRD_PARTY_NOTICES in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742B12F22D07600D481BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F747402F24539F00D481BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7C00052F50000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB7C00052F51000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C11000052F70000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A1B2C3D40000000000000001 /* Set Build Number from Git */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Set Build Number from Git";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Development builds count the commits. A Release build, archived from Xcode too, keeps the number of\n# release.json, which the watch app and its widget carry. KOE_BUILD_NUMBER overrides both.\nif [ \"$CONFIGURATION\" = Release ]; then\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$CURRENT_PROJECT_VERSION}\nelse\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$(/usr/bin/git -C \"${PROJECT_DIR}\" rev-list --count HEAD)}\nfi\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\necho \"Build number set to $BUILD_NUMBER\"\n";
+		};
+		A1B2C3D40000000000000002 /* Set Build Number from Git */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Set Build Number from Git";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Development builds count the commits. A Release build, archived from Xcode too, keeps the number of\n# release.json, which the watch app and its widget carry. KOE_BUILD_NUMBER overrides both.\nif [ \"$CONFIGURATION\" = Release ]; then\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$CURRENT_PROJECT_VERSION}\nelse\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$(/usr/bin/git -C \"${PROJECT_DIR}\" rev-list --count HEAD)}\nfi\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\necho \"Build number set to $BUILD_NUMBER\"\n";
+		};
+		A1B2C3D40000000000000003 /* Set Build Number from Git */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Set Build Number from Git";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Development builds count the commits. A Release build, archived from Xcode too, keeps the number of\n# release.json, which the watch app and its widget carry. KOE_BUILD_NUMBER overrides both.\nif [ \"$CONFIGURATION\" = Release ]; then\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$CURRENT_PROJECT_VERSION}\nelse\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$(/usr/bin/git -C \"${PROJECT_DIR}\" rev-list --count HEAD)}\nfi\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\necho \"Build number set to $BUILD_NUMBER\"\n";
+		};
+		C6D1E0012F70000000000001 /* Generate the Guide */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-guide.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+				"$(PROJECT_DIR)/../assets/guide/source/index.json",
+			);
+			name = "Generate the Guide";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Guide/guide-index.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Every page of assets/guide/source is an input, and Xcode cannot track a folder's files,\n# so the phase always runs; the generator takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-guide.sh\"\n";
+		};
+		C6D1E0022F70000000000002 /* Generate the Guide */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-guide.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+				"$(PROJECT_DIR)/../assets/guide/source/index.json",
+			);
+			name = "Generate the Guide";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Guide/guide-index.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Every page of assets/guide/source is an input, and Xcode cannot track a folder's files,\n# so the phase always runs; the generator takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-guide.sh\"\n";
+		};
+		C6D1E0032F70000000000003 /* Generate the Engine's Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-engine-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+				"$(PROJECT_DIR)/../assets/texts/source/engine.es.arb",
+				"$(PROJECT_DIR)/../protocol/schema/koewire/texts.yaml",
+			);
+			name = "Generate the Engine's Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/EngineTexts.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/EngineTexts.strings",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-engine-texts.sh\"\n";
+		};
+		C6D1E0042F70000000000004 /* Generate the Engine's Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-engine-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+				"$(PROJECT_DIR)/../assets/texts/source/engine.es.arb",
+				"$(PROJECT_DIR)/../protocol/schema/koewire/texts.yaml",
+			);
+			name = "Generate the Engine's Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/EngineTexts.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/EngineTexts.strings",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-engine-texts.sh\"\n";
+		};
+		C6D1E0052F70000000000005 /* Generate the Engine's Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-engine-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+				"$(PROJECT_DIR)/../assets/texts/source/engine.es.arb",
+				"$(PROJECT_DIR)/../protocol/schema/koewire/texts.yaml",
+			);
+			name = "Generate the Engine's Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/EngineTexts.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/EngineTexts.strings",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-engine-texts.sh\"\n";
+		};
+		B1E000062F60000000000006 /* Build and Copy koecode Engine */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Build and Copy koecode Engine";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/koecode",
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchAgents/ai.koecode.engine.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "exec /bin/bash \"${PROJECT_DIR}/scripts/build-engine.sh\"\n";
+		};
+		A1B2C3D40000000000000010 /* Strip Meta Glasses Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATCamera.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATCamera.framework/_CodeSignature",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATCore.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATCore.framework/_CodeSignature",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATDisplay.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATDisplay.framework/_CodeSignature",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATMockDevice.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATMockDevice.framework/_CodeSignature",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATMockDeviceTestClient.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MWDATMockDeviceTestClient.framework/_CodeSignature",
+			);
+			name = "Strip Meta Glasses Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Without KOE_GLASSES (the default, and always in the App Store build) nothing\n# uses the Meta glasses SDK: its frameworks would only ship ExternalAccessory code App Review flags (MFi).\n# -dead_strip_dylibs already dropped their load commands from the binary. The\n# inputs are the frameworks and their signatures, so this runs after Xcode\n# embeds and signs them: deleting a framework while it is being signed fails the build.\nif [ -z \"$KOE_GLASSES_FLAG\" ]; then\n  rm -rf \"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"/MWDAT*.framework\n  echo \"Removed Meta glasses frameworks\"\nfi\n";
+		};
+		C110000F2F7000000000000F /* Set Build Number from Git */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Set Build Number from Git";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Development builds count the commits. A Release build, archived from Xcode too, keeps the number of\n# release.json, which the watch app and its widget carry. KOE_BUILD_NUMBER overrides both.\nif [ \"$CONFIGURATION\" = Release ]; then\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$CURRENT_PROJECT_VERSION}\nelse\n  BUILD_NUMBER=${KOE_BUILD_NUMBER:-$(/usr/bin/git -C \"${PROJECT_DIR}\" rev-list --count HEAD)}\nfi\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\necho \"Build number set to $BUILD_NUMBER\"\n";
+		};
+		C6D1E0102F70000000000010 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/spoken.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+		C6D1E0112F70000000000011 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/spoken.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+		C6D1E0122F70000000000012 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+		C6D1E0132F70000000000013 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+		C6D1E0142F70000000000014 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+		C6D1E0152F70000000000015 /* Generate the Texts */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/build-texts.sh",
+				"$(PROJECT_DIR)/scripts/find-go.sh",
+			);
+			name = "Generate the Texts";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.stringsdict",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The generator checks the whole catalog of assets/texts/source and reads its own Go code, and\n# Xcode cannot track a folder's files, so the phase always runs; it takes well under a second.\nexec /bin/bash \"${PROJECT_DIR}/scripts/build-texts.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F2DB9D5E2F215E5A001E01A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2DB9D6B2F215E5B001E01A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742A32F22D07400D481BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F742AF2F22D07600D481BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F7473E2F24539F00D481BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7C00032F50000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB7C00032F51000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C11000032F70000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F2DB9D712F215E5B001E01A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2DB9D612F215E5A001E01A2 /* macOS */;
+			targetProxy = F2DB9D702F215E5B001E01A2 /* PBXContainerItemProxy */;
+		};
+		F2F742B52F22D07600D481BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2F742A62F22D07400D481BC /* iOS */;
+			targetProxy = F2F742B42F22D07600D481BC /* PBXContainerItemProxy */;
+		};
+		F2F747562F2453A000D481BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2F747412F24539F00D481BC /* VoiceActivityWidgetExtension */;
+			targetProxy = F2F747552F2453A000D481BC /* PBXContainerItemProxy */;
+		};
+		FA7C000D2F5000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA7C00022F50000000000002 /* watchOS */;
+			targetProxy = FA7C000C2F5000000000000C /* PBXContainerItemProxy */;
+		};
+		FB7C000D2F5100000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FB7C00022F51000000000002 /* WatchWidgetExtension */;
+			targetProxy = FB7C000C2F5100000000000C /* PBXContainerItemProxy */;
+		};
+		C110000D2F7000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C11000022F70000000000002 /* NotificationServiceExtension */;
+			targetProxy = C110000C2F7000000000000C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0CE756414155D4034ADB6AC7 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = watchOSWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Fast;
+		};
+		37681CEF93DBD9FB087C0D46 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).iosTests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+			};
+			name = Fast;
+		};
+		3C67F49FBC137230CBBE3B05 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VoiceActivityWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = VoiceActivityWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.voiceActivity";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Fast;
+		};
+		7A6BBA18D035A6C2EDBCE414 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_IOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to discover and connect to the KoeCode app on your Mac via Bonjour.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-traditional";
+				INFOPLIST_PREPROCESS = YES;
+				INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(KOE_GLASSES_FLAG)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Wl,-dead_strip_dylibs",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Fast;
+		};
+		9F357608A102BD328BE87471 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Fast;
+		};
+		B7D05F8077A17C16A57B2328 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_MACOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).mac";
+				PRODUCT_NAME = KoeCode;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+			};
+			name = Fast;
+		};
+		DE7A4904C2EB79F9230C3F91 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1C0DE0000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				KOECODE_APP_SWIFT_VERSION = 5.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Fast;
+		};
+		E18172C9185F5E07DC08451F /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).macosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+			};
+			name = Fast;
+		};
+		F2DB9D812F215E5B001E01A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1C0DE0000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				KOECODE_APP_SWIFT_VERSION = 5.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F2DB9D822F215E5B001E01A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1C0DE0000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				KOECODE_APP_SWIFT_VERSION = 5.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		F2DB9D842F215E5B001E01A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_MACOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).mac";
+				PRODUCT_NAME = KoeCode;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+			};
+			name = Debug;
+		};
+		F2DB9D852F215E5B001E01A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_MACOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).mac";
+				PRODUCT_NAME = KoeCode;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+			};
+			name = Release;
+		};
+		F2DB9D872F215E5B001E01A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).macosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+			};
+			name = Debug;
+		};
+		F2DB9D882F215E5B001E01A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).macosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+			};
+			name = Release;
+		};
+		F2F742C62F22D07600D481BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_IOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to discover and connect to the KoeCode app on your Mac via Bonjour.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-traditional";
+				INFOPLIST_PREPROCESS = YES;
+				INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(KOE_GLASSES_FLAG)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Wl,-dead_strip_dylibs",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F2F742C72F22D07600D481BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_IOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to discover and connect to the KoeCode app on your Mac via Bonjour.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to capture your voice and send commands to the coding agent.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-traditional";
+				INFOPLIST_PREPROCESS = YES;
+				INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(KOE_GLASSES_FLAG)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Wl,-dead_strip_dylibs",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "$(KOECODE_APP_SWIFT_VERSION)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F2F742C92F22D07600D481BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).iosTests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+			};
+			name = Debug;
+		};
+		F2F742CA2F22D07600D481BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).iosTests";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(KOE_GLASSES_FLAG)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KoeCode.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KoeCode";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F2F7475A2F2453A000D481BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VoiceActivityWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = VoiceActivityWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.voiceActivity";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F2F7475B2F2453A000D481BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VoiceActivityWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = VoiceActivityWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.voiceActivity";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FA7C00092F50000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		FA7C000A2F5000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(KOECODE_BUNDLE_ID_PREFIX).ios";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		FB7C00092F51000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = watchOSWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		FB7C000A2F5100000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = watchOSWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KoeCode;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.watch.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		C11000092F70000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_NSE_ENTITLEMENTS)";
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.notificationService";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C11000102F70000000000010 /* Fast */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_NSE_ENTITLEMENTS)";
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.notificationService";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Fast;
+		};
+		C110000A2F7000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 30002;
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(KOECODE_NSE_ENTITLEMENTS)";
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KOECODE_BUNDLE_ID_PREFIX).ios.notificationService";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F2DB9D5D2F215E59001E01A2 /* Build configuration list for PBXProject "KoeCode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2DB9D812F215E5B001E01A2 /* Debug */,
+				DE7A4904C2EB79F9230C3F91 /* Fast */,
+				F2DB9D822F215E5B001E01A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2DB9D832F215E5B001E01A2 /* Build configuration list for PBXNativeTarget "macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2DB9D842F215E5B001E01A2 /* Debug */,
+				B7D05F8077A17C16A57B2328 /* Fast */,
+				F2DB9D852F215E5B001E01A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2DB9D862F215E5B001E01A2 /* Build configuration list for PBXNativeTarget "macOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2DB9D872F215E5B001E01A2 /* Debug */,
+				E18172C9185F5E07DC08451F /* Fast */,
+				F2DB9D882F215E5B001E01A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F742C52F22D07600D481BC /* Build configuration list for PBXNativeTarget "iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2F742C62F22D07600D481BC /* Debug */,
+				7A6BBA18D035A6C2EDBCE414 /* Fast */,
+				F2F742C72F22D07600D481BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F742C82F22D07600D481BC /* Build configuration list for PBXNativeTarget "iOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2F742C92F22D07600D481BC /* Debug */,
+				37681CEF93DBD9FB087C0D46 /* Fast */,
+				F2F742CA2F22D07600D481BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F747592F2453A000D481BC /* Build configuration list for PBXNativeTarget "VoiceActivityWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2F7475A2F2453A000D481BC /* Debug */,
+				3C67F49FBC137230CBBE3B05 /* Fast */,
+				F2F7475B2F2453A000D481BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FA7C000B2F5000000000000B /* Build configuration list for PBXNativeTarget "watchOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA7C00092F50000000000009 /* Debug */,
+				9F357608A102BD328BE87471 /* Fast */,
+				FA7C000A2F5000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FB7C000B2F5100000000000B /* Build configuration list for PBXNativeTarget "WatchWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB7C00092F51000000000009 /* Debug */,
+				0CE756414155D4034ADB6AC7 /* Fast */,
+				FB7C000A2F5100000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C110000B2F7000000000000B /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C11000092F70000000000009 /* Debug */,
+				C11000102F70000000000010 /* Fast */,
+				C110000A2F7000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B1E000012F60000000000001 /* XCLocalSwiftPackageReference "../protocol/clients/swift/KoeWire" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../protocol/clients/swift/KoeWire;
+		};
+		D7A100012F80000000000001 /* XCLocalSwiftPackageReference "third_party/tailcat-swift" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "third_party/tailcat-swift";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F267EF722F278BF200C81D00 /* XCRemoteSwiftPackageReference "swift-certificates" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-certificates.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.3;
+			};
+		};
+		F27DCE712F3282BF00EF662A /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm";
+			requirement = {
+				kind = exactVersion;
+				version = 1.99.6;
+			};
+		};
+		F27DEC382F39458E00EF662A /* XCRemoteSwiftPackageReference "SwiftSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TelemetryDeck/SwiftSDK";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.14.1;
+			};
+		};
+		F27DFC912F3B91A000EF662A /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.4;
+			};
+		};
+		F2AB5D01302200000000A001 /* XCRemoteSwiftPackageReference "HaishinKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/HaishinKit/HaishinKit.swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.5;
+			};
+		};
+		F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/facebook/meta-wearables-dat-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.8.0;
+			};
+		};
+		F2DB9DC22F21A000001E01A2 /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/FluidInference/FluidAudio.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F267EF732F278DB800C81D00 /* X509 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F267EF722F278BF200C81D00 /* XCRemoteSwiftPackageReference "swift-certificates" */;
+			productName = X509;
+		};
+		F267EF752F278DC200C81D00 /* X509 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F267EF722F278BF200C81D00 /* XCRemoteSwiftPackageReference "swift-certificates" */;
+			productName = X509;
+		};
+		F27DCE722F3282BF00EF662A /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F27DCE712F3282BF00EF662A /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+		F27DCE802F33554E00EF662A /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F27DCE712F3282BF00EF662A /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+		F27DEC392F39458E00EF662A /* TelemetryDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F27DEC382F39458E00EF662A /* XCRemoteSwiftPackageReference "SwiftSDK" */;
+			productName = TelemetryDeck;
+		};
+		F27DEC3B2F3945B300EF662A /* TelemetryDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F27DEC382F39458E00EF662A /* XCRemoteSwiftPackageReference "SwiftSDK" */;
+			productName = TelemetryDeck;
+		};
+		F27DFC922F3B91A000EF662A /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F27DFC912F3B91A000EF662A /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		F2AB5D02302200000000A002 /* HaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2AB5D01302200000000A001 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = HaishinKit;
+		};
+		F2AB5D03302200000000A003 /* RTMPHaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2AB5D01302200000000A001 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = RTMPHaishinKit;
+		};
+		F2CC0E3E301B8C4B00721323 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+		F2CC0E40301B8C4B00721323 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		F2CC0E42301B8C4B00721323 /* MWDATDisplay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATDisplay;
+		};
+		F2CC0E44301B8C4B00721323 /* MWDATMockDevice */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATMockDevice;
+		};
+		F2CC0E46301B8C4B00721323 /* MWDATMockDeviceTestClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2CC0E3D301B8C4B00721323 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATMockDeviceTestClient;
+		};
+		F2DB9DC12F21A000001E01A2 /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2DB9DC22F21A000001E01A2 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+		F2F743112F22E31000D481BC /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F2DB9DC22F21A000001E01A2 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+		B1E000022F60000000000002 /* KoeWire */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KoeWire;
+		};
+		B1E000032F60000000000003 /* KoeWire */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KoeWire;
+		};
+		C11000112F70000000000011 /* KoeWire */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KoeWire;
+		};
+		D7A100022F80000000000002 /* Tailcat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D7A100012F80000000000001 /* XCLocalSwiftPackageReference "third_party/tailcat-swift" */;
+			productName = Tailcat;
+		};
+		D7A100032F80000000000003 /* Tailcat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D7A100012F80000000000001 /* XCLocalSwiftPackageReference "third_party/tailcat-swift" */;
+			productName = Tailcat;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F2DB9D5A2F215E59001E01A2 /* Project object */;
+}

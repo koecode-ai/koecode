@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/local_network.status.json",
+  "title": "local_network.status",
+  "description": "Direct connections, the TCP listener, ordered addresses, saved additional address and discovery state.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `local_network.status`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `local_network.status`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/LocalNetworkStatus.json",
+          "description": "Connections from the local network now."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,26 @@
+.koe-tasks-spacer, .koe-plan-spacer, .koe-plan-card-bar, .koe-knowledge-field { flex: 1; }
+.koe-plan-chip-icon, .koe-mcp-switch, .koe-mcp-actions, .koe-project-root-row .koe-icon, .koe-project-customize { flex: none; }
+.koe-knowledge-kind-field > * { align-self: flex-start; }
+.koe-task-detail-actions, .koe-plan-strip-header, .koe-plan-card-progress, .koe-context-title-row, .koe-knowledge-section-title, .koe-knowledge-detail-title, .koe-knowledge-review-text { display: flex; align-items: center; gap: var(--koe-space-4); }
+.koe-task-detail-field, .koe-plan-notices { display: flex; flex-direction: column; gap: var(--koe-space-2); }
+.koe-plan-header, .koe-mcp-editor-body { display: flex; flex-direction: column; gap: var(--koe-space-5); }
+.koe-context-pane, .koe-knowledge-entry-detail, .koe-knowledge-editor { display: flex; flex-direction: column; gap: var(--koe-space-5); min-height: 100%; }
+.koe-mcp-server-text, .koe-knowledge-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-mcp-loading, .koe-context-loading { display: flex; align-items: center; gap: var(--koe-space-4); margin: 0; color: var(--koe-text-secondary); }
+.koe-task-column-symbol, .koe-task-add-plus { display: inline-flex; }
+.koe-task-notes, .koe-knowledge-editing { display: inline-flex; color: var(--koe-text-secondary); }
+.koe-context-tab, .koe-knowledge-tab { display: flex; flex-direction: column; gap: var(--koe-space-8); height: 100%; min-height: 0; padding: var(--koe-space-10) var(--koe-space-12); box-sizing: border-box; } /* A tab's page and its header (apple/Shared/Views/ProjectTabView.swift): 24/20 inside, 16 apart, the header's divider under it. */
+.koe-plan-section-title { margin: 0; font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); } /* headline */
+.koe-mcp-explanation, .koe-mcp-empty, .koe-mcp-editor-note, .koe-mcp-editor-error, .koe-knowledge-detail-summary { margin: 0; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-mcp-note, .koe-context-change, .koe-knowledge-change, .koe-knowledge-help { margin: 0; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-mcp-type, .koe-knowledge-row-summary { font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-task-detail-field > span, .koe-knowledge-field-label { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-mcp-name { font-weight: var(--koe-weight-medium); }
+.koe-knowledge-row-name[data-placeholder] { font-style: italic; }
+.koe-plan-confirm-detail, .koe-mcp-restart p { margin: 0; }
+.koe-project-icon-choice:hover, .koe-project-icon-choice:focus, .koe-knowledge-row-button:hover { background: var(--koe-hover); }
+.koe-plan-muted, .koe-mcp-restart-running, .koe-mcp-server[data-enabled="false"] .koe-mcp-name { color: var(--koe-text-secondary); }
+.koe-task-priority[data-priority="high"], .koe-mcp-editor-error[data-error], .koe-knowledge-error { color: var(--koe-system-red); } /* The Mac's system colours: P1, blocked and errors red; P2, questions and warnings orange; work and procedures blue. */
+.koe-task-priority[data-priority="medium"], .koe-mcp-restart-skipped, .koe-mcp-note[data-warning], .koe-context-length[data-too-long], .koe-knowledge-warning { color: var(--koe-system-orange); }
+.koe-knowledge-kind[data-kind="procedure"] { color: var(--koe-system-blue); }
+.koe-task-add:focus-within, .koe-context-symbol { color: var(--koe-accent); }

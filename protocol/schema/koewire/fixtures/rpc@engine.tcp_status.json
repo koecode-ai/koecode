@@ -1,0 +1,6 @@
+{
+  "type": "rpc",
+  "id": "r-engine.tcp_status",
+  "method": "engine.tcp_status",
+  "params": {}
+}

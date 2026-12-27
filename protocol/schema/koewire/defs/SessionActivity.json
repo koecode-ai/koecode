@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionActivity.json",
+  "title": "SessionActivity",
+  "description": "What a running session's agent is doing. Only meaningful while `status` is `running`.\n\n- `idle`: waiting for a prompt.\n- `working`: in a turn.\n- `compacting`: compacting its context.\n- `waiting_permission`: blocked on `pending_permission` (a permission or an `AskUserQuestion`).\n- `waiting_folder_trust`: blocked on Claude Code's folder-trust prompt in its terminal.\n- `waiting_dialog`: blocked on another dialog the agent shows in its terminal (a first-use question of the CLI), answered there; prompts wait until it closes. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "idle",
+    "working",
+    "compacting",
+    "waiting_permission",
+    "waiting_folder_trust",
+    "waiting_dialog"
+  ]
+}

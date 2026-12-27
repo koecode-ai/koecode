@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanOwnerKind.json",
+  "title": "PlanOwnerKind",
+  "description": "Who owns a launched plan (`PlanRunInfo.owner`): the one its events are for. A plan has one owner at a time.\n\n- `session`: a session of the plan's project, `PlanRunInfo.started_by`: the one that started it, or the one it was given to. Its events reach that session as messages in its chat; when it ends the turn that carried one with the plan still needing something, or it is stopped, the session is blocked (`plan_needs_attention`).\n- `koe`: Koe, the engine's orchestrator session: the plan was started by Koe, given to Koe, or its owner session was deleted. Its events reach Koe the same way.\n- `user`: the user, who started the plan from an app. Its events reach no session: what the plan needs goes to «What's waiting for you».\n\nLack of disk is always Koe's, whoever the owner is. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "session",
+    "koe",
+    "user"
+  ]
+}

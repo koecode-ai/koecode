@@ -1,0 +1,10 @@
+{
+  "type": "rpc_result",
+  "id": "r-git.status",
+  "result": {
+    "statuses": {
+      "/home/alex/code/koecode/README.md": "modified",
+      "/home/alex/code/koecode/notes.txt": "untracked"
+    }
+  }
+}

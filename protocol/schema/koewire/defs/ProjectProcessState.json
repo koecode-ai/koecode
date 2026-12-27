@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProjectProcessState.json",
+  "title": "ProjectProcessState",
+  "description": "Where a project process is. Live state: an engine that starts again has every process `idle`.\n\n- `idle`: not started since the engine started.\n- `running`: its command runs.\n- `stopping`: asked to stop, still alive.\n- `stopped`: ended because it was stopped (`process.stop`, `process.restart`, `process.remove`), whatever its exit code.\n- `exited`: ended by itself with code 0.\n- `failed`: ended by itself with another code (`exit_code`), or could not be launched (`exit_code` -1). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "idle",
+    "running",
+    "stopping",
+    "stopped",
+    "exited",
+    "failed"
+  ]
+}

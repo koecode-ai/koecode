@@ -1,0 +1,14 @@
+{
+  "type": "project.upsert",
+  "seq": 169,
+  "project": {
+    "id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+    "rev": 2,
+    "name": "Web",
+    "color": "blue",
+    "icon": "globe",
+    "custom_icon": "iVBORw0KGgo=",
+    "context_updated_by": "session",
+    "context_updated_by_session": "1b4e28ba-2fa1-11d2-883f-0016d3cca427"
+  }
+}

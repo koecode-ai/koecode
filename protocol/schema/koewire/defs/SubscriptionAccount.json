@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SubscriptionAccount.json",
+  "title": "SubscriptionAccount",
+  "description": "The account an agent is signed in with, whose subscription a `SubscriptionUsage` measures, as the agent's own configuration names it (Claude Code's `.claude.json`). The engine never reads an agent's token.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable id of the account within its agent (Claude Code: the account and the organisation). Opaque: a reader only compares it."
+    },
+    "label": {
+      "type": "string",
+      "description": "How the user recognises the account: the organisation's name for a Team or Enterprise plan, else the e-mail address. It is the user's data: a client shows it and never logs it. Absent when the agent's configuration gives neither."
+    }
+  },
+  "required": [
+    "id"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatPlan.json",
+  "title": "ChatPlan",
+  "description": "The plan of the main agent for its turn: ACP's `plan` update, Claude Code's `TodoWrite`, Codex's `turn/plan/updated`. A turn has at most one plan item; each update sends it again with a higher `rev` and the whole list of entries.",
+  "type": "object",
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/ChatPlanEntry.json"
+      },
+      "description": "The entries, in the agent's order. They replace the item's earlier entries."
+    }
+  },
+  "required": [
+    "entries"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "tck_version": "0.5.0",
+ "protocol_version": 1,
+ "agent_info": {"name": "gemini-cli", "title": "Gemini CLI", "version": "0.73.0"},
+ "requirements": [
+  {"id": "ACP-INIT-001", "tier": "MANDATORY", "text": "`initialize` returns the negotiated `protocolVersion`.", "status": "PASS",
+   "tests": [{"nodeid": "test_initialize.py::test_version", "status": "PASS", "message": null}]},
+  {"id": "ACP-LIST-003", "tier": "ADVISORY", "text": "`session/list` with a `cursor` the agent never issued SHOULD fail\n with `-32602` (Invalid params).", "status": "FAIL",
+   "tests": [{"nodeid": "test_session_list.py::test_unknown_cursor", "status": "FAIL",
+     "message": "agent_launch = AgentLaunch(command=['/tmp/agent/bin/gemini', '--acp'])\n\n    def test_unknown_cursor(agent_launch):\n>       assert False\nE           AssertionError: session/list with a never-issued cursor should fail with -32602, but did not return an error: `{}`\n\ntest_session_list.py:42: AssertionError"}]},
+  {"id": "ACP-ERROR-003", "tier": "ADVISORY", "text": "An unknown method is answered `-32601`.", "status": "FAIL",
+   "tests": [{"nodeid": "test_errors.py::test_unknown_method", "status": "FAIL", "message": "the agent closed its output"}]},
+  {"id": "ACP-ADDDIRS-001", "tier": "CAPABILITY", "text": "`session/new` with `additionalDirectories` is accepted.", "status": "SKIPPED",
+   "tests": [{"nodeid": "test_session_capabilities.py::test_additional_directories", "status": "SKIPPED", "message": "capability not advertised"}]},
+  {"id": "ACP-PROMPT-001", "tier": "MANDATORY", "text": "A prompt turn ends with a stop reason.", "status": "NOT_TESTED", "tests": []}
+ ],
+ "verdict": {
+  "conformant": false,
+  "tier_counts": {
+   "MANDATORY": {"PASS": 1, "FAIL": 0, "SKIPPED": 0, "NOT_TESTED": 1},
+   "CAPABILITY": {"PASS": 0, "FAIL": 0, "SKIPPED": 1, "NOT_TESTED": 0},
+   "ADVISORY": {"PASS": 0, "FAIL": 2, "SKIPPED": 0, "NOT_TESTED": 0},
+   "INFORMATIONAL": {"PASS": 0, "FAIL": 0, "SKIPPED": 0, "NOT_TESTED": 0}
+  },
+  "blocked_by_auth": false,
+  "blocked_by_version_mismatch": false
+ }
+}

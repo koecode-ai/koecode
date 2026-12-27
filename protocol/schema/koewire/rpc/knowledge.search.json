@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.search.json",
+  "title": "knowledge.search",
+  "description": "Search the entries that contain every word of the query (case and accents ignored; one-letter words are ignored), best first and at most 10. Absent `scope`: the global entries and, with `project_id`, the project's. Errors: `not_found` for an unknown project.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.search`.",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Words to look for."
+        },
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Only this scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.search`.",
+      "properties": {
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/KnowledgeHit.json",
+            "description": "A result."
+          },
+          "description": "The results, best first."
+        }
+      },
+      "required": [
+        "hits"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

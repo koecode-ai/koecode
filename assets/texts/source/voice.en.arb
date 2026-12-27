@@ -1,0 +1,560 @@
+{
+  "@@locale": "en",
+  "conversation_check": "Check that KoeCode understands you",
+  "conversation_check_hint": "Say a sentence and KoeCode repeats it back.",
+  "conversation_download": "Download…",
+  "@conversation_download": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_headphones": "Turn off when headphones disconnect",
+  "conversation_headphones_hint": "Keeps the conversation from playing through the speakers.",
+  "conversation_input": "When you speak",
+  "conversation_koe_hint": "Tell Koe apart from other sessions.",
+  "conversation_language_hint": "For understanding you and speaking to you.",
+  "conversation_launch": "Start in voice mode when opening KoeCode",
+  "conversation_launch_hint": "Speak right away without pressing the button.",
+  "conversation_mac_voices": "Download more voices in System Settings › Accessibility.",
+  "@conversation_mac_voices": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "macOS calls the Settings app System Settings."
+  },
+  "conversation_manage": "Manage…",
+  "@conversation_manage": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_manage_hint": "Download or delete voices.",
+  "@conversation_manage_hint": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_need_recognizer": "Download it to speak",
+  "@conversation_need_recognizer": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_need_voice": "Download a voice to hear replies",
+  "@conversation_need_voice": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_notify": "Play a sound when another session finishes",
+  "conversation_notify_hint": "Plays in voice mode, even when you’re in another session.",
+  "conversation_offline": "Download voices once and use them offline.",
+  "@conversation_offline": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_read": "Read the last message when returning",
+  "conversation_read_hint": "When you open a session with a new message.",
+  "conversation_recognizer_name": "the speech recognizer",
+  "@conversation_recognizer_name": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Desktop identifies the recognizer in download errors without naming a vendor."
+  },
+  "conversation_reply": "When KoeCode replies",
+  "conversation_same": "Same voice",
+  "conversation_shared_many": "These voices share the download and will also be deleted: {voices}.",
+  "@conversation_shared_many": {
+    "placeholders": {
+      "voices": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_shared_one": "This also deletes {voices} because they share a download.",
+  "@conversation_shared_one": {
+    "placeholders": {
+      "voices": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_silence": "Send after a pause of",
+  "conversation_silence_hint": "Shorter pauses get a quicker reply. Longer ones give you time to think.",
+  "conversation_sounds": "Sounds",
+  "conversation_speech_volume": "When you start and stop speaking",
+  "conversation_tones": "Voice mode sounds",
+  "conversation_tones_hint": "Short tones let you know what’s happening without looking.",
+  "conversation_tool_volume": "When using tools",
+  "conversation_transcript": "Show what I say as I speak",
+  "conversation_transcript_hint": "See the text before it’s sent.",
+  "conversation_transfer": "Switch voice between devices",
+  "conversation_transfer_hint": "Turning it on here turns it off on the other device.",
+  "conversation_try": "Test…",
+  "conversation_voices": "Voices on this computer",
+  "@conversation_voices": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows and Linux manage local speech model downloads in Conversation."
+  },
+  "conversation_work_volume": "While working",
+  "listening": "Listening...",
+  "@listening": {
+    "x-same-text-reason": "The app's status line while the microphone listens, with an ellipsis: the Mac's and iPhone's status bar, the Live Activity, the headphones' now-playing title and the voice test's subtitle."
+  },
+  "mic_in_use_by_other_app": "Another app is using the microphone",
+  "mic_not_available": "Microphone not available",
+  "microphone_permission": "Microphone permission",
+  "microphone_permission_denied": "Microphone access is disabled. Enable it in Settings to use voice mode.",
+  "mute": "Mute",
+  "mute_microphone": "Mute microphone",
+  "no_mic_permission": "No microphone permission",
+  "parakeet_debug_copy": "Copied with adb (debug)",
+  "@parakeet_debug_copy": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_delete": "Delete…",
+  "@parakeet_delete": {
+    "x-same-text-reason": "Opens the confirmation to delete Parakeet. The final action uses the common delete label.",
+    "x-platforms": ["android", "desktop"],
+    "x-platforms-reason": "Android and desktop manage their downloaded speech models and local voice preferences."
+  },
+  "parakeet_delete_failed": "Could not delete Parakeet.",
+  "@parakeet_delete_failed": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android manages the system speech service, local recognition model and Conversation preferences through its own settings screen."
+  },
+  "parakeet_delete_message": "It frees {size}. You can download it again later.",
+  "@parakeet_delete_message": {
+    "placeholders": {
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_delete_title": "Delete the Parakeet model?",
+  "@parakeet_delete_title": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_download": "Download ({size})",
+  "@parakeet_download": {
+    "placeholders": {
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_download_metered": "Download with mobile data",
+  "@parakeet_download_metered": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_failed_checksum": "The download was damaged and was deleted. Try again.",
+  "@parakeet_failed_checksum": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_failed_metered": "You are on mobile data. The download is large: connect to Wi-Fi to continue, or use your data.",
+  "@parakeet_failed_metered": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_failed_network": "The download was interrupted. Try again to resume it.",
+  "@parakeet_failed_network": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_failed_storage": "There is not enough space on the device for the model.",
+  "@parakeet_failed_storage": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_failed_unexpected": "The download failed. Try again to resume it.",
+  "@parakeet_failed_unexpected": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_model": "Parakeet model",
+  "@parakeet_model": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "parakeet_not_downloaded": "Not downloaded",
+  "@parakeet_not_downloaded": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "playing_response": "Playing response...",
+  "silence_duration_recording": "Silence before sending",
+  "silence_duration_recording_description": "During recording, this replaces the usual silence duration.",
+  "silence_duration_recording_header": "Conversation while recording",
+  "sleep_prevention": "Prevent sleep",
+  "sleep_prevention_always": "Always",
+  "@sleep_prevention_always": {
+    "x-same-text-reason": "The option of sleep prevention that keeps the computer awake at all times, in the system settings of the Mac and the desktop."
+  },
+  "sleep_prevention_always_description": "The computer never sleeps, even with the lid closed. Requires external power.",
+  "sleep_prevention_desktop_description": "The computer never sleeps.",
+  "sleep_prevention_failed": "The system did not let the app keep it awake.",
+  "sleep_prevention_idle_only": "Idle only",
+  "sleep_prevention_idle_only_description": "The computer stays awake when idle.",
+  "sleep_prevention_linux_always": "Keeps the computer awake when idle or when you close the lid, even on battery power.",
+  "sleep_prevention_never": "Never",
+  "@sleep_prevention_never": {
+    "x-same-text-reason": "The option of sleep prevention that lets the computer sleep, in the system settings of the Mac and the desktop."
+  },
+  "sleep_prevention_never_description": "The computer sleeps as usual.",
+  "speaker": "Speaker",
+  "speaker_off": "Speaker Off",
+  "speed": "Speed",
+  "start_recording_take": "Record",
+  "start_test": "Start test",
+  "stop_recording_take": "Stop recording",
+  "test_koe_voice": "Test Koe's voice",
+  "test_notification": "Test notification",
+  "test_voice": "Test voice",
+  "transcribing": "Transcribing...",
+  "@transcribing": {
+    "x-same-text-reason": "The voice's state while a recording becomes text, in the Live Activity and the voice test."
+  },
+  "transcription_error": "Transcription error: {detail}",
+  "@transcription_error": {
+    "placeholders": {
+      "detail": {"type": "string"}
+    }
+  },
+  "tts_provider_apple": "Apple",
+  "unmute": "Unmute",
+  "vad_not_initialized": "VAD not initialized",
+  "voice": "Voice",
+  "voice_audio_recovery_failed": "The microphone could not be recovered",
+  "voice_barge_in": "Interrupt Koe by talking",
+  "voice_barge_in_description": "Talk while Koe speaks and it stops to listen to you. If it only hears an «okay» or its own voice, it carries on. It turns on after Koe has spoken for a few seconds, once it has learned to tell its own voice apart",
+  "voice_capture_busy": "The microphone is busy: another app is using it.",
+  "voice_capture_device_lost": "The microphone was disconnected.",
+  "voice_capture_failed": "The microphone could not be opened.",
+  "voice_capture_no_device": "No microphone found. Connect one to use voice mode.",
+  "voice_capture_permission_denied": "The system does not let the app use the microphone.",
+  "voice_capture_server_lost": "The system's audio service stopped.",
+  "voice_default": "Default",
+  "@voice_default": {
+    "x-same-text-reason": "The system's default voice, in the voice settings."
+  },
+  "voice_error": "Voice error",
+  "voice_failure_unknown": "Voice mode ran into a problem.",
+  "voice_headphones_lost": "The headphones disconnected: voice mode stopped.",
+  "voice_hearing_silence": "I can't hear you. Is the microphone muted or the lid closed?",
+  "voice_init_failed": "Voice services failed to load",
+  "voice_keep_audio": "Keep the audio of what you say",
+  "voice_keep_audio_description": "Saves each phrase and its transcript to review speech recognition. Both stay on this computer.",
+  "voice_language_not_downloaded": "Speech recognition for this language ({language}) isn’t downloaded on this device yet. Connect to the internet and try again.",
+  "@voice_language_not_downloaded": {
+    "x-platforms": ["mac", "ios"],
+    "x-platforms-reason": "The Apple apps recognize with the models the system downloads for each language; Android and the desktop have texts of their own, which name Parakeet (voice_no_recognizer_language_pack, voice_no_recognizer).",
+    "placeholders": {
+      "language": {"type": "string"}
+    }
+  },
+  "voice_language_unsupported": "This device can’t recognize speech in this language ({language}). Choose another one in Settings › Conversation.",
+  "@voice_language_unsupported": {
+    "x-platforms": ["mac", "ios"],
+    "x-platforms-reason": "The Apple apps recognize with the models the system downloads for each language; Android and the desktop have texts of their own, which name Parakeet (voice_no_recognizer_language_pack, voice_no_recognizer).",
+    "placeholders": {
+      "language": {"type": "string"}
+    }
+  },
+  "voice_mic_muted": "Microphone muted",
+  "voice_mic_muted_state": "Microphone muted · {state}",
+  "@voice_mic_muted_state": {
+    "placeholders": {
+      "state": {"type": "string"}
+    }
+  },
+  "voice_mic_prompt_continue": "Continue",
+  "@voice_mic_prompt_continue": {
+    "x-same-text-reason": "The button of Android's microphone explanation that goes on to the system's permission prompt."
+  },
+  "voice_mic_prompt_text": "KoeCode uses the microphone to capture your voice and send commands to the coding agent. Android asks you next.",
+  "@voice_mic_prompt_text": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android asks for the microphone with its own dialog after this explanation; the Apple apps show their Info.plist text and the desktop asks nothing."
+  },
+  "voice_mode": "Voice mode",
+  "voice_model_download": "Download",
+  "@voice_model_download": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_downloading": "Downloading {model}… {done} of {total}",
+  "@voice_model_downloading": {
+    "placeholders": {
+      "model": {"type": "string"},
+      "done": {"type": "string"},
+      "total": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_failed_checksum": "The download of {model} was damaged and was deleted. Try again.",
+  "@voice_model_failed_checksum": {
+    "placeholders": {
+      "model": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_failed_disk_full": "There is not enough space for {model}.",
+  "@voice_model_failed_disk_full": {
+    "placeholders": {
+      "model": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_failed_network": "The download of {model} was interrupted. Try again to resume it.",
+  "@voice_model_failed_network": {
+    "placeholders": {
+      "model": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_failed_storage": "Could not save {model} on this computer.",
+  "@voice_model_failed_storage": {
+    "placeholders": {
+      "model": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_installing": "Installing {model}…",
+  "@voice_model_installing": {
+    "placeholders": {
+      "model": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_missing": "To use voice mode, {model} ({size}) must be downloaded.",
+  "@voice_model_missing": {
+    "placeholders": {
+      "model": {"type": "string"},
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_parakeet": "the Parakeet speech recognizer",
+  "@voice_model_parakeet": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_model_voice": "the voice {voice}",
+  "@voice_model_voice": {
+    "placeholders": {
+      "voice": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_name": "{language} · Voice {letter}",
+  "@voice_name": {
+    "placeholders": {
+      "language": {"type": "string"},
+      "letter": {"type": "string"}
+    }
+  },
+  "voice_needs_internet": "Needs internet: the text is sent away to be turned into speech",
+  "voice_no_recognizer": "The speech recognizer is not downloaded. Download Parakeet in Settings › Conversation.",
+  "@voice_no_recognizer": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The desktop app recognizes speech only with Parakeet, so its text names only Parakeet; Android also has the system's language packs (voice_no_recognizer_language_pack)."
+  },
+  "voice_no_recognizer_language_pack": "No speech recognizer is available for this language. Download the language pack or Parakeet in Settings › Conversation.",
+  "@voice_no_recognizer_language_pack": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android also recognizes speech with the system's language packs, which only Android downloads; the desktop app's text names only Parakeet (voice_no_recognizer)."
+  },
+  "voice_not_available": "Speech recognition isn't available on this device right now. You can go on without voice and use KoeCode with the keyboard, and turn voice on later in Settings.",
+  "voice_offline": "Works offline",
+  "voice_phase_inactive": "Voice off",
+  "voice_phase_listening": "Listening",
+  "@voice_phase_listening": {
+    "x-same-text-reason": "The name of the voice conversation's phase, without an ellipsis, beside voice_phase_thinking and voice_phase_speaking: the watch's controls, Android's and the desktop's voice state."
+  },
+  "voice_phase_permission": "Permission pending",
+  "voice_phase_processing": "Processing",
+  "@voice_phase_processing": {
+    "x-same-text-reason": "The phase of the voice conversation while what was said is processed."
+  },
+  "voice_phase_speaking": "Speaking",
+  "@voice_phase_speaking": {
+    "x-same-text-reason": "The name of the voice conversation's phase, without an ellipsis, beside voice_phase_thinking and voice_phase_listening: the watch's controls, Android's and the desktop's voice state."
+  },
+  "voice_phase_starting": "Starting…",
+  "@voice_phase_starting": {
+    "x-same-text-reason": "The phase of the voice conversation while it starts."
+  },
+  "voice_phase_thinking": "Thinking",
+  "@voice_phase_thinking": {
+    "x-same-text-reason": "The phase of the voice conversation while the answer is prepared."
+  },
+  "voice_quality_high": "high quality",
+  "voice_quality_low": "low quality",
+  "voice_quality_normal": "normal quality",
+  "voice_quality_very_high": "very high quality",
+  "voice_recognizer_checking": "Checking…",
+  "@voice_recognizer_checking": {
+    "x-same-text-reason": "Android's state of a speech recognizer while the app asks whether it is available."
+  },
+  "voice_recognizer_download_pack": "Download language pack",
+  "@voice_recognizer_download_pack": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_recognizer_fallback": "{chosen} is not available, so {used} is used instead.",
+  "@voice_recognizer_fallback": {
+    "placeholders": {
+      "chosen": {"type": "string"},
+      "used": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_recognizer_language_pack": "Language pack: {language}",
+  "@voice_recognizer_language_pack": {
+    "placeholders": {
+      "language": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_recognizer_pack_failed": "Could not start the language pack download.",
+  "@voice_recognizer_pack_failed": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android manages the system speech service, local recognition model and Conversation preferences through its own settings screen."
+  },
+  "voice_recognizer_pack_installed": "Installed",
+  "@voice_recognizer_pack_installed": {
+    "x-platforms": [
+      "android"
+    ],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_recognizer_parakeet": "Parakeet",
+  "@voice_recognizer_parakeet": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android downloads the Parakeet model itself, over Wi-Fi or mobile data, with its own states; the Apple apps use the system's speech and the desktop's models have their own texts."
+  },
+  "voice_recognizer_system": "System",
+  "@voice_recognizer_system": {
+    "x-same-text-reason": "The system speech service as an alternative to Parakeet in the recognizer selector.",
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android manages the system speech service, local recognition model and Conversation preferences through its own settings screen."
+  },
+  "voice_recognizer_unsupported": "Not available on this device for {language}",
+  "@voice_recognizer_unsupported": {
+    "placeholders": {
+      "language": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_settings_delete_confirm": "Delete {model}? It frees {size}. You can download it again later.",
+  "@voice_settings_delete_confirm": {
+    "placeholders": {
+      "model": {"type": "string"},
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_absent": "Not downloaded · {size}",
+  "@voice_settings_model_absent": {
+    "placeholders": {
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_downloading": "Downloading… {done} of {total}",
+  "@voice_settings_model_downloading": {
+    "placeholders": {
+      "done": {"type": "string"},
+      "total": {"type": "string"}
+    },
+    "x-platforms": ["desktop", "android"],
+    "x-platforms-reason": "The voice of Windows, Linux and Android runs models the app downloads to the device (Parakeet, and the voices on Windows and Linux); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_installed": "Downloaded · {size}",
+  "@voice_settings_model_installed": {
+    "placeholders": {
+      "size": {"type": "string"}
+    },
+    "x-platforms": ["desktop", "android"],
+    "x-platforms-reason": "The voice of Windows, Linux and Android runs models the app downloads to the device (Parakeet, and the voices on Windows and Linux); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_installing": "Installing…",
+  "@voice_settings_model_installing": {
+    "x-platforms": ["desktop", "android"],
+    "x-platforms-reason": "The voice of Windows, Linux and Android runs models the app downloads to the device (Parakeet, and the voices on Windows and Linux); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_local_copy": "Development copy · {path}",
+  "@voice_settings_model_local_copy": {
+    "placeholders": {
+      "path": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_settings_model_partial": "Download paused: {done} of {total}",
+  "@voice_settings_model_partial": {
+    "placeholders": {
+      "done": {"type": "string"},
+      "total": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The voice of Windows and Linux runs models the app downloads to this computer (Parakeet and the voices); the Apple apps use the system's speech."
+  },
+  "voice_settings_no_voices": "There are no voices for this language.",
+  "voice_settings_recognizer": "Speech recognition",
+  "voice_settings_save_failed": "Could not save this setting.",
+  "@voice_settings_save_failed": {
+    "x-platforms": ["android", "desktop"],
+    "x-platforms-reason": "Android and desktop manage their downloaded speech models and local voice preferences."
+  },
+  "voice_settings_speed_value": "{speed}×",
+  "@voice_settings_speed_value": {
+    "placeholders": {
+      "speed": {"type": "string"}
+    }
+  },
+  "voice_settings_test_busy": "End voice mode to try the voices.",
+  "voice_silence_value": "{seconds} s",
+  "@voice_silence_value": {
+    "placeholders": {
+      "seconds": {"type": "string"}
+    },
+    "x-same-text-reason": "The value of the silence setting of the voice settings."
+  },
+  "voice_test_heard": "“{text}”",
+  "@voice_test_heard": {
+    "placeholders": {
+      "text": {"type": "string"}
+    }
+  },
+  "voice_test_needs_recognizer": "To recognize {language}, download the system's language pack or Parakeet.",
+  "@voice_test_needs_recognizer": {
+    "placeholders": {
+      "language": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's speech recognizer uses the system's language packs, which the app offers to download; no other platform has them."
+  },
+  "voice_test_ready": "Say something to Koe and check that Koe hears you and responds",
+  "voice_test_success": "Perfect, voice is working correctly",
+  "voice_test_the_voice": "the voice",
+  "voice_test_title": "Voice Test",
+  "voice_transcription_timeout": "Transcription timed out",
+  "voice_unmute_microphone": "Unmute microphone",
+  "voice_vad_failed": "The voice detector could not load",
+  "voice_volume_value": "{percent}%",
+  "@voice_volume_value": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  }
+}

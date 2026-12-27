@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatPlanEntry.json",
+  "title": "ChatPlanEntry",
+  "description": "One entry of the agent's plan.",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "What the entry is about, as the agent wrote it."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "completed"
+      ],
+      "description": "Where the entry stands. Readers keep values they do not know."
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "The entry's priority, when the agent gives one. Readers keep values they do not know."
+    }
+  },
+  "required": [
+    "content",
+    "status"
+  ]
+}

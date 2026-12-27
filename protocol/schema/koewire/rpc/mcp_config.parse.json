@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.parse.json",
+  "title": "mcp_config.parse",
+  "description": "Preview pasted configuration without executing, expanding, logging or saving it. Returns only caller-supplied values, unmasked. Invalid input has a localized error detail.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.parse`.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Command, HTTP/SSE URL, JSON or Codex TOML."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.parse`.",
+      "properties": {
+        "servers": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/McpServer.json"
+          },
+          "description": "Drafts for review, sorted by name."
+        }
+      },
+      "required": [
+        "servers"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

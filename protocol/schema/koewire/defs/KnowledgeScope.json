@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KnowledgeScope.json",
+  "title": "KnowledgeScope",
+  "description": "Where a knowledge entry lives: `global` (every session) or `project` (the sessions of one project, given by `project_id`).",
+  "type": "string",
+  "enum": [
+    "global",
+    "project"
+  ]
+}

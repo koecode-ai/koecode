@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FolderEntry.json",
+  "title": "FolderEntry",
+  "description": "One folder of a `folders.list`.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The folder's name (one path component). Its path is the listed `path`, a `/` and the name, on every system: the engine takes a `/` on Windows too."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The project whose root this folder already is, the first one when several share it. Absent: it is none's. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

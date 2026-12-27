@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ClientInfo.json",
+  "title": "ClientInfo",
+  "description": "What the client is, in `hello.client` and `pairing.claim`.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/ClientKind.json",
+      "description": "Client kind."
+    },
+    "is_tablet": {
+      "type": "boolean",
+      "description": "The device is a tablet (Android and iPad). Absent means not a tablet."
+    },
+    "device_name": {
+      "type": "string",
+      "description": "Device name as the user knows it."
+    },
+    "app_version": {
+      "type": "string",
+      "description": "Client app version."
+    },
+    "os_version": {
+      "type": "string",
+      "description": "Operating system and version, for display (`Android 16 (API 36)`, `iOS 26.1`)."
+    },
+    "device_model": {
+      "type": "string",
+      "description": "Device model, for display (`Pixel 9`, `iPhone 17 Pro`)."
+    }
+  },
+  "required": [
+    "kind",
+    "device_name",
+    "app_version"
+  ]
+}

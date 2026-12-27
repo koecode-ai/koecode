@@ -1,0 +1,12 @@
+{
+  "type": "rpc",
+  "id": "r-git.save",
+  "method": "git.save",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "repo_root": "/home/alex/code/koecode",
+    "path": "README.md",
+    "content": "# KoeCode\nVoice for Claude Code.\n",
+    "if_version": "9f86d081884c7d659a2feaa0c55ad015"
+  }
+}

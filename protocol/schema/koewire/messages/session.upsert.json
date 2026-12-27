@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/session.upsert.json",
+  "title": "session.upsert",
+  "description": "A session, whole: a new one, or one whose change is easier to send whole. Broadcast to every authenticated connection.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "session": {
+      "$ref": "../defs/Session.json",
+      "description": "The session."
+    }
+  },
+  "required": [
+    "session"
+  ]
+}

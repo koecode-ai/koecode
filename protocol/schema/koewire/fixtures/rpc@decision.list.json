@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-decision.list",
+  "method": "decision.list",
+  "params": {
+    "include_closed": true
+  }
+}

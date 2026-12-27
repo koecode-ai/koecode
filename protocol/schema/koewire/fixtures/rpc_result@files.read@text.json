@@ -1,0 +1,9 @@
+{
+  "type": "rpc_result",
+  "id": "r-files.read",
+  "result": {
+    "kind": "text",
+    "content": "Buy milk\n",
+    "version": "9f86d081884c7d659a2feaa0c55ad015"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "@@locale": "et",
+  "@@x-words": {
+    "affirmative": ["luba", "nõustun", "kinnita", "kiida heaks", "jah", "ok", "hästi", "muidugi", "loomulikult"],
+    "negative": ["tühista", "keeldu", "lükka tagasi", "keela", "ei", "mitte kunagi", "stopp", "peata"],
+    "always": ["alati", "igavesti", "püsivalt", "iga kord", "pidevalt", "jäädavalt"],
+    "numbers": {"1": ["üks"], "2": ["kaks"], "3": ["kolm"], "4": ["neli"], "5": ["viis"]}
+  },
+  "spoken_permission_bash": "Vajan luba käivitamiseks.",
+  "spoken_permission_bash_detail": "Vajan luba käivitamiseks: {detail}.",
+  "spoken_permission_edit": "Vajan luba redigeerimiseks.",
+  "spoken_permission_edit_detail": "Vajan luba redigeerimiseks: {detail}.",
+  "spoken_permission_glob": "Vajan luba failide otsimiseks.",
+  "spoken_permission_glob_detail": "Vajan luba failide otsimiseks: {detail}.",
+  "spoken_permission_grep": "Vajan luba sisu otsimiseks.",
+  "spoken_permission_grep_detail": "Vajan luba sisu otsimiseks: {detail}.",
+  "spoken_permission_not_understood": "Ma ei saanud aru. {options}",
+  "spoken_permission_options": "Öelge: luba või tühista.",
+  "spoken_permission_options_always": "Öelge: luba, tühista, või alati.",
+  "spoken_permission_other": "Vajan luba: {tool}.",
+  "spoken_permission_other_detail": "Vajan luba: {tool}: {detail}.",
+  "spoken_permission_read": "Vajan luba lugemiseks.",
+  "spoken_permission_read_detail": "Vajan luba lugemiseks: {detail}.",
+  "spoken_permission_task": "Vajan luba ülesande käivitamiseks.",
+  "spoken_permission_webfetch": "Vajan luba veebilehe avamiseks.",
+  "spoken_permission_webfetch_detail": "Vajan luba veebilehe avamiseks: {detail}.",
+  "spoken_permission_websearch": "Vajan luba veebist otsimiseks.",
+  "spoken_permission_websearch_detail": "Vajan luba veebist otsimiseks: {detail}.",
+  "spoken_permission_write": "Vajan luba kirjutamiseks.",
+  "spoken_permission_write_detail": "Vajan luba kirjutamiseks: {detail}.",
+  "spoken_speak_now": "Rääkige nüüd",
+  "spoken_test_response": "Sa ütlesid: {text}"
+}

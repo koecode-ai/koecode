@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.update_apply.json",
+  "title": "engine.update_apply",
+  "description": "Applies the newer version of the engine's channel, checking the channel first. Without `force` the engine applies it as soon as it is idle (no turn running, no pending permission, no plan running); with `force`, at once. It downloads the binary next to the installed one, checks its signed manifest, size, SHA-256 and version, swaps it in and exits with status 75 (`EX_TEMPFAIL`), not 0, so its service manager starts the new version, which goes back to the previous one by itself when it does not confirm within 60 s. A version rolled back before is applied too: the client asked. Errors: `unavailable` when the updater is off (the Mac app's engine, a development build, a binary without a release key) or the check fails; `conflict` when an update is already being applied.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.update_apply`.",
+      "properties": {
+        "force": {
+          "type": "boolean",
+          "description": "Apply now, even with turns running. Absent means false."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.update_apply`.",
+      "properties": {
+        "outcome": {
+          "$ref": "../defs/EngineUpdateOutcome.json",
+          "description": "What the engine does."
+        },
+        "installed": {
+          "type": "string",
+          "description": "The engine's version."
+        },
+        "available": {
+          "type": "string",
+          "description": "The version being applied, or waiting to be; absent when `outcome` is `up_to_date`."
+        }
+      },
+      "required": [
+        "outcome",
+        "installed"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

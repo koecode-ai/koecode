@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-client-certificate-sha256"
+description = "Enables the client_certificate_sha256 command without any pre-configured scope."
+commands.allow = ["client_certificate_sha256"]
+
+[[permission]]
+identifier = "deny-client-certificate-sha256"
+description = "Denies the client_certificate_sha256 command without any pre-configured scope."
+commands.deny = ["client_certificate_sha256"]

@@ -1,0 +1,9 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+exec '$REC/recexe' '--session-id' '0b6c7a3e-1111-4222-8333-944445555666' '--mcp-config' '{"mcpServers":{"koecode":{"command":"k","args":["mcp"]}}}' '/state/claude-settings/0b6c7a3e-1111-4222-8333-944445555666.mcp.json' '--append-system-prompt' 'servers'
+[dir]
+/
+[env]

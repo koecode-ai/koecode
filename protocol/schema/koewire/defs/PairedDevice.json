@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PairedDevice.json",
+  "title": "PairedDevice",
+  "description": "A device the engine trusts, in `device.list`.",
+  "type": "object",
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Device id, given at pairing. Lower-case UUID string."
+    },
+    "name": {
+      "type": "string",
+      "description": "Device name."
+    },
+    "paired_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was paired. Milliseconds since 1970-01-01 UTC."
+    },
+    "last_seen_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Last connection. Milliseconds since 1970-01-01 UTC."
+    },
+    "connected": {
+      "type": "boolean",
+      "description": "It is connected now."
+    },
+    "client": {
+      "$ref": "../defs/ClientInfo.json",
+      "description": "What the device said it is, at its last `hello`."
+    },
+    "device_capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/DeviceCapability.json"
+      },
+      "description": "What it can do, at its last `hello`."
+    },
+    "push": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PushProvider.json"
+      },
+      "description": "Push channels it registered."
+    },
+    "route": {
+      "$ref": "../defs/DeviceRoute.json",
+      "description": "How it reaches the engine now. Only while `connected`."
+    }
+  },
+  "required": [
+    "device_id",
+    "name",
+    "paired_at",
+    "connected"
+  ]
+}

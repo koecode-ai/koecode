@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "e-app.select_session",
+  "result": {
+    "selected": true
+  }
+}

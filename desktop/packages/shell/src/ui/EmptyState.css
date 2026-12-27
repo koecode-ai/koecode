@@ -1,0 +1,72 @@
+/*
+ * EmptyState. A panel (apple/Shared/Knowledge/KnowledgeBrowserView.swift) stacks, 10 apart and centred both
+ * ways in its parent, a 40 px symbol in the tertiary colour, a .headline, a .callout secondary footer at most 440
+ * wide and its buttons 4 further down. The compact size is for «Lo que te espera» (apple/Shared/Views/WaitingViews.swift):
+ * a .title2 symbol and the headline in the secondary colour, 8 apart, with 24 × 12 padding.
+ */
+@layer koe-ui {
+  .koe-ui-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--koe-space-5);
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    text-align: center;
+  }
+
+  .koe-ui-empty-state[data-size="panel"] {
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: var(--koe-space-8);
+  }
+
+  .koe-ui-empty-state[data-size="compact"] {
+    gap: var(--koe-space-4);
+    width: 100%;
+    padding: var(--koe-space-12) var(--koe-space-6);
+    color: var(--koe-text-secondary);
+  }
+
+  .koe-ui-empty-state-symbol {
+    flex: none;
+    width: var(--koe-empty-symbol);
+    height: var(--koe-empty-symbol);
+    color: var(--koe-text-tertiary);
+  }
+
+  .koe-ui-empty-state[data-size="compact"] .koe-ui-empty-state-symbol {
+    width: var(--koe-text-title2);
+    height: var(--koe-text-title2);
+    color: var(--koe-text-secondary);
+  }
+
+  .koe-ui-empty-state-headline {
+    max-width: 100%;
+    font-weight: var(--koe-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-empty-state-footer {
+    max-width: min(100%, var(--koe-empty-text-max));
+    color: var(--koe-text-secondary);
+    font-size: var(--koe-text-callout);
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-empty-state-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--koe-space-4);
+    padding-top: var(--koe-space-2);
+  }
+}

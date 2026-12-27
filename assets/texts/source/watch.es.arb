@@ -1,0 +1,7 @@
+{
+  "@@locale": "es",
+  "watch_clear_confirm": "¿Limpiar el contexto de «{name}»?",
+  "watch_complication_description": "Abre el mando de voz de KoeCode",
+  "watch_mac_disconnected": "Sin conexión con el motor",
+  "watch_open_iphone": "Abre la app del iPhone"
+}

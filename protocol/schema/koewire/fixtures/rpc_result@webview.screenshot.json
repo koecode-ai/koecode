@@ -1,0 +1,8 @@
+{
+  "type": "rpc_result",
+  "id": "e-webview.screenshot",
+  "result": {
+    "image": "iVBORw0KGgo=",
+    "mime_type": "image/png"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/chat.upsert.json",
+  "title": "chat.upsert",
+  "description": "A chat item, new or changed (same `id`, higher `rev`). Sent only to connections that watch the session (`hello.watch`, `chat.watch`).",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "chat",
+  "properties": {
+    "item": {
+      "$ref": "../defs/ChatItem.json",
+      "description": "The item."
+    }
+  },
+  "required": [
+    "item"
+  ]
+}

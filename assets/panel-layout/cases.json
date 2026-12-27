@@ -1,0 +1,1020 @@
+{
+  "cases": [
+    {
+      "op": "normalize",
+      "name": "a tab twice in one leaf stays once (an unknown saved tab reads as tasks)",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["tasks", "tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "normalize",
+      "name": "a tab in two leaves stays in the first in reading order and the other leaf, left empty, closes",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["tasks"], "active": "tasks"}, {"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 2},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["tasks"], "active": "tasks"}, {"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "normalize",
+      "name": "a split left with one child gives its place to the child",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "a child with its parent's axis is flattened, its size shared in proportion",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "nested children with their parent's axis are flattened at every level",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}], "sizes": [0.5, 0.25, 0.125, 0.125]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "a split reduced to its child is flattened into a parent with the same axis",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}], "sizes": [0.4, 0.6]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}], "sizes": [0.4, 0.3, 0.3]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "a leading leaf left empty gives its space and the focus to the next",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.4, 0.6]}, "focus": 2},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.4, 0.6]}, "focus": 3}
+    },
+    {
+      "op": "normalize",
+      "name": "a focused leaf left empty passes the focus to the leaf that took its space",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.3, 0.3, 0.4]}, "focus": 3},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}], "sizes": [0.3, 0.7]}, "focus": 2}
+    },
+    {
+      "op": "normalize",
+      "name": "a focus on a leaf that does not exist goes to the first leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 7},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "sizes that do not add up to 1 are scaled",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.2, 0.2, 0.4]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "sizes that are not one per child are shared equally",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "an active tab that is not among its leaf's tabs becomes the first of them",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["files", "git"], "active": "agent"}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["files", "git"], "active": "files"}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "a leaf id used twice: the later leaf takes the next free id",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "normalize",
+      "name": "a normalized layout stays as it is",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.7]}], "sizes": [0.6, 0.4]}, "focus": 3},
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.7]}], "sizes": [0.6, 0.4]}, "focus": 3}
+    },
+    {
+      "op": "decode",
+      "name": "a version 1 layout reads as it is",
+      "json": "{\"version\":1,\"root\":{\"type\":\"split\",\"axis\":\"horizontal\",\"children\":[{\"type\":\"leaf\",\"id\":1,\"tabs\":[\"agent\"],\"active\":\"agent\"},{\"type\":\"leaf\",\"id\":2,\"tabs\":[\"files\"],\"active\":\"files\"}],\"sizes\":[0.6,0.4]},\"focus\":2}",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 2}
+    },
+    {
+      "op": "decode",
+      "name": "a version 1 layout reads normalized",
+      "json": "{\"version\":1,\"root\":{\"type\":\"leaf\",\"id\":1,\"tabs\":[\"tasks\",\"tasks\"],\"active\":\"tasks\"},\"focus\":3}",
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["tasks"], "active": "tasks"}, "focus": 1}
+    },
+    {
+      "op": "decode",
+      "name": "the old format (primary, secondary, tertiary and ratios) is not read",
+      "json": "{\"primary\":\"agent\",\"secondary\":\"files\",\"tertiary\":\"git\",\"horizontalRatio\":0.6,\"verticalRatio\":0.5}",
+      "expected": null
+    },
+    {
+      "op": "decode",
+      "name": "another version is not read",
+      "json": "{\"version\":2,\"root\":{\"type\":\"leaf\",\"id\":1,\"tabs\":[\"agent\"],\"active\":\"agent\"},\"focus\":1}",
+      "expected": null
+    },
+    {
+      "op": "decode",
+      "name": "broken JSON is not read",
+      "json": "{\"version\":1,\"root\":{\"type\":\"leaf\",\"id\":1,",
+      "expected": null
+    },
+    {
+      "op": "decode",
+      "name": "a node of an unknown type is not read",
+      "json": "{\"version\":1,\"root\":{\"type\":\"stack\",\"id\":1},\"focus\":1}",
+      "expected": null
+    },
+    {
+      "op": "decode",
+      "name": "a layout without a root is not read",
+      "json": "{\"version\":1,\"focus\":1}",
+      "expected": null
+    },
+    {
+      "op": "show",
+      "name": "a tab on another leaf is activated there and takes the focus, without moving",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "files",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "show",
+      "name": "a tab off screen replaces the focused leaf's tab, which goes back to the tab bar",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "tab": "git",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "show",
+      "name": "a tab off screen with one leaf replaces its tab",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "files",
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, "focus": 1}
+    },
+    {
+      "op": "show",
+      "name": "the focused leaf's own tab changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "agent",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "show",
+      "name": "a tab of a leaf's group becomes its active tab",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent", "files"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "tab": "files",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent", "files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "split",
+      "name": "on the right edge",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "files",
+      "leaf": 1,
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "split",
+      "name": "on the left edge",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "files",
+      "leaf": 1,
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "split",
+      "name": "on the top edge",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "files",
+      "leaf": 1,
+      "edge": "top",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "split",
+      "name": "on the bottom edge of a leaf in a split of the other axis nests a split",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "leaf": 2,
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.6, 0.4]}, "focus": 3}
+    },
+    {
+      "op": "split",
+      "name": "with the axis of the parent split the new leaf is a sibling",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "leaf": 2,
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.6, 0.2, 0.2]}, "focus": 3}
+    },
+    {
+      "op": "split",
+      "name": "a sibling on the top edge in a vertical split",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "git",
+      "leaf": 2,
+      "edge": "top",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 3}
+    },
+    {
+      "op": "split",
+      "name": "a tab on screen moves; its leaf, left empty, closes and gives its space to the one before",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "tab": "git",
+      "leaf": 1,
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "split",
+      "name": "a tab on screen moves and the split it leaves is reduced and flattened",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "git",
+      "leaf": 1,
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "split",
+      "name": "a leaf's only tab split off that same leaf changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "files",
+      "leaf": 2,
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "split",
+      "name": "a leaf that does not exist changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "git",
+      "leaf": 5,
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "join",
+      "name": "a tab on screen replaces the target's tab and its own leaf, left empty, closes",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 2},
+      "tab": "git",
+      "leaf": 1,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "join",
+      "name": "a tab off screen replaces the target's tab, which goes back to the tab bar",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "git",
+      "leaf": 2,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "join",
+      "name": "a tab on its own leaf stays and the leaf takes the focus",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "files",
+      "leaf": 2,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "join",
+      "name": "the emptied leaf was the first: its space goes to the next",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.3, 0.4]}, "focus": 2},
+      "tab": "files",
+      "leaf": 3,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 2, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 3}
+    },
+    {
+      "op": "join",
+      "name": "the emptied leaf's split is reduced to its other child",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "tab": "files",
+      "leaf": 3,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "close",
+      "name": "a leaf in the middle gives its space and the focus to the one before",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.4, 0.3, 0.3]}, "focus": 3},
+      "leaf": 2,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.7, 0.3]}, "focus": 1}
+    },
+    {
+      "op": "close",
+      "name": "the first leaf gives its space and the focus to the next",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.4, 0.3, 0.3]}, "focus": 1},
+      "leaf": 1,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.7, 0.3]}, "focus": 2}
+    },
+    {
+      "op": "close",
+      "name": "a split left with one child is reduced and flattened into its parent",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}], "sizes": [0.4, 0.6]}, "focus": 1},
+      "leaf": 2,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}], "sizes": [0.4, 0.3, 0.3]}, "focus": 3}
+    },
+    {
+      "op": "close",
+      "name": "the last child gives its space to the split before it and the focus to that split's last leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "leaf": 3,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "close",
+      "name": "the only leaf does not close",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "leaf": 1,
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1}
+    },
+    {
+      "op": "close",
+      "name": "a leaf that does not exist changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "leaf": 4,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "focus",
+      "name": "on a leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "leaf": 2,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "focus",
+      "name": "on a leaf that does not exist changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "leaf": 3,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "focus",
+      "name": "to the right",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "direction": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "focus",
+      "name": "with no leaf on that side it stays",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "direction": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "focus",
+      "name": "to the right, two leaves sharing as much of the side: the first in reading order",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "direction": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "focus",
+      "name": "to the right, the leaf sharing the most of the side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.7]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "direction": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.7]}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "focus",
+      "name": "up",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "direction": "up",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "focus",
+      "name": "down, with no leaf below it stays",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "direction": "down",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "focus",
+      "name": "to the left from a stacked leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "direction": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "focus",
+      "name": "up, two leaves sharing as much of the side: the first in reading order",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}, {"type": "leaf", "id": 5, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.25, 0.5, 0.25]}], "sizes": [0.5, 0.5]}, "focus": 4},
+      "direction": "up",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}, {"type": "leaf", "id": 5, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.25, 0.5, 0.25]}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "focus",
+      "name": "down, the leaf sharing the most of the side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}, {"type": "leaf", "id": 5, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.25, 0.5, 0.25]}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "direction": "down",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}, {"type": "leaf", "id": 5, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.25, 0.5, 0.25]}], "sizes": [0.5, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "resolve",
+      "name": "a hidden tab leaves the screen and its leaf's space goes to the one before",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "hidden": ["git"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.75, 0.25]}, "focus": 1}
+    },
+    {
+      "op": "resolve",
+      "name": "shown again, the same tab is back in its place",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1}
+    },
+    {
+      "op": "resolve",
+      "name": "hidden tabs off screen change nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "hidden": ["web", "plan", "knowledge"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1}
+    },
+    {
+      "op": "resolve",
+      "name": "a hidden tab on the focused leaf passes the focus",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "hidden": ["web"],
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1}
+    },
+    {
+      "op": "resolve",
+      "name": "a hidden tab in a nested split reduces it",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "hidden": ["git"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "resolve",
+      "name": "every tab on screen hidden leaves the agent alone",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "hidden": ["files", "git", "web"],
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "on screen, no request: it stays where it is and is activated",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "presentation": null,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "on screen, split: it stays where it is",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "presentation": "split",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "on screen, fullscreen: it moves to the agent's leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 2},
+      "presentation": "fullscreen",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["web"], "active": "web"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "off screen, no request: it is activated in the agent's leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "presentation": null,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["web"], "active": "web"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "off screen, fullscreen: it is activated in the agent's leaf",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "presentation": "fullscreen",
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["web"], "active": "web"}, "focus": 1}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "off screen, split: a new leaf on the right of the agent's",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "presentation": "split",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["web"], "active": "web"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "the agent off screen: the focused leaf stands for the agent's",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "presentation": null,
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "the agent off screen, split: a new leaf on the right of the focused one",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "presentation": "split",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["web"], "active": "web"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "placeWebPage",
+      "name": "a request it does not know counts as none",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "presentation": "maximized",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "resize",
+      "name": "two side by side take the shares the divider left",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "path": [],
+      "sizes": [0.7, 0.3],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.7, 0.3]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a stacked split inside another takes its shares, the others and the focus stay",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "path": [1],
+      "sizes": [0.4, 0.6],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.4, 0.6]}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "resize",
+      "name": "three side by side take every share",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "path": [],
+      "sizes": [0.2, 0.3, 0.5],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.2, 0.3, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a column drawn as one panel: the saved split between the agent and the column, and the column keeps its own",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "path": [],
+      "sizes": [0.6, 0.4],
+      "hidden": ["git"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}], "sizes": [0.6, 0.4]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a hidden panel keeps its share and the drawn ones share the rest",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 1},
+      "path": [],
+      "sizes": [0.5, 0.5],
+      "hidden": ["git"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.375, 0.25, 0.375]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "the sizes are scaled to add up to 1",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "path": [],
+      "sizes": [3, 1],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.75, 0.25]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a path that names no split changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "path": [1],
+      "sizes": [0.5, 0.5],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "sizes for another number of children change nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "path": [],
+      "sizes": [1],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a size that is not positive changes nothing",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "path": [],
+      "sizes": [1.2, -0.2],
+      "hidden": [],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1}
+    },
+    {
+      "op": "resize",
+      "name": "a hidden tab that took a level away: no saved split holds the panels drawn, nothing changes",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 4, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "path": [],
+      "sizes": [0.4, 0.3, 0.3],
+      "hidden": ["git"],
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 4, "tabs": ["tasks"], "active": "tasks"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1}
+    },
+    {
+      "op": "frames",
+      "name": "one leaf fills the container",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 800},
+      "expected": [{"leaf": 1, "x": 0, "y": 0, "width": 1200, "height": 800}]
+    },
+    {
+      "op": "frames",
+      "name": "two leaves side by side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 800},
+      "expected": [{"leaf": 1, "x": 0, "y": 0, "width": 720, "height": 800}, {"leaf": 2, "x": 720, "y": 0, "width": 480, "height": 800}]
+    },
+    {
+      "op": "frames",
+      "name": "three leaves, two of them stacked",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.25, 0.75]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 800},
+      "expected": [{"leaf": 1, "x": 0, "y": 0, "width": 600, "height": 800}, {"leaf": 2, "x": 600, "y": 0, "width": 600, "height": 200}, {"leaf": 3, "x": 600, "y": 200, "width": 600, "height": 600}]
+    },
+    {
+      "op": "frames",
+      "name": "four leaves in three levels",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["shell"], "active": "shell"}], "sizes": [0.25, 0.75]}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 800},
+      "expected": [{"leaf": 1, "x": 0, "y": 0, "width": 600, "height": 800}, {"leaf": 2, "x": 600, "y": 0, "width": 600, "height": 400}, {"leaf": 3, "x": 600, "y": 400, "width": 150, "height": 400}, {"leaf": 4, "x": 750, "y": 400, "width": 450, "height": 400}]
+    },
+    {
+      "op": "frames",
+      "name": "a container away from the origin",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 100, "y": 50, "width": 900, "height": 600},
+      "expected": [{"leaf": 1, "x": 100, "y": 50, "width": 900, "height": 300}, {"leaf": 2, "x": 100, "y": 350, "width": 900, "height": 300}]
+    },
+    {
+      "op": "target",
+      "name": "the left edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 50, "y": 300},
+      "expected": {"leaf": 1, "zone": "left"}
+    },
+    {
+      "op": "target",
+      "name": "the right edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 550, "y": 300},
+      "expected": {"leaf": 1, "zone": "right"}
+    },
+    {
+      "op": "target",
+      "name": "the top edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 300, "y": 50},
+      "expected": {"leaf": 1, "zone": "top"}
+    },
+    {
+      "op": "target",
+      "name": "the bottom edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 900, "y": 560},
+      "expected": {"leaf": 2, "zone": "bottom"}
+    },
+    {
+      "op": "target",
+      "name": "the center",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 900, "y": 300},
+      "expected": {"leaf": 2, "zone": "center"}
+    },
+    {
+      "op": "target",
+      "name": "a corner: the nearer edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 620, "y": 30},
+      "expected": {"leaf": 2, "zone": "left"}
+    },
+    {
+      "op": "target",
+      "name": "another corner: the nearer edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 650, "y": 10},
+      "expected": {"leaf": 2, "zone": "top"}
+    },
+    {
+      "op": "target",
+      "name": "a corner as near to both edges: left, right, top, bottom in that order",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 20, "y": 20},
+      "expected": {"leaf": 1, "zone": "left"}
+    },
+    {
+      "op": "target",
+      "name": "exactly a third of the side away is the center",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 200, "y": 300},
+      "expected": {"leaf": 1, "zone": "center"}
+    },
+    {
+      "op": "target",
+      "name": "just inside the third is the edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 199, "y": 300},
+      "expected": {"leaf": 1, "zone": "left"}
+    },
+    {
+      "op": "target",
+      "name": "on the line between two leaves: the first in reading order",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 600, "y": 300},
+      "expected": {"leaf": 1, "zone": "right"}
+    },
+    {
+      "op": "target",
+      "name": "outside every leaf",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 1300, "y": 300},
+      "expected": null
+    },
+    {
+      "op": "splitRoot",
+      "name": "on the left of two stacked panels: the new one takes the whole side and half the width",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "on the right of two stacked panels",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 2},
+      "tab": "git",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "on top of two panels side by side: the whole width and half the height",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "edge": "top",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "below two panels side by side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 2},
+      "tab": "git",
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "on the left of a root already split on that axis: its first child, not nested, and the others share the other half as they did",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.3, 0.2]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "on the right of a root already split on that axis: its last child",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "git",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.2, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "below a root of three stacked panels: its last child",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 2},
+      "tab": "web",
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}, {"type": "leaf", "id": 4, "tabs": ["web"], "active": "web"}], "sizes": [0.25, 0.125, 0.125, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "splitRoot",
+      "name": "one panel: the same as splitting it",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "git",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "splitRoot",
+      "name": "one panel with two tabs: the same as splitting one of them off it",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent", "files"], "active": "files"}, "focus": 1},
+      "tab": "files",
+      "edge": "top",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}, "focus": 2}
+    },
+    {
+      "op": "splitRoot",
+      "name": "one panel, its only tab: nothing changes",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "tab": "agent",
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a tab from another panel leaves it, which closes, its space to the panel beside it",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.3, 0.7]}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "tab": "git",
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a tab from another panel of a root on that axis: the gap closes first, then the rest share the other half",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.25, 0.25]}, "focus": 3},
+      "tab": "files",
+      "edge": "left",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 4, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.375, 0.125]}, "focus": 4}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a tab at one end of two panels goes to the other end",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 2},
+      "tab": "agent",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["agent"], "active": "agent"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a tab of two panels side by side goes below the other, across the whole width",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "files",
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 3, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a tab of a panel that keeps another tab: the panel stays with the rest",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files", "web"], "active": "web"}], "sizes": [0.5, 0.5]}, "focus": 2},
+      "tab": "web",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["web"], "active": "web"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 3}
+    },
+    {
+      "op": "splitRoot",
+      "name": "a panel at that side that does not take the whole of it still moves",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "split", "axis": "vertical", "children": [{"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.5, 0.5]}], "sizes": [0.5, 0.5]}, "focus": 3},
+      "tab": "git",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}, {"type": "leaf", "id": 4, "tabs": ["git"], "active": "git"}], "sizes": [0.25, 0.25, 0.5]}, "focus": 4}
+    },
+    {
+      "op": "splitRoot",
+      "name": "the only tab of the panel that already takes the whole side: nothing changes, focus included",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1},
+      "tab": "files",
+      "edge": "right",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, "focus": 1}
+    },
+    {
+      "op": "splitRoot",
+      "name": "the only tab of the panel that already takes the whole bottom, under two panels: nothing changes",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.7, 0.3]}, "focus": 2},
+      "tab": "git",
+      "edge": "bottom",
+      "expected": {"version": 1, "root": {"type": "split", "axis": "vertical", "children": [{"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.6, 0.4]}, {"type": "leaf", "id": 3, "tabs": ["git"], "active": "git"}], "sizes": [0.7, 0.3]}, "focus": 2}
+    },
+    {
+      "op": "rootEdge",
+      "name": "the left side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 10, "y": 300},
+      "expected": "left"
+    },
+    {
+      "op": "rootEdge",
+      "name": "the right side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 1190, "y": 300},
+      "expected": "right"
+    },
+    {
+      "op": "rootEdge",
+      "name": "the top side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 300, "y": 10},
+      "expected": "top"
+    },
+    {
+      "op": "rootEdge",
+      "name": "the bottom side",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 900, "y": 590},
+      "expected": "bottom"
+    },
+    {
+      "op": "rootEdge",
+      "name": "on the container's own edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 0, "y": 300},
+      "expected": "left"
+    },
+    {
+      "op": "rootEdge",
+      "name": "in a corner, the nearest edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 20, "y": 8},
+      "expected": "top"
+    },
+    {
+      "op": "rootEdge",
+      "name": "in a corner as near to both edges, left before top",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 10, "y": 10},
+      "expected": "left"
+    },
+    {
+      "op": "rootEdge",
+      "name": "in a corner as near to both edges, right before bottom",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 1190, "y": 590},
+      "expected": "right"
+    },
+    {
+      "op": "rootEdge",
+      "name": "just inside the strip",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 23.5, "y": 300},
+      "expected": "left"
+    },
+    {
+      "op": "rootEdge",
+      "name": "at the strip's width it is outside already",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 24, "y": 300},
+      "expected": null
+    },
+    {
+      "op": "rootEdge",
+      "name": "at the strip's width from the bottom it is outside already",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 300, "y": 576},
+      "expected": null
+    },
+    {
+      "op": "rootEdge",
+      "name": "over a divider that reaches the edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 600, "y": 5},
+      "expected": "top"
+    },
+    {
+      "op": "rootEdge",
+      "name": "in a container that does not start at the origin",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 100, "y": 50, "width": 1200, "height": 600},
+      "point": {"x": 110, "y": 350},
+      "expected": "left"
+    },
+    {
+      "op": "rootEdge",
+      "name": "one panel has no strip",
+      "layout": {"version": 1, "root": {"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 10, "y": 300},
+      "expected": null
+    },
+    {
+      "op": "rootEdge",
+      "name": "away from every edge",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 600, "y": 300},
+      "expected": null
+    },
+    {
+      "op": "rootEdge",
+      "name": "outside the container, beside it",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": -5, "y": 300},
+      "expected": null
+    },
+    {
+      "op": "rootEdge",
+      "name": "outside the container, below it",
+      "layout": {"version": 1, "root": {"type": "split", "axis": "horizontal", "children": [{"type": "leaf", "id": 1, "tabs": ["agent"], "active": "agent"}, {"type": "leaf", "id": 2, "tabs": ["files"], "active": "files"}], "sizes": [0.5, 0.5]}, "focus": 1},
+      "container": {"x": 0, "y": 0, "width": 1200, "height": 600},
+      "point": {"x": 300, "y": 605},
+      "expected": null
+    }
+  ]
+}

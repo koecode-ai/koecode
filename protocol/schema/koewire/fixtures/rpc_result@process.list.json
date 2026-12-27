@@ -1,0 +1,22 @@
+{
+  "type": "rpc_result",
+  "id": "r-process.list",
+  "result": {
+    "processes": [
+      {
+        "id": "7d3f9a10-2b4c-4e5f-8a6b-1c2d3e4f5a6b",
+        "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+        "rev": 4,
+        "name": "Web",
+        "command": "npm run dev",
+        "folder": "web",
+        "url": "http://localhost:4200",
+        "created_at": 1762790400000,
+        "state": "running",
+        "pid": 48213,
+        "started_at": 1762862400000,
+        "working_directory": "/home/koe/code/app/web"
+      }
+    ]
+  }
+}

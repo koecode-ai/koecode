@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.queue.json",
+  "title": "session.queue",
+  "description": "A session's queue: the messages waiting to reach it, in the order they will be delivered. The `session.queue_changed` event brings it again whenever it changes; a client reads it with this method after `welcome` and after a resync. An unknown session has an empty queue.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.queue`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.queue`.",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/QueueEntry.json"
+          },
+          "description": "The waiting messages, in delivery order. Empty when none."
+        }
+      },
+      "required": [
+        "entries"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

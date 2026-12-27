@@ -1,0 +1,217 @@
+/*
+ * Settings › Engines (the list and an engine's page) and the sidebar's groups of the engines that forgot this
+ * computer: what the shared form primitives (FormGroup, FormRow, FormFooter, Notice, Button, Dialog) do not draw, from
+ * tokens only.
+ * - an engine's title: its name, then its state in caption text and its colour (connected green, forgotten red,
+ *   needing Pro purple, any other secondary);
+ * - fingerprints in the mono font, selectable whole (the row's value already wraps anywhere);
+ * - a line of buttons, padded as a row;
+ * - the page: its parts as far apart as Settings' sections, its head (the engine's name and state).
+ */
+[data-engines="list"] .koe-ui-form-row-icon { color: var(--engine-tint, var(--koe-text-secondary)); }
+[data-engines="list"] .koe-engine-state { display: inline-flex; align-items: center; gap: var(--koe-space-3); }
+.koe-engine-page .koe-ui-switch-control[data-checked] { background: var(--koe-system-blue); }
+.koe-engine-page .koe-engine-unlink { color: var(--koe-system-red); }
+
+.koe-engine-state {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-subheadline);
+  font-weight: normal;
+}
+
+.koe-engine-state[data-state="connected"] {
+  color: var(--koe-system-green);
+}
+
+/* Kept out of view without Pro: a call to act, not a failure; purple, as the Mac's dot, apart from the states of a connection. */
+.koe-engine-state[data-state="needs_pro"] {
+  color: var(--koe-system-purple);
+}
+
+.koe-engine-state[data-state="forgotten"],
+.koe-engine-status[data-status="forgotten"] {
+  color: var(--koe-system-red);
+}
+
+.koe-engine-fingerprint {
+  font-family: var(--koe-font-mono);
+  letter-spacing: 0.05em;
+  -webkit-user-select: all; user-select: all;
+}
+
+.koe-engine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--koe-space-4);
+  box-sizing: border-box;
+  min-height: var(--koe-control-h);
+  padding: var(--koe-space-4) var(--koe-space-5);
+}
+
+/* The header of an engine that forgot this computer: its name whole, as the other engines' headers, and its state
+   after it, or under it when the sidebar has no room for both; only a name wider than the sidebar alone is cut at its
+   end, and the state wraps rather than being cut. */
+.koe-engine-forgotten .koe-engine-header {
+  flex-wrap: wrap;
+  gap: var(--koe-space-1) var(--koe-space-3);
+}
+
+.koe-engine-forgotten .koe-engine-heading,
+.koe-engine-forgotten .koe-engine-status {
+  flex: 0 1 auto;
+}
+
+.koe-engine-forgotten-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--koe-space-4);
+}
+
+.koe-engine-forgotten-actions {
+  padding: var(--koe-space-2) var(--koe-space-6) var(--koe-space-4);
+}
+
+.koe-engines-removing {
+  margin-top: var(--koe-space-4);
+  color: var(--koe-text-secondary);
+}
+
+/* «Rename…»: the field as wide as the dialog, its hint under it in the secondary colour. */
+.koe-engine-rename {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-3);
+}
+
+.koe-engine-rename-field {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.koe-engine-page,
+.koe-engine-page > .koe-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-form-section-gap);
+  min-width: 0;
+}
+
+/* A slot whose parts all paint nothing (how the engine runs, on macOS) takes no gap of the page. */
+.koe-engine-page > .koe-slot:empty {
+  display: none;
+}
+
+.koe-engine-explanation {
+  color: var(--koe-connection-text);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--koe-space-4);
+  padding: var(--koe-space-5) var(--koe-space-6);
+  border-radius: var(--koe-radius-lg);
+  background: var(--koe-fill-subtle);
+}
+
+.koe-engine-explanation-icon {
+  flex: none;
+  margin-top: var(--koe-space-1);
+  color: var(--koe-system-red);
+  width: 18px;
+  height: 18px;
+}
+
+.koe-engine-page > .koe-engine-explanation {
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-connection);
+}
+
+.koe-engine-page .koe-engine-explanation-state { font-size: var(--koe-text-body); }
+
+.koe-engine-explanation-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--koe-space-2);
+  min-width: 0;
+}
+
+.koe-engine-explanation-body > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.koe-engine-explanation-state {
+  font-size: var(--koe-text-subheadline);
+  font-weight: var(--koe-weight-semibold);
+}
+
+.koe-engine-forgotten .koe-engine-explanation-name {
+  display: none;
+}
+
+.koe-engine-explanation-name {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-subheadline);
+}
+
+.koe-engine-explanation-detail,
+.koe-engine-explanation-remedy {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+}
+
+.koe-engine-explanation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--koe-space-3);
+  margin-top: var(--koe-space-3);
+}
+
+.koe-engine-explanation-actions button {
+  min-height: 28px;
+  border-radius: var(--koe-radius-xs);
+}
+
+/* «Color» of the engine's page (EngineColorPicker, the Mac's swatches): a circle per colour of the palette, and round the
+   chosen one a ring with a little air. */
+.koe-engine-colors { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--koe-space-2); }
+.koe-engine-color { flex: none; width: 22px; height: 22px; padding: 2px; border: 2px solid transparent; border-radius: 50%; background: var(--koe-engine-tint); background-clip: content-box; box-sizing: border-box; cursor: default; }
+.koe-engine-color:checked { border-color: color-mix(in srgb, var(--koe-text) 55%, transparent); }
+.koe-engine-color:focus-visible { outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color); outline-offset: var(--koe-focus-ring-offset); }
+.koe-engine-color[aria-disabled="true"] { opacity: 0.6; }
+.koe-engine-colors-problem { flex-basis: 100%; color: var(--koe-system-red); font-size: var(--koe-text-caption); text-align: end; }
+
+.koe-engine-state[data-state="failed"] {
+  color: var(--koe-system-red);
+}
+
+.koe-engine-page .koe-engine-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--koe-space-3);
+}
+
+.koe-engine-page code {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.koe-engine-page [data-group="connection"] .koe-ui-form-group-rows {
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-connection);
+  background: var(--koe-fill-subtle);
+}
+
+.koe-engine-page [data-group="connection"] .koe-ui-form-row {
+  min-height: 44px;
+  padding-inline: 16px;
+  justify-content: space-between;
+  font-weight: normal;
+}
+
+.koe-engine-page [data-group="connection"] .koe-engine-state {
+  color: var(--koe-text-secondary);
+  font-size: inherit;
+}

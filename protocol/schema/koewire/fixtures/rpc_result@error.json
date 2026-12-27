@@ -1,0 +1,9 @@
+{
+  "type": "rpc_result",
+  "id": "r-pairing.claim",
+  "error": {
+    "code": "rate_limited",
+    "message": "too many pairing attempts",
+    "retry_after_ms": 30000
+  }
+}

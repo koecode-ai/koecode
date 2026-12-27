@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatItemKind.json",
+  "title": "ChatItemKind",
+  "description": "Kind of a chat item. Each kind has its payload in the `ChatItem` property of the same name; a reader that meets a kind it does not know skips the item (or shows it as unknown). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "user",
+    "assistant",
+    "tool",
+    "subagent",
+    "peer",
+    "permission",
+    "files",
+    "status",
+    "error",
+    "plan",
+    "thought"
+  ]
+}

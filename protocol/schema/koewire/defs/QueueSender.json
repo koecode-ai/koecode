@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QueueSender.json",
+  "title": "QueueSender",
+  "description": "Who sent a queue entry (`QueueEntry.sender`).",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/QueueSenderKind.json",
+      "description": "Who sent it."
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The sending session, for `session` and `koe`. Lower-case UUID string."
+    },
+    "name": {
+      "type": "string",
+      "description": "The sending session's name when it sent the entry, for `session` and `koe`."
+    }
+  },
+  "required": [
+    "kind"
+  ]
+}

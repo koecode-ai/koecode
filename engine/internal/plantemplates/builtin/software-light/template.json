@@ -1,0 +1,31 @@
+{
+  "when": "Everyday software work: a feature, a fix or a refactor that one agent builds, or a few, and whose requirements fit in a short contract. No specification and no design document.",
+  "steps": [
+    {
+      "title": "<The block: what it delivers>",
+      "template": "software-light",
+      "brief": "<What this block delivers and why, what is out of it, and what is already decided.>",
+      "steps": [
+        {
+          "title": "Analysis and contract",
+          "template": "software-light",
+          "kind": "contract",
+          "checkpoint": true,
+          "brief": "Read what the block is asked and the code it touches, enough to know what «done» is here: what must work, what must not break, and how each is checked in this project (its tests, its check scripts). Write the contract from that and nothing else: no specification, no design document.\n\nYour handoff tells the builder what you found that it must know: where the change goes, what to watch for, and what you left undecided.",
+          "deliverable": "The contract of the block"
+        },
+        {
+          "title": "Build",
+          "template": "software-light",
+          "brief": "<What to build: what the block is asked, as the agent that builds it needs to read it.>\n\nBuild it to the contract of the block; the handoff of the analysis says where the change goes. Run the project's quick check before you close: the full one is the review's. If it turns out to be several pieces that do not fit in one sitting, build the first yourself, add the rest as steps inside yours with `add_steps`, each with `template`: `software-light` and a brief that stands alone, and close with outcome `split`.",
+          "deliverable": "The change, committed, with the quick check passing"
+        },
+        {
+          "title": "Review",
+          "template": "software-light",
+          "kind": "review"
+        }
+      ]
+    }
+  ]
+}

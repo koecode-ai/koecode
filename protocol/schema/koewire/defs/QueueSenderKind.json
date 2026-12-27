@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QueueSenderKind.json",
+  "title": "QueueSenderKind",
+  "description": "Who sent a queue entry (`QueueSender.kind`): `session` (another session), `koe` (Koe), `engine` (the engine itself) or `user` (the user). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "session",
+    "koe",
+    "engine",
+    "user"
+  ]
+}

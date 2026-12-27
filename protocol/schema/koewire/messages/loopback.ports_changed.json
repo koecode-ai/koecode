@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/loopback.ports_changed.json",
+  "title": "loopback.ports_changed",
+  "description": "The list of `loopback.ports` changed: a server of the user started or stopped listening on loopback. It carries the whole list, so a replay by `resync` is harmless. The engine reads its listening sockets every 2 seconds while a device that announced `localhost_tunnel` is connected, and not otherwise: no system tells when a socket starts listening.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "remote",
+  "x-capability": "localhost_tunnel",
+  "properties": {
+    "ports": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/LoopbackPort.json"
+      },
+      "description": "The admitted ports now, sorted by port."
+    }
+  },
+  "required": [
+    "ports"
+  ]
+}

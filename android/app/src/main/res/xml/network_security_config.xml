@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The web view shows what the agent serves on the engine's machine, usually a dev
+  server over plain http on the LAN or Tailscale (http://192.168.1.20:3000), as the iPhone does
+  (NSAllowsArbitraryLoadsInWebContent): so cleartext is allowed. The app's own connections to the hosts are
+  always TLS (wss://, TransportTypes.kt), whatever this says.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

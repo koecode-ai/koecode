@@ -1,0 +1,12 @@
+{
+  "type": "rpc_result",
+  "id": "r-folders.list-root",
+  "result": {
+    "path": "/",
+    "folders": [
+      {
+        "name": "home"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProjectMainSession.json",
+  "title": "ProjectMainSession",
+  "description": "The main session `project.create` makes with the project, as `session.create` would make it. Every field is optional: without them it is an agent session at the project's root, named after the project, on the project's agent or, without one, the default agent of new sessions, saved and not started. «New session» in a project it creates sends its session here, so that session is the project's main one from the start.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Display name. Absent: the project's."
+    },
+    "provider": {
+      "$ref": "../defs/AgentProvider.json",
+      "description": "As `session.create.provider`. Absent: the type of `agent`, or of the agent `session.create` would choose."
+    },
+    "agent": {
+      "type": "string",
+      "description": "As `session.create.agent`: an id of the agent catalogue. A named agent that is not installed is `unavailable`, and nothing is created. Absent: the project's `agent` while it can run, else the default agent of new sessions, even when it is not installed now: the project is created all the same, and starting the session says what is missing, as for any session whose agent is not installed."
+    },
+    "model": {
+      "type": "string",
+      "description": "As `session.create.model`: only for this session, which keeps it; it does not change the project's `model`. Absent: the project's model when the session runs the project's agent, which it keeps too; otherwise the agent's default model in force at each launch and resume."
+    },
+    "cwd": {
+      "type": "string",
+      "description": "Working directory: the project's root or a folder inside it, absolute or relative to the root; a folder other than the root must exist. One outside the root is `invalid_params` (`project_bad_path`), and nothing is created. Absent: the root."
+    },
+    "start": {
+      "type": "boolean",
+      "description": "Start its agent once the project is created. A start that fails does not undo the project: the session says why, as any session whose agent did not start. Absent: false."
+    }
+  }
+}

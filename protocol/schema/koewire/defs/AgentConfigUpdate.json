@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentConfigUpdate.json",
+  "title": "AgentConfigUpdate",
+  "description": "A change of one agent's configuration (`agents.update_settings.agents`): absent fields keep their value. Resets apply first, then the values given.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The agent's catalogue id."
+    },
+    "permission_mode": {
+      "$ref": "../defs/PermissionMode.json",
+      "description": "Its default mode: one of its `permission_modes`."
+    },
+    "model": {
+      "type": "string",
+      "description": "Its default model: one of its `models`; only for an agent that offers models."
+    },
+    "effort": {
+      "type": "string",
+      "description": "Its default effort: one of its `efforts`; only for an agent that offers efforts."
+    },
+    "new_session": {
+      "type": "boolean",
+      "description": "It shows in «New session». It cannot be hidden while it is the saved default agent of sessions."
+    },
+    "plans": {
+      "type": "boolean",
+      "description": "Plans may run it. True only for an agent that can run unattended; it cannot be false while it is the saved default agent of plans."
+    },
+    "reset_all": {
+      "type": "boolean",
+      "description": "Every value of the agent goes back to its default."
+    },
+    "reset": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/AgentSettingsField.json"
+      },
+      "description": "The agent's values that go back to their default: `permission_mode`, `model`, `effort`, `new_session` or `plans`."
+    }
+  },
+  "required": [
+    "id"
+  ]
+}

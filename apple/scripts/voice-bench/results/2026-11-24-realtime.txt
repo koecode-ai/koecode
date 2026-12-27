@@ -1,0 +1,89 @@
+voice-bench 2026-11-24T02:56:11Z
+macOS Version 26.5.2 (Build 25F84); context: 58 strings from terms-koecode.json (58 terms)
+mode: real time (audio fed at its own pace); runs: 1
+
+## es-ES, voice «Mónica (Enhanced)», 12 phrases with names, 6 control
+run 1 | SpeechTranscriber with terms | names 8/24 (33.3 %) | control WER 0.0 % (0/52) | punctuated 5/18 | final result 18/18 | first partial median 3.28 s | partials per phrase median 13.0 | drain after audio median 0.08 s
+  names 0/1: Abre la sesión webco de codivisa los cambios.
+  names 1/2: Cope, pregúntale a la sesión motor si ya terminó el plan.
+  names 1/2: Crea un bortre nuevo para la rama de Android
+  names 1/2: P a la revisión Codex el último con mi Medico
+  names 0/2: Enico del P manager gestiona los terminales
+  names 1/2: Dile con que habrá pruebas automáticas
+  names 1/2: La sesión conexión remota Tailcat necesita otro bor
+  names 0/2: Prueba en la gente de Open Cod y en la AppleMac
+  names 0/2: El bats Runner de Colle Cody lanza las tareas en orden
+  names 1/2: Borra el portre de escritorio cuando termines.
+  names 1/3: Co abre la sesión Bing y mira los vagos de Stripe.
+  names 1/2: Sube la versión de Windows desde Xcode
+  control 0/9 errors: Mañana por la mañana revisaremos el presupuesto del proyecto
+  control 0/9 errors: El tren sale temprano y llega antes de comer
+  control 0/9 errors: Necesito que me mandes el informe antes del viernes
+  control 0/9 errors: Hace mucho calor y prefiero quedarme en casa leyendo
+  control 0/9 errors: Las pruebas fallaron porque faltaba un archivo de configuración
+  control 0/7 errors: Cuando termines la reunión, llámame por teléfono.
+run 1 | DictationTranscriber with terms | names 9/24 (37.5 %) | control WER 0.0 % (0/52) | punctuated 2/18 | final result 18/18 | first partial median 0.74 s | partials per phrase median 9.5 | drain after audio median 0.08 s
+  names 1/1: Abre la sesión Web KoeCode revisa los cambios
+  names 1/2: Pregúntale a la sesión Motor si terminó el plan
+  names 1/2: Crea un bot nuevo para la rama de Android
+  names 0/2: La revisión el último con
+  names 0/2: Técnico del PRI manager gestiona los terminales
+  names 1/2: Dile a Koke que habrá Pruebas automáticas
+  names 1/2: La sesión Conexión remota Tailcat necesita otro
+  names 1/2: Prueba la gente de OpenCode la M
+  names 1/2: El Batch Runner de cólico adelanta las tareas en orden
+  names 1/2: Borra el tres de Escritorio cuando termines
+  names 1/3: Abre la sesión y mira los bajos de Stripe
+  names 0/2: Sube la versión de Witch
+  control 0/9 errors: Mañana por la mañana revisaremos el presupuesto del proyecto
+  control 0/9 errors: El tren sale temprano y llega antes de comer
+  control 0/9 errors: Necesito que me mandes el informe antes del viernes
+  control 0/9 errors: Hace mucho calor y prefiero quedarme en casa leyendo
+  control 0/9 errors: Las pruebas fallaron, porque faltaba un archivo de configuración
+  control 0/7 errors: Cuando termines la reunión, llámame por teléfono
+
+## en-US, voice «Samantha», 12 phrases with names, 6 control
+run 1 | SpeechTranscriber with terms | names 9/25 (36.0 %) | control WER 0.0 % (0/57) | punctuated 18/18 | final result 18/18 | first partial median 3.48 s | partials per phrase median 12.5 | drain after audio median 0.09 s
+  names 0/1: Open the web code code session and review the changes.
+  names 1/2: Co, ask the motor session whether the plan is finished.
+  names 1/2: Create a new work tree for the Android branch.
+  names 0/2: In Coco, the PTY manager owns the terminals.
+  names 1/2: Tell code to open the billing session.
+  names 0/2: The tail could relay needs its own work tree.
+  names 1/2: Try the open code agent in the app Mac session.
+  names 1/2: The batch runner and co code runs the tasks in order.
+  names 0/2: Remove the work tree of the Tory project when you finish.
+  names 1/3: Check the Strike Tax Settings for Think Big Labs.
+  names 1/2: Bump the watch OS version from Xcode.
+  names 2/3: Claude code and Codex both run inside code code.
+  control 0/11 errors: Tomorrow morning, we will go over the budget for the project.
+  control 0/8 errors: The train leaves early and arrives before lunch.
+  control 0/7 errors: Please send me the report before Friday.
+  control 0/13 errors: It is very hot today, so I would rather stay home and read.
+  control 0/9 errors: The tests failed because a configuration file was missing.
+  control 0/9 errors: When the meeting is over, give me a call.
+run 1 | DictationTranscriber with terms | names 14/25 (56.0 %) | control WER 1.8 % (1/57) | punctuated 2/18 | final result 18/18 | first partial median 0.75 s | partials per phrase median 10.0 | drain after audio median 0.08 s
+  names 1/1: Open the Web KoeCode session and review the changes
+  names 1/2: Call ask the motor session whether the plan is finished
+  names 1/2: Create a new work trade for the android branch
+  names 1/2: KoeCode the PGY manager owns the terminals
+  names 1/2: Tell code to open the Billing session
+  names 0/2: The tail could relay needs its own work tree
+  names 0/2: Try the "agent in the app Max session
+  names 2/2: The Batch Runner and KoeCode runs the tasks in order
+  names 1/2: Remove the work tree of the Tauri project when you finish
+  names 2/3: Call check the Stripe Tax settings for Think Big Labs
+  names 2/2: Bump the watchOS version from Xcode
+  names 2/3: Claude Code and Codex both run inside code code
+  control 0/11 errors: Tomorrow morning, we will go over the budget for the project
+  control 0/8 errors: The train leaves early and arrives before lunch
+  control 0/7 errors: Please send me the report before Friday
+  control 0/13 errors: It is very hot today so I would rather stay home and read
+  control 1/9 errors: The test failed because a configuration file was missing
+  control 0/9 errors: When the meeting is over, give me a call
+
+## Summary (mean over runs, [min–max])
+en-US | DictationTranscriber with terms | names 56.0 % [56.0–56.0] | control WER 1.8 % [1.8–1.8]
+en-US | SpeechTranscriber with terms | names 36.0 % [36.0–36.0] | control WER 0.0 % [0.0–0.0]
+es-ES | DictationTranscriber with terms | names 37.5 % [37.5–37.5] | control WER 0.0 % [0.0–0.0]
+es-ES | SpeechTranscriber with terms | names 33.3 % [33.3–33.3] | control WER 0.0 % [0.0–0.0]

@@ -1,0 +1,14 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Every command of the engine connections: open, send, close, the tunnels forward's port, and the TLS facts of a connection."
+permissions = [
+    "allow-open",
+    "allow-send",
+    "allow-direct-network",
+    "allow-close",
+    "allow-peer-certificates",
+    "allow-client-identity-spki",
+    "allow-client-certificate-sha256",
+    "allow-tunnel-forward",
+]

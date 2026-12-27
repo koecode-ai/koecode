@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/LegacyImportFailure.json",
+  "title": "LegacyImportFailure",
+  "description": "A source of the app that `legacy.import` could not read. The rest of the import went on, and the app's file was left as it was.",
+  "type": "object",
+  "x-internal": true,
+  "properties": {
+    "area": {
+      "$ref": "../defs/LegacyImportArea.json",
+      "description": "The area the source belongs to."
+    },
+    "source": {
+      "type": "string",
+      "description": "The source: a path relative to the app's data folder (`Tasks/<id>.json`), or the name of a preference."
+    },
+    "error": {
+      "type": "string",
+      "description": "Why, in English, for logs."
+    }
+  },
+  "required": [
+    "area",
+    "source",
+    "error"
+  ]
+}

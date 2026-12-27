@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-device.unpair",
+  "method": "device.unpair"
+}

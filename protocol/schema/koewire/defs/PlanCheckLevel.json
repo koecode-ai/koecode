@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanCheckLevel.json",
+  "title": "PlanCheckLevel",
+  "description": "Which of the project's checks the reviewer of a review step runs, besides what proves each criterion of the contract. A project's instructions may define two: a quick one, for what a change reaches, and a full one; a project that defines none is judged by its contract alone, whatever the level.\n\n- `full`: the full check in the first review only.\n- `quick`: the quick check in the first review. Corrections after full or quick reviews test only changed packages and verify affected criteria.\n- `contract`: none of the project's checks: only what the contract says each criterion is checked with. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "full",
+    "quick",
+    "contract"
+  ]
+}

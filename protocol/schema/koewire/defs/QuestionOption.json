@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QuestionOption.json",
+  "title": "QuestionOption",
+  "description": "One option of a question.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Option text."
+    },
+    "description": {
+      "type": "string",
+      "description": "Longer explanation."
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

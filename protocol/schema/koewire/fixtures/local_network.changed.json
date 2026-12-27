@@ -1,0 +1,16 @@
+{
+  "type": "local_network.changed",
+  "seq": 516,
+  "status": {
+    "enabled": false,
+    "tcp": {
+      "state": "off",
+      "address": ":8765"
+    },
+    "addresses": [],
+    "additional_address": "",
+    "announcement": {
+      "state": "off"
+    }
+  }
+}

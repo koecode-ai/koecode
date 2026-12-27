@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/device.unpair.json",
+  "title": "device.unpair",
+  "description": "This device asks to be forgotten. The engine answers and then closes the connection with `revoked`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `device.unpair`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `device.unpair`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

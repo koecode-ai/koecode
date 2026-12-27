@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only: merged over src/main's manifest. Never in release (verifyReleaseWithoutVoiceDebug, in
+  app/build.gradle.kts, checks the release's manifest and classes).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+          The voice commands over adb. Exported so `am broadcast` reaches
+          it, but only senders holding DUMP may: the shell has it, apps do not.
+        -->
+        <receiver
+            android:name=".voice.debug.VoiceDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+
+</manifest>

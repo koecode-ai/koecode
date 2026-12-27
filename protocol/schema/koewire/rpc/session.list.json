@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.list.json",
+  "title": "session.list",
+  "description": "All sessions. Clients call it after `welcome` and after a resync with `gap`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.list`.",
+      "properties": {
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Session.json"
+          },
+          "description": "The sessions."
+        }
+      },
+      "required": [
+        "sessions"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

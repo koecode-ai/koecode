@@ -1,0 +1,21 @@
+{
+  "type": "chat.upsert",
+  "seq": 177,
+  "item": {
+    "id": "toolu_01DEPLOY",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 2,
+    "ts": 1762780803100,
+    "kind": "tool",
+    "tool": {
+      "tool_use_id": "toolu_01DEPLOY",
+      "name": "Bash",
+      "input": {
+        "command": "./deploy.sh production",
+        "description": "Deploy to production"
+      },
+      "state": "denied",
+      "denial_reason": "[Destructive or Unwanted Actions]"
+    }
+  }
+}

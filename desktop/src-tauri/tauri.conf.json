@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "koecode",
+  "version": "3.0.0",
+  "identifier": "ai.koecode.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev -w @koe/app",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build -w @koe/app",
+    "frontendDist": "../app/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "KoeCode",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 500
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "macOSPrivateApi": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": ["binaries/koecode"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "DeveloperTool",
+    "publisher": "Think Big Labs",
+    "copyright": "© 2026 Think Big Labs",
+    "shortDescription": "Coding agent sessions, with voice",
+    "longDescription": "KoeCode runs coding agent sessions (Claude Code and others) on this computer's engine and on remote engines, with voice.",
+    "linux": {
+      "deb": {
+        "depends": ["libasound2t64 | libasound2", "gnome-session-canberra", "sound-theme-freedesktop", "curl", "ca-certificates"],
+        "recommends": ["gnome-keyring | kwalletmanager", "pipewire-alsa | libasound2-plugins"],
+        "desktopTemplate": "../packages/distribution/linux/koecode.desktop",
+        "files": {
+          "/usr/share/doc/koecode/copyright": "../packages/distribution/linux/copyright"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/share/doc/koecode/copyright": "../packages/distribution/linux/copyright"
+        }
+      }
+    },
+    "macOS": {
+      "files": {
+        "Resources/en.lproj/InfoPlist.strings": "macos/en.lproj/InfoPlist.strings",
+        "Resources/es.lproj/InfoPlist.strings": "macos/es.lproj/InfoPlist.strings"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVEMkNBMDQ3MTIwODEwMzQKUldRMEVBZ1NSNkFzWFJzdDlvUlpEY21pcitaTHVGLzNMNXlnRHJpekNmL2pyRWovM0ZJS0JkSE0K",
+      "endpoints": ["https://get.koecode.ai/desktop/linux/latest.json"],
+      "requireSignedVersion": true
+    }
+  }
+}

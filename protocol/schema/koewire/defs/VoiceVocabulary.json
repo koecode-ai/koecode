@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/VoiceVocabulary.json",
+  "title": "VoiceVocabulary",
+  "description": "The words a session's voice should recognise (`Session.voice_vocabulary`), worked out by the engine from the session's sources: the names of its project and of the project's sessions, its folders, its context and knowledge, and always «Koe» and «KoeCode»; Koe's session takes the engine's session and project names instead. A client passes `terms` and `boosted` to its recogniser as they are and adds only what is its recogniser's own (scores, model pieces, capitalised variants, its own cap and the localised permission words).",
+  "type": "object",
+  "properties": {
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The terms, from most to least important: at most 150, never empty, no two equal ignoring case. A term may hold spaces («Web KoeCode») and letters outside ASCII."
+    },
+    "boosted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The terms the recogniser should favour most: the names the user gave (the project's, its sessions', the projects' for Koe) and «KoeCode», when a word of the name is written as a term, an identifier, with digits or inner capitals («KoeCode», «Web KoeCode»), never a name that is an ordinary word («Motor») nor an acronym. A subset of `terms`, with their spelling and in their order. May be empty."
+    }
+  },
+  "required": [
+    "terms",
+    "boosted"
+  ]
+}

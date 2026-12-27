@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-local_network.set",
+  "method": "local_network.set",
+  "params": {
+    "additional_address": ""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/voice.handoff.json",
+  "title": "voice.handoff",
+  "description": "Voice-mode coordination between devices, so only one holds the audio. The engine relays it to every other authenticated connection. Carries `handoff` or `active`. Never replayed.",
+  "type": "object",
+  "x-kind": "stream",
+  "x-direction": "both",
+  "x-area": "voice",
+  "properties": {
+    "handoff": {
+      "type": "string",
+      "enum": [
+        "request",
+        "response"
+      ],
+      "description": "`request`: the sender wants voice mode; the receiver stops its own and answers `response`. `response`: the sender released the audio. Readers keep values they do not know."
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Safety net: the sender turned voice mode on, so the receiver turns its own off. Only `true` is acted upon."
+    }
+  }
+}

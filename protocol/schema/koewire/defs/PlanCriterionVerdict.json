@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanCriterionVerdict.json",
+  "title": "PlanCriterionVerdict",
+  "description": "What a reviewer found of one criterion of a contract.",
+  "type": "object",
+  "properties": {
+    "met": {
+      "type": "boolean",
+      "description": "The work meets the criterion."
+    },
+    "evidence": {
+      "type": "string",
+      "description": "What the reviewer checked it with: the command it ran and what it said, or what it looked at."
+    }
+  },
+  "required": [
+    "met",
+    "evidence"
+  ]
+}

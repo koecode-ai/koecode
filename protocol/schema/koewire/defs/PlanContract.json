@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanContract.json",
+  "title": "PlanContract",
+  "description": "The contract of a step of a plan: the short list of criteria its work is reviewed against.",
+  "type": "object",
+  "properties": {
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanCriterion.json",
+        "description": "A criterion."
+      },
+      "description": "Its criteria, in order. Empty: not written yet."
+    }
+  },
+  "required": [
+    "criteria"
+  ]
+}

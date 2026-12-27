@@ -1,0 +1,563 @@
+{
+  "components": [
+    {
+      "id": "koecode",
+      "name": "KoeCode",
+      "license": "GPL-3.0-or-later",
+      "url": "https://koecode.ai",
+      "notice": "Copyright © 2026 Think Big Labs S.L. With an additional permission to combine it with the Google Play services client libraries and Firebase Cloud Messaging.",
+      "licenseText": "KoeCode",
+      "artifacts": [
+        ":core:account",
+        ":core:connection",
+        ":core:state",
+        ":core:testtags",
+        ":core:text",
+        ":core:ui",
+        ":core:voice"
+      ]
+    },
+    {
+      "id": "koewire",
+      "name": "KoeWire client (koewire)",
+      "license": "MIT",
+      "url": "https://koecode.ai",
+      "notice": "Copyright (c) 2026 Think Big Labs S.L. The KoeWire protocol schema and its generated clients are published under the MIT license.",
+      "artifacts": [
+        ":koewire"
+      ]
+    },
+    {
+      "id": "termux",
+      "name": "Termux terminal-emulator and terminal-view",
+      "license": "Apache-2.0",
+      "url": "https://github.com/termux/termux-app",
+      "notice": "Copyright the Termux developers. Based on Terminal Emulator for Android by Jack Palevich (https://github.com/jackpal/Android-Terminal-Emulator). Modified for KoeCode by Think Big Labs (2026): the local process and its native code were removed and a session for a remote terminal was added.",
+      "artifacts": [
+        ":termux-terminal-emulator",
+        ":termux-terminal-view"
+      ]
+    },
+    {
+      "id": "swifty-diff",
+      "name": "swifty-diff",
+      "license": "MIT",
+      "url": "https://github.com/michaelneale/swifty-diff",
+      "notice": "By Michael Neale. The parser of git diff is adapted from it. Its README places it under the MIT license; the project has no license file or copyright line.",
+      "artifacts": []
+    },
+    {
+      "id": "sherpa-onnx",
+      "name": "sherpa-onnx",
+      "license": "Apache-2.0",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "notice": "Copyright Xiaomi Corporation and the k2-fsa/sherpa-onnx authors.",
+      "artifacts": [
+        "com.github.k2-fsa.sherpa-onnx:sherpa-onnx"
+      ]
+    },
+    {
+      "id": "onnxruntime",
+      "name": "ONNX Runtime",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "notice": "Copyright (c) Microsoft Corporation",
+      "artifacts": []
+    },
+    {
+      "id": "silero-vad",
+      "name": "Silero VAD",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-vad",
+      "notice": "Copyright (c) 2020-present Silero Team",
+      "artifacts": []
+    },
+    {
+      "id": "parakeet",
+      "name": "Parakeet TDT 0.6B v3",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "notice": "“parakeet-tdt-0.6b-v3” by NVIDIA Corporation (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted to ONNX and quantized to int8 by the sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx); not otherwise modified.",
+      "artifacts": []
+    },
+    {
+      "id": "okhttp",
+      "name": "OkHttp and Okio",
+      "license": "Apache-2.0",
+      "url": "https://square.github.io/okhttp/",
+      "notice": "Copyright Square, Inc. and Block, Inc.",
+      "artifacts": [
+        "com.squareup.okhttp3:okhttp",
+        "com.squareup.okhttp3:okhttp-android",
+        "com.squareup.okio:okio",
+        "com.squareup.okio:okio-jvm"
+      ]
+    },
+    {
+      "id": "bouncycastle",
+      "name": "Bouncy Castle",
+      "license": "MIT",
+      "url": "https://www.bouncycastle.org",
+      "notice": "Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)",
+      "artifacts": [
+        "org.bouncycastle:bcprov-jdk18on"
+      ]
+    },
+    {
+      "id": "telemetrydeck",
+      "name": "TelemetryDeck Kotlin SDK",
+      "license": "MIT",
+      "url": "https://github.com/TelemetryDeck/KotlinSDK",
+      "notice": "Copyright (c) 2020-2021 Daniel Jilg. Anonymous usage statistics, only in builds that have the publisher's TelemetryDeck app id.",
+      "artifacts": [
+        "com.telemetrydeck:kotlin-sdk"
+      ]
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase Cloud Messaging",
+      "license": "Apache-2.0",
+      "url": "https://github.com/firebase/firebase-android-sdk",
+      "notice": "Copyright Google LLC. Push alerts, started only in builds that have the publisher's Firebase app and on phones with Google Play services; each alert is encrypted on the engine for this phone.",
+      "artifacts": [
+        "com.google.android.datatransport:transport-api",
+        "com.google.android.datatransport:transport-backend-cct",
+        "com.google.android.datatransport:transport-runtime",
+        "com.google.firebase:firebase-annotations",
+        "com.google.firebase:firebase-common",
+        "com.google.firebase:firebase-components",
+        "com.google.firebase:firebase-datatransport",
+        "com.google.firebase:firebase-encoders",
+        "com.google.firebase:firebase-encoders-json",
+        "com.google.firebase:firebase-encoders-proto",
+        "com.google.firebase:firebase-iid-interop",
+        "com.google.firebase:firebase-installations",
+        "com.google.firebase:firebase-installations-interop",
+        "com.google.firebase:firebase-measurement-connector",
+        "com.google.firebase:firebase-messaging"
+      ]
+    },
+    {
+      "id": "play-update",
+      "name": "Google Play In-App Updates",
+      "license": "Play-Core-SDK",
+      "url": "https://developer.android.com/guide/playcore#license",
+      "notice": "Copyright Google LLC. Checks whether Google Play offers an update for this installation.",
+      "artifacts": [
+        "com.google.android.play:app-update",
+        "com.google.android.play:core-common"
+      ]
+    },
+    {
+      "id": "play-services",
+      "name": "Google Play services client libraries",
+      "license": "Android-SDK-License",
+      "url": "https://developer.android.com/studio/terms",
+      "notice": "Copyright Google LLC. Under the Android Software Development Kit License, not a free software license; they hand FCM's messages to KoeCode. They include third-party code under the licenses listed in each library.",
+      "artifacts": [
+        "com.google.android.gms:play-services-base",
+        "com.google.android.gms:play-services-basement",
+        "com.google.android.gms:play-services-cloud-messaging",
+        "com.google.android.gms:play-services-stats",
+        "com.google.android.gms:play-services-tasks"
+      ]
+    },
+    {
+      "id": "ktor",
+      "name": "Ktor (client)",
+      "license": "Apache-2.0",
+      "url": "https://ktor.io",
+      "notice": "Copyright 2014-2025 JetBrains s.r.o and contributors.",
+      "artifacts": [
+        "io.ktor:ktor-client-content-negotiation",
+        "io.ktor:ktor-client-content-negotiation-jvm",
+        "io.ktor:ktor-client-core",
+        "io.ktor:ktor-client-core-jvm",
+        "io.ktor:ktor-client-logging",
+        "io.ktor:ktor-client-logging-jvm",
+        "io.ktor:ktor-client-okhttp",
+        "io.ktor:ktor-client-okhttp-jvm",
+        "io.ktor:ktor-events",
+        "io.ktor:ktor-events-jvm",
+        "io.ktor:ktor-http",
+        "io.ktor:ktor-http-cio",
+        "io.ktor:ktor-http-cio-jvm",
+        "io.ktor:ktor-http-jvm",
+        "io.ktor:ktor-io",
+        "io.ktor:ktor-io-jvm",
+        "io.ktor:ktor-network",
+        "io.ktor:ktor-network-jvm",
+        "io.ktor:ktor-serialization",
+        "io.ktor:ktor-serialization-jvm",
+        "io.ktor:ktor-serialization-kotlinx",
+        "io.ktor:ktor-serialization-kotlinx-json",
+        "io.ktor:ktor-serialization-kotlinx-json-jvm",
+        "io.ktor:ktor-serialization-kotlinx-jvm",
+        "io.ktor:ktor-sse",
+        "io.ktor:ktor-sse-jvm",
+        "io.ktor:ktor-utils",
+        "io.ktor:ktor-utils-jvm",
+        "io.ktor:ktor-websocket-serialization",
+        "io.ktor:ktor-websocket-serialization-jvm",
+        "io.ktor:ktor-websockets",
+        "io.ktor:ktor-websockets-jvm"
+      ]
+    },
+    {
+      "id": "slf4j",
+      "name": "SLF4J API",
+      "license": "MIT",
+      "url": "https://www.slf4j.org",
+      "notice": "Copyright (c) 2004-2022 QOS.ch Sarl (Switzerland). All rights reserved.",
+      "artifacts": [
+        "org.slf4j:slf4j-api"
+      ]
+    },
+    {
+      "id": "androidx",
+      "name": "AndroidX and Jetpack Compose",
+      "license": "Apache-2.0",
+      "url": "https://developer.android.com/jetpack/androidx",
+      "notice": "Copyright The Android Open Source Project",
+      "artifacts": [
+        "androidx.activity:activity",
+        "androidx.activity:activity-compose",
+        "androidx.activity:activity-ktx",
+        "androidx.annotation:annotation",
+        "androidx.annotation:annotation-experimental",
+        "androidx.annotation:annotation-jvm",
+        "androidx.appcompat:appcompat",
+        "androidx.appcompat:appcompat-resources",
+        "androidx.arch.core:core-common",
+        "androidx.arch.core:core-runtime",
+        "androidx.autofill:autofill",
+        "androidx.collection:collection",
+        "androidx.collection:collection-jvm",
+        "androidx.collection:collection-ktx",
+        "androidx.compose.animation:animation",
+        "androidx.compose.animation:animation-android",
+        "androidx.compose.animation:animation-core",
+        "androidx.compose.animation:animation-core-android",
+        "androidx.compose.foundation:foundation",
+        "androidx.compose.foundation:foundation-android",
+        "androidx.compose.foundation:foundation-layout",
+        "androidx.compose.foundation:foundation-layout-android",
+        "androidx.compose.material3:material3",
+        "androidx.compose.material3:material3-android",
+        "androidx.compose.material:material-icons-core",
+        "androidx.compose.material:material-icons-core-android",
+        "androidx.compose.material:material-icons-extended",
+        "androidx.compose.material:material-icons-extended-android",
+        "androidx.compose.material:material-ripple",
+        "androidx.compose.material:material-ripple-android",
+        "androidx.compose.runtime:runtime",
+        "androidx.compose.runtime:runtime-android",
+        "androidx.compose.runtime:runtime-annotation",
+        "androidx.compose.runtime:runtime-annotation-android",
+        "androidx.compose.runtime:runtime-retain",
+        "androidx.compose.runtime:runtime-retain-android",
+        "androidx.compose.runtime:runtime-saveable",
+        "androidx.compose.runtime:runtime-saveable-android",
+        "androidx.compose.ui:ui",
+        "androidx.compose.ui:ui-android",
+        "androidx.compose.ui:ui-geometry",
+        "androidx.compose.ui:ui-geometry-android",
+        "androidx.compose.ui:ui-graphics",
+        "androidx.compose.ui:ui-graphics-android",
+        "androidx.compose.ui:ui-text",
+        "androidx.compose.ui:ui-text-android",
+        "androidx.compose.ui:ui-tooling-preview",
+        "androidx.compose.ui:ui-tooling-preview-android",
+        "androidx.compose.ui:ui-unit",
+        "androidx.compose.ui:ui-unit-android",
+        "androidx.compose.ui:ui-util",
+        "androidx.compose.ui:ui-util-android",
+        "androidx.concurrent:concurrent-futures",
+        "androidx.concurrent:concurrent-futures-ktx",
+        "androidx.core:core",
+        "androidx.core:core-backported-fixes",
+        "androidx.core:core-ktx",
+        "androidx.core:core-viewtree",
+        "androidx.cursoradapter:cursoradapter",
+        "androidx.customview:customview",
+        "androidx.customview:customview-poolingcontainer",
+        "androidx.datastore:datastore",
+        "androidx.datastore:datastore-android",
+        "androidx.datastore:datastore-core",
+        "androidx.datastore:datastore-core-android",
+        "androidx.datastore:datastore-core-okio",
+        "androidx.datastore:datastore-core-okio-jvm",
+        "androidx.datastore:datastore-preferences",
+        "androidx.datastore:datastore-preferences-android",
+        "androidx.datastore:datastore-preferences-core",
+        "androidx.datastore:datastore-preferences-core-android",
+        "androidx.datastore:datastore-preferences-proto",
+        "androidx.documentfile:documentfile",
+        "androidx.drawerlayout:drawerlayout",
+        "androidx.emoji2:emoji2",
+        "androidx.emoji2:emoji2-views-helper",
+        "androidx.exifinterface:exifinterface",
+        "androidx.fragment:fragment",
+        "androidx.graphics:graphics-path",
+        "androidx.interpolator:interpolator",
+        "androidx.legacy:legacy-support-core-utils",
+        "androidx.lifecycle:lifecycle-common",
+        "androidx.lifecycle:lifecycle-common-java8",
+        "androidx.lifecycle:lifecycle-common-jvm",
+        "androidx.lifecycle:lifecycle-livedata",
+        "androidx.lifecycle:lifecycle-livedata-core",
+        "androidx.lifecycle:lifecycle-livedata-core-ktx",
+        "androidx.lifecycle:lifecycle-process",
+        "androidx.lifecycle:lifecycle-runtime",
+        "androidx.lifecycle:lifecycle-runtime-android",
+        "androidx.lifecycle:lifecycle-runtime-compose",
+        "androidx.lifecycle:lifecycle-runtime-compose-android",
+        "androidx.lifecycle:lifecycle-runtime-ktx",
+        "androidx.lifecycle:lifecycle-runtime-ktx-android",
+        "androidx.lifecycle:lifecycle-viewmodel",
+        "androidx.lifecycle:lifecycle-viewmodel-android",
+        "androidx.lifecycle:lifecycle-viewmodel-compose",
+        "androidx.lifecycle:lifecycle-viewmodel-compose-android",
+        "androidx.lifecycle:lifecycle-viewmodel-ktx",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate-android",
+        "androidx.loader:loader",
+        "androidx.localbroadcastmanager:localbroadcastmanager",
+        "androidx.media3:media3-common",
+        "androidx.media3:media3-container",
+        "androidx.media3:media3-muxer",
+        "androidx.navigation:navigation-common",
+        "androidx.navigation:navigation-common-android",
+        "androidx.navigation:navigation-compose",
+        "androidx.navigation:navigation-compose-android",
+        "androidx.navigation:navigation-runtime",
+        "androidx.navigation:navigation-runtime-android",
+        "androidx.navigationevent:navigationevent",
+        "androidx.navigationevent:navigationevent-android",
+        "androidx.navigationevent:navigationevent-compose",
+        "androidx.navigationevent:navigationevent-compose-android",
+        "androidx.print:print",
+        "androidx.profileinstaller:profileinstaller",
+        "androidx.resourceinspection:resourceinspection-annotation",
+        "androidx.savedstate:savedstate",
+        "androidx.savedstate:savedstate-android",
+        "androidx.savedstate:savedstate-compose",
+        "androidx.savedstate:savedstate-compose-android",
+        "androidx.savedstate:savedstate-ktx",
+        "androidx.startup:startup-runtime",
+        "androidx.tracing:tracing",
+        "androidx.tracing:tracing-android",
+        "androidx.tracing:tracing-ktx",
+        "androidx.vectordrawable:vectordrawable",
+        "androidx.vectordrawable:vectordrawable-animated",
+        "androidx.versionedparcelable:versionedparcelable",
+        "androidx.viewpager:viewpager",
+        "androidx.webkit:webkit",
+        "androidx.window:window",
+        "androidx.window:window-core",
+        "androidx.window:window-core-android"
+      ]
+    },
+    {
+      "id": "camerax",
+      "name": "CameraX",
+      "license": "Apache-2.0",
+      "url": "https://developer.android.com/media/camera/camerax",
+      "notice": "Copyright The Android Open Source Project",
+      "artifacts": [
+        "androidx.camera.featurecombinationquery:featurecombinationquery",
+        "androidx.camera.viewfinder:viewfinder-core",
+        "androidx.camera:camera-camera2",
+        "androidx.camera:camera-camera2-pipe",
+        "androidx.camera:camera-core",
+        "androidx.camera:camera-lifecycle",
+        "androidx.camera:camera-video",
+        "androidx.camera:camera-view"
+      ]
+    },
+    {
+      "id": "tailcat",
+      "name": "tailcat-kotlin",
+      "license": "BSD-3-Clause",
+      "licenseText": "BSD-3-Clause-tailcat",
+      "url": "https://github.com/slopus/tailcat-kotlin",
+      "notice": "Copyright (c) 2020 Tailscale Inc & contributors. Copyright (c) 2026 slopus & contributors (Swift and Kotlin ports). Modified for KoeCode by Think Big Labs S.L. (2026): its cryptography uses Bouncy Castle, its parsers and buffers have memory limits, and its build targets the JVM only.",
+      "artifacts": [
+        ":tailcat-kotlin"
+      ]
+    },
+    {
+      "id": "protobuf",
+      "name": "Protocol Buffers",
+      "license": "BSD-3-Clause",
+      "licenseText": "BSD-3-Clause-protobuf",
+      "url": "https://github.com/protocolbuffers/protobuf",
+      "notice": "Copyright 2008 Google Inc. All rights reserved.",
+      "artifacts": [
+        "androidx.datastore:datastore-preferences-external-protobuf"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "license": "Apache-2.0",
+      "url": "https://kotlinlang.org",
+      "notice": "Copyright JetBrains s.r.o. and Kotlin Programming Language contributors.",
+      "artifacts": [
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "org.jetbrains.kotlin:kotlin-stdlib-common",
+        "org.jetbrains:annotations",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+      ]
+    },
+    {
+      "id": "kotlinx",
+      "name": "kotlinx (coroutines, serialization, io, atomicfu, collections-immutable)",
+      "license": "Apache-2.0",
+      "url": "https://github.com/Kotlin",
+      "notice": "Copyright JetBrains s.r.o. and contributors.",
+      "artifacts": [
+        "org.jetbrains.kotlinx:atomicfu",
+        "org.jetbrains.kotlinx:atomicfu-jvm",
+        "org.jetbrains.kotlinx:kotlinx-collections-immutable",
+        "org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-play-services",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j",
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring",
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm",
+        "org.jetbrains.kotlinx:kotlinx-io-core",
+        "org.jetbrains.kotlinx:kotlinx-io-core-jvm",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-io",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm"
+      ]
+    },
+    {
+      "id": "jetbrains-markdown",
+      "name": "JetBrains Markdown",
+      "license": "Apache-2.0",
+      "url": "https://github.com/JetBrains/markdown",
+      "notice": "Copyright JetBrains s.r.o.",
+      "artifacts": [
+        "org.jetbrains:markdown",
+        "org.jetbrains:markdown-jvm"
+      ]
+    },
+    {
+      "id": "markdown-renderer",
+      "name": "Multiplatform Markdown Renderer",
+      "license": "Apache-2.0",
+      "url": "https://github.com/mikepenz/multiplatform-markdown-renderer",
+      "notice": "Copyright Mike Penz",
+      "artifacts": [
+        "com.mikepenz:multiplatform-markdown-renderer",
+        "com.mikepenz:multiplatform-markdown-renderer-android",
+        "com.mikepenz:multiplatform-markdown-renderer-m3",
+        "com.mikepenz:multiplatform-markdown-renderer-m3-android"
+      ]
+    },
+    {
+      "id": "zxing-cpp",
+      "name": "zxing-cpp",
+      "license": "Apache-2.0",
+      "url": "https://github.com/zxing-cpp/zxing-cpp",
+      "notice": "Copyright the ZXing authors and Axel Waggershauser.",
+      "artifacts": [
+        "io.github.zxing-cpp:android"
+      ]
+    },
+    {
+      "id": "msgpack",
+      "name": "MessagePack for Java (msgpack-core)",
+      "license": "Apache-2.0",
+      "url": "https://github.com/msgpack/msgpack-java",
+      "notice": "Copyright the MessagePack project (Sadayuki Furuhashi and contributors).",
+      "artifacts": [
+        "org.msgpack:msgpack-core"
+      ]
+    },
+    {
+      "id": "apache-commons",
+      "name": "Apache Commons (Compress, IO, Lang, Codec)",
+      "license": "Apache-2.0",
+      "url": "https://commons.apache.org",
+      "notice": "Copyright The Apache Software Foundation. This product includes software developed at The Apache Software Foundation (https://www.apache.org/).",
+      "artifacts": [
+        "commons-codec:commons-codec",
+        "commons-io:commons-io",
+        "org.apache.commons:commons-compress",
+        "org.apache.commons:commons-lang3"
+      ]
+    },
+    {
+      "id": "guava",
+      "name": "Guava",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/guava",
+      "notice": "Copyright The Guava Authors",
+      "artifacts": [
+        "com.google.guava:failureaccess",
+        "com.google.guava:guava",
+        "com.google.guava:listenablefuture"
+      ]
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/dagger",
+      "notice": "Copyright The Dagger Authors",
+      "artifacts": [
+        "com.google.dagger:dagger"
+      ]
+    },
+    {
+      "id": "auto-value",
+      "name": "AutoValue annotations",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/auto",
+      "notice": "Copyright Google LLC",
+      "artifacts": [
+        "com.google.auto.value:auto-value-annotations"
+      ]
+    },
+    {
+      "id": "inject",
+      "name": "javax.inject and Jakarta Dependency Injection",
+      "license": "Apache-2.0",
+      "url": "https://github.com/jakartaee/inject",
+      "notice": "Copyright The JSR-330 Expert Group and the Eclipse Foundation.",
+      "artifacts": [
+        "jakarta.inject:jakarta.inject-api",
+        "javax.inject:javax.inject"
+      ]
+    },
+    {
+      "id": "error-prone",
+      "name": "Error Prone annotations",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/error-prone",
+      "notice": "Copyright The Error Prone Authors.",
+      "artifacts": [
+        "com.google.errorprone:error_prone_annotations"
+      ]
+    },
+    {
+      "id": "jspecify",
+      "name": "JSpecify",
+      "license": "Apache-2.0",
+      "url": "https://jspecify.dev",
+      "notice": "Copyright The JSpecify Authors",
+      "artifacts": [
+        "org.jspecify:jspecify"
+      ]
+    }
+  ]
+}

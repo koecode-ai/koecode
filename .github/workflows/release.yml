@@ -1,0 +1,672 @@
+# Builds and signs a version's pieces, run by hand on a version tag. Once every one is good, it sends the iPhone and Android
+# apps to their stores, where nobody receives them until they are released there. The rest stays as this run's artifacts
+# until whoever publishes takes it with `scripts/release publish` (docs/release.md). The keys that sign the updates are not
+# here, so nothing it makes can reach an installed app by itself.
+#
+# A rehearsal is this same workflow on a tag with «rehearsal» in its name, which goes to no store and is never published.
+#
+# Each secret is given only to the step that uses it. The jobs that need nothing of the environment are outside it. What
+# is signed and what signs never comes from a cache, which other runs can write.
+name: Signed builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "What to build: all, or some of engine mac ios android linux windows"
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  KOECODE_TEAM_ID: QS9964F28L
+  # The Xcode the apps are tested with: change it with the build host's.
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+  # A version is published when both stores have approved it, which may take weeks. A run can be run again for as long.
+  RETENTION_DAYS: ${{ contains(github.ref_name, 'rehearsal') && 5 || 30 }}
+
+jobs:
+  plan:
+    if: ${{ github.ref_type == 'tag' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pieces: ${{ steps.plan.outputs.pieces }}
+      versions: ${{ steps.plan.outputs.versions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # With every tag: the build number must be above those of the versions before.
+          fetch-depth: 0
+
+      - id: plan
+        env:
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          read -ra pieces <<<"$PIECES"
+          # In this order: Python's argparse, up to 3.12, does not take the pieces after an option.
+          plan=$(scripts/release check "${pieces[@]}" --tag "$GITHUB_REF_NAME" --json)
+          jq -r '"pieces=\(.pieces | tojson)", "versions=\(.versions | tojson)"' <<<"$plan" | tee -a "$GITHUB_OUTPUT"
+
+  engine-tests:
+    name: Engine tests
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'engine') && !contains(github.ref_name, 'rehearsal') }}
+    uses: ./.github/workflows/engine-ci.yml
+    with:
+      github-runners: true
+
+  engine-linux:
+    name: Engine for Linux
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'engine') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - name: Build, and check that it says its version
+        env:
+          KOE_VERSION: v${{ fromJSON(needs.plan.outputs.versions).engine }}
+        run: |
+          engine/scripts/build.sh linux
+          engine/dist/koecode-linux-amd64 version | tee version
+          grep -q "^koecode $KOE_VERSION " version
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-engine-linux-${{ fromJSON(needs.plan.outputs.versions).engine }}
+          path: |
+            engine/dist/koecode-linux-amd64
+            engine/dist/koecode-linux-arm64
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  engine-darwin:
+    name: Engine for macOS
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'engine') }}
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - name: Build, and check that it says its version
+        env:
+          KOE_VERSION: v${{ fromJSON(needs.plan.outputs.versions).engine }}
+        run: |
+          engine/scripts/build.sh darwin
+          engine/dist/koecode-darwin-universal version | tee version
+          grep -q "^koecode $KOE_VERSION " version
+
+      - uses: ./.github/actions/apple-signing
+        with:
+          certificate: Developer ID Application
+          p12: ${{ secrets.KOECODE_SIGN_P12 }}
+          password: ${{ secrets.KOECODE_SIGN_P12_PASSWORD }}
+          team: ${{ env.KOECODE_TEAM_ID }}
+
+      # It checks the signature, the runtime flag, the team and the architectures, and fails unless Apple accepts it.
+      - run: engine/packaging/sign-darwin.sh engine/dist/koecode-darwin-universal
+        env:
+          KOECODE_NOTARY_KEY_ID: ${{ secrets.KOECODE_NOTARY_KEY_ID }}
+          KOECODE_NOTARY_ISSUER_ID: ${{ secrets.KOECODE_NOTARY_ISSUER_ID }}
+          KOECODE_NOTARY_KEY: ${{ secrets.KOECODE_NOTARY_KEY }}
+
+      - if: ${{ always() }}
+        run: scripts/apple-signing.sh cleanup
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-engine-darwin-${{ fromJSON(needs.plan.outputs.versions).engine }}
+          path: engine/dist/koecode-darwin-universal
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  engine-windows:
+    name: Engine for Windows
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'engine') }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    # Azure trusts this environment, and only version tags reach it.
+    environment: release
+    # id-token: write for the OIDC login to Azure.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # Git for Windows rewrites line endings by default: in the scripts, and in what the binaries embed.
+      - name: Keep the sources as committed
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - name: Build, and check that it says its version
+        env:
+          KOE_VERSION: v${{ fromJSON(needs.plan.outputs.versions).engine }}
+        run: |
+          engine/scripts/build.sh windows
+          engine/dist/koecode-windows-amd64.exe version | tee version
+          grep -q "^koecode $KOE_VERSION " version
+
+      - uses: ./.github/actions/windows-signing
+        with:
+          client-id: ${{ secrets.KOECODE_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.KOECODE_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.KOECODE_AZURE_SUBSCRIPTION_ID }}
+          endpoint: ${{ vars.KOECODE_SIGNING_ENDPOINT }}
+          account: ${{ vars.KOECODE_SIGNING_ACCOUNT }}
+          profile: ${{ vars.KOECODE_SIGNING_PROFILE }}
+
+      - name: Sign and check the signatures
+        shell: pwsh
+        run: |
+          $binaries = 'engine/dist/koecode-windows-amd64.exe', 'engine/dist/koecode-windows-arm64.exe'
+          scripts/windows-signing.ps1 sign @binaries
+          scripts/windows-signing.ps1 verify @binaries
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-engine-windows-${{ fromJSON(needs.plan.outputs.versions).engine }}
+          path: |
+            engine/dist/koecode-windows-amd64.exe
+            engine/dist/koecode-windows-arm64.exe
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  # In the jobs of Xcode, what it builds runs next to the signing certificate: Xcode signs each component as it builds it.
+  # The packages it takes are pinned in Package.resolved. The key that notarizes and uploads in the team's name is in no
+  # such job: the Mac app is notarized in another one, on a clean machine.
+  mac-build:
+    name: Mac app, not notarized
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'mac') }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    environment: release
+    env:
+      # Not secrets: every app carries them. In the environment, so that only an administrator changes them.
+      KOECODE_TELEMETRYDECK_APP_ID_MACOS: ${{ vars.KOECODE_TELEMETRYDECK_APP_ID_MACOS }}
+      KOECODE_SPARKLE_FEED_URL: https://get.koecode.ai/desktop/mac/appcast.xml
+      KOECODE_SPARKLE_PUBLIC_KEY: ${{ vars.KOECODE_SPARKLE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Build phases run it: the texts, the guide and, on the Mac, the engine.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - uses: ./.github/actions/apple-signing
+        with:
+          certificate: Developer ID Application
+          p12: ${{ secrets.KOECODE_SIGN_P12 }}
+          password: ${{ secrets.KOECODE_SIGN_P12_PASSWORD }}
+          team: ${{ env.KOECODE_TEAM_ID }}
+          profiles: ${{ secrets.KOECODE_MAC_PROFILES }}
+
+      - run: scripts/release build mac --out "$RUNNER_TEMP/out"
+        env:
+          KOE_TEAM: ${{ env.KOECODE_TEAM_ID }}
+
+      - if: ${{ always() }}
+        run: scripts/apple-signing.sh cleanup
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unnotarized-mac-app
+          path: ${{ runner.temp }}/out/mac/
+          if-no-files-found: error
+          retention-days: 1
+
+      # What turns a crash report into lines of code. It cannot be made again.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-mac-symbols-${{ fromJSON(needs.plan.outputs.versions).mac }}
+          path: ${{ runner.temp }}/out/symbols/mac/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  mac:
+    name: Mac app
+    needs: [plan, mac-build]
+    runs-on: xcode-27
+    timeout-minutes: 90
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unnotarized-mac-app
+          path: ${{ runner.temp }}/unnotarized
+
+      # For the disk image.
+      - uses: ./.github/actions/apple-signing
+        with:
+          certificate: Developer ID Application
+          p12: ${{ secrets.KOECODE_SIGN_P12 }}
+          password: ${{ secrets.KOECODE_SIGN_P12_PASSWORD }}
+          team: ${{ env.KOECODE_TEAM_ID }}
+
+      - run: scripts/release sign mac --from "$RUNNER_TEMP/unnotarized" --out "$RUNNER_TEMP/out"
+        env:
+          KOE_TEAM: ${{ env.KOECODE_TEAM_ID }}
+          KOECODE_NOTARY_KEY_ID: ${{ secrets.KOECODE_NOTARY_KEY_ID }}
+          KOECODE_NOTARY_ISSUER_ID: ${{ secrets.KOECODE_NOTARY_ISSUER_ID }}
+          KOECODE_NOTARY_KEY: ${{ secrets.KOECODE_NOTARY_KEY }}
+
+      - if: ${{ always() }}
+        run: scripts/apple-signing.sh cleanup
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-mac-${{ fromJSON(needs.plan.outputs.versions).mac }}
+          path: ${{ runner.temp }}/out/mac/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  ios:
+    name: iPhone, iPad and Watch app
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'ios') }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    environment: release
+    env:
+      # Not a secret: every app carries it.
+      KOECODE_TELEMETRYDECK_APP_ID_IOS: ${{ vars.KOECODE_TELEMETRYDECK_APP_ID_IOS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Build phases run it: the texts and the guide.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - uses: ./.github/actions/apple-signing
+        with:
+          certificate: Apple Distribution
+          p12: ${{ secrets.KOECODE_IOS_P12 }}
+          password: ${{ secrets.KOECODE_IOS_P12_PASSWORD }}
+          team: ${{ env.KOECODE_TEAM_ID }}
+          profiles: ${{ secrets.KOECODE_IOS_PROFILES }}
+
+      - run: scripts/release build ios --out "$RUNNER_TEMP/out"
+        env:
+          KOE_TEAM: ${{ env.KOECODE_TEAM_ID }}
+
+      - if: ${{ always() }}
+        run: scripts/apple-signing.sh cleanup
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-ios-${{ fromJSON(needs.plan.outputs.versions).ios }}
+          path: ${{ runner.temp }}/out/ios/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+      # What turns a crash report into lines of code. It cannot be made again.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-ios-symbols-${{ fromJSON(needs.plan.outputs.versions).ios }}
+          path: ${{ runner.temp }}/out/symbols/ios/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  linux:
+    name: Linux app
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'linux') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - run: scripts/release build linux --out "$RUNNER_TEMP/out"
+        env:
+          # Not secrets: every app carries them. Without the app id the build stops.
+          KOECODE_TELEMETRYDECK_APP_ID_DESKTOP: ${{ vars.KOECODE_TELEMETRYDECK_APP_ID_DESKTOP }}
+          KOECODE_TELEMETRYDECK_NAMESPACE: ${{ vars.KOECODE_TELEMETRYDECK_NAMESPACE }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-linux-${{ fromJSON(needs.plan.outputs.versions).linux }}
+          path: ${{ runner.temp }}/out/linux/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  # Gradle runs its plugins and the code of the dependencies: the upload key is in another job, which only signs.
+  android-build:
+    name: Android app, unsigned
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'android') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: release
+    env:
+      # compileSdk of app and core:ui (app/build.gradle.kts).
+      ANDROID_PLATFORM: platforms;android-37.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The build generates the guide with it.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+
+      - run: sdkmanager "$ANDROID_PLATFORM"
+
+      - run: |
+          # Without the Firebase app the build succeeds, and its alerts never arrive with the app closed.
+          [[ -n "$KOECODE_FIREBASE_APPLICATION_ID" ]] ||
+            { echo "::error::KOECODE_FIREBASE_APPLICATION_ID is not set (see engine/docs/release.md)"; exit 1; }
+          scripts/release build android --out "$RUNNER_TEMP/out"
+        env:
+          # Not secrets: every app carries them. In the environment, so that only an administrator changes them.
+          KOECODE_TELEMETRYDECK_APP_ID: ${{ vars.KOECODE_TELEMETRYDECK_APP_ID_ANDROID }}
+          KOECODE_TELEMETRYDECK_NAMESPACE: ${{ vars.KOECODE_TELEMETRYDECK_NAMESPACE }}
+          KOECODE_FIREBASE_APPLICATION_ID: ${{ vars.KOECODE_FIREBASE_APPLICATION_ID }}
+          KOECODE_FIREBASE_API_KEY: ${{ vars.KOECODE_FIREBASE_API_KEY }}
+          KOECODE_FIREBASE_PROJECT_ID: ${{ vars.KOECODE_FIREBASE_PROJECT_ID }}
+          KOECODE_FIREBASE_SENDER_ID: ${{ vars.KOECODE_FIREBASE_SENDER_ID }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-android-app
+          path: ${{ runner.temp }}/out/android/
+          if-no-files-found: error
+          retention-days: 1
+
+  android:
+    name: Android app
+    needs: [plan, android-build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-android-app
+          path: ${{ runner.temp }}/unsigned
+
+      - name: scripts/release sign android
+        env:
+          UPLOAD_KEYSTORE: ${{ secrets.KOECODE_UPLOAD_KEYSTORE }}
+          KOECODE_UPLOAD_STORE_PASSWORD: ${{ secrets.KOECODE_UPLOAD_STORE_PASSWORD }}
+          KOECODE_UPLOAD_KEY_ALIAS: ${{ vars.KOECODE_UPLOAD_KEY_ALIAS }}
+          KOECODE_UPLOAD_KEY_PASSWORD: ${{ secrets.KOECODE_UPLOAD_KEY_PASSWORD }}
+        run: |
+          for name in UPLOAD_KEYSTORE KOECODE_UPLOAD_STORE_PASSWORD KOECODE_UPLOAD_KEY_ALIAS KOECODE_UPLOAD_KEY_PASSWORD; do
+            [[ -n "${!name}" ]] || { echo "::error::$name is not set (see engine/docs/release.md)"; exit 1; }
+          done
+          export KOECODE_UPLOAD_STORE_FILE="$RUNNER_TEMP/upload.keystore"
+          trap 'rm -f "$KOECODE_UPLOAD_STORE_FILE"' EXIT
+          (umask 077 && base64 --decode <<<"$UPLOAD_KEYSTORE" >"$KOECODE_UPLOAD_STORE_FILE")
+          unset UPLOAD_KEYSTORE
+          scripts/release sign android --from "$RUNNER_TEMP/unsigned" --out "$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-android-${{ fromJSON(needs.plan.outputs.versions).android }}
+          path: ${{ runner.temp }}/out/android/
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  # Building and signing the Windows app are two jobs, so that the build code of its dependencies never runs where the
+  # signing identity is within reach: the first compiles without any permission, and the second compiles nothing.
+  windows-build:
+    name: Windows app, unsigned
+    needs: plan
+    if: ${{ contains(fromJSON(needs.plan.outputs.pieces), 'windows') }}
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      KOE_PACKAGE_OUT: ${{ github.workspace }}/packages
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      # Git for Windows rewrites line endings by default: in the scripts, and in what the binaries embed.
+      - name: Keep the sources as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: scripts/package.sh --windows-build
+        env:
+          VERSION: ${{ fromJSON(needs.plan.outputs.versions).windows }}
+          # Not secrets: every app carries them. Without the app id the build stops.
+          KOE_REQUIRE_TELEMETRY: "1"
+          KOECODE_TELEMETRYDECK_APP_ID_DESKTOP: ${{ vars.KOECODE_TELEMETRYDECK_APP_ID_DESKTOP }}
+          KOECODE_TELEMETRYDECK_NAMESPACE: ${{ vars.KOECODE_TELEMETRYDECK_NAMESPACE }}
+        run: |
+          mkdir -p "$KOE_PACKAGE_OUT"
+          scripts/package.sh --windows-build "$VERSION"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-windows-app
+          path: packages/*.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  windows:
+    name: Windows app
+    needs: [plan, windows-build]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      KOE_PACKAGE_OUT: ${{ github.workspace }}/packages
+    defaults:
+      run:
+        working-directory: desktop
+    # Azure trusts this environment, and only version tags reach it.
+    environment: release
+    # id-token: write for the OIDC login to Azure.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # Git for Windows rewrites line endings by default: in the scripts, and in what the binaries embed.
+      - name: Keep the sources as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      # Only Tauri's command line is needed, and no package's install script.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-windows-app
+          path: packages
+
+      - uses: ./.github/actions/windows-signing
+        with:
+          client-id: ${{ secrets.KOECODE_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.KOECODE_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.KOECODE_AZURE_SUBSCRIPTION_ID }}
+          endpoint: ${{ vars.KOECODE_SIGNING_ENDPOINT }}
+          account: ${{ vars.KOECODE_SIGNING_ACCOUNT }}
+          profile: ${{ vars.KOECODE_SIGNING_PROFILE }}
+
+      - name: Tauri's signCommand
+        shell: pwsh
+        run: |
+          $script = (Resolve-Path ../scripts/windows-signing.ps1).Path
+          $command = @{ cmd = 'pwsh'; args = @('-NoProfile', '-File', $script, 'sign', '%1') }
+          $config = @{ bundle = @{ windows = @{ signCommand = $command } } } | ConvertTo-Json -Compress -Depth 5
+          "KOE_WINDOWS_SIGN_CONFIG=$config" >> $env:GITHUB_ENV
+
+      # Tauri signs, in its order: the engine, the app, the NSIS plugins, the uninstaller and the installer.
+      - name: scripts/package.sh --windows-bundle
+        env:
+          VERSION: ${{ fromJSON(needs.plan.outputs.versions).windows }}
+        run: scripts/package.sh --windows-bundle "$VERSION"
+
+      - name: Check every signature, installed
+        shell: pwsh
+        env:
+          VERSION: ${{ fromJSON(needs.plan.outputs.versions).windows }}
+        run: |
+          $installer = "$env:KOE_PACKAGE_OUT/KoeCode_$($env:VERSION)_x64-setup.exe"
+          scripts/check-windows-installer.ps1 $installer
+          "SHA-256 of $(Split-Path -Leaf $installer): ``$((Get-FileHash $installer).Hash.ToLower())``" >> $env:GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: KoeCode-windows-${{ fromJSON(needs.plan.outputs.versions).windows }}
+          path: packages/*-setup.exe
+          if-no-files-found: error
+          retention-days: ${{ env.RETENTION_DAYS }}
+
+  # The stores, each in a job that builds nothing and has only its own credential. If one fails, «Re-run failed jobs» sends
+  # only that one again. scripts/release knows these two by their names.
+  app-store-connect:
+    name: App Store Connect
+    needs: [plan, engine-tests, engine-linux, engine-darwin, engine-windows, mac-build, mac, ios, linux, android-build, android, windows-build, windows]
+    if: >-
+      ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      needs.ios.result == 'success' && !contains(github.ref_name, 'rehearsal') }}
+    # altool comes with Xcode.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: KoeCode-ios-${{ fromJSON(needs.plan.outputs.versions).ios }}
+          path: ${{ runner.temp }}/ios
+
+      - run: scripts/release store ios --tag "$GITHUB_REF_NAME" --from "$RUNNER_TEMP/ios"
+        env:
+          KOECODE_NOTARY_KEY_ID: ${{ secrets.KOECODE_NOTARY_KEY_ID }}
+          KOECODE_NOTARY_ISSUER_ID: ${{ secrets.KOECODE_NOTARY_ISSUER_ID }}
+          KOECODE_NOTARY_KEY: ${{ secrets.KOECODE_NOTARY_KEY }}
+
+  google-play:
+    name: Google Play
+    needs: [plan, engine-tests, engine-linux, engine-darwin, engine-windows, mac-build, mac, ios, linux, android-build, android, windows-build, windows]
+    if: >-
+      ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      needs.android.result == 'success' && !contains(github.ref_name, 'rehearsal') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Google trusts this environment, and only version tags reach it.
+    environment: release
+    # id-token: write for the OIDC login to Google.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: KoeCode-android-${{ fromJSON(needs.plan.outputs.versions).android }}
+          path: ${{ runner.temp }}/android
+
+      - id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.KOECODE_PLAY_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.KOECODE_PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+
+      - run: scripts/release store android --tag "$GITHUB_REF_NAME" --from "$RUNNER_TEMP/android"
+        env:
+          KOECODE_PLAY_TOKEN: ${{ steps.google.outputs.access_token }}

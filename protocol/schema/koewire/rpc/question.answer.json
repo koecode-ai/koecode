@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/question.answer.json",
+  "title": "question.answer",
+  "description": "Choose an option of the current question of the `AskUserQuestion` a session waits on. The engine moves to the next question, or answers the tool after the last one. Errors: `conflict` when `request_id` is not the open question (it closed, or another one is open now) or `question_index` is not the current one. With any error, nothing reaches the agent.",
+  "type": "object",
+  "x-area": "permissions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `question.answer`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "`PendingPermission.request_id` of the question the answer is for."
+        },
+        "question_index": {
+          "type": "integer",
+          "description": "`Question.current_index` the answer is for."
+        },
+        "option_index": {
+          "type": "integer",
+          "description": "Chosen option."
+        }
+      },
+      "required": [
+        "session_id",
+        "request_id",
+        "question_index",
+        "option_index"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `question.answer`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

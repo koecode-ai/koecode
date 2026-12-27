@@ -1,0 +1,21 @@
+/* The devices' sheet (devicesArt.tsx): each size over its label, side by side, bottoms aligned. */
+
+.koe-devices-gallery-screen {
+  margin: 0 0 var(--koe-space-6);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-devices-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--koe-space-12);
+}
+
+.koe-devices-gallery-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--koe-space-4);
+}

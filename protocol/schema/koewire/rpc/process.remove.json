@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.remove.json",
+  "title": "process.remove",
+  "description": "Delete a process: it is stopped first (as `process.stop`). The engine also sends `process.removed`. Errors: `not_found` for a project or process that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.remove`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "process_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Process id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id",
+        "process_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.remove`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

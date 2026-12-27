@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup before Android 12, and apps that still read android:fullBackupContent: the same rules as
+     data_extraction_rules.xml (the paired hosts never leave the device; the settings do). -->
+<full-backup-content>
+    <exclude domain="file" path="paired_engines.json" />
+    <exclude domain="file" path="paired_engines.json.tmp" />
+    <exclude domain="file" path="paired_engines.json.corrupt" />
+</full-backup-content>

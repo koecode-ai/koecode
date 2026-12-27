@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/GitActionKind.json",
+  "title": "GitActionKind",
+  "description": "What `git.action` does.\n\n- `stage`: `git add -- <path>`.\n- `unstage`: `git reset HEAD -- <path>`.\n- `stage_all`: `git add -A [-- <pathspec>]`.\n- `unstage_all`: `git reset HEAD [-- <pathspec>]`.\n- `discard`: `git checkout -- <path>` (back to the index version).\n- `remove_untracked`: `git clean -f -- <path>`.\n- `discard_all`: `git checkout -- <pathspec|.>` then `git clean -fd [-- <pathspec>]`.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "stage",
+    "unstage",
+    "stage_all",
+    "unstage_all",
+    "discard",
+    "remove_untracked",
+    "discard_all"
+  ]
+}

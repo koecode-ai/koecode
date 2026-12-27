@@ -1,0 +1,7 @@
+// Include last in Local.xcconfig for publisher builds.
+DEVELOPMENT_TEAM = QS9964F28L
+CODE_SIGN_IDENTITY[sdk=macosx*] = Apple Development
+KOECODE_BUNDLE_ID_PREFIX = ai.koecode
+KOECODE_APP_SERVICES = YES
+KOECODE_ASSOCIATED_DOMAIN = koecode.ai
+KOECODE_ICLOUD_CONTAINER = iCloud.ai.koecode.shared

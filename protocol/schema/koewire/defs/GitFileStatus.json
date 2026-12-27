@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/GitFileStatus.json",
+  "title": "GitFileStatus",
+  "description": "Git state of one file, as `git status --porcelain=v1` classifies it (the first that applies, in this order: conflicted, untracked, ignored, deleted, renamed, modified, added). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "modified",
+    "added",
+    "untracked",
+    "deleted",
+    "renamed",
+    "conflicted",
+    "ignored"
+  ]
+}

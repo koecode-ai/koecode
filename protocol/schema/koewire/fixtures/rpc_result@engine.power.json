@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.power",
+  "result": {
+    "on_battery": true
+  }
+}

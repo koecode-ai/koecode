@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.save.json",
+  "title": "knowledge.save",
+  "description": "Create an entry, or change one with `entry_id`; absent fields keep their value. A new entry needs `kind`, `title`, `description` and `body`. Without `slug`, a new entry's slug comes from its title (`-2`, `-3`… when taken). What a client saves is the user's and reviewed. The engine also sends `knowledge.upsert`. Errors: `invalid_params` for a missing field or an invalid slug, `conflict` for a slug another entry of the scope uses, `not_found` for an unknown project or entry. `conflict` too for an `id` an entry of another scope has.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.save`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the new entry, made by the client so that the call can be repeated: with the id of one it already made, the engine changes nothing and returns that one. Absent: the engine makes it. Never with `entry_id`. Lower-case UUID string."
+        },
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project, when `scope` is `project`. Lower-case UUID string."
+        },
+        "entry_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The entry to change. Absent: a new entry."
+        },
+        "kind": {
+          "$ref": "../defs/KnowledgeKind.json",
+          "description": "Procedure or note."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Folder and skill name; normalised to lower-case letters, digits and hyphens."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title."
+        },
+        "description": {
+          "type": "string",
+          "description": "One line: when to use it."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body (Markdown)."
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.save`.",
+      "properties": {
+        "entry": {
+          "$ref": "../defs/KnowledgeEntry.json",
+          "description": "The entry as stored."
+        }
+      },
+      "required": [
+        "entry"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

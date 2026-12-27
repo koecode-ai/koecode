@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.starting.json",
+  "title": "agents.starting",
+  "description": "The agent a new session starts on when it names neither `agent` nor `provider`, in each project and in one without an agent of its own, as `session.create` and `project.create` would choose it now. A form shows it and sends nothing: the engine alone decides, and no client works it out. It changes with the catalogue, the agent settings and the projects' agents, so a client that shows it asks again after `agents.changed`, `agents.settings_changed` and `project.upsert`. It looks for the agents' CLIs, as `agents.list`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.starting`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.starting`.",
+      "properties": {
+        "agent": {
+          "type": "string",
+          "description": "The catalogue id of the agent in a project without one of its own, also one not made yet. Absent: no agent can run, and `session.create` is refused."
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/ProjectStartingAgent.json"
+          },
+          "description": "The agent in each project, in the order of `project.list`."
+        }
+      },
+      "required": [
+        "projects"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

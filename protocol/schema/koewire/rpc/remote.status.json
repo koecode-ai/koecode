@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.status.json",
+  "title": "remote.status",
+  "description": "The engine's remote access through Tailcat: the user's setting, where it stands, its address while it runs, and the node key of the engine's local forwards.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.status`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.status`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/RemoteStatus.json",
+          "description": "Remote access now."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

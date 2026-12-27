@@ -1,0 +1,38 @@
+# Voice battery: Spanish phrases from real KoeCode use.
+# One phrase per line: <id> TAB <tags> TAB <text>
+#   tags: comma-separated, "-" for none
+#     permission  a permission answer
+#     guided      read aloud by a person in a guided session on a real phone
+# The text is the reference transcript: no digits nor symbols, so a word error rate measures recognition
+# and not number formatting. generate_audio.py, beside this file, synthesizes it.
+p01	-	abre el fichero de configuración de Gradle
+p02	-	haz commit de los cambios
+p03	permission,guided	sí
+p04	permission,guided	no
+p05	permission,guided	siempre
+p06	permission	sí, permítelo
+p07	permission	no, no lo hagas
+p08	guided	crea una rama llamada fix login
+p09	-	ejecuta los tests unitarios del módulo de red
+p10	guided	muéstrame el diff del último commit
+p11	-	busca dónde se define la función parse command
+p12	-	añade un test para el caso de la lista vacía
+p13	guided	compila el proyecto y dime si hay errores
+p14	-	renombra la variable user id a account id
+p15	-	sube los cambios a la rama principal
+p16	guided	revisa el pull request de la tarea de login
+p17	-	instala las dependencias con npm install
+p18	-	cierra la terminal y abre una nueva
+p19	guided	explica qué hace este método
+p20	-	quita los imports que no se usan
+p21	-	arranca el servidor de desarrollo
+p22	-	lee el README y resume la arquitectura
+p23	guided	para el agente y espera mis instrucciones
+p24	-	cambia el tiempo de espera de la petición
+p25	-	mueve la clase al paquete de utilidades
+p26	-	deshaz el último cambio del fichero principal
+p27	-	genera la documentación de la API
+p28	guided	corrige el error de compilación del fichero de rutas
+p29	-	lista las tareas pendientes del plan
+p30	-	vuelve a lanzar la batería de pruebas
+p31	permission	sí, adelante

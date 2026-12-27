@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProjectImage.json",
+  "title": "ProjectImage",
+  "description": "A project's picture, which clients show instead of its icon. The engine keeps it as a PNG of at most 512 × 512 pixels; its bytes come with `project.image`. A client keeps the bytes it has by `hash` and asks again only when `hash` changes.",
+  "type": "object",
+  "properties": {
+    "hash": {
+      "type": "string",
+      "description": "SHA-256 of the PNG, lower-case hex: changes whenever the picture changes."
+    },
+    "bytes": {
+      "type": "integer",
+      "description": "Size of the PNG in bytes."
+    }
+  },
+  "required": [
+    "hash",
+    "bytes"
+  ]
+}

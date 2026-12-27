@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionCloser.json",
+  "title": "DecisionCloser",
+  "description": "Who closed an escalation.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/DecisionCloserKind.json",
+      "description": "Who it was."
+    },
+    "name": {
+      "type": "string",
+      "description": "The user's device, or the session's name; missing for Koe and an event."
+    }
+  },
+  "required": [
+    "kind"
+  ]
+}

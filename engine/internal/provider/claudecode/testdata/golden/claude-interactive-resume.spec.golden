@@ -1,0 +1,9 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+exec '$REC/recexe' '--resume' '0b6c7a3e-1111-4222-8333-944445555666' '--permission-mode' 'weird mode;'
+[dir]
+/
+[env]

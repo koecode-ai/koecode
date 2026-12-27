@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionView.json",
+  "title": "SessionView",
+  "description": "The view of a session on this device (`session.open_view`).\n\n- `chat`: its chat.\n- `terminal`: its agent's terminal.\n\nA session whose `provider_capabilities` lacks `agent_terminal` opens in chat whatever the preference says. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "chat",
+    "terminal"
+  ]
+}

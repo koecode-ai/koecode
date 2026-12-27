@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionCloserKind.json",
+  "title": "DecisionCloserKind",
+  "description": "Who closed an escalation.\n\n- `user`: the user, on the device named.\n- `koe`: Koe.\n- `session`: a session, named.\n- `event`: the event the item waited for. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "user",
+    "koe",
+    "session",
+    "event"
+  ]
+}

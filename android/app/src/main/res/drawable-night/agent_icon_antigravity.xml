@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/agents/icons/antigravity.svg: do not edit. Regenerate with `go -C assets/agents run ./cmd/generate`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"
+        android:fillColor="#FF000000"/>
+    <path
+        android:pathData="M48.395 49.236C50.637 50.918 54 49.797 50.918 46.713C41.666 37.746 43.631 13.082 32.141 13.082C20.65 13.082 22.611 37.746 13.363 46.715C10 50.076 13.643 50.916 15.885 49.235C24.572 43.35 24.012 32.981 32.141 32.981C40.268 32.981 39.707 43.35 48.395 49.236Z"
+        android:fillType="evenOdd"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

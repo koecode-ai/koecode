@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-task.reorder",
+  "result": {
+    "reordered": true
+  }
+}

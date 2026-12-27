@@ -1,0 +1,35 @@
+{
+  "type": "rpc_result",
+  "id": "r-sample",
+  "error": {
+    "code": "conflict",
+    "message": "missing dependencies",
+    "detail": {
+      "code": "sample_missing",
+      "args": {
+        "item": {
+          "code": "sample_design",
+          "text": "Design"
+        },
+        "missing": [
+          {
+            "code": "sample_requirements",
+            "text": "Requirements"
+          },
+          {
+            "code": "sample_group",
+            "args": {
+              "item": {
+                "code": "sample_breakdown",
+                "text": "Entries"
+              },
+              "group": 1
+            },
+            "text": "Entries of group #1"
+          }
+        ]
+      },
+      "text": "Design needs these approved first: Requirements, Entries of group #1"
+    }
+  }
+}

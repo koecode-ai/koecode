@@ -1,0 +1,32 @@
+/*
+ * Popover, the status bar's popovers on the Mac (apple/Shared/Views/SharedStatusBarView.swift): 14 px
+ * padding, radius 12, a 1 px hairline and the popover shadow, at the caller's width (--koe-ui-popover-w) or the
+ * content's. The Mac fills it with .ultraThinMaterial; here it is the window background, without the arrow.
+ *
+ * Base UI's positioner places it, in the overlay layer; taller than the room left in the window, it scrolls. No open or close animation,
+ * so reduced motion needs no rule.
+ */
+@layer koe-ui {
+  .koe-ui-popover-positioner {
+    z-index: var(--koe-z-overlay);
+  }
+
+  .koe-ui-popover {
+    --koe-ui-popover-w: max-content;
+    box-sizing: border-box;
+    width: var(--koe-ui-popover-w);
+    max-width: calc(100vw - 2 * var(--koe-space-4));
+    max-height: var(--available-height);
+    padding: var(--koe-popover-padding);
+    overflow: auto;
+    border: 1px solid var(--koe-border);
+    border-radius: var(--koe-radius-popover);
+    background: var(--koe-window-bg);
+    box-shadow: var(--koe-shadow-popover);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    outline: none;
+  }
+}

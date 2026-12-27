@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/chat.item.json",
+  "title": "chat.item",
+  "description": "One item of a session's chat, whole. `chat.upsert` and `chat.history` carry a tool call's input clipped (`ChatTool.input_truncated`); a client asks for the item when it shows all of it. An id the chat does not have is `not_found`.",
+  "type": "object",
+  "x-area": "chat",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `chat.item`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "item_id": {
+          "type": "string",
+          "description": "The item (`ChatItem.id`)."
+        }
+      },
+      "required": [
+        "session_id",
+        "item_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `chat.item`.",
+      "properties": {
+        "item": {
+          "$ref": "../defs/ChatItem.json",
+          "description": "The item as it is now. A text that does not fit in a frame is cut and ends in `…`; the input is then still marked `input_truncated`."
+        }
+      },
+      "required": [
+        "item"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

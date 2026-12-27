@@ -1,0 +1,85 @@
+/*
+ * Switch: the Mac's small .toggleStyle(.switch) (apple/Shared/MCPServers/ProjectMCPView.swift): a pill
+ * track, neutral when off and the accent when on, with a white knob that slides across. Base UI's switch button is the
+ * track, so the base layer's keyboard focus ring follows its shape; its thumb is the knob, laid over it.
+ */
+@layer koe-ui {
+  .koe-ui-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-4);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    vertical-align: middle;
+    cursor: default;
+  }
+
+  .koe-ui-switch-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .koe-ui-switch-box {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .koe-ui-switch-control {
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    width: var(--koe-switch-w);
+    height: var(--koe-switch-h);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-switch-off);
+    transition: background-color 0.15s ease;
+    cursor: default;
+  }
+
+  .koe-ui-switch-control[data-checked] {
+    background: var(--koe-accent);
+  }
+
+  .koe-ui-switch-knob {
+    position: absolute;
+    top: calc((var(--koe-switch-h) - var(--koe-switch-knob)) / 2);
+    left: calc((var(--koe-switch-h) - var(--koe-switch-knob)) / 2);
+    width: var(--koe-switch-knob);
+    height: var(--koe-switch-knob);
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-switch-knob-fill);
+    box-shadow: var(--koe-switch-knob-shadow);
+    pointer-events: none;
+    transition: transform 0.15s ease;
+  }
+
+  .koe-ui-switch-control[data-checked] .koe-ui-switch-knob {
+    transform: translateX(calc(var(--koe-switch-w) - var(--koe-switch-h)));
+  }
+
+  /* The whole control dims, label included, as a disabled Toggle does. */
+  .koe-ui-switch[data-disabled="true"] {
+    opacity: 0.5;
+  }
+
+  .koe-ui-switch-control:disabled {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .koe-ui-switch-control,
+    .koe-ui-switch-knob {
+      transition: none;
+    }
+  }
+}

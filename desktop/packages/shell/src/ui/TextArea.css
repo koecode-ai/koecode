@@ -1,0 +1,37 @@
+/*
+ * TextArea: a multi-line field with the TextField's look (apple/macOS/Views/NewSessionView.swift): the content
+ * background, a 1 px control border and the small radius. The base layer gives it the keyboard focus ring.
+ */
+@layer koe-ui {
+  .koe-ui-text-area {
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--koe-control-h);
+    margin: 0;
+    padding: var(--koe-space-2) var(--koe-space-3);
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-field-bg);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    resize: vertical;
+  }
+
+  .koe-ui-text-area::placeholder {
+    color: var(--koe-text-secondary);
+    opacity: 1;
+  }
+
+  .koe-ui-text-area[aria-invalid="true"] {
+    border-color: var(--koe-system-red);
+  }
+
+  .koe-ui-text-area:disabled {
+    opacity: 0.5;
+  }
+}

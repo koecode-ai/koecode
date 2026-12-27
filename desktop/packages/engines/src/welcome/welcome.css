@@ -1,0 +1,190 @@
+.koe-requirements-list,
+.koe-welcome-step-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--koe-requirement-w);
+}
+
+.koe-requirements-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.koe-requirement {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-6);
+  padding: var(--koe-requirement-padding);
+  border-radius: var(--koe-radius-requirement);
+  background: var(--koe-fill-subtle);
+}
+
+.koe-requirement-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--koe-space-1);
+  min-width: 0;
+}
+
+.koe-requirement-detail {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+  overflow-wrap: anywhere;
+}
+
+.koe-requirement-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--koe-requirement-mark);
+  height: var(--koe-requirement-mark);
+  color: var(--koe-text-secondary);
+}
+
+.koe-requirement[data-state="ok"] .koe-requirement-mark {
+  color: var(--koe-system-green);
+}
+
+.koe-requirements-hint {
+  max-width: var(--koe-requirement-w);
+  margin: 0;
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-welcome-agent-icon {
+  flex: none;
+}
+
+.koe-welcome-others {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--koe-space-4);
+  width: 100%;
+  max-width: var(--koe-requirement-w);
+}
+
+.koe-welcome-searching {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  color: var(--koe-text-secondary);
+}
+
+.koe-welcome-engine-error {
+  align-items: center;
+  padding: var(--koe-space-8);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 35rem;
+  text-align: start;
+}
+
+
+/*
+ * «Vincula tu móvil» (LinkPhoneStep): over the title, the devices of the common source (mobileApps.tsx), the vector in
+ * the current appearance; under the text, the stores' badges in a row, both 40 px high,
+ * the App Store's first, with more than a quarter of their height free around each, as both stores ask (10 px).
+ */
+.koe-devices-art {
+  display: block;
+  flex: none;
+}
+
+
+/* Two steps: the badges (install) 12 under the text, and 24 over «Vincular dispositivo» (scan), against the page's 16. */
+.koe-link-phone-stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--koe-space-8);
+  margin: calc(var(--koe-space-6) - var(--koe-space-8)) 0 calc(var(--koe-space-12) - var(--koe-space-8));
+}
+
+/* The text and the note in lines of even length, never one word left alone on the last. */
+.koe-link-phone-step .koe-ui-onboarding-subtitle,
+.koe-link-phone-later {
+  text-wrap: balance;
+}
+
+.koe-link-phone-store {
+  display: block;
+  flex: none;
+  border-radius: var(--koe-space-4);
+}
+
+.koe-link-phone-store img {
+  display: block;
+}
+
+.koe-link-phone-store:focus-visible {
+  outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color);
+  outline-offset: var(--koe-focus-ring-offset);
+}
+
+.koe-welcome-compatible {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+  margin-top: var(--koe-space-10);
+}
+.koe-welcome-compatible div, .koe-welcome-rescan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--koe-space-6);
+  flex-wrap: wrap;
+  margin-top: var(--koe-space-6);
+}
+.koe-welcome-rescan {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+.koe-welcome-agent .koe-requirement-detail { display: flex; align-items: center; gap: var(--koe-space-3); }
+.koe-welcome-agent .koe-requirement-label { font-weight: var(--koe-weight-semibold); }
+.koe-welcome-page[data-page="finish"] .koe-ui-onboarding-subtitle { text-wrap: balance; }
+
+.koe-welcome-engine-error .koe-ui-notice-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--koe-space-6);
+}
+.koe-welcome-engine-error .koe-ui-notice-body {
+  grid-column: 1;
+  color: var(--koe-text-secondary);
+}
+.koe-welcome-engine-error .koe-ui-notice-actions {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+}
+
+.koe-welcome-summary {
+  gap: 0;
+  background: var(--koe-fill-subtle);
+  border-radius: var(--koe-radius-requirement);
+}
+
+.koe-welcome-summary .koe-requirement {
+  padding-block: var(--koe-space-5);
+  background: transparent;
+  border-radius: 0;
+}
+
+.koe-welcome-summary .koe-requirement + .koe-requirement {
+  border-top: 1px solid var(--koe-separator);
+}
+
+.koe-welcome-summary .koe-requirement-label {
+  font-weight: var(--koe-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.koe-welcome-summary [data-state="missing"] { color: var(--koe-text-secondary); }
+.koe-welcome-summary [data-state="ok"] > svg { color: var(--koe-system-blue); }

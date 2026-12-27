@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/terminal.closed.json",
+  "title": "terminal.closed",
+  "description": "A terminal's PTY is gone, to its subscribers. They leave the terminal view.",
+  "type": "object",
+  "x-kind": "stream",
+  "x-direction": "s2c",
+  "x-area": "terminal",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "slot": {
+      "type": "string",
+      "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or a project process. Open text."
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "exited",
+        "closed"
+      ],
+      "description": "`exited`: its process ended. `closed`: a client called `terminal.close`. Readers keep values they do not know."
+    }
+  },
+  "required": [
+    "session_id",
+    "slot",
+    "reason"
+  ]
+}

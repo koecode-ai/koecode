@@ -1,0 +1,146 @@
+{
+  "antigravity": {
+    "holder": "Google LLC",
+    "source_url": "https://lobehub.com/icons/antigravity",
+    "guidelines_url": "https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-09",
+    "decision": "official",
+    "reason": "The monochrome mark from LobeHub Icons (MIT, @lobehub/icons-static-svg 1.107.0, icons/antigravity.svg), scaled and centred: black on white (light) and white on black (dark). The colour logo is a mesh of blurred shapes under a mask, which the common format cannot draw."
+  },
+  "auggie": {
+    "holder": "Augment Code",
+    "source_url": "https://www.augmentcode.com/favicon.svg",
+    "guidelines_url": "https://www.augmentcode.com/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The icon of Augment's website (augmentcode.com/favicon.svg), which its CLI uses too, scaled and centred, in the file's own colours for each appearance: black on white (light) and white on black (dark)."
+  },
+  "claude_code": {
+    "holder": "Anthropic PBC",
+    "source_url": "https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/logo/light.svg",
+    "guidelines_url": "https://www.anthropic.com/legal/trademark-guidelines",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-24",
+    "decision": "official",
+    "reason": "The Claude symbol of the Claude Code logo (logo/light.svg of the Claude Code docs, code.claude.com), scaled and centred, in its own colour (#d97757) on the ivory (#faf9f5, light) and dark (#141413, dark) of that logo's wordmark. The wordmark is left out: the apps write the agent's name next to the icon."
+  },
+  "cline": {
+    "holder": "Cline",
+    "source_url": "https://cline.bot/brand",
+    "guidelines_url": "https://cline.bot/brand",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The bot mark of Cline's brand page (General Logos/Bot/SVG/BOT_LIGHT.svg and BOT_DARK.svg), scaled and centred, in its own colours (#1c1c24 light, white dark), on white (light) and on #1c1c24 (dark). The horizontal lockup has the wordmark, which the apps write next to the icon."
+  },
+  "codex": {
+    "holder": "OpenAI",
+    "source_url": "https://lobehub.com/icons/codex",
+    "guidelines_url": "https://openai.com/brand/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-24",
+    "decision": "official",
+    "reason": "The glyph and gradient (#b1a7ff, #7a9dff, #3941ff) of the Codex app icon, from LobeHub Icons (MIT, @lobehub/icons-static-svg 1.106.0, icons/codex-color.svg), scaled and centred, on white (#ffffff, light) and black (#000000, dark)."
+  },
+  "copilot": {
+    "holder": "GitHub, Inc.",
+    "source_url": "https://primer.style/foundations/icons/copilot-24",
+    "guidelines_url": "https://brand.github.com/foundations/logo",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-24",
+    "decision": "official",
+    "reason": "The Copilot icon of GitHub's Primer Octicons (MIT, primer/octicons icons/copilot-24.svg), scaled and centred, in Primer's foreground colours (#1f2328 light, #f0f6fc dark) on Primer's backgrounds (#ffffff light, #0d1117 dark)."
+  },
+  "gemini": {
+    "holder": "Google LLC",
+    "source_url": "https://lobehub.com/icons/gemini",
+    "guidelines_url": "https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-24",
+    "decision": "official",
+    "reason": "The Gemini sparkle from LobeHub Icons (MIT, @lobehub/icons-static-svg 1.106.0, icons/gemini-color.svg), with its colours as vector gradients (#3186ff, #08b962, #f94543, #fabc12), scaled and centred, on white (#ffffff, light) and Gemini's dark background (#131314, dark). The file on gemini.google.com is filled with a raster image, which the common format cannot hold."
+  },
+  "generic": {
+    "holder": "Think Big Labs S.L.",
+    "source_url": "",
+    "guidelines_url": "",
+    "license": "GPL-3.0-or-later",
+    "retrieved": "2026-11-23",
+    "decision": "own",
+    "reason": "KoeCode's own artwork: the icon of every agent without one of its own, such as those the user adds and ids the app does not know."
+  },
+  "goose": {
+    "holder": "The goose project (LF Projects, LLC)",
+    "source_url": "https://github.com/aaif-goose/goose/blob/main/documentation/static/img/goose.svg",
+    "guidelines_url": "https://lfprojects.org/policies/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The mark of the project's documentation (documentation/static/img/goose.svg), scaled and centred: near-black (#101010) on white (light), and white on that near-black (dark)."
+  },
+  "grok": {
+    "holder": "xAI",
+    "source_url": "https://lobehub.com/icons/grok",
+    "guidelines_url": "https://x.ai/legal/brand-guidelines",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-24",
+    "decision": "official",
+    "reason": "The Grok mark from LobeHub Icons (MIT, @lobehub/icons-static-svg 1.106.0, icons/grok.svg), scaled and centred: black on white (light) and white on black (dark)."
+  },
+  "junie": {
+    "holder": "JetBrains s.r.o.",
+    "source_url": "https://junie.jetbrains.com/favicons/favicon.svg",
+    "guidelines_url": "https://www.jetbrains.com/company/brand/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The icon of Junie's website (junie.jetbrains.com/favicons/favicon.svg), scaled and centred, in its own green (#48e054), on white (light) and black (dark)."
+  },
+  "kimi": {
+    "holder": "Moonshot AI (Kimi)",
+    "source_url": "https://moonshotai.github.io/Branding-Guide/",
+    "guidelines_url": "https://moonshotai.github.io/Branding-Guide/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The «K only» mark of Kimi's Branding Guide (scenarios/04-k-only/k-only-light.svg and k-only-dark.svg), scaled and centred, in its own colours (black or white K with its blue #1783ff dot), on white (light) and black (dark)."
+  },
+  "kiro": {
+    "holder": "Amazon Web Services (Kiro)",
+    "source_url": "https://kiro.dev/icon.svg",
+    "guidelines_url": "https://kiro.dev/",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The icon of Kiro's website (kiro.dev/icon.svg): its purple rounded square (#9046ff) with the white ghost and black eyes, scaled and centred, on the website's own backgrounds (#f2f1f4 light, #000000 dark)."
+  },
+  "mistral-vibe": {
+    "holder": "Mistral AI",
+    "source_url": "https://github.com/mistralai/mistral-vibe/blob/main/distribution/zed/icons/mistral_vibe.svg",
+    "guidelines_url": "https://mistral.ai/brand",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "The icon that Mistral Vibe's repository ships for Zed's agent list (distribution/zed/icons/mistral_vibe.svg), scaled and centred: black on white (light) and white on black (dark)."
+  },
+  "opencode": {
+    "holder": "Anomaly, the makers of OpenCode",
+    "source_url": "https://opencode.ai/brand",
+    "guidelines_url": "https://opencode.ai/brand",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-11-23",
+    "decision": "official",
+    "reason": "The logo of OpenCode's brand page (opencode-logo-light.svg and opencode-logo-dark.svg), scaled and centred, in its own colours, on a white tile (light) and a near-black one (dark), with a clear space of two strokes to the tile's edge."
+  },
+  "qwen": {
+    "holder": "Alibaba Cloud (Qwen team)",
+    "source_url": "https://github.com/QwenLM/qwen-code/blob/main/packages/desktop/bootstrap/qwen-code-logo.svg",
+    "guidelines_url": "https://github.com/QwenLM/qwen-code/blob/main/LICENSE",
+    "license": "Trademark of its holder, not under the GPL. Shown only to identify the agent; it does not imply endorsement by its holder.",
+    "retrieved": "2026-12-11",
+    "decision": "official",
+    "reason": "Qwen Code's logo, from its repository (packages/desktop/bootstrap/qwen-code-logo.svg), scaled and centred, in its own blue (#082dff), on white (#ffffff, light) and #0d0d0d (dark)."
+  }
+}

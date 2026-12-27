@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/device.revoke.json",
+  "title": "device.revoke",
+  "description": "Stop trusting a device. Its connections get `close` with `revoked`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `device.revoke`.",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Device id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "device_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `device.revoke`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

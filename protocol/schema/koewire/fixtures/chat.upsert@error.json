@@ -1,0 +1,22 @@
+{
+  "type": "chat.upsert",
+  "seq": 183,
+  "item": {
+    "id": "err-0001",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780807250,
+    "kind": "error",
+    "error": {
+      "message": {
+        "code": "agent_start_timeout",
+        "args": {
+          "agent": "Codex",
+          "timeout": 30000,
+          "error": "context deadline exceeded"
+        },
+        "text": "The Codex server did not answer within 30s: context deadline exceeded"
+      }
+    }
+  }
+}

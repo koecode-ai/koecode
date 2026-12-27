@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Signed with these when KOECODE_APP_SERVICES = YES and KOECODE_NOTIFICATION_FILTERING = YES
+	     (Config/Base.xcconfig). The group the app keeps the push keys in (PushKeychain), and Apple's
+	     filtering entitlement: a push the extension cannot open shows nothing. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).push</string>
+	</array>
+	<key>com.apple.developer.usernotifications.filtering</key>
+	<true/>
+</dict>
+</plist>

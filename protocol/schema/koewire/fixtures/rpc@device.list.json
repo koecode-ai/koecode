@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-device.list",
+  "method": "device.list"
+}

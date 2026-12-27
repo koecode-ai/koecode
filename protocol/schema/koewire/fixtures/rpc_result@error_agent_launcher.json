@@ -1,0 +1,15 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.add",
+  "error": {
+    "code": "invalid_params",
+    "message": "the command is a package launcher",
+    "detail": {
+      "code": "agent_launcher_rejected",
+      "args": {
+        "command": "npx"
+      },
+      "text": "npx downloads and runs packages: add the agent's own installed command instead"
+    }
+  }
+}

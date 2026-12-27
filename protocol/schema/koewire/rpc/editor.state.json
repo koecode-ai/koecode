@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/editor.state.json",
+  "title": "editor.state",
+  "description": "Device rpc: what the client's editor of the session shows: the open file, the cursor and the selection. `open` is false when no file is open (or the editor is not shown). Device capability: `editor`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "editor",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `editor.state`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `editor.state`.",
+      "properties": {
+        "open": {
+          "type": "boolean",
+          "description": "A file is open."
+        },
+        "path": {
+          "type": "string",
+          "description": "The open file, absolute."
+        },
+        "relative_path": {
+          "type": "string",
+          "description": "The open file, relative to the session's folder (its name when it is outside)."
+        },
+        "language": {
+          "type": "string",
+          "description": "The editor's language for it (`swift`, `go`…)."
+        },
+        "cursor": {
+          "$ref": "../defs/EditorPosition.json",
+          "description": "The cursor."
+        },
+        "selection": {
+          "$ref": "../defs/EditorSelection.json",
+          "description": "The selection."
+        }
+      },
+      "required": [
+        "open"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

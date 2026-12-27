@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/files.list.json",
+  "title": "files.list",
+  "description": "The entries of a folder: folders first, then files, each in natural order ignoring case; without hidden entries, symbolic links, or folders such as `node_modules` and `.build`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`. A path outside the scope's folder fails with `invalid_params` and touches nothing.",
+  "type": "object",
+  "x-area": "files",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `files.list`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "path": {
+          "type": "string",
+          "description": "Absolute path, inside the scope's folder (the folder itself included). A symbolic link that leads outside it is refused with `invalid_params`."
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `files.list`.",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/FileEntry.json"
+          },
+          "description": "The entries."
+        }
+      },
+      "required": [
+        "entries"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

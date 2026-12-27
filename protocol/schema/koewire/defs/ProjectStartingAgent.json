@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProjectStartingAgent.json",
+  "title": "ProjectStartingAgent",
+  "description": "The agent a new session of one project starts on, in `agents.starting`.",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The project. Lower-case UUID string."
+    },
+    "agent": {
+      "type": "string",
+      "description": "The catalogue id of the agent: the project's own (`Project.agent`) when it can run, else the one the engine passes to. Absent: none can run, and `session.create` is refused."
+    }
+  },
+  "required": [
+    "project_id"
+  ]
+}

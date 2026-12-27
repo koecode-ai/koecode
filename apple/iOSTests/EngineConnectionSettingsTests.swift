@@ -1,0 +1,1 @@
+../macOSTests/EngineConnectionSettingsTests.swift

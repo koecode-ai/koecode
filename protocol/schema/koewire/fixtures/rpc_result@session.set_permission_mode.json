@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-session.set_permission_mode",
+  "result": {
+    "changed": true
+  }
+}

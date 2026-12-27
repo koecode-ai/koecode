@@ -1,0 +1,17 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.starting",
+  "result": {
+    "agent": "claude_code",
+    "projects": [
+      {
+        "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+        "agent": "codex"
+      },
+      {
+        "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+        "agent": "claude_code"
+      }
+    ]
+  }
+}

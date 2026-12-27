@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="128" viewBox="0 0 240 128">
+<path d="M33 97 V27 A8 8 0 0 1 41 19 H141 A8 8 0 0 1 149 27 V97" fill="#FFFFFF" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="25" width="104" height="64" rx="2" fill="#FFFFFF" stroke="#C7C7CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73" y="39" width="12" height="12" rx="2" fill="none" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="42" width="6" height="6" fill="#A1A1A6"/>
+<rect x="97" y="39" width="12" height="12" rx="2" fill="none" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="100" y="42" width="6" height="6" fill="#A1A1A6"/>
+<rect x="73" y="63" width="12" height="12" rx="2" fill="none" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="66" width="6" height="6" fill="#A1A1A6"/>
+<rect x="88" y="54" width="6" height="6" fill="#A1A1A6"/>
+<rect x="104" y="62" width="6" height="6" fill="#A1A1A6"/>
+<rect x="96" y="70" width="6" height="6" fill="#A1A1A6"/>
+<rect x="104" y="70" width="6" height="6" fill="#A1A1A6"/>
+<path d="M29 97 H81 C83 97 83 99 85 99 H97 C99 99 99 97 101 97 H153 A2 2 0 0 1 155 99 V101 A4 4 0 0 1 151 105 H31 A4 4 0 0 1 27 101 V99 A2 2 0 0 1 29 97 Z" fill="#FFFFFF" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="158" y="70" width="2" height="2" fill="#A1A1A6"/>
+<rect x="164" y="70" width="2" height="2" fill="#A1A1A6"/>
+<rect x="170" y="70" width="2" height="2" fill="#A1A1A6"/>
+<rect x="181" y="37" width="32" height="68" rx="7" fill="#FFFFFF" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 43 H199" fill="none" stroke="#A1A1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187 66 V63 A2 2 0 0 1 189 61 H192 M202 61 H205 A2 2 0 0 1 207 63 V66 M207 76 V79 A2 2 0 0 1 205 81 H202 M192 81 H189 A2 2 0 0 1 187 79 V76 M192 71 L196 75 L202 67" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

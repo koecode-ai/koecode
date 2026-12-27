@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-folder_trust.set",
+  "result": {
+    "decision": "trusted"
+  }
+}

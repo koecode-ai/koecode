@@ -1,0 +1,25 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.add",
+  "result": {
+    "agent": {
+      "id": "user-qwen-code",
+      "name": "Qwen Code",
+      "provider": "acp",
+      "origin": "user",
+      "installed": true,
+      "login": "ok",
+      "command": "qwen",
+      "args": [
+        "--acp"
+      ],
+      "permission_modes": [
+        "default",
+        "acceptEdits",
+        "plan",
+        "bypassPermissions"
+      ],
+      "default_permission_mode": "default"
+    }
+  }
+}

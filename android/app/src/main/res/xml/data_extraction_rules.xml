@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31): what Auto Backup and device-to-device transfer carry.
+     The settings travel; the paired hosts do not: a new phone pairs again, since the client key lives in
+     the Keystore (never backed up) and the hosts know this device by that key's certificate.
+     Keep in sync with full_backup_content.xml. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="paired_engines.json" />
+        <exclude domain="file" path="paired_engines.json.tmp" />
+        <exclude domain="file" path="paired_engines.json.corrupt" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="paired_engines.json" />
+        <exclude domain="file" path="paired_engines.json.tmp" />
+        <exclude domain="file" path="paired_engines.json.corrupt" />
+    </device-transfer>
+</data-extraction-rules>

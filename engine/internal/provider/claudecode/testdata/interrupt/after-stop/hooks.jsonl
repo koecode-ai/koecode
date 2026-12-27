@@ -1,0 +1,15 @@
+{"at_ms":777,"hook":"SessionStart","body":{"session_id":"d61da6ca-85b5-4496-aae0-a0723b3511ae","transcript_path":"/home/user/.claude/projects/-work-project/d61da6ca-85b5-4496-aae0-a0723b3511ae.jsonl","cwd":"/work/project","hook_event_name":"SessionStart","source":"startup","model":"claude-haiku-5-5","session_title":"001"}}
+{"at_ms":789,"hook":"(probe)"}
+{"at_ms":823,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":2778,"hook":"(typed)","body":{"prompt":"Reply with the single word OK."}}
+{"at_ms":2954,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":2959,"hook":"UserPromptSubmit","body":{"session_id":"d61da6ca-85b5-4496-aae0-a0723b3511ae","transcript_path":"/home/user/.claude/projects/-work-project/d61da6ca-85b5-4496-aae0-a0723b3511ae.jsonl","cwd":"/work/project","prompt_id":"80526c43-4322-43f8-8e8d-3f481196aff6","permission_mode":"auto","hook_event_name":"UserPromptSubmit","prompt":"Reply with the single word OK.","session_title":"001"}}
+{"at_ms":4276,"hook":"Stop","body":{"session_id":"d61da6ca-85b5-4496-aae0-a0723b3511ae","transcript_path":"/home/user/.claude/projects/-work-project/d61da6ca-85b5-4496-aae0-a0723b3511ae.jsonl","cwd":"/work/project","prompt_id":"80526c43-4322-43f8-8e8d-3f481196aff6","permission_mode":"auto","effort":{"level":"medium"},"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"OK","background_tasks":[],"session_crons":[]}}
+{"at_ms":4276,"hook":"(terminal)","body":{"prompt":"Reply with the single word AGAIN."}}
+{"at_ms":4298,"hook":"(status)","body":{"state":"done","app":"claude-code"}}
+{"at_ms":4576,"hook":"(box)","body":{"box":"Reply with the single word AGAIN."}}
+{"at_ms":4585,"hook":"UserPromptSubmit","body":{"session_id":"d61da6ca-85b5-4496-aae0-a0723b3511ae","transcript_path":"/home/user/.claude/projects/-work-project/d61da6ca-85b5-4496-aae0-a0723b3511ae.jsonl","cwd":"/work/project","prompt_id":"f729b94f-4435-4df9-8a3b-aeefa7ef03fd","permission_mode":"auto","hook_event_name":"UserPromptSubmit","prompt":"Reply with the single word AGAIN.","session_title":"001"}}
+{"at_ms":4594,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":4628,"hook":"(box)","body":{"box":""}}
+{"at_ms":5882,"hook":"Stop","body":{"session_id":"d61da6ca-85b5-4496-aae0-a0723b3511ae","transcript_path":"/home/user/.claude/projects/-work-project/d61da6ca-85b5-4496-aae0-a0723b3511ae.jsonl","cwd":"/work/project","prompt_id":"f729b94f-4435-4df9-8a3b-aeefa7ef03fd","permission_mode":"auto","effort":{"level":"medium"},"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"AGAIN","background_tasks":[],"session_crons":[]}}
+{"at_ms":5899,"hook":"(status)","body":{"state":"done","app":"claude-code"}}

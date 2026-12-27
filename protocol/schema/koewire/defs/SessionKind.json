@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionKind.json",
+  "title": "SessionKind",
+  "description": "What a session runs: an agent, or only a shell. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "agent",
+    "shell"
+  ]
+}

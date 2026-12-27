@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatUser.json",
+  "title": "ChatUser",
+  "description": "A user prompt.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Prompt text."
+    },
+    "voice": {
+      "type": "boolean",
+      "description": "The prompt was dictated."
+    },
+    "delivery": {
+      "type": "string",
+      "enum": [
+        "received",
+        "delivered",
+        "discarded"
+      ],
+      "description": "`received`: the engine has it (queued). `delivered`: it reached the agent. `discarded`: the user cancelled its turn before the agent answered and the agent dropped it (Claude Code puts it back in its input box, which the engine empties); the agent never saw it. Readers keep values they do not know."
+    },
+    "device_name": {
+      "type": "string",
+      "description": "Device the prompt came from. Absent when typed in the session's terminal."
+    },
+    "images": {
+      "type": "array",
+      "description": "Ordered image references.",
+      "items": {
+        "$ref": "../defs/ChatImage.json"
+      }
+    }
+  },
+  "required": [
+    "text",
+    "voice",
+    "delivery"
+  ]
+}

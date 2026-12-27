@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatAssistant.json",
+  "title": "ChatAssistant",
+  "description": "Text of an assistant message.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Message text (Markdown)."
+    }
+  },
+  "required": [
+    "text"
+  ]
+}

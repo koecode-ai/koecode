@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/engine.changed.json",
+  "title": "engine.changed",
+  "description": "The engine's display name or colour changed (`engine.rename`, `engine.set_color`).",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "engine",
+  "properties": {
+    "engine": {
+      "$ref": "../defs/EngineInfo.json",
+      "description": "The engine's identity with its new name and colour."
+    }
+  },
+  "required": [
+    "engine"
+  ]
+}

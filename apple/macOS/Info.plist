@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KoeCodeAppServices</key>
+	<string>$(KOECODE_APP_SERVICES)</string>
+	<!-- The container of the entitlements. CKContainer.default() takes the one named after the
+	     bundle identifier, which each app would have to itself. -->
+	<key>KoeCodeICloudContainer</key>
+	<string>$(KOECODE_ICLOUD_CONTAINER)</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>CFBundleDisplayName</key>
+	<string>KoeCode</string>
+	<key>CFBundleName</key>
+	<string>KoeCode</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used to capture your voice and send commands to the coding agent.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Used to convert your speech into text commands for the coding agent.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Used to find other KoeCode engines on the local network, and to let iPhone and iPad find this Mac's engine and connect to it.</string>
+	<!-- TCC holds KoeCode responsible for the processes its sessions launch:
+	     without this key a child that uses CoreBluetooth (e.g. Python with
+	     Bleak) is killed with SIGABRT, whatever Settings allows. -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>KoeCode lets the tools and agents you launch use Bluetooth, for example to test BLE devices.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_koecode._tcp</string>
+	</array>
+	<!-- Type of the internal drag and drop of tabs (SessionTabDragPayload):
+	     UTType(exportedAs:) needs it declared in the bundle to resolve it. -->
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.koecode.session-tab</string>
+			<key>UTTypeDescription</key>
+			<string>KoeCode session tab</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Publisher settings from Config/Base.xcconfig and Config/Local.xcconfig.
+	     Empty values turn the service off: no updater, no telemetry. -->
+	<key>SUFeedURL</key>
+	<string>$(KOECODE_SPARKLE_FEED_URL)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(KOECODE_SPARKLE_PUBLIC_KEY)</string>
+	<key>KoeCodeTelemetryDeckAppID</key>
+	<string>$(KOECODE_TELEMETRYDECK_APP_ID_MACOS)</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<!-- A remote engine's pages load as http://e-<engine>.localhost:<port>, through the Mac's
+	     loopback proxy: ATS exempts the localhost literal, not its subdomains. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

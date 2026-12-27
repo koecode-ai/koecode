@@ -1,0 +1,44 @@
+.koe-tasks { position: relative; display: flex; flex-direction: column; gap: var(--koe-space-4); height: 100%; min-height: 0; padding: var(--koe-space-5); box-sizing: border-box; } /* The Tareas tab: the Mac's TaskBoardView and TaskCardView. Shared rules are in ../common/organization.css. */
+.koe-tasks-state { display: flex; align-items: center; gap: var(--koe-space-4); margin: var(--koe-space-4); color: var(--koe-text-secondary); }
+.koe-tasks-dialog-text { margin: 0 0 var(--koe-space-4); }
+.koe-area-filter { display: flex; align-items: center; gap: var(--koe-space-3); overflow-x: auto; scrollbar-width: none; flex: none; box-sizing: border-box; height: var(--koe-header-h); margin: calc(-1 * var(--koe-space-5)) calc(-1 * var(--koe-space-5)) 0; padding-inline: var(--koe-space-6); background: var(--koe-header-bg); box-shadow: var(--koe-shadow-hairline-bottom); } /* The area filter (the Mac's TaskAreaFilterBar): capsules, the selected one in its area's colour, in the tab's 36 high header (apple/macOS/Views/SessionTasksView.swift) over the board's 10 of padding. */
+.koe-area-filter-chip { --koe-area-color: var(--koe-accent); flex: none; padding: var(--koe-space-1) var(--koe-space-5); border-radius: var(--koe-radius-pill); border: 1px solid transparent; background: color-mix(in srgb, var(--koe-text) 6%, transparent); white-space: nowrap; }
+.koe-area-filter-chip[data-filter="general"] { --koe-area-color: var(--koe-text-secondary); }
+.koe-area-filter-chip[aria-pressed="true"] { color: var(--koe-area-color); background: color-mix(in srgb, var(--koe-area-color) 18%, transparent); border-color: color-mix(in srgb, var(--koe-area-color) 60%, transparent); }
+.koe-task-columns { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: var(--koe-space-5); min-height: 0; overflow-x: auto; } /* Columns: radius 10 at text 4 % (apple/Shared/Tasks/Views/TaskBoardView.swift). */
+.koe-task-columns[data-layout="narrow"] { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; }
+.koe-task-column { display: flex; flex-direction: column; min-height: 0; border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-text) 4%, transparent); }
+.koe-task-column[data-drop-over]:not([data-column="pending"]:has(.koe-task-card[data-drop-before]:not([data-dragging]))) { background: var(--koe-pressed); box-shadow: var(--koe-shadow-drop-target); } /* a drag over it: text 8 % and a 1.5 px accent edge at 60 % (TaskBoardView.swift); over a pending card the card is the target instead */
+.koe-task-column-header { display: flex; align-items: center; gap: var(--koe-space-3); padding: var(--koe-space-5) var(--koe-space-6) var(--koe-space-1); }
+.koe-task-column-title { min-width: 0; font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.koe-task-column-count { font-size: var(--koe-text-caption); color: var(--koe-text-secondary); font-variant-numeric: tabular-nums; }
+.koe-task-list { list-style: none; margin: 0; padding: var(--koe-space-4); display: flex; flex-direction: column; gap: var(--koe-space-4); overflow-y: auto; flex: 1; min-height: 0; }
+.koe-task-card { position: relative; display: flex; flex-direction: column; gap: var(--koe-space-3); padding: var(--koe-space-5); border-radius: var(--koe-radius-md); background: var(--koe-content-bg); border: 1px solid var(--koe-border); } /* A card (TaskCardView.swift): 10 padding, radius 8, a text 10 % edge that goes to 22 % under the pointer. */
+.koe-task-card:hover { border-color: color-mix(in srgb, var(--koe-text) 22%, transparent); }
+.koe-task-card[data-column="in_progress"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: var(--koe-radius-md) 0 0 var(--koe-radius-md); background: var(--koe-system-purple); }
+.koe-task-card[data-dragging] { opacity: 0.5; } /* the dragged card stays dimmed in its column; its face follows the pointer */
+.koe-task-card[data-drag-face] { box-shadow: var(--koe-shadow-sheet); cursor: grabbing; }
+.koe-task-card[data-column="pending"][data-drop-before]:not([data-dragging])::after { content: ""; position: absolute; left: var(--koe-space-2); right: var(--koe-space-2); top: calc(-1 * var(--koe-space-3)); height: 3px; border-radius: var(--koe-radius-pill); background: var(--koe-accent); }
+.koe-task-card-title-row { display: flex; align-items: baseline; gap: var(--koe-space-3); }
+.koe-task-priority { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-bold); }
+.koe-task-title { flex: 1; min-width: 0; padding: 0; border: 0; background: none; text-align: left; font-size: var(--koe-text-callout); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } /* the card's text, which opens the detail */
+.koe-task-title:hover { text-decoration: underline; }
+.koe-task-card [data-action="task-menu"] { flex: none; align-self: center; opacity: 0; } /* on hover, focus or open (the Mac has only the context menu) */
+.koe-task-card:hover [data-action="task-menu"], .koe-task-card [data-action="task-menu"]:focus-visible, .koe-task-card [data-action="task-menu"][aria-expanded="true"] { opacity: 1; }
+.koe-task-resolution { margin: 0; padding: var(--koe-space-3); border-radius: var(--koe-radius-xs); font-size: var(--koe-text-caption); color: var(--koe-text-secondary); background: color-mix(in srgb, var(--koe-system-green) 8%, transparent); white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } /* caption on green 8 %, radius 4 */
+.koe-task-more { display: flex; justify-content: center; }
+.koe-task-card-footer { display: flex; align-items: center; gap: var(--koe-space-3); }
+.koe-task-add { display: flex; align-items: center; gap: var(--koe-space-3); margin: var(--koe-space-4); padding: var(--koe-space-4) var(--koe-space-5); border-radius: var(--koe-radius-field-inset); background: var(--koe-fill-subtle); color: var(--koe-text-secondary); } /* The quick-add field (TaskBoardView.swift): 10 × 8 padding, radius 7, text 5 %. */
+.koe-task-add input { flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--koe-text); font-size: var(--koe-text-callout); }
+.koe-task-columns-picker { display: flex; flex: none; width: 100%; } /* The narrow board's column picker (TaskBoardView.swift): equal segments, the selected one at accent 15 %. */
+.koe-task-columns-picker [role="radio"] { flex: 1; border-radius: var(--koe-radius-field-inset); }
+.koe-task-columns-picker [role="radio"][aria-checked="true"] { background: var(--koe-selected); box-shadow: none; }
+.koe-task-columns-picker [role="radio"][data-targeted="true"] { box-shadow: var(--koe-shadow-drop-target); }
+.koe-task-detail { display: flex; flex-direction: column; gap: var(--koe-space-6); padding: var(--koe-space-8); } /* The detail (TaskCardView.swift): the shared Popover beside the card, 380 wide (set by the code), 16 padding, 12 between rows, as tall as its content. */
+.koe-task-detail-title { display: block; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; resize: none; overflow-y: auto; color: var(--koe-text); font-family: var(--koe-font-ui); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); line-height: var(--koe-line-height); } /* .headline (13 semibold), plain, 1 to 4 lines (the code sets its height) */
+.koe-task-detail-menus { display: flex; flex-wrap: wrap; gap: var(--koe-space-4); } /* the three small bordered pop-up buttons, symbol inside */
+.koe-task-detail-field[data-field="resolution"] > span { color: var(--koe-system-green); }
+.koe-task-detail-field textarea { min-height: 60px; max-height: 200px; resize: none; overflow-y: auto; padding: var(--koe-space-3); border: 0; border-radius: var(--koe-radius-editor); background: var(--koe-fill-subtle); font-size: var(--koe-text-callout); } /* callout on text 5 %, radius 6, no frame; the code grows it with its text up to 200, then it scrolls, with no resize grip */
+.koe-task-detail-field[data-field="notes"] textarea { min-height: 80px; }
+.koe-task-detail-delete.koe-ui-button { color: var(--koe-system-red); } /* Button(role: .destructive) without a style of its own: a normal bordered button, trash and red text, no red fill */
+.koe-tasks > .koe-screen-header { padding: var(--koe-space-3) var(--koe-space-3) var(--koe-space-2); } /* The screens' header over the board, inside its narrower padding. */

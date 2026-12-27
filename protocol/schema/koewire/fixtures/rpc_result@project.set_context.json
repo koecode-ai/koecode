@@ -1,0 +1,18 @@
+{
+  "type": "rpc_result",
+  "id": "r-project.set_context",
+  "result": {
+    "project": {
+      "id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+      "rev": 8,
+      "name": "KoeCode",
+      "color": "#FF8800",
+      "icon": "waveform",
+      "root_directory": "/home/dev/code/sample-app",
+      "main_session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+      "context": "App de voz para Claude Code.",
+      "context_updated_at": 1762790000000,
+      "context_updated_by": "user"
+    }
+  }
+}

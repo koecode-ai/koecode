@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.settings.json",
+  "title": "agents.settings",
+  "description": "The agent settings: the default agents of sessions and plans, the AI co-authorship of commits, and one configuration per agent of the catalogue (its default mode and model, «New session», plans). The engine keeps them for every client and applies them when it launches each agent; a change reaches the clients as `agents.settings_changed`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.settings`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.settings`.",
+      "properties": {
+        "settings": {
+          "$ref": "../defs/AgentSettings.json",
+          "description": "The whole settings, as `agents.settings` gives them."
+        }
+      },
+      "required": [
+        "settings"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

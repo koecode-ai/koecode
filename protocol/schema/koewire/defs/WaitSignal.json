@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/WaitSignal.json",
+  "title": "WaitSignal",
+  "description": "Where the engine learned of a wait (`SessionWait.signal`).\n\n- `hook`: a hook of the agent (Claude Code's `PermissionRequest`, `Elicitation` or `StopFailure`).\n- `protocol`: the agent's own protocol: the requests and errors of Codex, OpenCode and ACP, and Claude Code's state reports.\n- `terminal`: text read from the agent's screen, the only fallback: the dialogs of a CLI that did not report them. A client should not present such a wait as firm.\n- `engine`: what the engine itself knows: a message it could not deliver, an agent that ended, a plan that needs something. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "hook",
+    "protocol",
+    "terminal",
+    "engine"
+  ]
+}

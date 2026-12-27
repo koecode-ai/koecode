@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.resume.json",
+  "title": "plan.resume",
+  "description": "Resume a paused plan, as the user: the scheduler starts what can start. The engine also sends `plan.upsert`. A plan held because the agent's subscription reached its limit (`usage_limit`), paused or not, is resumed by asking the agent's usage again: the hold is released if there is margin, else moved to the vendor's reset. Errors: `not_found` for an unknown plan, `conflict` for a plan that is not paused and not held so.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.resume`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.resume`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan, running again."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/process.upsert.json",
+  "title": "process.upsert",
+  "description": "A project process, whole: new, or its definition or its state changed.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "projects",
+  "properties": {
+    "process": {
+      "$ref": "../defs/ProjectProcess.json",
+      "description": "The process."
+    }
+  },
+  "required": [
+    "process"
+  ]
+}

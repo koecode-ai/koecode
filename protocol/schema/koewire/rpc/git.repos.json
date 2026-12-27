@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.repos.json",
+  "title": "git.repos",
+  "description": "The git repositories of the scope's folder: the folder itself when it holds `.git` (a folder or a file); else its first ancestor that does; else its immediate, not hidden children that do, in natural order by name. Only looks at the disk: it works without `git`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.repos`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.repos`.",
+      "properties": {
+        "repos": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/GitRepo.json"
+          },
+          "description": "The repositories; empty when there is none."
+        }
+      },
+      "required": [
+        "repos"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

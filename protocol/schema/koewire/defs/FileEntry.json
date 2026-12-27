@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FileEntry.json",
+  "title": "FileEntry",
+  "description": "One entry of a folder listing.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "File or folder name (one path component)."
+    },
+    "is_dir": {
+      "type": "boolean",
+      "description": "A folder."
+    }
+  },
+  "required": [
+    "name",
+    "is_dir"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FileRangeKind.json",
+  "title": "FileRangeKind",
+  "description": "What `files.read_range` found at a path.\n\n- `file`: a regular file; `data`, `size`, `modified_at` and `eof` hold the range read.\n- `not_regular`: something that is not a regular file (a folder, a FIFO, a device, a socket); no bytes.\n- `unreadable`: it does not exist or cannot be opened or read, or the scope's folder no longer exists; no bytes.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "file",
+    "not_regular",
+    "unreadable"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "rpc",
+  "id": "r-engine.power",
+  "method": "engine.power",
+  "params": {}
+}

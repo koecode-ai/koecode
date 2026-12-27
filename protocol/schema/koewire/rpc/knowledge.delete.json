@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.delete.json",
+  "title": "knowledge.delete",
+  "description": "Delete an entry; its folder goes to the engine's trash. The engine also sends `knowledge.removed`. Errors: `not_found` for an unknown project or entry.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.delete`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project, when `scope` is `project`. Lower-case UUID string."
+        },
+        "entry_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The entry. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "scope",
+        "entry_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.delete`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

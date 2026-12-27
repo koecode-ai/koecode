@@ -1,0 +1,6 @@
+{
+  "type": "rpc",
+  "id": "r-engine.shutdown",
+  "method": "engine.shutdown",
+  "params": {}
+}

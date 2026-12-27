@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/alert.upsert.json",
+  "title": "alert.upsert",
+  "description": "An alert came into force, or changed with the same `id`. Sent to every client at once with the push to every registered device.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "alerts",
+  "properties": {
+    "alert": {
+      "$ref": "../defs/Alert.json",
+      "description": "The whole alert."
+    }
+  },
+  "required": [
+    "alert"
+  ]
+}

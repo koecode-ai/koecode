@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-engine.rename",
+  "method": "engine.rename",
+  "params": {
+    "name": "Studio Mac"
+  }
+}

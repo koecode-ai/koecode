@@ -1,0 +1,70 @@
+### usage: koecode devices
+--- stdout
+--- stderr
+usage: koecode devices list | koecode devices revoke <id>
+--- exit 2
+
+### -h: koecode devices -h
+--- stdout
+--- stderr
+usage: koecode devices list | koecode devices revoke <id>
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode devices revoke
+--- stdout
+--- stderr
+usage: koecode devices list | koecode devices revoke <id>
+--- exit 2
+
+### wrong: koecode devices forget x
+--- stdout
+--- stderr
+usage: koecode devices list | koecode devices revoke <id>
+--- exit 2
+
+### absent: koecode devices list
+--- stdout
+--- stderr
+error: no engine is running at <ABSENT> (start it with «koecode serve»): failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode devices list
+--- stdout
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### refused: koecode devices revoke abc
+--- stdout
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### works: koecode devices list
+--- stdout
+  <DEVICE>  Phone  paired <DATE>  seen never
+--- stderr
+--- exit 0
+
+### works: koecode devices revoke abc
+--- stdout
+--- stderr
+error: device abc does not exist
+--- exit 1
+
+### works: koecode devices revoke <DEVICE>
+--- stdout
+Device «Phone» revoked (<DEVICE>)
+--- stderr
+--- exit 0
+
+### works: koecode devices list
+--- stdout
+  (none)
+--- stderr
+--- exit 0
+

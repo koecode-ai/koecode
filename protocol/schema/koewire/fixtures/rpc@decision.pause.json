@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-decision.pause",
+  "method": "decision.pause",
+  "params": {
+    "paused": true
+  }
+}

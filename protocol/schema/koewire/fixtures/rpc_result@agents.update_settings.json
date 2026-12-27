@@ -1,0 +1,46 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.update_settings",
+  "result": {
+    "settings": {
+      "session_agent": "claude_code",
+      "plan_agent": "codex",
+      "plan_agent_saved": true,
+      "co_authorship": false,
+      "co_authorship_saved": true,
+      "agents": [
+        {
+          "id": "claude_code",
+          "permission_mode": "bypassPermissions",
+          "effective_permission_mode": "bypassPermissions",
+          "model": "opus",
+          "effective_model": "opus",
+          "new_session": true,
+          "plans": true
+        },
+        {
+          "id": "codex",
+          "effective_permission_mode": "autoMode",
+          "new_session": true,
+          "plans": true
+        },
+        {
+          "id": "opencode",
+          "permission_mode": "plan",
+          "effective_permission_mode": "plan",
+          "new_session": true,
+          "plans": false,
+          "plans_saved": true
+        },
+        {
+          "id": "user-sample",
+          "effective_permission_mode": "autoMode",
+          "new_session": false,
+          "new_session_saved": true,
+          "plans": false
+        }
+      ]
+    },
+    "changed": true
+  }
+}

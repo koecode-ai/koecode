@@ -1,0 +1,60 @@
+{
+  "when": "Writing a long document: a guide, a report, a manual, a proposal. Its outline is agreed first, its sections are written at the same time and one pass makes them read as one.",
+  "steps": [
+    {
+      "title": "<The document: what it is and who reads it>",
+      "template": "document",
+      "brief": "<What the document is for, who reads it, what it must cover, its language and tone, and where its source material is.>",
+      "steps": [
+        {
+          "title": "Outline and contract",
+          "template": "document",
+          "kind": "contract",
+          "checkpoint": true,
+          "brief": "Read what the document is asked and its source material, and write its outline to `document/OUTLINE.md`: the sections in order, what each covers and what it leaves to another, the terms the whole document uses, and its tone. Commit it.\n\nThen write the contract: what makes the document right for its reader (it covers what it is asked, each fact agrees with its source, its terms are the outline's, it reads as one), each criterion with what to read to check it.",
+          "deliverable": "`document/OUTLINE.md`, committed, and the contract of the document"
+        },
+        {
+          "title": "Sections",
+          "template": "document",
+          "mode": "parallel",
+          "steps": [
+            {
+              "title": "Section A: <its title>",
+              "template": "document",
+              "workspace": true,
+              "paths": [
+                "document/section-a.md"
+              ],
+              "brief": "<What this section covers, and where its source material is.>\n\nWrite it to `document/section-a.md`, to the outline (`document/OUTLINE.md`): its place, its terms, its tone, and what it leaves to the other sections, which are being written at the same time. Touch no other file. Commit it.",
+              "deliverable": "`document/section-a.md`, committed"
+            },
+            {
+              "title": "Section B: <its title>",
+              "template": "document",
+              "workspace": true,
+              "paths": [
+                "document/section-b.md"
+              ],
+              "brief": "<What this section covers, and where its source material is.>\n\nWrite it to `document/section-b.md`, to the outline (`document/OUTLINE.md`): its place, its terms, its tone, and what it leaves to the other sections, which are being written at the same time. Touch no other file. Commit it.",
+              "deliverable": "`document/section-b.md`, committed"
+            }
+          ]
+        },
+        {
+          "title": "Coherence",
+          "template": "document",
+          "brief": "The sections were written separately, at the same time. Read the whole document in order, as its reader will, and make it one: the same terms for the same things, nothing said twice and nothing missing between two sections, references from one section to another that hold, one tone.\n\nCorrect the sections themselves, and write what joins them (an introduction, a table of contents) when the outline asks for it. Do not rewrite what already reads well. Commit it.",
+          "deliverable": "The whole document, committed, reading as one"
+        },
+        {
+          "title": "Review",
+          "template": "document",
+          "kind": "review",
+          "check_level": "contract",
+          "brief": "The work of this block is a document, not code: the criteria are checked by reading it whole, against its outline and its source material."
+        }
+      ]
+    }
+  ]
+}

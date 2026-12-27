@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.tailcat.json",
+  "title": "remote.tailcat",
+  "description": "Register this device's Tailcat node key, so it gets into the engine's tunnel while no pairing window is open, and get the engine's address. One key per device: a new key replaces the device's previous one. Kept until the device is revoked. Errors: `invalid_params` (not a node key), `conflict` (another device's key, or, over Tailcat, a key other than the one of this connection's own tunnel).",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.tailcat`.",
+      "properties": {
+        "node_key": {
+          "type": "string",
+          "description": "The device's public node key, as `nodekey:` and 64 lower-case hexadecimal digits."
+        }
+      },
+      "required": [
+        "node_key"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.tailcat`.",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The engine's Tailcat address (`tc`), only while its remote access is `running`."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

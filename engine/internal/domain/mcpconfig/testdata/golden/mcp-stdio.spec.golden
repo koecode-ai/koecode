@@ -1,0 +1,12 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+exec '$REC/recexe' '--flag' 'it'\''s two' 's3cret' '$HOME'
+[dir]
+$FOLDER
+[env]
+FROM_DEF=s3cret
+KEPT=def
+LISTER=1

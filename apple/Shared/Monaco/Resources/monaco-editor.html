@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+        #container {
+            width: 100%;
+            height: 100%;
+        }
+        /* Monaco's keyboard button on iOS brings up the on-screen keyboard:
+           with a hardware keyboard connected, and on the iPhone, the app marks
+           the root and the button goes (MonacoWebView.swift). */
+        .no-keyboard-button .monaco-editor .iPadShowKeyboard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <script src="vs/loader.js"></script>
+    <script>
+        let editor = null;
+        let currentLanguage = 'plaintext';
+        let currentTheme = 'vs-dark';
+        // Set while setContent runs, so loading a file from disk does not mark it as edited.
+        let programmaticChange = false;
+        // Which text the editor has, as told by whoever called setContent. It goes back with
+        // each edit, to know which text was edited.
+        let contentRevision = 0;
+
+        require.config({
+            paths: {
+                'vs': 'vs'
+            }
+        });
+
+        function initEditor(config) {
+            currentLanguage = config.language || 'plaintext';
+            currentTheme = config.theme || 'vs-dark';
+
+            require(['vs/editor/editor.main'], function() {
+                editor = monaco.editor.create(document.getElementById('container'), {
+                    value: '',
+                    language: currentLanguage,
+                    theme: currentTheme,
+                    automaticLayout: true,
+                    readOnly: config.readOnly !== false,
+                    lineNumbers: config.lineNumbers !== false ? 'on' : 'off',
+                    minimap: { enabled: config.minimap === true },
+                    fontSize: config.fontSize || 13,
+                    scrollBeyondLastLine: false,
+                    wordWrap: 'off',
+                    renderWhitespace: 'selection',
+                    padding: { top: 8, bottom: config.bottomPadding ?? 8 },
+                    overviewRulerLanes: config.overviewRuler === false ? 0 : 3,
+                    hideCursorInOverviewRuler: config.overviewRuler === false,
+                    overviewRulerBorder: config.overviewRuler !== false
+                });
+
+                // Cmd+S to save content
+                editor.addCommand(
+                    monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
+                    save
+                );
+
+                // Report every edit by the user with the whole text, which is what is unsaved. Changes
+                // made by setValue from Swift are skipped by `programmaticChange` or `e.isFlush`.
+                editor.onDidChangeModelContent(function(e) {
+                    if (programmaticChange || e.isFlush) return;
+                    if (window.webkit.messageHandlers.monacoModified) {
+                        window.webkit.messageHandlers.monacoModified.postMessage({
+                            text: editor.getValue(), revision: contentRevision
+                        });
+                    }
+                });
+
+                window.webkit.messageHandlers.monacoReady.postMessage({});
+            });
+        }
+
+        // Asks Swift to write the whole text, and says which one it was made on.
+        function save() {
+            window.webkit.messageHandlers.monacoSave.postMessage({
+                text: editor.getValue(), revision: contentRevision
+            });
+        }
+
+        function setContent(content, viewStateJSON, revision) {
+            if (!editor) return;
+            contentRevision = revision || 0;
+            programmaticChange = true;
+            editor.setValue(content);
+            programmaticChange = false;
+            if (viewStateJSON) {
+                try {
+                    const state = JSON.parse(viewStateJSON);
+                    if (state) editor.restoreViewState(state);
+                } catch (e) { /* corrupt state, ignored */ }
+            }
+        }
+
+        // The cursor, selection and scroll as JSON, to restore them on coming back to this
+        // file. Called right before changing to another one.
+        function getViewState() {
+            if (!editor) return null;
+            const state = editor.saveViewState();
+            return state ? JSON.stringify(state) : null;
+        }
+
+        function setLanguage(language) {
+            currentLanguage = language;
+            if (editor) {
+                monaco.editor.setModelLanguage(editor.getModel(), language);
+            }
+        }
+
+        function setBottomPadding(points) {
+            if (editor) editor.updateOptions({ padding: { top: 8, bottom: points } });
+        }
+
+        function setReadOnly(readOnly) {
+            if (editor) editor.updateOptions({ readOnly: readOnly });
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            monaco.editor.setTheme(theme);
+        }
+
+        function revealLine(line, column) {
+            if (!editor) return;
+            const l = Math.max(1, line | 0);
+            const c = Math.max(1, (column | 0) || 1);
+            editor.revealLineInCenter(l);
+            editor.setPosition({ lineNumber: l, column: c });
+            editor.focus();
+        }
+
+        // Selects a range and centers it. Without `endLine` and `endColumn` it only places the
+        // cursor, as `revealLine`.
+        function revealRange(startLine, startColumn, endLine, endColumn) {
+            if (!editor) return;
+            const sL = Math.max(1, startLine | 0);
+            const sC = Math.max(1, (startColumn | 0) || 1);
+            const eL = endLine ? Math.max(1, endLine | 0) : sL;
+            const eC = endColumn ? Math.max(1, endColumn | 0) : sC;
+            const range = {
+                startLineNumber: sL,
+                startColumn: sC,
+                endLineNumber: eL,
+                endColumn: eC,
+            };
+            editor.setSelection(range);
+            editor.revealRangeInCenter(range);
+            editor.focus();
+        }
+
+        // The editor's state for outside queries: cursor, selection, selected text and language.
+        function getEditorState() {
+            if (!editor) return null;
+            const position = editor.getPosition();
+            const selection = editor.getSelection();
+            const model = editor.getModel();
+            const selectedText = (selection && !selection.isEmpty() && model)
+                ? model.getValueInRange(selection)
+                : '';
+            return JSON.stringify({
+                line: position ? position.lineNumber : 1,
+                column: position ? position.column : 1,
+                selection_start_line: selection ? selection.startLineNumber : 1,
+                selection_start_column: selection ? selection.startColumn : 1,
+                selection_end_line: selection ? selection.endLineNumber : 1,
+                selection_end_column: selection ? selection.endColumn : 1,
+                selected_text: selectedText,
+                language: currentLanguage,
+            });
+        }
+    </script>
+</body>
+</html>

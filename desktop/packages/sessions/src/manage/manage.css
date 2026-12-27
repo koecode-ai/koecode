@@ -1,0 +1,117 @@
+/* New session, the row's menu, the questions before acting and the project's Sesiones tab (@koe/sessions). The
+   dialogs and menus are the shell's Dialog and Menu; only their contents are styled here. */
+.koe-confirm-message { margin: 0; line-height: var(--koe-line-height); }
+/* The folder on a line of its own, over the text (`\n\n` in the message), broken anywhere when it is long. */
+.koe-folder-trust .koe-confirm-message { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* The new session's sheet (apple/macOS/Views/NewSessionView.swift): fields 20 apart, each label above its
+   control in subheadline medium secondary, 6 apart; the folder in a 28 px box with Choose beside it. */
+.koe-new-session-form { display: flex; flex-direction: column; gap: var(--koe-space-10); }
+.koe-form-field { display: flex; flex-direction: column; gap: var(--koe-space-3); min-width: 0; }
+.koe-form-label { font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-medium); color: var(--koe-text-secondary); }
+.koe-form-note { margin: 0; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); }
+.koe-form-error { margin: 0; font-size: var(--koe-text-callout); color: var(--koe-system-red); }
+.koe-folder-choice { display: flex; align-items: center; gap: var(--koe-space-5); min-width: 0; }
+.koe-folder-box { display: flex; flex: 1; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; min-width: 0; height: var(--koe-control-h); padding: 0 var(--koe-space-5); border: 1px solid var(--koe-separator); border-radius: var(--koe-radius-sm); background: var(--koe-control-bg); }
+.koe-folder-box-icon { flex: none; color: var(--koe-text-secondary); }
+/* A long path loses its start, so the folder's own name stays in view. */
+/* Right to left so that a long path loses its start, not its end; the path itself is isolated left to right (`bdi`),
+ * or its leading «/» would move to its end. */
+.koe-folder-path { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.koe-folder-path[data-empty="true"] { color: var(--koe-text-tertiary); direction: ltr; }
+
+.koe-session-menu { position: relative; display: flex; align-items: center; }
+.koe-session-menu-button { opacity: 0.6; }
+/* The session header's title and its menu's frame (AgentActions.tsx): a row that gives way to the window's width. */
+.koe-session-title-menu, .koe-session-title-menu > .koe-session-menu { display: flex; align-items: center; min-width: 0; }
+.koe-session-row:hover .koe-session-menu-button, .koe-session-row:focus-within .koe-session-menu-button, .koe-session-menu-button[aria-expanded="true"] { opacity: 1; }
+
+.koe-project-sessions { display: flex; flex-direction: column; gap: var(--koe-space-5); padding: var(--koe-space-8) var(--koe-space-10); overflow: auto; }
+.koe-project-sessions-header { display: flex; align-items: center; gap: var(--koe-space-4); }
+.koe-project-sessions-running { color: var(--koe-text-secondary); }
+.koe-spacer { flex: 1; }
+.koe-project-session-list { list-style: none; margin: 0; padding: 0; border-radius: var(--koe-radius-lg); background: var(--koe-fill-subtle); overflow: hidden; }
+.koe-project-session-list li + li { border-top: 1px solid var(--koe-separator); }
+.koe-project-session-row { display: flex; align-items: center; gap: var(--koe-space-6); width: 100%; padding: var(--koe-space-4) var(--koe-space-6); border: 0; background: none; text-align: start; color: inherit; }
+.koe-project-session-row:hover { background: var(--koe-hover); }
+.koe-project-session-text { flex: 1; display: flex; flex-direction: column; gap: var(--koe-space-1); min-width: 0; }
+.koe-project-session-title { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; }
+.koe-project-session-name { font-weight: var(--koe-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-project-session-row:not([data-running="true"]) .koe-project-session-name { color: var(--koe-text-secondary); }
+.koe-project-session-path { font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-project-session-status { flex: none; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-main-badge { flex: none; padding: var(--koe-space-1) var(--koe-space-3); border-radius: var(--koe-radius-pill); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-accent); background: var(--koe-selected); }
+/* «Nuevo proyecto»: the Mac's project colours as round swatches and its symbols as a grid (MacProjectContextMenu). */
+.koe-new-project-swatches { display: flex; flex-wrap: wrap; gap: var(--koe-space-3); }
+.koe-new-project-swatch { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 2px solid transparent; }
+.koe-new-project-swatch[aria-checked="true"] { border-color: var(--koe-text); }
+.koe-new-project-swatch:focus-visible { box-shadow: 0 0 0 var(--koe-focus-ring-width) var(--koe-accent); }
+.koe-new-project-icons { display: grid; grid-template-columns: repeat(auto-fill, var(--koe-control-h)); gap: var(--koe-space-1); }
+.koe-new-project-icon { display: flex; align-items: center; justify-content: center; width: var(--koe-control-h); height: var(--koe-control-h); padding: 0; border: 0; border-radius: var(--koe-radius-sm); background: none; color: var(--koe-text); }
+.koe-new-project-icons[data-dimmed="true"] { opacity: 0.45; }
+.koe-new-project-icon[aria-checked="true"] { background: color-mix(in srgb, var(--koe-project-color) 15%, transparent); color: var(--koe-project-color); }
+.koe-new-project-icon:focus-visible { box-shadow: 0 0 0 var(--koe-focus-ring-width) var(--koe-accent); }
+
+/* A long agent name (one the user added) stays on one line and is cut, without widening the form. */
+.koe-agent-select { max-width: 100%; min-width: 0; }
+.koe-agent-select .koe-ui-select-label, .koe-agent-select .koe-ui-menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* «Nueva sesión»: the project picker with «Nuevo proyecto…» beside it, and an engine with none yet. */
+.koe-project-choice { display: flex; align-items: center; gap: var(--koe-space-5); min-width: 0; }
+.koe-new-session-no-project { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-4); }
+
+/* «Nuevo proyecto»'s picture: its preview, as large as two controls, and Choose / Remove beside it. */
+.koe-new-project-picture { display: flex; align-items: center; gap: var(--koe-space-5); }
+.koe-new-project-picture-preview { flex: none; width: calc(var(--koe-control-h) * 2); height: calc(var(--koe-control-h) * 2); border-radius: var(--koe-radius-md); object-fit: cover; }
+
+/* «Más agentes…», a link to Settings › Agents: right under the agent picker when there is one, a field of its own
+   when there is not. */
+.koe-more-agents { align-self: flex-start; }
+.koe-more-agents[data-under-picker="true"] { margin-block-start: calc(var(--koe-space-10) * -1 + var(--koe-space-3)); }
+
+/* What the agent and the model are for, right under them. */
+.koe-agent-fields-note { margin-block-start: calc(var(--koe-space-10) * -1 + var(--koe-space-3)); }
+
+/* The engine's folder browser, in place of the form: where the open folder is, then its folders in a list that scrolls
+   by itself, so «Nueva carpeta…» and «Usar» stay in view. */
+.koe-folder-browser-body { gap: var(--koe-space-6); }
+.koe-folder-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-1); min-width: 0; }
+.koe-folder-crumb { display: flex; align-items: center; gap: var(--koe-space-1); min-width: 0; max-width: 100%; }
+.koe-folder-crumb button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--koe-space-1) var(--koe-space-2); border: 0; border-radius: var(--koe-radius-sm); background: none; color: var(--koe-accent); font: inherit; }
+.koe-folder-crumb button:disabled { color: var(--koe-text); font-weight: var(--koe-weight-medium); }
+.koe-folder-list { list-style: none; margin: 0; padding: var(--koe-space-2); max-height: 260px; overflow: auto; border: 1px solid var(--koe-separator); border-radius: var(--koe-radius-md); background: var(--koe-control-bg); }
+.koe-folder-list:empty { display: none; }
+.koe-folder-row { display: flex; align-items: center; gap: var(--koe-space-4); width: 100%; box-sizing: border-box; min-height: var(--koe-control-h); padding: 0 var(--koe-space-4); border: 0; border-radius: var(--koe-radius-sm); background: none; color: inherit; font: inherit; text-align: start; }
+.koe-folder-row:hover:not(:disabled) { background: var(--koe-hover); }
+.koe-folder-row:focus-visible, .koe-folder-crumb button:focus-visible { outline: none; box-shadow: 0 0 0 var(--koe-focus-ring-width) var(--koe-accent); }
+.koe-folder-row:disabled { color: var(--koe-text-tertiary); }
+.koe-folder-row-icon { flex: none; color: var(--koe-accent); }
+.koe-folder-row:disabled .koe-folder-row-icon { color: var(--koe-text-tertiary); }
+.koe-folder-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-folder-row-project { flex: 0 1 auto; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); }
+.koe-new-folder { align-self: flex-start; }
+.koe-new-folder-name { flex: 1; min-width: 0; }
+.koe-folder-failure { display: flex; flex-direction: column; gap: var(--koe-space-6); }
+
+/* «Icono…»: the Mac's submenu «Icono» as a grid in a popover beside the row, laid out as a menu (its padding, its
+   highlight, its separator and its 22 px entries): the project's symbols in rows of seven 28 px cells, the current
+   one on the selection colour in the accent; then «Imagen personalizada…» and «Quitar imagen personalizada». */
+.koe-project-icon-picker { padding: var(--koe-space-3); -webkit-user-select: none; user-select: none; cursor: default; }
+.koe-project-icon-grid { display: grid; grid-template-columns: repeat(var(--koe-project-icon-columns), var(--koe-control-h)); gap: var(--koe-space-1); padding: var(--koe-space-1); }
+.koe-project-icon-cell { display: flex; align-items: center; justify-content: center; width: var(--koe-control-h); height: var(--koe-control-h); padding: 0; border: 0; border-radius: var(--koe-radius-sm); background: none; color: var(--koe-text); outline: none; }
+.koe-project-icon-cell[aria-checked="true"] { background: var(--koe-selected); color: var(--koe-accent); }
+.koe-project-icon-separator { height: 1px; margin: var(--koe-space-2) var(--koe-space-4); background: var(--koe-separator); }
+.koe-project-icon-action { display: flex; align-items: center; width: 100%; box-sizing: border-box; min-height: var(--koe-control-h-sm); padding: var(--koe-space-1) var(--koe-space-4); border: 0; border-radius: var(--koe-radius-sm); background: none; color: var(--koe-text); font: inherit; text-align: start; white-space: nowrap; outline: none; }
+/* The highlight follows the focus, which the keyboard and the pointer both move: a menu's. Not before either has
+   moved: on opening only the project's icon shows marked. */
+[data-moved] > * > .koe-project-icon-cell:focus, [data-moved] > .koe-project-icon-action:focus { background: var(--koe-accent-fill); color: var(--koe-text-on-accent); }
+
+/* «Renombrar proyecto», the Mac's alert with a field: no separators; the field as wide as the alert, right under the
+   title; Cancel and «Renombrar» share the row in two equal halves. */
+.koe-project-rename .koe-ui-dialog-title { padding-bottom: var(--koe-space-4); }
+/* 4 px above and below the field: room for its focus ring, which the body (it scrolls) would cut. */
+.koe-project-rename .koe-ui-dialog-body { padding-top: var(--koe-space-2); padding-bottom: var(--koe-space-2); border-top: 0; }
+.koe-project-rename-field { width: 100%; box-sizing: border-box; }
+.koe-project-rename .koe-ui-dialog-footer { padding: var(--koe-space-8) var(--koe-space-12) var(--koe-space-12); border-top: 0; }
+.koe-project-rename .koe-ui-dialog-actions { flex: 1 1 auto; margin-inline-start: 0; }
+.koe-project-rename .koe-ui-dialog-actions > * { flex: 1 1 0; min-width: 0; }

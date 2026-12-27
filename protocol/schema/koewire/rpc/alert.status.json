@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/alert.status.json",
+  "title": "alert.status",
+  "description": "State of the engine's alerts (`koecode alerts status`): the user's four switches, whether it has KoeCode's push relay, and each paired device's push registration. Never carries a token, a key or a permit.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "cli",
+    "desktop_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `alert.status`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `alert.status`.",
+      "properties": {
+        "relay": {
+          "type": "boolean",
+          "description": "The engine was built with the push relay (capability `push_relay`). Without it, a device gets alerts only while it is connected."
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PushDeviceStatus.json"
+          },
+          "description": "Every paired device, oldest pairing first."
+        },
+        "settings": {
+          "$ref": "../defs/AlertSettings.json",
+          "description": "The user's four switches of alerts."
+        }
+      },
+      "required": [
+        "relay",
+        "devices"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

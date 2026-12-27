@@ -1,0 +1,71 @@
+{
+  "type": "agents.changed",
+  "seq": 412,
+  "agents": [
+    {
+      "id": "claude_code",
+      "name": "Claude Code",
+      "provider": "claude_code",
+      "origin": "included",
+      "installed": true,
+      "login": "unchecked",
+      "permission_modes": [
+        "default",
+        "acceptEdits",
+        "plan",
+        "bypassPermissions"
+      ],
+      "default_permission_mode": "default"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "provider": "acp",
+      "origin": "included",
+      "installed": false,
+      "login": "unchecked",
+      "limitations": {
+        "code": "agent_limitations_gemini_cli",
+        "text": "Since June 2026, free accounts and Google AI Pro and Ultra use Antigravity; Gemini CLI is for Code Assist and paid API keys"
+      },
+      "unavailable": {
+        "code": "agent_not_found",
+        "args": {
+          "agent": "Gemini CLI",
+          "command": "gemini"
+        },
+        "text": "Gemini CLI's gemini command was not found"
+      },
+      "command": "gemini",
+      "args": [
+        "--acp"
+      ],
+      "permission_modes": [
+        "default",
+        "acceptEdits",
+        "plan",
+        "bypassPermissions"
+      ],
+      "default_permission_mode": "default"
+    },
+    {
+      "id": "user-qwen-code",
+      "name": "Qwen Code",
+      "provider": "acp",
+      "origin": "user",
+      "installed": true,
+      "login": "ok",
+      "command": "qwen",
+      "args": [
+        "--acp"
+      ],
+      "permission_modes": [
+        "default",
+        "acceptEdits",
+        "plan",
+        "bypassPermissions"
+      ],
+      "default_permission_mode": "default"
+    }
+  ]
+}

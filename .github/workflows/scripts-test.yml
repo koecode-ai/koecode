@@ -1,0 +1,72 @@
+# The tests of building, signing and publishing a version. Every service they
+# talk to is replaced and every key is made for the test, so they need no
+# secret. The tests of Apple's tools run on macOS only; the others on both.
+name: Release scripts tests
+
+on:
+  push:
+    branches: [main]
+    # What the tests run or read.
+    paths: &paths
+      - "scripts/**"
+      - "release.json"
+      - "docs/release.md"
+      - "apple/scripts/**"
+      - "apple/Config/ThinkBigLabs.xcconfig"
+      - "apple/KoeCode.xcodeproj/project.pbxproj"
+      - "apple/Shared/Resources/WhatsNew/**"
+      - "assets/whatsnew/**"
+      - "android/gradle.properties"
+      - "android/scripts/**"
+      - "desktop/package.json"
+      - "desktop/package-lock.json"
+      - "desktop/scripts/*"
+      - "desktop/src-tauri/tauri*.conf.json"
+      - "engine/scripts/version.sh"
+      # Where each app and the engine look for their updates.
+      - "apple/macOS/**/*.swift"
+      - "engine/internal/updater/updater.go"
+      - "engine/packaging/install.sh"
+      - "engine/packaging/install.ps1"
+      - ".github/workflows/release.yml"
+      - ".github/workflows/scripts-test.yml"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scripts-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Release scripts tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      # Tauri's command signs the updates of the test.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: desktop
+
+      # Without them their tests would be skipped, not failed.
+      - name: The tools the tests need
+        run: |
+          pwsh -Version
+          desktop/node_modules/.bin/tauri --version
+
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'

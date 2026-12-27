@@ -1,0 +1,19 @@
+{
+  "type": "rpc_result",
+  "id": "r-legacy.import",
+  "result": {
+    "imported": {
+      "projects": 1,
+      "sessions": 3,
+      "tasks": 4
+    },
+    "failed": [
+      {
+        "area": "tasks",
+        "source": ".koecode/tasks/3F2A1B4C-5D6E-4F70-8A9B-0C1D2E3F4A5B.json",
+        "error": "invalid character '}' looking for beginning of value"
+      }
+    ],
+    "main_session_missing": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.rotate.json",
+  "title": "remote.rotate",
+  "description": "Change the engine's remote address: new node key and pre-shared key for its tunnel, so the old address no longer leads to the engine. The relay region and the devices' node keys stay: paired devices keep getting in, and get the new address with `remote.tailcat` when `remote.changed` says it runs again. With remote access off it only makes the new keys, used once it is turned on. The answer carries the new address when the new tunnel came up in time; the old tunnel closes after the answer.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.rotate`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.rotate`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/RemoteStatus.json",
+          "description": "Remote access now."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

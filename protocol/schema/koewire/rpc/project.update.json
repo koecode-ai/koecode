@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.update.json",
+  "title": "project.update",
+  "description": "Change a project's name, colour, icon, agent or model. Only the fields given change. A new name also renames the project's main session, which carries it; a new icon removes the project's picture (`image` and `custom_icon`), as choosing an icon does in the app. When something changes, the engine sends `project.upsert` (and `session.patch` for the main session's name). `agent` and `model` set or remove the project's own, for the sessions created and the plan agents launched from then on. `main_session_id` makes another of the project's sessions its main one. Errors: `not_found` for an unknown project or session; `invalid_params` for an empty name, colour or icon, a name that cannot be a project's (its main session carries it, so a project takes only a name a session can take), a session that is not the project's, an agent the catalogue does not have, or a model the project's agent does not offer or without an agent; nothing changes then.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.update`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "The new name, one a session can take too. Absent: unchanged."
+        },
+        "color": {
+          "type": "string",
+          "description": "The new colour, as `Project.color`. Absent: unchanged."
+        },
+        "icon": {
+          "type": "string",
+          "description": "The new icon, as `Project.icon` (an SF Symbol name). Absent: unchanged."
+        },
+        "agent": {
+          "type": "string",
+          "description": "The new agent, as `Project.agent`: an id of the agent catalogue, installed or not. Empty: the project has no agent of its own any more. Another agent, or none, removes the project's model, unless `model` gives one of the new agent's. Absent: unchanged."
+        },
+        "model": {
+          "type": "string",
+          "description": "The new model, as `Project.model`: one the project's agent offers (`agent` when given, else the one it has). Empty: no model of its own. Absent: unchanged, unless `agent` changes."
+        },
+        "main_session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session that becomes the project's main one; it must belong to the project. The main session before it stays, as a regular session. Absent: unchanged. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.update`.",
+      "properties": {
+        "project": {
+          "$ref": "../defs/Project.json",
+          "description": "The project as stored."
+        }
+      },
+      "required": [
+        "project"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.list.json",
+  "title": "knowledge.list",
+  "description": "The entries of a scope, without bodies. Errors: `not_found` for an unknown project or entry.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.list`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project, when `scope` is `project`. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.list`.",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/KnowledgeEntry.json",
+            "description": "An entry."
+          },
+          "description": "The entries."
+        }
+      },
+      "required": [
+        "entries"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

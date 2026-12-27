@@ -1,0 +1,10 @@
+[argv]
+$REC/recexe
+--flag
+it's two
+s3cret
+$HOME
+[env]
+FROM_DEF=s3cret
+KEPT=def
+LISTER=1

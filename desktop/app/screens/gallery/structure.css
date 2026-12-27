@@ -1,0 +1,68 @@
+/* The frames of the structure gallery (structure.tsx). Development only, with the app's tokens. */
+
+/* A list's background: the content colour, with a border, as a sidebar or a panel shows rows. */
+.koe-gallery-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--koe-space-1);
+  min-width: 0;
+  padding: var(--koe-space-3);
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-md);
+  background: var(--koe-content-bg);
+}
+
+/* A bar or a page in a bordered box with the content background, at the section's width. */
+.koe-gallery-frame {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-md);
+  background: var(--koe-content-bg);
+  overflow: hidden;
+}
+
+.koe-gallery-frame[data-narrow="true"] {
+  flex: none;
+  width: 320px;
+}
+
+/* Two panel headers side by side, as two panels of a session meet. */
+.koe-gallery-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-md);
+  background: var(--koe-content-bg);
+  overflow: hidden;
+}
+
+.koe-gallery-split > * + * {
+  border-left: 1px solid var(--koe-separator);
+}
+
+/* The rail's column: a window's height, or a short one that has to scroll. */
+.koe-gallery-rail {
+  display: flex;
+  height: 400px;
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-md);
+  overflow: hidden;
+}
+
+.koe-gallery-rail[data-short="true"] {
+  height: 160px;
+}
+
+.koe-gallery-popover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--koe-space-4);
+}
+
+.koe-gallery-popover-detail {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}

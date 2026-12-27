@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ToolLocation.json",
+  "title": "ToolLocation",
+  "description": "A file a tool call works on, from the call's structured data (never from its text).",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "The file: relative to the session's folder when it is inside it (never starting with `..` nor with a `..` segment), otherwise absolute and clean."
+    },
+    "line": {
+      "type": "integer",
+      "description": "Line in the file, from 1, when the agent gave one."
+    }
+  },
+  "required": [
+    "path"
+  ]
+}

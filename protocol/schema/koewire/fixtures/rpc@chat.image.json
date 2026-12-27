@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-chat.image",
+  "method": "chat.image",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "image_id": "33b76a9d-cd89-4fd0-bdb0-5bed9e925386"
+  }
+}

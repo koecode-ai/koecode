@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.add.json",
+  "title": "agents.add",
+  "description": "Add an ACP agent by its command, one the catalogue does not include (Qwen Code: `qwen --acp`). It is kept in the engine's state, without environment variables, and gets the id `user-` and its name. The engine checks ACP initialize before saving, without opening a session. Failure details include agent_not_found, agent_not_acp, agent_check_login and agent_check_timeout. The clients get `agents.changed`. Errors: `invalid_params`, with a `detail`, for an empty name or command, an id that exists, or a command that is a package launcher (`npx`…) or a known third-party adapter.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.add`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, as the user sees it."
+        },
+        "command": {
+          "type": "string",
+          "description": "The executable: a name looked up in the login shell's PATH, or a path."
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The arguments after `command` (`--acp`). Absent: none."
+        }
+      },
+      "required": [
+        "name",
+        "command"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.add`.",
+      "properties": {
+        "agent": {
+          "$ref": "../defs/CatalogAgent.json",
+          "description": "The agent added."
+        }
+      },
+      "required": [
+        "agent"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

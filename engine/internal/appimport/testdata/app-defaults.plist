@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSWindow Frame main</key>
+	<string>0 0 1440 900 0 0 1440 875 </string>
+	<key>appLanguage</key>
+	<string>es</string>
+	<key>nested</key>
+	<dict>
+		<key>savedProjects</key>
+		<data>
+		bm90IHRoaXMgb25l
+		</data>
+	</dict>
+	<key>recentFolders</key>
+	<array>
+		<string>/home/koe/web</string>
+		<data>
+		AAAA
+		</data>
+	</array>
+	<key>lastLaunch</key>
+	<date>2026-11-10T09:00:00Z</date>
+	<key>savedProjects</key>
+	<data>
+	W3siaWQiOiI4RjJENkMxRS0zQjRBLTRDNUQtOUU4Ri0wQTFCMkMzRDRFNUYiLCJuYW1l
+	IjoiV2ViIiwiY3JlYXRlZEF0Ijo3MDAwMDAwMDAuMjUsInNvcnRPcmRlciI6MCwiY29s
+	b3IiOiJibHVlIiwiaWNvbiI6Imdsb2JlIiwicm9vdERpcmVjdG9yeSI6Ii9ob21lL2tv
+	ZS93ZWIiLCJwcm9jZXNzZXMiOlt7ImlkIjoiMEI2RTRDMUEtN0QyRi00RTNCLThBOUMt
+	MUQyRTNGNEE1QjZDIiwibmFtZSI6IkRldiBzZXJ2ZXIiLCJjb21tYW5kIjoibnBtIHJ1
+	biBkZXYiLCJmb2xkZXIiOiJmcm9udGVuZCIsInVybCI6Imh0dHA6Ly9sb2NhbGhvc3Q6
+	NDIwMCIsImNyZWF0ZWRBdCI6Nzg0MDAwMDAwLjV9LHsiaWQiOiIxQzdGNUQyQi04RTNB
+	LTRGNEMtOUJBRC0yRTNGNEE1QjZDN0QiLCJuYW1lIjoiICBUZXN0cyAgIiwiY29tbWFu
+	ZCI6IiAgbnBtIHRlc3QgLS0gLS13YXRjaCAiLCJjcmVhdGVkQXQiOjc4NDAwMDEwMH0s
+	eyJpZCI6IjJEOEE2RTNDLTlGNEItNEE1RC1BQ0JFLTNGNEE1QjZDN0Q4RSIsIm5hbWUi
+	OiJTaW4gY29tYW5kbyIsImNvbW1hbmQiOiIgICAiLCJjcmVhdGVkQXQiOjc4NDAwMDIw
+	MH1dfSx7ImlkIjoiM0U5QjdGNEQtQTA1Qy00QjZFLUJEQ0YtNEE1QjZDN0Q4RTlGIiwi
+	bmFtZSI6IkFQSSIsImNyZWF0ZWRBdCI6NzAwMDAwMDAxLCJjb2xvciI6InJlZCIsImlj
+	b24iOiJzZXJ2ZXIucmFjayIsInJvb3REaXJlY3RvcnkiOiIvc3J2L2tvZS9hcGkvIiwi
+	cHJvY2Vzc2VzIjpbeyJpZCI6IjRGQUM4QTVFLUIxNkQtNEM3Ri04RTBBLTVCNkM3RDhF
+	OUZBMCIsIm5hbWUiOiJXb3JrZXIiLCJjb21tYW5kIjoiZ28gcnVuIC4vY21kL3dvcmtl
+	ciIsImZvbGRlciI6IiIsInVybCI6IiIsImNyZWF0ZWRBdCI6Nzg0MDAwMzAwfV19LHsi
+	aWQiOiI1QUJEOUI2Ri1DMjdFLTREOEEtOUYxQi02QzdEOEU5RkEwQjEiLCJuYW1lIjoi
+	U2luIG1vdG9yIiwiY3JlYXRlZEF0Ijo3MDAwMDAwMDIsImNvbG9yIjoiZ3JlZW4iLCJp
+	Y29uIjoiZm9sZGVyIiwicm9vdERpcmVjdG9yeSI6Ii9ob21lL2tvZS9vdHJvIiwicHJv
+	Y2Vzc2VzIjpbeyJpZCI6IjZCQ0VBQzdBLUQzOEYtNEU5Qi1BMDJDLTdEOEU5RkEwQjFD
+	MiIsIm5hbWUiOiJXYXRjaGVyIiwiY29tbWFuZCI6Im1ha2Ugd2F0Y2giLCJjcmVhdGVk
+	QXQiOjc4NDAwMDQwMH1dfSx7ImlkIjoiN0NERkJEOEItRTQ5QS00RkFDLUIxM0QtOEU5
+	RkEwQjFDMkQzIiwibmFtZSI6IlNpbiBwcm9jZXNvcyIsImNyZWF0ZWRBdCI6NzAwMDAw
+	MDAzLCJjb2xvciI6ImdyYXkiLCJpY29uIjoiZm9sZGVyIiwicm9vdERpcmVjdG9yeSI6
+	Ii9ob21lL2tvZS93ZWIifV0=
+	</data>
+	<key>voiceEnabled</key>
+	<true/>
+</dict>
+</plist>

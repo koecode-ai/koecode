@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.remove.json",
+  "title": "agents.remove",
+  "description": "Remove an agent the user added. Its saved sessions stay, but starting them fails with a localized error. Its agent settings are deleted, and a default agent that was it goes back to the default. The clients get `agents.changed`, and `agents.settings_changed` when it had settings. Errors: `not_found` (no agent with that id), `invalid_params` (an included agent).",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.remove`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The agent's id."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.remove`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

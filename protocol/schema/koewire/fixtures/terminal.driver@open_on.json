@@ -1,0 +1,15 @@
+{
+  "type": "terminal.driver",
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "slot": "agent",
+  "driver_client_id": "c7",
+  "open_on": {
+    "kind": "ipad",
+    "is_tablet": true,
+    "device_name": "iPad de Ana",
+    "app_version": "3.1.0"
+  },
+  "open_on_client_id": "c7",
+  "cols": 120,
+  "rows": 40
+}

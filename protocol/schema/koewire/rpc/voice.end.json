@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/voice.end.json",
+  "title": "voice.end",
+  "description": "Device rpc: turn voice mode off on the device, because the agent of the session it was speaking with asked for it (what it heard was not meant for it, or the user told it to). The engine sends it only to the device that sent the session's last prompt, and only when that prompt was a spoken one (`session.send` with `voice`). The client turns voice mode off only while it is on in that session, as when the user turns it off, after its closing tone; the line that tells it in the chat is the engine's (`ChatStatusCode` `voice_ended`). Device capability: `voice_end`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "voice_end",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `voice.end`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked, and the one voice mode must be on in. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `voice.end`.",
+      "properties": {
+        "ended": {
+          "type": "boolean",
+          "description": "Voice mode was on in that session and the client turned it off. `false`: it was off, or on in another session, and nothing changed."
+        }
+      },
+      "required": [
+        "ended"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

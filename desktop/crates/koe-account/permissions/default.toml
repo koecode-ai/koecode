@@ -1,0 +1,13 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "The KoeCode account: the accounts service of the build, the installation key's public part and its signatures, the requests to that service, and the account record in the system's secret store."
+permissions = [
+    "allow-service",
+    "allow-installation",
+    "allow-sign",
+    "allow-request",
+    "allow-record-read",
+    "allow-record-write",
+    "allow-record-delete",
+]

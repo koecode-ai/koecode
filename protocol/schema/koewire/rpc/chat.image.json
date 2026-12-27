@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/chat.image.json",
+  "title": "chat.image",
+  "description": "Read a prompt image in this session. Missing or expired bytes return expired and empty data.",
+  "type": "object",
+  "x-area": "chat",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Image lookup.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "image_id": {
+          "type": "string",
+          "description": "Opaque ChatImage id."
+        }
+      },
+      "required": [
+        "session_id",
+        "image_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Image bytes or expiration.",
+      "properties": {
+        "data": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The image. MessagePack bin; base64 in JSON."
+        },
+        "expired": {
+          "type": "boolean",
+          "description": "The bytes are no longer available."
+        }
+      },
+      "required": [
+        "data",
+        "expired"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

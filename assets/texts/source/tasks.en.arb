@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "task_board_area": "Area",
+  "task_board_column_done": "Done",
+  "task_board_column_in_progress": "In progress",
+  "task_board_column_pending": "To do",
+  "task_board_columns": "Columns",
+  "task_board_filter_all": "All",
+  "@task_board_filter_all": {
+    "x-same-text-reason": "The filter that shows the tasks of every area; feminine in Spanish («Todas»: las tareas)."
+  },
+  "task_board_filter_general": "General",
+  "@task_board_filter_general": {
+    "x-same-text-reason": "The filter of the task board that shows the tasks without an area."
+  },
+  "task_board_has_notes": "Has notes",
+  "task_board_move_to": "Move to…",
+  "task_board_new_area": "New…",
+  "task_board_new_area_message": "A part of the project, such as web, app or docs.",
+  "task_board_new_area_placeholder": "Area name",
+  "task_board_new_area_title": "New area",
+  "task_board_no_area": "No area",
+  "task_board_notes": "Notes",
+  "@task_board_notes": {
+    "x-same-text-reason": "The notes field of a task, in the task's details."
+  },
+  "task_board_priority_high": "P1",
+  "task_board_priority_medium": "P2",
+  "task_board_session_area": "Session area",
+  "task_board_session_area_help": "The tasks open filtered by it, new tasks get it under \"All\" and the session's agent works with its tasks plus the general ones",
+  "task_board_show_more": "Show more",
+  "task_board_task_menu": "Task actions",
+  "task_board_texts_failed": "The task's texts could not be loaded.",
+  "task_board_title_placeholder": "Title",
+  "@task_board_title_placeholder": {
+    "x-same-text-reason": "The placeholder of a task's title field."
+  },
+  "tasks": "Tasks",
+  "tasks_add": "Add task",
+  "tasks_delete_task": "Delete task",
+  "tasks_load_failed": "The tasks could not be loaded.",
+  "tasks_loading": "Loading the tasks…",
+  "tasks_new_placeholder": "New task...",
+  "tasks_no_priority": "No priority",
+  "tasks_no_project": "This session is not in a project. Tasks belong to a project.",
+  "tasks_priority": "Priority",
+  "tasks_resolution": "Resolution",
+  "@tasks_resolution": {
+    "x-same-text-reason": "The field of a task that says how it was resolved, in the task's details."
+  },
+  "tasks_subtitle": "What's left to do in the project"
+}

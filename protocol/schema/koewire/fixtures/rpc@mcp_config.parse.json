@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-mcp_config.parse",
+  "method": "mcp_config.parse",
+  "params": {
+    "text": "{\"mcpServers\":{\"weather\":{\"type\":\"stdio\",\"command\":\"weather\"}}}"
+  }
+}

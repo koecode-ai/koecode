@@ -1,0 +1,5 @@
+{
+  "type": "rpc_result",
+  "id": "r-session.set_web_view",
+  "result": {}
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/decision.removed.json",
+  "title": "decision.removed",
+  "description": "A closed escalation (or plan item) was dropped, 30 days after it closed.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "decisions",
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The item. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "decision_id"
+  ]
+}

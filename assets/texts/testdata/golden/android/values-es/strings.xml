@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/texts by its generator. Do not edit: edit the catalog. -->
+<resources>
+    <string name="actual_size" formatted="false">Tamaño original (100%)</string>
+    <string name="apostrophe">No me «cites», l\'ami</string>
+    <string name="at_start">\@menciona a alguien</string>
+    <string name="escapes">A &lt; B &amp; C\nSiguiente línea</string>
+    <plurals name="files_count">
+        <item quantity="one">%2$d archivo en %1$s</item>
+        <item quantity="many">%2$d de archivos en %1$s</item>
+        <item quantity="other">%2$d archivos en %1$s</item>
+    </plurals>
+    <string name="percent_used">%1$d %% usado</string>
+    <string name="question_start">\?Desconocido</string>
+    <string name="spaces">\u0020\u0020dos \u0020espacios\u0020</string>
+    <string name="two_args">A %2$s se movió %1$s</string>
+</resources>

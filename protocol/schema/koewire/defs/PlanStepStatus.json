@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepStatus.json",
+  "title": "PlanStepStatus",
+  "description": "A step's status, derived from what the plan records of it, its dependencies and, for a step with children, their statuses; never stored.\n\n- `pending`: it waits for a step it depends on, for the step before it in a serial parent, or for what its parent waits for.\n- `ready`: it can start.\n- `running`: an agent is working on it, or it is between two of its agents; in a step that holds others, one of them has started and none is stopped.\n- `stopped`: it waits for its owner (`stop`); in a step that holds others, one of them does.\n- `done`: finished.\n- `skipped`: skipped by its owner.\n\nIt is the step's place in the plan, not whether an agent works on it at this moment. With the plan `paused` nothing starts and nothing is closed: a `running` step has the agent that was at work when the plan was paused, until it ends, or none until the plan is resumed, and a `ready` one starts then. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "pending",
+    "ready",
+    "running",
+    "stopped",
+    "done",
+    "skipped"
+  ]
+}

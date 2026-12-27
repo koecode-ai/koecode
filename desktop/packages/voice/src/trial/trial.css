@@ -1,0 +1,52 @@
+/*
+ * The voice test (@koe/voice), on the shared OnboardingPage, Button, Progress and Icon, from tokens only: a
+ * page of the welcome and the body of its dialog over Settings › Conversation (apple/Shared/Views/VoiceTestView.swift).
+ */
+
+/* What was heard sits on a card at most 400 wide, as the Mac's glass card. */
+.koe-voice-test-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--koe-voice-test-card-w);
+  margin: 0;
+  padding: var(--koe-space-8);
+  border-radius: var(--koe-radius-lg);
+  background: var(--koe-fill-subtle);
+}
+
+/* The sentence over the test breaks into lines of even length, never one word alone on the last. */
+.koe-voice-test .koe-ui-onboarding-subtitle {
+  text-wrap: balance;
+}
+
+/* The voice's download: one bar, as wide as the transcript card. */
+.koe-voice-test-progress {
+  width: 100%;
+  max-width: 280px;
+  margin-top: var(--koe-space-8);
+}
+
+/* What was heard, in the transcription's .title3. */
+.koe-voice-test-heard {
+  font-size: var(--koe-text-title3);
+  overflow-wrap: anywhere;
+}
+
+.koe-voice-test-meter {
+  display: flex;
+  color: var(--koe-system-blue);
+}
+
+.koe-voice-test-hint {
+  margin: 0;
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-voice-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--koe-space-4);
+  padding-top: var(--koe-space-4);
+}

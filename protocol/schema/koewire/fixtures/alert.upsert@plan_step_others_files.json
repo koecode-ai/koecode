@@ -1,0 +1,175 @@
+{
+  "type": "alert.upsert",
+  "seq": 313,
+  "alert": {
+    "id": "q2v7YkcGd8aB3n0w1xR0mJ",
+    "family": "needs_you",
+    "reason": "plan_needs_you",
+    "title": {
+      "code": "push_title",
+      "args": {
+        "title": "Weather API v3"
+      },
+      "text": "Weather API v3"
+    },
+    "body": {
+      "code": "alert_plan_step_stopped",
+      "args": {
+        "number": 4,
+        "title": "Montaje",
+        "why": {
+          "code": "plan_stop_others_files",
+          "args": {
+            "files": 156,
+            "owners": [
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 1,
+                  "title": "Paso 1"
+                },
+                "text": "12 of step #1 “Paso 1” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 2,
+                  "title": "Paso 2"
+                },
+                "text": "12 of step #2 “Paso 2” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 3,
+                  "title": "Paso 3"
+                },
+                "text": "12 of step #3 “Paso 3” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 4,
+                  "title": "Paso 4"
+                },
+                "text": "12 of step #4 “Paso 4” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 5,
+                  "title": "Paso 5"
+                },
+                "text": "12 of step #5 “Paso 5” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 6,
+                  "title": "Paso 6"
+                },
+                "text": "12 of step #6 “Paso 6” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 7,
+                  "title": "Paso 7"
+                },
+                "text": "12 of step #7 “Paso 7” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 8,
+                  "title": "Paso 8"
+                },
+                "text": "12 of step #8 “Paso 8” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 9,
+                  "title": "Paso 9"
+                },
+                "text": "12 of step #9 “Paso 9” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 10,
+                  "title": "Paso 10"
+                },
+                "text": "12 of step #10 “Paso 10” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 11,
+                  "title": "Paso 11"
+                },
+                "text": "12 of step #11 “Paso 11” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_stop_files_of_step_more",
+                "args": {
+                  "count": 12,
+                  "files": "pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go",
+                  "more": 2,
+                  "number": 12,
+                  "title": "Paso 12"
+                },
+                "text": "12 of step #12 “Paso 12” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more)"
+              },
+              {
+                "code": "plan_list_more",
+                "args": {
+                  "more": 1
+                },
+                "text": "1 more"
+              }
+            ]
+          },
+          "text": "Its working copy changed files that belong to other steps (156 in all), so its changes are not incorporated. Files changed: 12 of step #1 “Paso 1” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #2 “Paso 2” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #3 “Paso 3” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #4 “Paso 4” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #5 “Paso 5” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #6 “Paso 6” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #7 “Paso 7” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #8 “Paso 8” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #9 “Paso 9” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #10 “Paso 10” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #11 “Paso 11” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #12 “Paso 12” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 1 more."
+        }
+      },
+      "text": "Step #4 “Montaje” is stopped. Its working copy changed files that belong to other steps (156 in all), so its changes are not incorporated. Files changed: 12 of step #1 “Paso 1” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #2 “Paso 2” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #3 “Paso 3” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #4 “Paso 4” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #5 “Paso 5” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #6 “Paso 6” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #7 “Paso 7” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #8 “Paso 8” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #9 “Paso 9” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #10 “Paso 10” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #11 “Paso 11” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 12 of step #12 “Paso 12” (pkg/f00.go, pkg/f01.go, pkg/f02.go, pkg/f03.go, pkg/f04.go, pkg/f05.go, pkg/f06.go, pkg/f07.go, pkg/f08.go, pkg/f09.go and 2 more), 1 more."
+    },
+    "since": 1762694400000,
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "plan_id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b"
+  }
+}

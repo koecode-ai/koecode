@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.set_koe_footprint.json",
+  "title": "session.set_koe_footprint",
+  "description": "The user gives a running session to Koe («Koe, you look after it») or takes it («I look after it»), from a client.\n\n- `koe: true`: the session gets Koe's footprint (`koe`). Its open question, block or turn end goes to Koe when Koe is available (`attention_route` `koe`; a permission stays the user's), and Koe gets a message of the engine that names the session.\n- `koe: false`: the session is taken by the user (`taken_by_user`): what Koe queued for it in turns the user did not open is dropped, Koe is told, and an event routed to Koe goes to the user.\n\nThe change reaches every client as a `session.patch` of `koe_footprint`. A stopped session gets `invalid_params`, as does Koe itself; an unknown id gets `not_found`.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.set_koe_footprint`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "koe": {
+          "type": "boolean",
+          "description": "`true`: Koe looks after the session. `false`: the user does."
+        }
+      },
+      "required": [
+        "session_id",
+        "koe"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.set_koe_footprint`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

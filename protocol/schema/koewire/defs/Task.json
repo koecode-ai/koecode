@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Task.json",
+  "title": "Task",
+  "description": "A task of a project's (or a projectless session's) board.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Task id. Lower-case UUID string."
+    },
+    "title": {
+      "type": "string",
+      "description": "What to do, in one line."
+    },
+    "status": {
+      "$ref": "../defs/TaskStatus.json",
+      "description": "Where it is on the board."
+    },
+    "priority": {
+      "$ref": "../defs/TaskPriority.json",
+      "description": "Its priority."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was created. Milliseconds since 1970-01-01 UTC."
+    },
+    "completed_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it reached `done`. Absent while it is open. Milliseconds since 1970-01-01 UTC."
+    },
+    "verified_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the user verified it, in a task from before: no task gets it now. Milliseconds since 1970-01-01 UTC."
+    },
+    "notes": {
+      "type": "string",
+      "description": "The original requirement. Absent when empty, and in a list that says it only with `has_notes`."
+    },
+    "has_notes": {
+      "type": "boolean",
+      "description": "The task has notes, which this list leaves out: `task.get` gives them. Only in `task.list` and in an event of a task too long for a frame."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "What was done and how to verify it, written when it is finished. Absent when empty, and in a list that gives only `resolution_excerpt`."
+    },
+    "resolution_excerpt": {
+      "type": "string",
+      "description": "The start of the resolution (at most 280 characters), which this list leaves out: `task.get` gives it whole. Present where `has_notes` may be, when the task has a resolution."
+    },
+    "area": {
+      "type": "string",
+      "description": "Part of the project it belongs to (`web`, `app`…), with the spelling the scope already uses. Absent: a general task."
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "status",
+    "priority",
+    "created_at"
+  ]
+}

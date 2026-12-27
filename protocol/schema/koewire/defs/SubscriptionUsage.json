@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SubscriptionUsage.json",
+  "title": "SubscriptionUsage",
+  "description": "The use of an agent's subscription, one per agent of the catalogue for all its sessions and plan agents: that of the account it is signed in with, as the agent itself tells it. The engine keeps it in memory only.",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "The agent: an id of the agent catalogue (`agents.list`)."
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/UsageWindow.json"
+      },
+      "description": "Its windows, in the order the agent gives them. Empty once none is left (they all reset)."
+    },
+    "binding_window": {
+      "type": "string",
+      "description": "The `id` of the window that binds, the one a client shows when it shows only one, chosen by the engine so every client shows the same: the window of the whole subscription with the highest `used_percent`, of two with the same the one that resets first; a window of one model only when its percent is higher than every whole-subscription window's; with no percent at all, the five-hour window. Absent when none binds (no window, or no percent and no five-hour window)."
+    },
+    "account": {
+      "$ref": "../defs/SubscriptionAccount.json",
+      "description": "The account these windows are of. Absent while the engine does not know it (an agent that does not say, or no one signed in). Another account replaces the windows: a client shows the windows of the account it names."
+    },
+    "checked_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the engine last asked the agent for this account's usage and got its figures (`usage_query`). Absent when it never did: the windows are only what the sessions reported. Milliseconds since 1970-01-01 UTC."
+    }
+  },
+  "required": [
+    "agent_id",
+    "windows"
+  ]
+}

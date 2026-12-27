@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProjectProcess.json",
+  "title": "ProjectProcess",
+  "description": "A long-running command of a project (a dev server, a watcher): its definition, kept by the engine, and its live state. Its output is the terminal of `session_id` = its `id` and `slot` `process`, and the plain text of `process.output`.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Process id. Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project it belongs to. Lower-case UUID string."
+    },
+    "rev": {
+      "type": "integer",
+      "description": "Revision of this process: grows with every change of its definition or its state. A reader keeps the highest one."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name, unique in its project regardless of case."
+    },
+    "command": {
+      "type": "string",
+      "description": "Shell command line, run in the user's login, interactive shell."
+    },
+    "folder": {
+      "type": "string",
+      "description": "Where it runs: relative to the project's root folder, absolute, or starting with `~`. Absent: the root folder."
+    },
+    "url": {
+      "type": "string",
+      "description": "Where it serves, if anywhere (for example `http://localhost:4200`)."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was defined. Milliseconds since 1970-01-01 UTC."
+    },
+    "state": {
+      "$ref": "../defs/ProjectProcessState.json",
+      "description": "Live state."
+    },
+    "exit_code": {
+      "type": "integer",
+      "description": "Exit code of its last run, with `state` `failed` (-1: could not be launched) or `exited` (0)."
+    },
+    "pid": {
+      "type": "integer",
+      "description": "Process id of its shell while it runs."
+    },
+    "started_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When its last run started. Milliseconds since 1970-01-01 UTC."
+    },
+    "ended_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When its last run ended. Milliseconds since 1970-01-01 UTC."
+    },
+    "working_directory": {
+      "type": "string",
+      "description": "Absolute folder its last run started in (`folder` resolved)."
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "rev",
+    "name",
+    "command",
+    "created_at",
+    "state"
+  ]
+}

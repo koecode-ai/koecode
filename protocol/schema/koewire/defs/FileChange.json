@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FileChange.json",
+  "title": "FileChange",
+  "description": "One file changed by the agent.",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "File path, relative to the session's folder."
+    },
+    "status": {
+      "type": "string",
+      "description": "Change kind as git names it (`modified`, `added`, `deleted`, `renamed`…). Open text."
+    },
+    "additions": {
+      "type": "integer",
+      "description": "Lines added."
+    },
+    "deletions": {
+      "type": "integer",
+      "description": "Lines deleted."
+    }
+  },
+  "required": [
+    "path",
+    "status",
+    "additions",
+    "deletions"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/device.unregister_push.json",
+  "title": "device.unregister_push",
+  "description": "Remove this device's push channel: its token, keys and permit are deleted, and nothing more is sent to it. A provider other than the one the device registered deletes nothing.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `device.unregister_push`.",
+      "properties": {
+        "provider": {
+          "$ref": "../defs/PushProvider.json",
+          "description": "Provider to remove. Absent: all."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `device.unregister_push`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

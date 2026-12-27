@@ -1,0 +1,58 @@
+.koe-session-title-menu .koe-avatar-target {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  /* Keep the rotating SVG out of the neighbouring button’s AT-SPI bounds. */
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  border-radius: var(--koe-island-part-radius);
+  background: transparent;
+}
+button.koe-avatar-target:hover, .koe-avatar-target[aria-expanded="true"] { background: var(--koe-island-hover); }
+button.koe-avatar-target:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+.koe-session-title-menu .koe-session-title-part { min-width: 28px; min-height: 28px; }
+.koe-session-avatar { position: relative; width: 100%; height: 100%; pointer-events: none; }
+.koe-session-avatar > * { position: absolute; inset: 0; }
+.koe-avatar-face { display: grid; place-items: center; }
+/* Keep the capital height of two initials at six CSS pixels across font metrics. */
+.koe-avatar-face .koe-badge-monogram { font-size-adjust: cap-height 0.69; }
+/* At 1x the rounded baseline lands one pixel high. Move only the letters inside the fill. */
+@media (max-resolution: 1dppx) {
+  .koe-avatar-face .koe-badge-monogram { box-sizing: border-box; padding-block-start: 2px; }
+}
+.koe-session-avatar:is([data-phase="connecting"], [data-phase="reconnecting"]) { color: var(--koe-connection-attempt); }
+.koe-session-avatar[data-phase="failed"] { color: var(--koe-connection-failed); }
+@media (prefers-reduced-motion: no-preference) {
+  .koe-session-avatar:is([data-phase="connecting"], [data-phase="reconnecting"]) > svg { animation: koe-avatar-spin 1s linear infinite; }
+}
+@keyframes koe-avatar-spin { to { transform: rotate(360deg); } }
+
+.koe-connection-flyout {
+  padding: 14px 16px 12px;
+  border-radius: var(--koe-radius-md);
+  background: var(--koe-connection-flyout-bg);
+  box-shadow: var(--koe-shadow-connection-flyout);
+}
+.koe-ui-popover-positioner:has(> .koe-connection-flyout)::before {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--koe-connection-flyout-bg);
+  box-shadow: var(--koe-shadow-connection-arrow);
+}
+.koe-connection-flyout .koe-engine-explanation { padding: 0; background: none; gap: 10px; }
+.koe-connection-flyout .koe-engine-explanation-state { font-size: var(--koe-text-connection-title); line-height: 1.3; }
+.koe-connection-flyout .koe-engine-explanation-name { font-size: var(--koe-text-callout); }
+.koe-connection-flyout .koe-engine-explanation-remedy { font-size: var(--koe-text-connection-remedy); line-height: 1.42; margin-top: 6px; }
+.koe-connection-flyout .koe-engine-explanation-actions { gap: 8px; margin-top: 10px; }
+.koe-connection-flyout [data-action="engine-details"] { background: transparent; color: var(--koe-accent); border-color: transparent; box-shadow: none; }
+.koe-connection-flyout [data-action="engine-details"]:hover { background: var(--koe-hover); }

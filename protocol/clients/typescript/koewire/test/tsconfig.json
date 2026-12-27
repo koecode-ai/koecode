@@ -1,0 +1,9 @@
+{
+  // The tests use Node's APIs (fs, path) to read the fixtures; the runtime in
+  // src must not, so only this configuration loads Node's types.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["../src", ".", "../vitest.config.ts"]
+}

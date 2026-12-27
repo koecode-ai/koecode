@@ -1,0 +1,41 @@
+{
+  "name": "@koe/organization",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The organization of each engine's work in the desktop app: plans and their chips, the project's tasks, context, knowledge and header, MCP servers, and the Appearance settings.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/koewire-client": "*",
+    "@koe/sessions": "*",
+    "@koe/shell": "*",
+    "@koe/state": "*",
+    "@koe/texts": "*",
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire",
+    "@tauri-apps/api": "2.12.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@koe/platform": "*",
+    "@koe/testing": "*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

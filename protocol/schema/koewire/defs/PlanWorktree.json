@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanWorktree.json",
+  "title": "PlanWorktree",
+  "description": "A plan worktree: one per repository of the plan, on the plan branch.",
+  "type": "object",
+  "properties": {
+    "repo_root": {
+      "type": "string",
+      "description": "The user's checkout."
+    },
+    "path": {
+      "type": "string",
+      "description": "The plan's worktree of that repository."
+    },
+    "base_branch": {
+      "type": "string",
+      "description": "The user's branch when the plan started: the plan branch is integrated back into it."
+    }
+  },
+  "required": [
+    "repo_root",
+    "path"
+  ]
+}

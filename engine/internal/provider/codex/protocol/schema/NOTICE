@@ -1,0 +1,10 @@
+OpenAI Codex
+Copyright 2025 OpenAI
+
+codex_app_server_protocol.schemas.json is the app-server protocol schema of
+OpenAI Codex (https://github.com/openai/codex), as written by
+`codex app-server generate-json-schema`, copied unchanged. It is licensed
+under the Apache License, Version 2.0: see LICENSE in this folder.
+
+The Go types of ../protocol_gen.go are generated from it, and carry its
+descriptions as comments.

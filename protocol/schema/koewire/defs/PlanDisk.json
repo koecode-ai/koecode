@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanDisk.json",
+  "title": "PlanDisk",
+  "description": "A launched plan's disk: what its folder takes, what is free and the minimum the engine keeps free. Before starting a step agent the engine compares the free space of the disk it builds on with what the agents there are expected to write, from what earlier runs left: it starts it only when the free space, less what the agents running on that disk may still write and less its own build's need, stays over the minimum, the only margin. A build that was never measured starts when no other such build runs on that disk. When the agent does not fit while others run on that disk, the plan waits for disk (`waiting`) and the engine reads the disk again at each agent's end and every minute; when nothing runs there, the plan is paused.",
+  "type": "object",
+  "properties": {
+    "used_bytes": {
+      "type": "integer",
+      "description": "What the plan's folder takes: its worktrees and their build folders, as last measured."
+    },
+    "free_bytes": {
+      "type": "integer",
+      "description": "Free space on the disk of the plan's builds, as last read."
+    },
+    "min_free_bytes": {
+      "type": "integer",
+      "description": "The free space the engine keeps: it starts no agent that would leave less (setting `min_free_disk_gb`)."
+    },
+    "waiting": {
+      "type": "boolean",
+      "description": "A step is ready but waits for the agents building on the same disk: starting it now could leave less than `min_free_bytes` free."
+    },
+    "need_bytes": {
+      "type": "integer",
+      "description": "With `waiting`, or when the plan was paused for disk: what the next agent's build is expected to add, from what earlier runs left; absent when never measured."
+    },
+    "measured_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When `used_bytes` was measured. Milliseconds since 1970-01-01 UTC."
+    }
+  },
+  "required": [
+    "used_bytes",
+    "free_bytes",
+    "min_free_bytes"
+  ]
+}

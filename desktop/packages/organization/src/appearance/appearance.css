@@ -1,0 +1,3 @@
+.koe-appearance-themes { display: flex; width: 100%; height: auto; gap: 0; padding: 0; border-radius: var(--koe-radius-md); background: color-mix(in srgb, var(--koe-text) 10%, transparent); } /* «Apariencia» (apple/Shared/Views/SharedGeneralSettingsView.swift): a text 10 % track, radius 8; three 14 × 8 options, radius 6; the chosen one on the accent. */
+.koe-appearance-themes [role="radio"] { flex: 1; gap: var(--koe-space-3); padding: var(--koe-theme-option-padding); border-radius: var(--koe-radius-editor); }
+.koe-appearance-themes [role="radio"][aria-checked="true"] { background: var(--koe-accent); color: var(--koe-text-on-accent); box-shadow: none; }

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EditorSelection.json",
+  "title": "EditorSelection",
+  "description": "The selection of an editor.",
+  "type": "object",
+  "properties": {
+    "start": {
+      "$ref": "../defs/EditorPosition.json",
+      "description": "Where it starts."
+    },
+    "end": {
+      "$ref": "../defs/EditorPosition.json",
+      "description": "Where it ends."
+    },
+    "is_empty": {
+      "type": "boolean",
+      "description": "Nothing is selected (start and end are the cursor)."
+    },
+    "text": {
+      "type": "string",
+      "description": "The selected text; empty when nothing is selected."
+    }
+  },
+  "required": [
+    "start",
+    "end",
+    "is_empty",
+    "text"
+  ],
+  "x-capability": "device_rpc"
+}

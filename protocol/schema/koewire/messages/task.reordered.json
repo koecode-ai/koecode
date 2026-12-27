@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/task.reordered.json",
+  "title": "task.reordered",
+  "description": "The order of a scope's open tasks changed, or a finished one is open again and takes its place among them. The finished ones have no order of their own: a reader sorts them by when they finished.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "tasks",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/TaskScope.json",
+      "description": "Owner of the list."
+    },
+    "scope_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project or session id of the scope. Lower-case UUID string."
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Every open task of the scope (`pending`, `in_progress`), in its order. Lower-case UUID strings."
+    }
+  },
+  "required": [
+    "scope",
+    "scope_id",
+    "task_ids"
+  ]
+}

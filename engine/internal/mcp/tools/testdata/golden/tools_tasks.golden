@@ -1,0 +1,86 @@
+== tasks/valid: list_tasks {}
+ok:
+[
+  {
+    "area": "Web",
+    "has_notes": true,
+    "id": "<id1>",
+    "priority": "P1",
+    "status": "pending",
+    "title": "Fix it"
+  }
+]
+
+== tasks/all: list_tasks {"all":true,"status":"pending"}
+ok:
+[
+  {
+    "area": "Web",
+    "has_notes": true,
+    "id": "<id1>",
+    "priority": "P1",
+    "status": "pending",
+    "title": "Fix it"
+  }
+]
+
+== tasks/not-found-name: list_tasks {"project":"Nope"}
+error:
+Failed to list tasks: project not found: Nope
+
+== tasks/not-found-uuid: list_tasks {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to list tasks: project not found: 0c000000-0000-4000-8000-0000000000cc
+
+== tasks/partial-name: list_tasks {"project":"docs"}
+ok:
+No tasks found.
+
+== tasks/outside: list_tasks {}
+error:
+Failed to list tasks: session not found
+
+== tasks/valid: create_task {"area":"x","project":"0a4f9a8e-0000-4000-8000-000000000002","title":"Ship"}
+ok:
+Task created in project 'Shop docs', area 'x': Ship (id: <id2>)
+
+== tasks/missing: create_task {}
+error:
+Missing required parameter: title
+
+== tasks/not-found: create_task {"project":"Nope","title":"x"}
+error:
+Failed to create task: project not found: Nope
+
+== tasks/valid: update_task {"resolution":"done it","task_id":"<id1>","title":"Fixed"}
+ok:
+Task updated: <id1>
+
+== tasks/missing: update_task {}
+error:
+Missing required parameter: task_id
+
+== tasks/invalid: update_task {"task_id":"abc"}
+error:
+Failed to update task: missing or invalid task_id
+
+== tasks/not-found: update_task {"status":"done","task_id":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to update task: task 0c000000-0000-4000-8000-0000000000cc not found in any project
+
+== tasks/missing: delete_task {}
+error:
+Missing required parameter: task_id
+
+== tasks/invalid: delete_task {"task_id":"abc"}
+error:
+Failed to delete task: missing or invalid task_id
+
+== tasks/not-found: delete_task {"task_id":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to delete task: task 0c000000-0000-4000-8000-0000000000cc not found in any project
+
+== tasks/valid: delete_task {"task_id":"<id1>"}
+ok:
+Task deleted: <id1>
+

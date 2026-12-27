@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.list.json",
+  "title": "project.list",
+  "description": "All projects.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.list`.",
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Project.json"
+          },
+          "description": "The projects."
+        },
+        "next_color": {
+          "type": "string",
+          "description": "The colour `project.create` gives a project that names none, as the projects are now: the first of the engine's palette no project uses, and one in turn when all are taken. Another project may take it meanwhile, so a form that shows it asks for the list when it opens."
+        }
+      },
+      "required": [
+        "projects"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

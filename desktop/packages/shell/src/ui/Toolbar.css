@@ -1,0 +1,55 @@
+/*
+ * Toolbar: the git panel's bar (apple/Shared/GitDiff/Views/GitDiffSplitView.swift), 36 px high
+ * (PanelHeaderMetrics.height) with 12 px sides on the window background. The bottom separator is an inset shadow, as
+ * in PanelHeader, so the height stays exact. ToolbarSeparator: a Divider between groups, the height of a 16 px
+ * symbol.
+ */
+@layer koe-ui {
+  .koe-ui-toolbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-4);
+    box-sizing: border-box;
+    height: var(--koe-header-h);
+    min-width: 0;
+    padding: 0 var(--koe-space-6);
+    background: var(--koe-window-bg);
+    box-shadow: var(--koe-shadow-hairline-bottom);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-callout);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-toolbar[data-divider="false"] {
+    box-shadow: none;
+  }
+
+  .koe-ui-toolbar-start,
+  .koe-ui-toolbar-middle,
+  .koe-ui-toolbar-end {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-2);
+    min-width: 0;
+  }
+
+  .koe-ui-toolbar-start,
+  .koe-ui-toolbar-end {
+    flex: none;
+  }
+
+  .koe-ui-toolbar-middle {
+    flex: 1;
+  }
+
+  .koe-ui-toolbar-separator {
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: var(--koe-space-8);
+    margin: 0 var(--koe-space-2);
+    background: var(--koe-separator);
+  }
+}

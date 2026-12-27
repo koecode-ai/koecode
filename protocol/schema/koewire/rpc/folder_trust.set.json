@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/folder_trust.set.json",
+  "title": "folder_trust.set",
+  "description": "Keep the user's answer on whether they trust a folder, and the folders inside it, kept by the engine across restarts. While it is trusted, the engine tells each session's agent so as the agent declares, before the session starts (a key of the agent's config file, with a copy of the file kept first, or an option it is launched with); declined or undecided, it tells them nothing and an agent asks the user itself. Only from the engine's own computer: never from a device nor an agent's session.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `folder_trust.set`.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The folder, an absolute path of the engine's computer."
+        },
+        "trusted": {
+          "type": "boolean",
+          "description": "The user trusts the folder."
+        }
+      },
+      "required": [
+        "path",
+        "trusted"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `folder_trust.set`.",
+      "properties": {
+        "decision": {
+          "$ref": "../defs/FolderTrustDecision.json",
+          "description": "The user's trust in the folder now."
+        }
+      },
+      "required": [
+        "decision"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

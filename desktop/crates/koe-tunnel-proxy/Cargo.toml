@@ -1,0 +1,40 @@
+[package]
+name = "koe-tunnel-proxy"
+description = "KoeCode desktop: the local proxy that carries a remote engine's page's loopback through that engine's tunnel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# The test bridge of the app's core: the engine connections and the pages' proxies over stdio, for the Node tests
+# (`koe_connections::bridge`). It lives here, the crate that sees both.
+[[bin]]
+name = "koe-conn-bridge"
+path = "src/bin/koe-conn-bridge.rs"
+
+[dependencies]
+base64 = "0.22"
+# The proxy's random credentials, from the system's generator.
+getrandom = "0.3"
+# The request heads the proxy reads (only the parsing; no HTTP stack).
+httparse = "1"
+koe-connections = { path = "../koe-connections" }
+serde_json = "1"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+# The bridge's test uses koe-connections' test engines (tests/support of that crate) and their dependencies.
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+hex = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+tempfile = "3"
+tokio = { version = "1", features = ["process"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# The table of loopback URL cases is read as the page webview's addresses (src/url_cases.rs).
+url = "2"
+
+[target.'cfg(windows)'.dev-dependencies]
+# The test engines of koe-connections listen on the local engine's named pipe on Windows.
+koe-platform = { path = "../koe-platform" }

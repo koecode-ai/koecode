@@ -1,0 +1,21 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.update.apply",
+  "error": {
+    "code": "unavailable",
+    "message": "the update cannot be applied now",
+    "detail": {
+      "code": "update_error_from_a_newer_engine",
+      "args": {
+        "version": "9.1.0",
+        "attempts": 3,
+        "since": 1763030400000,
+        "reason": {
+          "code": "update_reason_not_known_either",
+          "text": "a reason this client does not know"
+        }
+      },
+      "text": "Update 9.1.0 failed 3 times: a reason this client does not know"
+    }
+  }
+}

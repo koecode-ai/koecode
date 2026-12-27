@@ -1,0 +1,184 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "4d3d0a58-d43b-4d5c-ae06-e58af557d3cd",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "4d3d0a58-d43b-4d5c-ae06-e58af557d3cd",
+      "prompt": "one"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "4d3d0a58-d43b-4d5c-ae06-e58af557d3cd",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "prompt": "two"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "prompt": "three"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "bb873aa4-1c22-4342-a1e0-62c0243e9807",
+      "reason": "user_exit"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "4d3d0a58-d43b-4d5c-ae06-e58af557d3cd",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot",
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "4d3d0a58-d43b-4d5c-ae06-e58af557d3cd": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "one"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ],
+    "bb873aa4-1c22-4342-a1e0-62c0243e9807": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "two"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "three"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+name: Windows signing
+description: >-
+  Leaves the job able to sign with Azure Artifact Signing through scripts/windows-signing.ps1 (sign, verify).
+  The job needs the environment release and id-token: write. Run it right before signing: everything after it
+  can sign.
+
+inputs:
+  client-id:
+    description: Client ID of the managed identity that signs
+    required: true
+  tenant-id:
+    description: Azure tenant ID
+    required: true
+  subscription-id:
+    description: Azure subscription of the signing account
+    required: true
+  endpoint:
+    description: Regional endpoint of the signing account
+    required: true
+  account:
+    description: Name of the signing account
+    required: true
+  profile:
+    description: Name of the certificate profile
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Signing client and signtool
+      shell: pwsh
+      env:
+        SIGNING_ENDPOINT: ${{ inputs.endpoint }}
+        SIGNING_ACCOUNT: ${{ inputs.account }}
+        SIGNING_PROFILE: ${{ inputs.profile }}
+      run: '& "$env:GITHUB_WORKSPACE/scripts/windows-signing.ps1" setup'
+
+    # OIDC: Azure trusts this repository's environment release, so there is no password to keep.
+    - name: Azure login
+      uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        tenant-id: ${{ inputs.tenant-id }}
+        subscription-id: ${{ inputs.subscription-id }}

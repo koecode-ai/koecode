@@ -1,0 +1,11 @@
+{
+  "type": "task.reordered",
+  "seq": 214,
+  "scope": "project",
+  "scope_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+  "task_ids": [
+    "d4c3b2a1-0f9e-4d8c-b7a6-958473625140",
+    "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+    "9a7b3c1d-2e4f-4a5b-8c6d-7e8f9a0b1c2d"
+  ]
+}

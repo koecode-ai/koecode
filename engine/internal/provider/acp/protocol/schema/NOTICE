@@ -1,0 +1,10 @@
+Agent Client Protocol
+Copyright 2025 the Agent Client Protocol authors
+
+schema.json and meta.json are the ACP v1 JSON schema and method list of the
+Agent Client Protocol (https://github.com/agentclientprotocol/agent-client-protocol),
+schema/v1/ at tag schema-v1.32.0, copied unchanged. They are licensed under
+the Apache License, Version 2.0: see LICENSE in this folder.
+
+The Go types of ../protocol_gen.go are generated from them, and carry their
+descriptions as comments.

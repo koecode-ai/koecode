@@ -1,0 +1,135 @@
+{
+  "format": "koe-third-party/1",
+  "of": "@koe/engines and koe-engines",
+  "fields": "name, version, kind (library), license (SPDX expression), attribution (the text the Licenses view shows), source (where the license was read), url, delivery (bundled: inside the app), and npm (the npm package, its version checked against package-lock.json) or crate (the Cargo crate, its version checked against Cargo.lock), target (linux | macos: only there)",
+  "components": [
+    {
+      "name": "@noble/curves",
+      "version": "2.4.0",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "noble-curves, Copyright (c) 2022 Paul Miller (https://paulmillr.com), licensed under the MIT License. Used for X25519 and Elligator2 in the PIN pairing (CPace).",
+      "source": "https://github.com/paulmillr/noble-curves/blob/main/LICENSE",
+      "url": "https://github.com/paulmillr/noble-curves",
+      "delivery": "bundled",
+      "npm": "@noble/curves"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "2.4.0",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "noble-hashes, Copyright (c) 2022 Paul Miller (https://paulmillr.com), licensed under the MIT License. Used for SHA-512 in the PIN pairing (CPace).",
+      "source": "https://github.com/paulmillr/noble-hashes/blob/main/LICENSE",
+      "url": "https://github.com/paulmillr/noble-hashes",
+      "delivery": "bundled",
+      "npm": "@noble/hashes"
+    },
+    {
+      "name": "uqr",
+      "version": "0.1.3",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "uqr, Copyright (c) 2023 Anthony Fu, based on the QR Code generator library by Project Nayuki (Copyright (c) Project Nayuki), licensed under the MIT License. Draws the QR of «Vincular dispositivo».",
+      "source": "https://github.com/unjs/uqr/blob/main/LICENSE",
+      "url": "https://github.com/unjs/uqr",
+      "delivery": "bundled",
+      "npm": "uqr"
+    },
+    {
+      "name": "keyring-core",
+      "version": "1.0.1",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "keyring-core, Copyright (c) 2016 keyring Developers, licensed under the MIT License or the Apache License 2.0. The client identity in the system's secret store.",
+      "source": "https://github.com/open-source-cooperative/keyring-core/blob/main/LICENSE-MIT",
+      "url": "https://github.com/open-source-cooperative/keyring-core",
+      "delivery": "bundled",
+      "crate": "keyring-core"
+    },
+    {
+      "name": "apple-native-keyring-store",
+      "version": "1.0.2",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "apple-native-keyring-store, by the keyring Developers, licensed under the MIT License or the Apache License 2.0. The macOS keychain as the secret store.",
+      "source": "https://github.com/open-source-cooperative/apple-native-keyring-store/blob/main/LICENSE-MIT",
+      "url": "https://github.com/open-source-cooperative/apple-native-keyring-store",
+      "delivery": "bundled",
+      "crate": "apple-native-keyring-store",
+      "target": "macos"
+    },
+    {
+      "name": "zbus-secret-service-keyring-store",
+      "version": "1.0.1",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "zbus-secret-service-keyring-store, by the keyring Developers, licensed under the MIT License or the Apache License 2.0. The freedesktop Secret Service (over D-Bus, with zbus) as the secret store.",
+      "source": "https://github.com/open-source-cooperative/zbus-secret-service-keyring-store/blob/main/LICENSE-MIT",
+      "url": "https://github.com/open-source-cooperative/zbus-secret-service-keyring-store",
+      "delivery": "bundled",
+      "crate": "zbus-secret-service-keyring-store",
+      "target": "linux"
+    },
+    {
+      "name": "secret-service",
+      "version": "5.2.0",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "secret-service, Copyright (c) 2025 secret-service Developers, licensed under the MIT License or the Apache License 2.0.",
+      "source": "https://github.com/hwchen/secret-service-rs/blob/master/LICENSE-MIT",
+      "url": "https://github.com/hwchen/secret-service-rs",
+      "delivery": "bundled",
+      "crate": "secret-service",
+      "target": "linux"
+    },
+    {
+      "name": "hkdf",
+      "version": "0.13.0",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "hkdf, by the RustCrypto Developers, licensed under the MIT License or the Apache License 2.0 (the Secret Service's encrypted session).",
+      "source": "https://github.com/RustCrypto/KDFs/blob/master/hkdf/LICENSE-MIT",
+      "url": "https://github.com/RustCrypto/KDFs",
+      "delivery": "bundled",
+      "crate": "hkdf",
+      "target": "linux"
+    },
+    {
+      "name": "cbc",
+      "version": "0.2.1",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "cbc, by the RustCrypto Developers, licensed under the MIT License or the Apache License 2.0 (the Secret Service's encrypted session).",
+      "source": "https://github.com/RustCrypto/block-modes/blob/master/cbc/LICENSE-MIT",
+      "url": "https://github.com/RustCrypto/block-modes",
+      "delivery": "bundled",
+      "crate": "cbc",
+      "target": "linux"
+    },
+    {
+      "name": "block-padding",
+      "version": "0.4.2",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "block-padding, by the RustCrypto Developers, licensed under the MIT License or the Apache License 2.0.",
+      "source": "https://github.com/RustCrypto/utils/blob/master/block-padding/LICENSE-MIT",
+      "url": "https://github.com/RustCrypto/utils",
+      "delivery": "bundled",
+      "crate": "block-padding",
+      "target": "linux"
+    },
+    {
+      "name": "num",
+      "version": "0.4.3",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "attribution": "num (with num-complex, num-iter and num-rational), by The Rust Project Developers, licensed under the MIT License or the Apache License 2.0 (the Secret Service's Diffie-Hellman).",
+      "source": "https://github.com/rust-num/num/blob/master/LICENSE-MIT",
+      "url": "https://github.com/rust-num/num",
+      "delivery": "bundled",
+      "crate": "num",
+      "target": "linux"
+    }
+  ]
+}

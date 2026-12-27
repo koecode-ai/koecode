@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "watch_clear_confirm": "Clear the context of “{name}”?",
+  "@watch_clear_confirm": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "watch_complication_description": "Opens the KoeCode voice remote",
+  "watch_mac_disconnected": "Not connected to the engine",
+  "@watch_mac_disconnected": {
+    "x-same-text-reason": "The connection state of the watch's controls, with its no-network icon."
+  },
+  "watch_open_iphone": "Open the iPhone app"
+}

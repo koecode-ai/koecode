@@ -1,0 +1,12 @@
+[argv]
+$REC/recexe
+serve
+--hostname
+127.0.0.1
+--port
+0
+[env]
+EXTRA=1
+OPENCODE_CONFIG_CONTENT={"it's":"config"}
+OPENCODE_PASSWORD=$PASSWORD
+OPENCODE_SERVER_PASSWORD=

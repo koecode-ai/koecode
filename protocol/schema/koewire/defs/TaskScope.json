@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TaskScope.json",
+  "title": "TaskScope",
+  "description": "Who owns a task list: a `project`, or a `session` without a project (an orchestrator, or a session moved out of its project). `scope_id` is the project or session id.",
+  "type": "string",
+  "enum": [
+    "project",
+    "session"
+  ]
+}

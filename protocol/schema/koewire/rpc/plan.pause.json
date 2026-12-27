@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.pause.json",
+  "title": "plan.pause",
+  "description": "Pause a running plan (or one that needs attention), as the user: agents already working finish their step and nothing new starts. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan, `conflict` for a plan that is not running.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.pause`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.pause`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan, now paused."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

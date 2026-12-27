@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/task.upsert.json",
+  "title": "task.upsert",
+  "description": "A task, whole: new or changed (one too long for a frame comes without its long texts, as in `task.list`). A reader appends a task it does not have to the end of the scope's list and replaces one it has in place.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "tasks",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/TaskScope.json",
+      "description": "Owner of the list."
+    },
+    "scope_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project or session id of the scope. Lower-case UUID string."
+    },
+    "task": {
+      "$ref": "../defs/Task.json",
+      "description": "The task."
+    },
+    "finished": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/TaskAreaCount.json",
+        "description": "An area's finished tasks."
+      },
+      "description": "How many finished tasks the scope has in each area after the change."
+    }
+  },
+  "required": [
+    "scope",
+    "scope_id",
+    "task"
+  ]
+}

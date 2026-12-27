@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ForwardRoute.json",
+  "title": "ForwardRoute",
+  "description": "Current path of a local forward. Direct UDP, DERP relay or unknown when there is no live peer evidence.",
+  "type": "string",
+  "enum": [
+    "direct",
+    "relay",
+    "undetermined"
+  ]
+}

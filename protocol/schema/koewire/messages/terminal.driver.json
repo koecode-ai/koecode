@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/terminal.driver.json",
+  "title": "terminal.driver",
+  "description": "Who drives a terminal's size and what it is, and where the terminal is open, to every subscriber, on subscription and whenever any of it changes. The driver is the subscriber where the terminal is open or, when it is open on no connected device, the one that set the size last. The others render at `cols`×`rows`.",
+  "type": "object",
+  "x-kind": "stream",
+  "x-direction": "s2c",
+  "x-area": "terminal",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "slot": {
+      "type": "string",
+      "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or a project process. Open text."
+    },
+    "driver_client_id": {
+      "type": "string",
+      "description": "`welcome.client_id` of the driving connection. Absent when the engine sets the size."
+    },
+    "open_on": {
+      "$ref": "../defs/ClientInfo.json",
+      "description": "The device where the terminal is open, with its name and kind: the one whose user took it last (it subscribed with `drive`, called `terminal.drive` or typed in it), until another device takes it or its own user chooses the chat (`terminal.release`), also while that device is away. Absent when the terminal is open on no device. Which device it is, compare `open_on_device` with `welcome.terminal_device`."
+    },
+    "open_on_client_id": {
+      "type": "string",
+      "description": "`welcome.client_id` of the connection where the terminal is open (`open_on`): the device's newest that had it; absent while that device is away or when the terminal is open on no device."
+    },
+    "open_on_device": {
+      "type": "string",
+      "description": "Where the terminal is open, as an identity to compare with `welcome.terminal_device`: equal, it is open on this device (on this connection or another of the same device, connected or away); different, on another device. Absent when it is open on no device."
+    },
+    "cols": {
+      "type": "integer",
+      "description": "PTY columns."
+    },
+    "rows": {
+      "type": "integer",
+      "description": "PTY rows."
+    }
+  },
+  "required": [
+    "session_id",
+    "slot",
+    "cols",
+    "rows"
+  ]
+}

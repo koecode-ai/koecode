@@ -1,0 +1,12 @@
+{
+  "type": "rpc",
+  "id": "r-terminal.subscribe-resume",
+  "method": "terminal.subscribe",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "slot": "agent",
+    "cols": 120,
+    "rows": 40,
+    "resume": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.set_context.json",
+  "title": "project.set_context",
+  "description": "Set a project's context text. The engine drops control characters except new line and tab, trims it and keeps at most 8000 characters; an empty text removes it. When the text changes, `context_updated_at` is now, `context_updated_by` is `user`, and the engine sends `project.upsert`. Errors: `not_found` for an unknown project.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.set_context`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        },
+        "context": {
+          "type": "string",
+          "description": "The new text. Empty: none."
+        }
+      },
+      "required": [
+        "project_id",
+        "context"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.set_context`.",
+      "properties": {
+        "project": {
+          "$ref": "../defs/Project.json",
+          "description": "The project as stored."
+        }
+      },
+      "required": [
+        "project"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

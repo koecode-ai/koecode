@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionCause.json",
+  "title": "DecisionCause",
+  "description": "What an escalation of Koe's is about, which closes it by itself when it goes: the open request of a session (`session_id` with `request_id`) once it is answered or gone, a session once it is deleted, a plan once it is merged, aborted, archived or deleted. All are optional; an escalation without a cause stays open until the user answers it or Koe withdraws it.",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The session it is about. Lower-case UUID string."
+    },
+    "request_id": {
+      "type": "string",
+      "description": "The session's open request it is about: its `PendingPermission.request_id`. Only with `session_id`."
+    },
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The plan it is about. Lower-case UUID string."
+    }
+  }
+}

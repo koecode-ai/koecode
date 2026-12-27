@@ -1,0 +1,157 @@
+{
+  "@@locale": "en",
+  "@@x-languages": ["bg", "hr", "cs", "da", "nl", "en", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt", "mt", "pl", "pt", "ro", "ru", "sk", "sl", "es", "sv", "uk", "ca", "ja", "ko", "zh", "ar", "bn", "he", "hi", "id", "kk", "kn", "ms", "nb", "ta", "te", "th", "tr", "vi"],
+  "@@x-words": {
+    "affirmative": ["allow", "accept", "confirm", "proceed", "approve", "yes", "yeah", "yep", "okay", "ok", "sure"],
+    "negative": ["cancel", "deny", "reject", "refuse", "no", "nope", "never", "stop", "don't"],
+    "always": ["always", "forever", "permanent", "permanently", "every time", "all the time"],
+    "numbers": {"1": ["one"], "2": ["two"], "3": ["three"], "4": ["four"], "5": ["five"]}
+  },
+  "spoken_compacting_session": "Compacting session.",
+  "@spoken_compacting_session": {
+    "description": "What the voice says when the agent starts compacting its conversation.",
+    "x-same-text-reason": "What the voice says when the agent compacts, in the voice's language; compacting_session is the status and the chat's note, in the interface's language."
+  },
+  "spoken_message_not_sent": "Message not sent.",
+  "@spoken_message_not_sent": {
+    "description": "Spoken once when a message cannot be delivered and no retry remains."
+  },
+  "spoken_permission_bash": "I need permission to run.",
+  "@spoken_permission_bash": {
+    "description": "What the voice says when the agent asks to run a command and the request does not show it."
+  },
+  "spoken_permission_bash_detail": "I need permission to run: {detail}.",
+  "@spoken_permission_bash_detail": {
+    "description": "What the voice says when the agent asks to run a command, reading it.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The command."}
+    }
+  },
+  "spoken_permission_edit": "I need permission to edit.",
+  "@spoken_permission_edit": {
+    "description": "What the voice says when the agent asks to edit a file and the request names none."
+  },
+  "spoken_permission_edit_detail": "I need permission to edit {detail}.",
+  "@spoken_permission_edit_detail": {
+    "description": "What the voice says when the agent asks to edit a file, naming it.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The file."}
+    }
+  },
+  "spoken_permission_glob": "I need permission to search files.",
+  "@spoken_permission_glob": {
+    "description": "What the voice says when the agent asks to search for files and the request has no pattern."
+  },
+  "spoken_permission_glob_detail": "I need permission to search files with {detail}.",
+  "@spoken_permission_glob_detail": {
+    "description": "What the voice says when the agent asks to search for files with a pattern.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The pattern."}
+    }
+  },
+  "spoken_permission_grep": "I need permission to search content.",
+  "@spoken_permission_grep": {
+    "description": "What the voice says when the agent asks to search inside files and the request has no text."
+  },
+  "spoken_permission_grep_detail": "I need permission to search content: {detail}.",
+  "@spoken_permission_grep_detail": {
+    "description": "What the voice says when the agent asks to search inside files for a text.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The text searched for."}
+    }
+  },
+  "spoken_permission_not_understood": "I didn't understand. {options}",
+  "@spoken_permission_not_understood": {
+    "description": "What the voice says when it did not understand the answer to a permission request, before repeating the answers.",
+    "placeholders": {
+      "options": {"type": "string", "description": "The answers, spoken_permission_options or spoken_permission_options_always."}
+    }
+  },
+  "spoken_permission_options": "Say: allow or cancel.",
+  "@spoken_permission_options": {
+    "description": "The answers the voice offers after a permission request that cannot be allowed for good."
+  },
+  "spoken_permission_options_always": "Say: allow, cancel, or always.",
+  "@spoken_permission_options_always": {
+    "description": "The answers the voice offers after a permission request that can be allowed for good. The words are among the words it understands."
+  },
+  "spoken_permission_other": "I need permission for {tool}.",
+  "@spoken_permission_other": {
+    "description": "What the voice says when the agent asks to use a tool the voice has no phrase for.",
+    "placeholders": {
+      "tool": {"type": "string", "description": "The tool's name, as the agent gives it."}
+    }
+  },
+  "spoken_permission_other_detail": "I need permission for {tool}: {detail}.",
+  "@spoken_permission_other_detail": {
+    "description": "What the voice says when the agent asks to use a tool the voice has no phrase for, with what the request names.",
+    "placeholders": {
+      "tool": {"type": "string", "description": "The tool's name, as the agent gives it."},
+      "detail": {"type": "string", "description": "What the request names."}
+    }
+  },
+  "spoken_permission_read": "I need permission to read.",
+  "@spoken_permission_read": {
+    "description": "What the voice says when the agent asks to read a file and the request names none."
+  },
+  "spoken_permission_read_detail": "I need permission to read {detail}.",
+  "@spoken_permission_read_detail": {
+    "description": "What the voice says when the agent asks to read a file, naming it.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The file."}
+    }
+  },
+  "spoken_permission_task": "I need permission to run a task.",
+  "@spoken_permission_task": {
+    "description": "What the voice says when the agent asks to run a subtask."
+  },
+  "spoken_permission_webfetch": "I need permission to access a website.",
+  "@spoken_permission_webfetch": {
+    "description": "What the voice says when the agent asks to open a web page and the request names none."
+  },
+  "spoken_permission_webfetch_detail": "I need permission to access {detail}.",
+  "@spoken_permission_webfetch_detail": {
+    "description": "What the voice says when the agent asks to open a web page, naming it.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The address."}
+    }
+  },
+  "spoken_permission_websearch": "I need permission to search the web.",
+  "@spoken_permission_websearch": {
+    "description": "What the voice says when the agent asks to search the web and the request has no query."
+  },
+  "spoken_permission_websearch_detail": "I need permission to search the web: {detail}.",
+  "@spoken_permission_websearch_detail": {
+    "description": "What the voice says when the agent asks to search the web for a query.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The query."}
+    }
+  },
+  "spoken_permission_write": "I need permission to write.",
+  "@spoken_permission_write": {
+    "description": "What the voice says when the agent asks to write a file and the request names none."
+  },
+  "spoken_permission_write_detail": "I need permission to write {detail}.",
+  "@spoken_permission_write_detail": {
+    "description": "What the voice says when the agent asks to write a file, naming it.",
+    "placeholders": {
+      "detail": {"type": "string", "description": "The file."}
+    }
+  },
+  "spoken_speak_now": "Speak now",
+  "@spoken_speak_now": {
+    "description": "What the voice says in the voice test, before listening."
+  },
+  "spoken_test_phrase": "Hello, this is a voice test in English.",
+  "@spoken_test_phrase": {
+    "description": "What a voice reads when it is tried in the settings, in its own language.",
+    "x-fallback": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10."
+  },
+  "spoken_test_response": "You said: {text}",
+  "@spoken_test_response": {
+    "description": "What the voice says in the voice test, repeating what it heard.",
+    "placeholders": {
+      "text": {"type": "string", "description": "What it heard."}
+    }
+  }
+}

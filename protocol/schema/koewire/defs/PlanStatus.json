@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStatus.json",
+  "title": "PlanStatus",
+  "description": "Where a plan is in its lifecycle. Open plans are `drafting`, `running`, `paused` and `needs_attention`; launched ones (`running`, `paused`, `needs_attention`) hold their folders.\n\n- `drafting`: being defined: steps and their contracts.\n- `running`: started: its steps are running.\n- `paused`: started and paused: no new agents.\n- `needs_attention`: started, and a step is stopped or the plan needs the user.\n- `completed`: all steps done or skipped; its branch waits to be integrated.\n- `merged`: its branch is integrated into the user's branch.\n- `aborted`: stopped for good.\n- `archived`: closed and kept out of the open plans. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "drafting",
+    "running",
+    "paused",
+    "needs_attention",
+    "completed",
+    "merged",
+    "aborted",
+    "archived"
+  ]
+}

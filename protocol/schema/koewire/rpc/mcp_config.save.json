@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.save.json",
+  "title": "mcp_config.save",
+  "description": "Devices may only write user scope. Add or change a server. `scope` `engine`: among the project's own, which the engine keeps for that project alone, never in a folder nor in `~/.claude.json`. `local`: in each `~/.claude.json` entry of the project's folders (`claude mcp remove` and `claude mcp add-json`, as the next two). `project`: in the `.mcp.json` that defines it (the root folder's for a new one), and approved in every folder. `user`: the user's, without `project_id`. Errors also: `invalid_params` for an empty `name` or a `project_id` that does not match `scope`; `conflict` for a `name` another server of the scope has. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.save`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string. Required for `engine`, `local` and `project`; absent for `user`."
+        },
+        "scope": {
+          "$ref": "../defs/McpServerOrigin.json",
+          "description": "Where it is written."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        },
+        "original_name": {
+          "type": "string",
+          "description": "The name of the server being changed, when it is renamed. Absent: `name` (a new server, or a change that keeps the name)."
+        },
+        "definition": {
+          "$ref": "../defs/McpServerDefinition.json",
+          "description": "For user scope, send the complete key sets. Empty or masked env and header values keep the previous value by key, including on rename. Changing transport, executable or URL host drops inherited values and extra keys."
+        }
+      },
+      "required": [
+        "scope",
+        "name",
+        "definition"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.save`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

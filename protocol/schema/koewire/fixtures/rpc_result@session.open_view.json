@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-session.open_view",
+  "result": {
+    "view": "terminal"
+  }
+}

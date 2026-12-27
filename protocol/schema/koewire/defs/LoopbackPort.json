@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/LoopbackPort.json",
+  "title": "LoopbackPort",
+  "description": "A port of the engine's computer's loopback that a tunnel may reach now: a process of the user the engine runs as listens there, on `127.0.0.1`, `::1` or the wildcard of its family. Never the engine's own ports, a port below 1024 or one where another user listens. An object so that it can gain fields; readers ignore the fields they do not know.",
+  "type": "object",
+  "properties": {
+    "port": {
+      "type": "integer",
+      "description": "The port number, from 1024 to 65535."
+    }
+  },
+  "required": [
+    "port"
+  ],
+  "x-capability": "localhost_tunnel"
+}

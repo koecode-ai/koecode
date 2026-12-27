@@ -1,0 +1,55 @@
+{
+  "about": "The one table of where an engine keeps its data on each system and which local address its clients dial: the state folder, the local socket's path in it and, on Windows, the named pipe that path names. The engine's tests and the desktop app's supervisor read this file where it is, never a copy. See README.md.",
+  "dirs": [
+    {
+      "system": "macos", "home": "/Users/ana",
+      "state": "/Users/ana/Library/Application Support/KoeCode/engine",
+      "socket": "/Users/ana/Library/Application Support/KoeCode/engine/engine.sock"
+    },
+    {
+      "system": "linux", "home": "/home/ana",
+      "state": "/home/ana/.local/state/koecode",
+      "socket": "/home/ana/.local/state/koecode/engine.sock"
+    },
+    {
+      "system": "linux", "home": "/home/ana", "env": { "XDG_STATE_HOME": "/var/state" },
+      "state": "/var/state/koecode",
+      "socket": "/var/state/koecode/engine.sock"
+    },
+    {
+      "system": "linux", "home": "/home/ana", "env": { "XDG_STATE_HOME": "state" },
+      "state": "/home/ana/.local/state/koecode",
+      "socket": "/home/ana/.local/state/koecode/engine.sock"
+    },
+    {
+      "system": "windows", "localAppData": "C:\\Users\\koecode\\AppData\\Local",
+      "state": "C:\\Users\\koecode\\AppData\\Local\\KoeCode\\engine",
+      "socket": "C:\\Users\\koecode\\AppData\\Local\\KoeCode\\engine\\engine.sock",
+      "pipe": "\\\\.\\pipe\\koecode-b34ff19a0ed6dcb7"
+    },
+    {
+      "system": "windows", "localAppData": "D:\\Perfiles\\Ana María\\AppData\\Local",
+      "state": "D:\\Perfiles\\Ana María\\AppData\\Local\\KoeCode\\engine",
+      "socket": "D:\\Perfiles\\Ana María\\AppData\\Local\\KoeCode\\engine\\engine.sock",
+      "pipe": "\\\\.\\pipe\\koecode-2b98bfb78f170afd"
+    }
+  ],
+  "pipes": [
+    { "address": "C:\\Users\\koecode\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-b34ff19a0ed6dcb7" },
+    { "address": "c:\\users\\KOECODE\\appdata\\local\\koecode\\ENGINE\\Engine.Sock", "pipe": "\\\\.\\pipe\\koecode-b34ff19a0ed6dcb7" },
+    { "address": "C:\\koe-dev\\data\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-2aed064521234ecb" },
+    { "address": "C:\\x\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-8264ad153fd471e8" },
+    { "address": "C:\\x\\\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-8264ad153fd471e8" },
+    { "address": "C:\\x\\engine.sock\\", "pipe": "\\\\.\\pipe\\koecode-8264ad153fd471e8" },
+    { "address": "C:\\Users\\ÁNGEL MUÑOZ\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-550fa37309c4b7c3" },
+    { "address": "c:\\users\\ángel muñoz\\appdata\\local\\koecode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-18afe01def22c2d6" },
+    { "address": "C:\\Users\\Jürgen Straße\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-70b1d5c852d64918" },
+    { "address": "C:\\Users\\JÜRGEN STRAẞE\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-67e2ecedb84c7669" },
+    { "address": "C:\\Users\\jÜrgen STRAẞE\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-67e2ecedb84c7669" },
+    { "address": "C:\\Users\\İLKER\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-4e3c667ec6bedc51" },
+    { "address": "C:\\Users\\ΟΔΥΣΣΕΑΣ\\AppData\\Local\\KoeCode\\engine\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-43da8c05766447f5" },
+    { "address": "C:\\Users\\ANA\\\uA7DC\\engine.sock", "pipe": "\\\\.\\pipe\\koecode-366906a5ca27849a" },
+    { "address": "\\\\.\\pipe\\koecode-dev", "pipe": "\\\\.\\pipe\\koecode-dev" },
+    { "address": "\\\\.\\PIPE\\koecode-dev", "pipe": "\\\\.\\PIPE\\koecode-dev" }
+  ]
+}

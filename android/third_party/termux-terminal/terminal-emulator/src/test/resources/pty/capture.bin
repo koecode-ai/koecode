@@ -1,0 +1,9 @@
+plain line
+[31mred[0m [1;32mbold green[0m
+[38;5;202morange[0m [48;5;21mblue bg[0m
+[38;2;18;52;86mtruecolor[0m
+[34mtput blue(B[m
+[38;5;208m[1mtput 208 bold(B[m
+tab	end
+ñandú ✓
+[?1049hfull screen app[?1049lback

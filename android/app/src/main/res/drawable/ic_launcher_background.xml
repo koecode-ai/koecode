@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The adaptive icon's background: field and two shards.
+  The viewport is in icon units with 25 units of margin
+  on each side, so 150 units = 108 dp and the icon's own 100 units take 72 dp, the part a launcher mask shows.
+  The field and the shards are extended into the margin along their own edges, for parallax and odd masks.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="150"
+    android:viewportHeight="150">
+    <!-- Field: #23208A at the bottom-left (0,100) to #4A2BB0 at the top-right (100,0). -->
+    <path android:pathData="M0,0 L150,0 L150,150 L0,150 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="25"
+                android:startY="125"
+                android:endX="125"
+                android:endY="25">
+                <item android:offset="0" android:color="#FF23208A" />
+                <item android:offset="1" android:color="#FF4A2BB0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Top-right shard (46,0) (100,0) (100,56): #BF5AF2 at (46,56) to #FF6B9D at (100,0). -->
+    <path android:pathData="M46.9,0 L150,0 L150,106.9 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="71"
+                android:startY="81"
+                android:endX="125"
+                android:endY="25">
+                <item android:offset="0" android:color="#FFBF5AF2" />
+                <item android:offset="1" android:color="#FFFF6B9D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Bottom-left shard (0,50) (0,100) (52,100): #0A84FF at (52,50) to #00D4AA at (0,100). -->
+    <path android:pathData="M0,50.96 L0,150 L103,150 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="77"
+                android:startY="75"
+                android:endX="25"
+                android:endY="125">
+                <item android:offset="0" android:color="#FF0A84FF" />
+                <item android:offset="1" android:color="#FF00D4AA" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

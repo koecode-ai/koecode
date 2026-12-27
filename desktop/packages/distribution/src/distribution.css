@@ -1,0 +1,184 @@
+/*
+ * Settings of the installed app, «Acerca de» and «Licencias» (@koe/distribution). The shared primitives draw the
+ * rows, notices, buttons and dialogs; this sheet only lays them out, with the theme's tokens.
+ */
+
+/* A section or a dialog body made of several groups: 12 px apart, as a grouped form's sections. */
+.koe-distribution-stack { display: flex; flex-direction: column; gap: var(--koe-space-6); min-width: 0; }
+
+/* What the system said, under a warning (the engine service's failure). */
+.koe-distribution-detail { margin-top: var(--koe-space-2); color: var(--koe-text-secondary); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); overflow-wrap: anywhere; }
+
+/* The buttons of the updates' row: install (when there is a new version) before check. */
+.koe-distribution-actions { display: flex; padding: var(--koe-space-4) var(--koe-space-5); }
+
+/* «Acerca de»: the icon, the name and the copyright centred, the versions as rows across the dialog. */
+.koe-distribution-about { display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-4); text-align: center; }
+.koe-distribution-name { font-size: var(--koe-text-title2); font-weight: var(--koe-weight-bold); }
+.koe-distribution-versions { align-self: stretch; text-align: start; }
+.koe-distribution-copyright { color: var(--koe-text-secondary); font-size: var(--koe-text-callout); }
+
+/* «Licencias»: an entry's detail, as the Mac's LicenseDetailView (apple/Shared/Views/LicensesView.swift). */
+.koe-distribution-back { align-self: flex-start; }
+.koe-distribution-license-head { display: flex; align-items: center; gap: var(--koe-space-4); min-width: 0; }
+.koe-distribution-license-title { margin: 0; min-width: 0; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-semibold); overflow-wrap: anywhere; }
+.koe-distribution-license-copyright { color: var(--koe-text-secondary); font-size: var(--koe-text-callout); white-space: pre-line; overflow-wrap: anywhere; }
+.koe-distribution-license-text pre { margin: 0; padding: var(--koe-space-5); font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+/* The KoeCode guide: the index of sections and pages on the leading side, the page beside it, each scrolling. The
+ * index reads as the app's sidebar (452ba6a6): larger section titles with room above, rows of the sidebar's size
+ * (ListRow: 8 × 10, radius 8, a 16 px symbol) and its hover and selection. */
+.koe-distribution-guide {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: var(--koe-space-7);
+  height: 64vh;
+  min-height: 0;
+}
+
+.koe-distribution-guide-index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-1);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--koe-space-2) var(--koe-space-4) var(--koe-space-5) var(--koe-space-2);
+  border-right: 1px solid var(--koe-separator);
+}
+
+.koe-distribution-guide-section {
+  margin: var(--koe-space-7) 0 var(--koe-space-2);
+  padding-inline: var(--koe-space-5);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+  font-weight: var(--koe-weight-semibold);
+}
+
+.koe-distribution-guide-section:first-child {
+  margin-top: 0;
+}
+
+.koe-distribution-guide-link {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  padding: var(--koe-space-4) var(--koe-space-5);
+  border: none;
+  border-radius: var(--koe-radius-md);
+  background: none;
+  color: var(--koe-text);
+  font: inherit;
+  font-size: var(--koe-text-body);
+  text-align: start;
+  cursor: default;
+}
+
+.koe-distribution-guide-link-icon {
+  flex: none;
+  color: var(--koe-text-secondary);
+}
+
+.koe-distribution-guide-link-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.koe-distribution-guide-link:hover:not([aria-current="page"]) {
+  background: var(--koe-hover);
+}
+
+.koe-distribution-guide-link[aria-current="page"] {
+  background: var(--koe-selected);
+}
+
+.koe-distribution-guide-link[aria-current="page"] .koe-distribution-guide-link-icon {
+  color: var(--koe-accent);
+}
+
+.koe-distribution-guide-page {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--koe-space-2) var(--koe-space-5) var(--koe-space-7) 0;
+}
+
+.koe-distribution-guide-page .koe-md-link {
+  color: var(--koe-accent);
+  cursor: pointer;
+}
+
+/* The Mac's illustration over the page (GuideIllustration: 2:1, at most 640 wide, centred), light or dark as the
+ * app's appearance: the system's, unless Settings forces one (data-theme). */
+.koe-distribution-guide-art {
+  max-width: 560px;
+  margin: 0 auto var(--koe-space-6);
+}
+
+.koe-distribution-guide-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+}
+
+.koe-distribution-guide-art .koe-distribution-guide-art-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .koe-distribution-guide-art .koe-distribution-guide-art-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .koe-distribution-guide-art .koe-distribution-guide-art-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .koe-distribution-guide-art .koe-distribution-guide-art-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .koe-distribution-guide-art .koe-distribution-guide-art-dark {
+  display: block;
+}
+
+.koe-distribution-guide-title {
+  margin: 0 0 var(--koe-space-5);
+  font-size: var(--koe-text-title);
+  font-weight: var(--koe-weight-bold);
+}
+
+.koe-distribution-whats-new {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-4);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* The guide's links under the empty home's cards (HomeGuide.tsx): the guide and what Koe can do, in secondary text, a
+   dot between them. */
+.koe-home-guide-links {
+  margin-top: var(--koe-space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--koe-space-1);
+}
+
+.koe-home-guide-links .koe-ui-button.koe-home-guide-link {
+  gap: var(--koe-space-3);
+  padding: var(--koe-space-2) var(--koe-space-4);
+  color: var(--koe-text-secondary);
+}
+
+.koe-home-guide-links .koe-ui-button.koe-home-guide-link:hover {
+  color: var(--koe-text);
+  background: var(--koe-hover);
+}
+
+.koe-home-guide-links-separator {
+  color: var(--koe-text-tertiary);
+}

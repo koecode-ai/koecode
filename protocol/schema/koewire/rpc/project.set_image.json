@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.set_image.json",
+  "title": "project.set_image",
+  "description": "Set or remove a project's picture. `data` is a PNG, JPEG or GIF; the engine keeps it as a PNG of at most 512 × 512 pixels (a larger one is scaled to fit a transparent square, as the Mac app does), and `icon` stays as it was. Without `data` the picture is removed. When it changes, the engine sends `project.upsert` with the new `image`. Errors: `not_found` for an unknown project; `invalid_params` when `data` is not a picture the engine reads, or one larger than 8192 pixels on a side.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.set_image`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        },
+        "data": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The picture: PNG, JPEG or GIF. Absent: remove it. MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.set_image`.",
+      "properties": {
+        "project": {
+          "$ref": "../defs/Project.json",
+          "description": "The project as stored."
+        }
+      },
+      "required": [
+        "project"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "alert.upsert",
+  "seq": 312,
+  "alert": {
+    "id": "cGd8q2v7YkaB3n0w1xR0mJ",
+    "family": "needs_you",
+    "reason": "plan_needs_you",
+    "title": {
+      "code": "push_title",
+      "args": {
+        "title": "Weather API v3"
+      },
+      "text": "Weather API v3"
+    },
+    "body": {
+      "code": "alert_plan_step_stopped",
+      "args": {
+        "number": 3,
+        "title": "Pruebas",
+        "why": {
+          "code": "plan_stop_leftovers_off_branch",
+          "args": {
+            "place": {
+              "code": "plan_copy_detached",
+              "args": {
+                "branch": "plan/x-lane",
+                "commit": "a1b2c3d4e5f6",
+                "path": "/w/lane"
+              },
+              "text": "The working copy /w/lane is at the commit a1b2c3d4e5f6 and not on its branch, plan/x-lane: no step starts there until it is back on plan/x-lane."
+            }
+          },
+          "text": "What it left uncommitted could not be set aside. The working copy /w/lane is at the commit a1b2c3d4e5f6 and not on its branch, plan/x-lane: no step starts there until it is back on plan/x-lane."
+        }
+      },
+      "text": "Step #3 “Pruebas” is stopped. What it left uncommitted could not be set aside. The working copy /w/lane is at the commit a1b2c3d4e5f6 and not on its branch, plan/x-lane: no step starts there until it is back on plan/x-lane."
+    },
+    "since": 1762694400000,
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "plan_id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b"
+  }
+}

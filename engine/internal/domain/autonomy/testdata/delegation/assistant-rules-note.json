@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "policy": {
+    "paused": false,
+    "rules": ["continue_work", "relay_user_answer"],
+    "manager_note": "lead the web project",
+    "catalogue": ["integrate_green_plan", "start_next_in_series", "answer_technical_question", "continue_work", "relay_user_answer", "user_instruction"]
+  }
+}

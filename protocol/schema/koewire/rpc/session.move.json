@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.move.json",
+  "title": "session.move",
+  "description": "Put a session in another project, or in none. The engine saves it and sends `session.patch` to all clients: its `project_id` changes, or becomes absent. Its folder and its conversation stay as they are, and a running agent goes on. The tasks of a session that had no project go with it to the new one; those of the project it leaves stay there.\n\nOnly an engine that announces `session_move` serves it.\n\nErrors: `invalid_params` for a project's main session, which does not leave it (choose another first with `project.update`), and for Koe, which has no project; `not_found` for an unknown session or project.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.move`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project the session goes to. Lower-case UUID string. Absent: none, a loose session."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.move`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

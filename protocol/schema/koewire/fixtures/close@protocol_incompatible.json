@@ -1,0 +1,5 @@
+{
+  "type": "close",
+  "code": "protocol_incompatible",
+  "message": "client speaks 5..6, engine 2..4"
+}

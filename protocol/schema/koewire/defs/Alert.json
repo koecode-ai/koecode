@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Alert.json",
+  "title": "Alert",
+  "description": "An alert of the engine: what the engine tells the user about one event that needs or deserves their attention (a permission, a question, a block, a turn's end, a plan's event, an escalation of Koe's, a message of Koe's). One engine decides every alert, for every client and device alike: the clients only show it and withdraw it. The same alert, with the same `id`, goes over the connection (`alert.upsert`) and through the push relay (`PushPayload.alert`), and is withdrawn on both (`alert.removed`, `PushResolved`). «What's waiting for you» (`waiting.list`) lists the same type.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable per event on that engine: derived from the event's identity (16 bytes, unpadded base64url), the same after a reconnection or a restart of the engine and never reused once withdrawn. Unique across engines with the engine's `engine_id`."
+    },
+    "family": {
+      "$ref": "../defs/AlertFamily.json",
+      "description": "Which switch it answers to."
+    },
+    "reason": {
+      "$ref": "../defs/AlertReason.json",
+      "description": "What it is about."
+    },
+    "block_reason": {
+      "$ref": "../defs/SessionBlockReason.json",
+      "description": "Why the session is blocked, when the engine knows it. Only with `reason` `blocked`."
+    },
+    "title": {
+      "$ref": "../defs/Text.json",
+      "description": "The title, as it is (`push_title`): the session's or the plan's name, or an escalation's topic (Koe's name when it has none)."
+    },
+    "body": {
+      "$ref": "../defs/Text.json",
+      "description": "The body, a code of the catalog (`alert_*`) with its arguments; its `text` is the English body."
+    },
+    "since": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Since when the event waits, Unix milliseconds."
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The session it opens. Lower-case UUID string. Koe's session for `koe_message`."
+    },
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The plan it opens. Lower-case UUID string."
+    },
+    "decision_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The escalation it opens (`Decision.id`). Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The project of what it opens. Lower-case UUID string."
+    },
+    "reply": {
+      "$ref": "../defs/AlertReply.json",
+      "description": "How to answer it from the notification. Absent: it only opens."
+    }
+  },
+  "required": [
+    "id",
+    "family",
+    "reason",
+    "title",
+    "body",
+    "since"
+  ]
+}

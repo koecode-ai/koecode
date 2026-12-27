@@ -1,0 +1,24 @@
+{
+  "type": "hello",
+  "protocol_version": 5,
+  "min_protocol_version": 5,
+  "client": {
+    "kind": "mac_app",
+    "device_name": "MacBook Pro",
+    "app_version": "3.0.0",
+    "os_version": "macOS 26.1"
+  },
+  "capabilities": [
+    "device_rpc"
+  ],
+  "device_capabilities": [
+    "webview",
+    "screenshot",
+    "console_logs",
+    "clipboard",
+    "editor",
+    "finder",
+    "open_url",
+    "share"
+  ]
+}

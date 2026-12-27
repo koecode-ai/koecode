@@ -1,0 +1,33 @@
+{
+  "@@locale": "lv",
+  "@@x-words": {
+    "affirmative": ["atļaut", "atļauj", "pieņemu", "apstiprini", "jā", "labi", "ok", "protams", "noteikti"],
+    "negative": ["atcelt", "noraidīt", "atteikt", "noliegt", "nē", "nekad", "stop", "apturēt"],
+    "always": ["vienmēr", "uz visiem laikiem", "pastāvīgi", "katru reizi", "nemainīgi", "ilgtermiņā"],
+    "numbers": {"1": ["viens", "viena"], "2": ["divi"], "3": ["trīs"], "4": ["četri"], "5": ["pieci"]}
+  },
+  "spoken_permission_bash": "Man vajadzīga atļauja izpildīt.",
+  "spoken_permission_bash_detail": "Man vajadzīga atļauja izpildīt: {detail}.",
+  "spoken_permission_edit": "Man vajadzīga atļauja rediģēt.",
+  "spoken_permission_edit_detail": "Man vajadzīga atļauja rediģēt {detail}.",
+  "spoken_permission_glob": "Man vajadzīga atļauja meklēt failus.",
+  "spoken_permission_glob_detail": "Man vajadzīga atļauja meklēt failus pēc {detail}.",
+  "spoken_permission_grep": "Man vajadzīga atļauja meklēt saturā.",
+  "spoken_permission_grep_detail": "Man vajadzīga atļauja meklēt saturā: {detail}.",
+  "spoken_permission_not_understood": "Es nesapratu. {options}",
+  "spoken_permission_options": "Sakiet: atļaut vai atcelt.",
+  "spoken_permission_options_always": "Sakiet: atļaut, atcelt, vai vienmēr.",
+  "spoken_permission_other": "Man vajadzīga atļauja: {tool}.",
+  "spoken_permission_other_detail": "Man vajadzīga atļauja: {tool}: {detail}.",
+  "spoken_permission_read": "Man vajadzīga atļauja lasīt.",
+  "spoken_permission_read_detail": "Man vajadzīga atļauja lasīt {detail}.",
+  "spoken_permission_task": "Man vajadzīga atļauja palaist uzdevumu.",
+  "spoken_permission_webfetch": "Man vajadzīga atļauja atvērt tīmekļa vietni.",
+  "spoken_permission_webfetch_detail": "Man vajadzīga atļauja atvērt {detail}.",
+  "spoken_permission_websearch": "Man vajadzīga atļauja meklēt tīmeklī.",
+  "spoken_permission_websearch_detail": "Man vajadzīga atļauja meklēt tīmeklī: {detail}.",
+  "spoken_permission_write": "Man vajadzīga atļauja rakstīt.",
+  "spoken_permission_write_detail": "Man vajadzīga atļauja rakstīt {detail}.",
+  "spoken_speak_now": "Runājiet tagad",
+  "spoken_test_response": "Jūs teicāt: {text}"
+}

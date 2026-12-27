@@ -1,0 +1,208 @@
+== absent/no-args: list_tasks {}
+error:
+Failed to list tasks: session not found
+
+== absent/required: list_tasks {}
+error:
+Failed to list tasks: session not found
+
+== absent/no-args: create_task {}
+error:
+Missing required parameter: title
+
+== absent/required: create_task {"title":"t"}
+error:
+Failed to create task: failed to create task
+
+== absent/no-args: update_task {}
+error:
+Missing required parameter: task_id
+
+== absent/required: update_task {"task_id":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to update task: task 0c000000-0000-4000-8000-0000000000cc not found in any project
+
+== absent/no-args: delete_task {}
+error:
+Missing required parameter: task_id
+
+== absent/required: delete_task {"task_id":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to delete task: task 0c000000-0000-4000-8000-0000000000cc not found in any project
+
+== absent/no-args: list_sessions {}
+error:
+Failed to list sessions: sessions are not available
+
+== absent/required: list_sessions {}
+error:
+Failed to list sessions: sessions are not available
+
+== absent/no-args: open_session {}
+error:
+Missing required parameter: session
+
+== absent/required: open_session {"session":"x"}
+error:
+Failed to switch session: sessions are not available
+
+== absent/no-args: create_session {}
+error:
+Missing required parameter: path
+
+== absent/required: create_session {"path":"/tmp"}
+error:
+Failed to create session: sessions are not available
+
+== absent/no-args: delete_session {}
+error:
+Missing required parameter: session
+
+== absent/required: delete_session {"session":"x"}
+error:
+Failed to delete session: sessions are not available
+
+== absent/no-args: stop_session {}
+error:
+Missing required parameter: session
+
+== absent/required: stop_session {"session":"x"}
+error:
+Failed to stop session: sessions are not available
+
+== absent/no-args: clear_session {}
+error:
+Failed to clear session: sessions are not available
+
+== absent/required: clear_session {}
+error:
+Failed to clear session: sessions are not available
+
+== absent/no-args: list_processes {}
+error:
+list_processes failed: project processes are not available
+
+== absent/required: list_processes {}
+error:
+list_processes failed: project processes are not available
+
+== absent/no-args: define_process {}
+error:
+define_process failed: project processes are not available
+
+== absent/required: define_process {"name":"x"}
+error:
+define_process failed: project processes are not available
+
+== absent/no-args: start_process {}
+error:
+start_process failed: project processes are not available
+
+== absent/required: start_process {"process":"x"}
+error:
+start_process failed: project processes are not available
+
+== absent/no-args: get_process_output {}
+error:
+get_process_output failed: project processes are not available
+
+== absent/required: get_process_output {"process":"x"}
+error:
+get_process_output failed: project processes are not available
+
+== absent/no-args: knowledge {}
+error:
+knowledge: `action` must be one of list, search, read, save, delete
+
+== absent/required: knowledge {"action":"list"}
+error:
+knowledge list failed: the knowledge base is not available
+
+== absent/no-args: copy_to_clipboard {}
+error:
+Missing required 'text' argument
+
+== absent/required: copy_to_clipboard {"text":"t"}
+error:
+Failed to copy to clipboard: no client can be reached for device calls
+
+== absent/no-args: open_webview {}
+error:
+Missing required parameter: url
+
+== absent/required: open_webview {"url":"https://example.com"}
+error:
+Failed to open web view: no client can be reached for device calls
+
+== absent/no-args: webview_navigate {}
+error:
+Provide either 'url' or 'action' (back/forward/reload).
+
+== absent/required: webview_navigate {"url":"https://example.com"}
+error:
+Failed to navigate: no client can be reached for device calls
+
+== absent/no-args: webview_screenshot {}
+error:
+Failed to capture screenshot: no client can be reached for device calls
+
+== absent/required: webview_screenshot {}
+error:
+Failed to capture screenshot: no client can be reached for device calls
+
+== absent/no-args: webview_console_logs {}
+error:
+Failed to read console logs: no client can be reached for device calls
+
+== absent/required: webview_console_logs {}
+error:
+Failed to read console logs: no client can be reached for device calls
+
+== absent/no-args: get_editor_state {}
+error:
+Failed to read editor state: no client can be reached for device calls
+
+== absent/required: get_editor_state {}
+error:
+Failed to read editor state: no client can be reached for device calls
+
+== absent/no-args: list_projects {}
+error:
+list_projects failed: projects and sessions are not available
+
+== absent/required: list_projects {}
+error:
+list_projects failed: projects and sessions are not available
+
+== absent/no-args: create_project {}
+error:
+Missing required parameter: name
+
+== absent/required: create_project {"name":"n","root":"/tmp"}
+error:
+create_project failed: projects and sessions are not available
+
+== absent/no-args: update_project {}
+error:
+Missing required parameter: project
+
+== absent/required: update_project {"project":"x"}
+error:
+update_project failed: projects and sessions are not available
+
+== absent/no-args: delete_project {}
+error:
+Missing required parameter: project
+
+== absent/required: delete_project {"project":"x"}
+error:
+delete_project failed: projects and sessions are not available
+
+== absent/no-args: update_session {}
+error:
+Missing required parameter: session
+
+== absent/required: update_session {"session":"x"}
+error:
+update_session failed: projects and sessions are not available
+

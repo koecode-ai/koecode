@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/pairing.claim.json",
+  "title": "pairing.claim",
+  "description": "Pair this connection's client certificate with the token of a pairing link or QR code. Allowed before authentication; with `pairing.pin_exchange` and `pairing.pin_confirm`, the only way to become trusted. The PIN never travels here: pairing by PIN is the CPace exchange of those two methods. On success the client stores `engine_certificate`, pins it and reconnects. Errors: `invalid_params` (no `token`), `pairing_closed`, `invalid_credentials`, `rate_limited`.",
+  "type": "object",
+  "x-area": "pairing",
+  "x-auth": [
+    "unauthenticated",
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `pairing.claim`.",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Token `t` of the pairing link."
+        },
+        "device_name": {
+          "type": "string",
+          "description": "Device name to show in the engine's device list."
+        },
+        "client": {
+          "$ref": "../defs/ClientInfo.json",
+          "description": "What the client is."
+        }
+      },
+      "required": [
+        "token",
+        "device_name",
+        "client"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `pairing.claim`.",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id the engine gives the device. Lower-case UUID string."
+        },
+        "engine_certificate": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The engine's certificate, DER. MessagePack bin; base64 in JSON."
+        },
+        "engine": {
+          "$ref": "../defs/EngineInfo.json",
+          "description": "The engine's identity."
+        }
+      },
+      "required": [
+        "device_id",
+        "engine_certificate",
+        "engine"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

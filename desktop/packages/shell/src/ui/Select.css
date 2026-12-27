@@ -1,0 +1,142 @@
+/*
+ * Select: the Mac's pop-up button (.pickerStyle(.menu)): a bordered push button
+ * with the current option's label and the up/down chevrons at the trailing edge. The native arrow is gone; the
+ * chevrons are the shared Icon, laid over the right of the control, so they follow the text colour in both themes.
+ * The base layer gives the trigger <button> its keyboard focus ring. The open list is a Menu panel (Menu.css), at
+ * least as wide as the button.
+ */
+@layer koe-ui {
+  /* The button, the sizer and the chevrons share one grid cell; the sizer gives the cell the widest option's width. */
+  .koe-ui-select {
+    --koe-ui-select-icon-w: 0px; /* the symbol's size, set by the code when the button has one */
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: minmax(0, auto);
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  .koe-ui-select > * {
+    grid-area: 1 / 1;
+  }
+
+  .koe-ui-select-sizer {
+    box-sizing: border-box;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 var(--koe-space-12) 0 var(--koe-space-4);
+    border: solid transparent;
+    border-width: 0 1px;
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    white-space: nowrap;
+  }
+
+  .koe-ui-select-sizer > span {
+    display: block;
+  }
+
+  .koe-ui-select-sizer > span::before {
+    content: attr(data-label);
+  }
+
+  .koe-ui-select-control {
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--koe-control-h);
+    margin: 0;
+    padding: 0 var(--koe-space-12) 0 var(--koe-space-4);
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-control-bg);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: start;
+    cursor: default;
+  }
+
+  .koe-ui-select-value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .koe-ui-select-popup {
+    min-width: max(var(--koe-menu-min-w), var(--anchor-width));
+  }
+
+  /* Base UI's select moves the highlight without always moving the focus. */
+  .koe-ui-select-item[data-highlighted] {
+    background: var(--koe-accent-fill);
+    color: var(--koe-text-on-accent);
+  }
+
+  /* .controlSize(.small): 22 px high, 11 pt text. */
+  .koe-ui-select[data-size="sm"] .koe-ui-select-control {
+    height: var(--koe-control-h-sm);
+    padding: 0 var(--koe-space-10) 0 var(--koe-space-3);
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-select-control:hover:not(:disabled) {
+    background-image: linear-gradient(var(--koe-hover), var(--koe-hover));
+  }
+
+  .koe-ui-select-control:disabled {
+    opacity: 0.5;
+  }
+
+  .koe-ui-select-chevron {
+    justify-self: end;
+    margin-right: var(--koe-space-4);
+    color: var(--koe-text-secondary);
+    pointer-events: none;
+  }
+
+  .koe-ui-select[data-size="sm"] .koe-ui-select-sizer {
+    padding: 0 var(--koe-space-10) 0 var(--koe-space-3);
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-select[data-size="sm"] .koe-ui-select-chevron {
+    margin-right: var(--koe-space-3);
+  }
+
+  /* With a symbol inside: the symbol, then the label; the sizer leaves the symbol's room too. */
+  .koe-ui-select[data-icon] .koe-ui-select-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-2);
+  }
+
+  .koe-ui-select-icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .koe-ui-select[data-icon] .koe-ui-select-value {
+    min-width: 0;
+  }
+
+  .koe-ui-select[data-icon] .koe-ui-select-sizer {
+    padding-inline-start: calc(var(--koe-space-4) + var(--koe-ui-select-icon-w) + var(--koe-space-2));
+  }
+
+  .koe-ui-select[data-icon][data-size="sm"] .koe-ui-select-sizer {
+    padding-inline-start: calc(var(--koe-space-3) + var(--koe-ui-select-icon-w) + var(--koe-space-2));
+  }
+
+  .koe-ui-select-control:disabled ~ .koe-ui-select-chevron {
+    opacity: 0.5;
+  }
+}

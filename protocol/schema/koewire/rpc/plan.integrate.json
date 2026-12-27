@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.integrate.json",
+  "title": "plan.integrate",
+  "description": "Integrate a completed plan into the user's branch, as the user: the base branch goes into the plan branch first (inside the plan's worktree), then the user's branch is fast-forwarded. It stops without touching the user's checkout on a conflict, on a checkout on another branch or on uncommitted changes in the way, and says why; the plan then stays completed. A plan made of steps that is `unreviewed` is integrated only with `accept_unreviewed`: without it nothing is integrated, and the error's message says which steps changed files that no review covers. Integrated, the plan is `merged` and its worktrees, builds and branch are removed. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan, `conflict` for a plan that is not completed, an unreviewed plan that was not accepted or an integration that stopped.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.integrate`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        },
+        "accept_unreviewed": {
+          "type": "boolean",
+          "description": "The user accepts to integrate a plan whose `unreviewed` is set: steps of it changed files that no review covers. The engine keeps it among what the plan's owner decided. Absent or false: such a plan is not integrated. It changes nothing for a plan that is not unreviewed."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.integrate`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan, now merged."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

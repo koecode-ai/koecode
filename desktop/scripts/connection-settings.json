@@ -1,0 +1,7 @@
+[
+  "settings-engine-own", "settings-engine-remote",
+  "settings-engine-history", "settings-connections", "settings-connections-address",
+  "settings-connections-warning", "settings-connections-local", "local-network-turn-on",
+  "settings-devices", "link-device", "link-device-code", "link-device-pin-off",
+  "add-engine", "add-engine-link", "add-engine-pin"
+]

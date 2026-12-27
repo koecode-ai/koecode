@@ -1,0 +1,90 @@
+/*
+ * Segmented: the Mac's .pickerStyle(.segmented): a
+ * neutral track with a raised thumb under the selected segment. The selection is the thumb, not the accent, as on
+ * the Mac; the base layer gives each segment the keyboard focus ring.
+ */
+@layer koe-ui {
+  .koe-ui-segmented {
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--koe-space-1);
+    box-sizing: border-box;
+    height: var(--koe-control-h);
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--koe-space-1);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-segmented-track);
+    vertical-align: middle;
+  }
+
+  .koe-ui-segmented[data-size="sm"] {
+    height: var(--koe-control-h-sm);
+  }
+
+  .koe-ui-segmented-segment {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--koe-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0 var(--koe-space-4);
+    border: 0;
+    border-radius: calc(var(--koe-radius-sm) - var(--koe-space-1) / 2);
+    background: none;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    font-weight: normal;
+    line-height: var(--koe-line-height);
+    white-space: nowrap;
+    cursor: default;
+  }
+
+  .koe-ui-segmented[data-size="sm"] .koe-ui-segmented-segment {
+    gap: var(--koe-space-1);
+    padding: 0 var(--koe-space-3);
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-segmented-segment:active:not(:disabled, [aria-checked="true"]) {
+    background-color: var(--koe-pressed);
+  }
+
+  .koe-ui-segmented-segment[aria-checked="true"] {
+    background-color: var(--koe-segmented-thumb);
+    box-shadow: var(--koe-segmented-thumb-shadow);
+  }
+
+  .koe-ui-segmented-segment:disabled {
+    opacity: 0.5;
+  }
+
+  /* Symbols only: square segments, as the Mac's picker of images. */
+  .koe-ui-segmented[data-icon-only] .koe-ui-segmented-segment {
+    padding: 0 var(--koe-space-3);
+  }
+
+  .koe-ui-segmented-icon {
+    flex: none;
+  }
+
+  .koe-ui-segmented-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .koe-ui-segmented-count {
+    --koe-ui-tint: var(--koe-text-secondary);
+    flex: none;
+    color: var(--koe-ui-tint);
+    font-size: var(--koe-text-subheadline);
+    font-variant-numeric: tabular-nums;
+  }
+}

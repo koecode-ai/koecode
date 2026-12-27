@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/knowledge.upsert.json",
+  "title": "knowledge.upsert",
+  "description": "A knowledge entry, whole: new or changed.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "knowledge",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/KnowledgeScope.json",
+      "description": "Scope."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project, when `scope` is `project`. Lower-case UUID string."
+    },
+    "entry": {
+      "$ref": "../defs/KnowledgeEntry.json",
+      "description": "The entry."
+    }
+  },
+  "required": [
+    "scope",
+    "entry"
+  ]
+}

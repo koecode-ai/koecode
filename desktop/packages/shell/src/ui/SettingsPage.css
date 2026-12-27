@@ -1,0 +1,27 @@
+/*
+ * SettingsPage (apple/macOS/Views/Settings/SettingsView.swift): a ScrollView whose content is framed at
+ * maxWidth 550 and then padded by the default .padding() (20 px), so the column itself is at most 550 px wide and
+ * centred in the scroll area. The grouped form's sections stack form-section-gap (30) apart, as on the Mac.
+ */
+@layer koe-ui {
+  .koe-ui-settings-page {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-settings-page-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--koe-form-section-gap);
+    box-sizing: content-box;
+    max-width: var(--koe-settings-w);
+    margin-inline: auto;
+    padding: var(--koe-space-10);
+  }
+}

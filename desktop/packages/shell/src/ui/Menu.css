@@ -1,0 +1,164 @@
+/*
+ * Menu, the Mac's context menu (apple/macOS/Views/Rows/MacSessionContextMenu.swift): a panel on the window
+ * background with a hairline edge, the popover's radius and shadow and 6 px inside; items 22 px tall in body text with
+ * a 5 px radius, a checkmark gutter (only when some item is checkable), a leading icon column (only when some item
+ * has an icon, and only where the system's menus show icons) and the label. The highlight is the system's: the accent
+ * fill with white text on the Mac, a soft fill on Windows and Linux. Every menu of the app is this one: the «⋯»
+ * menus, the main menu and the right button's (contextMenu.tsx). Destructive items are
+ * in the system red, disabled ones in the tertiary text colour. Separators are a 1 px line with 4 px around it.
+ *
+ * Base UI's positioner places it, in the overlay layer; taller than the room left in the window, it scrolls. No open or close animation,
+ * so reduced motion needs no rule.
+ */
+@layer koe-ui {
+  .koe-ui-menu-positioner {
+    z-index: var(--koe-z-overlay);
+  }
+
+  .koe-ui-menu {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: var(--koe-menu-min-w);
+    max-width: calc(100vw - 2 * var(--koe-space-4));
+    max-height: var(--available-height);
+    padding: var(--koe-space-3);
+    overflow-y: auto;
+    border: 1px solid var(--koe-border);
+    border-radius: var(--koe-radius-popover);
+    background: var(--koe-window-bg);
+    box-shadow: var(--koe-shadow-popover);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    outline: none;
+    -webkit-user-select: none; user-select: none;
+    cursor: default;
+  }
+
+  .koe-ui-menu-item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-3);
+    box-sizing: border-box;
+    min-height: var(--koe-control-h-sm);
+    padding: var(--koe-space-1) var(--koe-space-4);
+    border-radius: var(--koe-radius-sm);
+    white-space: nowrap;
+    outline: none;
+  }
+
+  .koe-ui-menu-item[data-destructive] {
+    color: var(--koe-system-red);
+  }
+
+  .koe-ui-menu-item[aria-disabled="true"] {
+    color: var(--koe-text-tertiary);
+  }
+
+  /* The highlight follows the focus, which the keyboard and the pointer both move. Its fill is the system's
+     (--koe-menu-highlight): on the Mac the accent, with the text, the icons and the shortcut in white; on Windows and
+     Linux a soft fill under the item as it is, never a coloured button. */
+  .koe-ui-menu-item:focus {
+    background: var(--koe-menu-highlight);
+  }
+
+  :root:not([data-window-os="windows"], [data-window-os="linux"]) .koe-ui-menu-item:focus {
+    color: var(--koe-text-on-accent);
+  }
+
+  .koe-ui-menu-check,
+  .koe-ui-menu-icon {
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--koe-space-8);
+  }
+
+  .koe-ui-menu[data-checkable] .koe-ui-menu-check {
+    display: inline-flex;
+  }
+
+  /* The icons' column, where the system's menus have one (--koe-menu-icon-display: not on Linux, as GNOME's). */
+  .koe-ui-menu[data-icons] .koe-ui-menu-icon {
+    display: var(--koe-menu-icon-display);
+  }
+
+  .koe-ui-menu-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* A shortcut, after the label as the Mac's menus write it: secondary, in the highlight's colour while focused. */
+  .koe-ui-menu-shortcut {
+    flex: none;
+    margin-inline-start: var(--koe-space-8);
+    color: var(--koe-text-secondary);
+  }
+
+  :root:not([data-window-os="windows"], [data-window-os="linux"]) .koe-ui-menu-item:focus .koe-ui-menu-shortcut {
+    color: inherit;
+  }
+
+  .koe-ui-menu-separator {
+    flex: none;
+    height: 1px;
+    margin: var(--koe-space-2) var(--koe-space-4);
+    background: var(--koe-separator);
+  }
+
+  /* A submenu: its trigger ends with a chevron and keeps the highlight while its panel is open. */
+  .koe-ui-menu-submenu {
+    display: contents;
+  }
+
+  .koe-ui-menu-submenu-arrow {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: var(--koe-space-6);
+    color: var(--koe-text-secondary);
+  }
+
+  .koe-ui-menu-submenu-trigger[data-open]:not(:focus) {
+    background: var(--koe-hover);
+  }
+
+  :root:not([data-window-os="windows"], [data-window-os="linux"]) .koe-ui-menu-submenu-trigger:focus .koe-ui-menu-submenu-arrow {
+    color: inherit;
+  }
+
+  /* A popover's arrow (`arrow`), over the menu's top edge, pointing at what it opened under: a square turned a quarter,
+     in the menu's background and edge, half of it outside. The menu does not clip it (no scroll box: such a menu is
+     short). Base UI puts it across the anchor's centre. */
+  .koe-ui-menu:has(> .koe-ui-menu-arrow) {
+    overflow: visible;
+  }
+
+  .koe-ui-menu-arrow {
+    position: absolute;
+    top: calc(-1 * var(--koe-menu-arrow) / 2 - 1px);
+    width: var(--koe-menu-arrow);
+    height: var(--koe-menu-arrow);
+    box-sizing: border-box;
+    border: inherit;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: var(--koe-radius-menu-arrow);
+    background: inherit;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* Its panel, placed by MenuSubmenu next to the menu (fixed: outside the menu's scroll box). */
+  .koe-ui-menu-sub {
+    position: fixed;
+    z-index: var(--koe-z-overlay);
+    visibility: hidden;
+    max-height: calc(100vh - 2 * var(--koe-space-4));
+  }
+}

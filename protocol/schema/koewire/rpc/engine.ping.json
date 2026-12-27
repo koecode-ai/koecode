@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.ping.json",
+  "title": "engine.ping",
+  "description": "Round trip. Allowed before authentication.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "unauthenticated",
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.ping`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.ping`.",
+      "properties": {
+        "ts": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "The engine's clock. Milliseconds since 1970-01-01 UTC."
+        }
+      },
+      "required": [
+        "ts"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

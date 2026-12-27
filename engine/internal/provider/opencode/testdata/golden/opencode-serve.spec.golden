@@ -1,0 +1,10 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+printf '%s' 'koecode-env-$TAG-begin'; env -0; printf '%s' 'koecode-env-$TAG-end'
+[dir]
+$CWD
+[env]
+EXTRA=1

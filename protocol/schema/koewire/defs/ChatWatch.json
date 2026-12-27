@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatWatch.json",
+  "title": "ChatWatch",
+  "description": "The sessions whose `chat.upsert` events a connection receives. With neither field, none.",
+  "type": "object",
+  "properties": {
+    "session_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Sessions to watch. Ignored when `all` is true."
+    },
+    "all": {
+      "type": "boolean",
+      "description": "Watch every session."
+    }
+  }
+}

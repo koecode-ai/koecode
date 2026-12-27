@@ -1,0 +1,58 @@
+{
+  "format": "koe-third-party/1",
+  "of": "@koe/project",
+  "fields": "name, version, kind (library), license (SPDX expression), attribution (the text the Licenses view shows), source (where the license was read), url, delivery (bundled: inside the app). The Mac's Monaco (apple/Shared/Monaco/Resources), which the window's build copies in, has no lockfile here: its version and licenses are read from the headers of its files.",
+  "components": [
+    {
+      "name": "Monaco Editor",
+      "version": "0.55.1",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "Monaco Editor, Copyright (c) Microsoft Corporation, licensed under the MIT License. The file editor and the diff of the project.",
+      "source": "the header of apple/Shared/Monaco/Resources/vs/loader.js (https://github.com/microsoft/monaco-editor/blob/main/LICENSE.txt)",
+      "url": "https://github.com/microsoft/monaco-editor",
+      "delivery": "bundled"
+    },
+    {
+      "name": "DOMPurify",
+      "version": "3.2.7",
+      "kind": "library",
+      "license": "Apache-2.0 OR MPL-2.0",
+      "attribution": "DOMPurify, (c) Cure53 and other contributors, licensed under the Apache License 2.0 or the Mozilla Public License 2.0. Inside Monaco Editor.",
+      "source": "the header of apple/Shared/Monaco/Resources/vs/editor.api-CalNCsUg.js (https://github.com/cure53/DOMPurify/blob/3.2.7/LICENSE)",
+      "url": "https://github.com/cure53/DOMPurify",
+      "delivery": "bundled"
+    },
+    {
+      "name": "PDF.js",
+      "version": "6.5.438",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "attribution": "PDF.js, Copyright Mozilla Foundation and contributors, licensed under the Apache License 2.0. The PDF viewer of the Files tab (its worker included).",
+      "source": "node_modules/pdfjs-dist/LICENSE (https://github.com/mozilla/pdf.js/blob/master/LICENSE)",
+      "url": "https://github.com/mozilla/pdf.js",
+      "delivery": "bundled",
+      "npm": "pdfjs-dist"
+    },
+    {
+      "name": "swifty-diff",
+      "version": "November 2025",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "swifty-diff, by Michael Neale, licensed under the MIT License (its README says so; it has no license file or copyright line). The parser of git diff is adapted from it.",
+      "source": "https://github.com/michaelneale/swifty-diff/blob/main/README.md",
+      "url": "https://github.com/michaelneale/swifty-diff",
+      "delivery": "bundled"
+    },
+    {
+      "name": "spec-kit",
+      "version": "1.1.0",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "spec-kit, Copyright GitHub, Inc., licensed under the MIT License. The spec, plan and tasks templates of a plan template, in the engine the app bundles.",
+      "source": "engine/internal/plantemplates/builtin/software-full/spec-kit-LICENSE.txt (https://github.com/github/spec-kit/blob/v1.1.0/LICENSE)",
+      "url": "https://github.com/github/spec-kit",
+      "delivery": "bundled"
+    }
+  ]
+}

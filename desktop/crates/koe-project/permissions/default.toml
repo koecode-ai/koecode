@@ -1,0 +1,27 @@
+"$schema" = "schemas/schema.json"
+
+# The window's permission. `web_console` is here only because every command is (scripts/check-plugins.ts): it refuses
+# any caller but a page webview, which gets it from the plugin's own capability (src/plugin.rs), and nothing else.
+[default]
+description = "Opening a file of this computer with its default app, showing it in the system's file manager (the own engine's files), the Web tab's page webview (and the stores of a forgotten engine's pages), and the Files tab's previews (the copies of a remote engine's files and the files the viewer has open)."
+permissions = [
+    "allow-open-path",
+    "allow-reveal",
+    "allow-web-capabilities",
+    "allow-web-create",
+    "allow-web-bounds",
+    "allow-web-show",
+    "allow-web-hide",
+    "allow-web-navigate",
+    "allow-web-history",
+    "allow-web-close",
+    "allow-web-snapshot",
+    "allow-web-console",
+    "allow-web-forget-engine",
+    "allow-preview-create",
+    "allow-preview-append",
+    "allow-preview-finish",
+    "allow-preview-allow",
+    "allow-preview-read",
+    "allow-preview-remove",
+]

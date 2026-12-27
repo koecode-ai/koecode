@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.send.json",
+  "title": "session.send",
+  "description": "Send a prompt to a session. The engine queues it and answers at once; the prompt shows as a `user` chat item with `id = message_id` (`delivery: received`, then `delivered`). Idempotent by `message_id`: a client that resends its outgoing queue after a reconnection gets the same `item_id`, and the prompt is not queued twice. A session that is not running is started first, continuing its conversation, as `session.start` does, and the prompt is typed once its agent takes input (the Mac app started a closed session the user wrote to). Errors: `not_found` for an unknown session; the errors of `session.start` when it cannot start.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.send`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id the client gives the prompt, kept when it resends it; it becomes the chat item's id, so the client can show it before the answer. Lower-case UUID string."
+        },
+        "text": {
+          "type": "string",
+          "description": "Prompt text."
+        },
+        "voice": {
+          "$ref": "../defs/VoiceOptions.json",
+          "description": "Present when the prompt was dictated and the answer should be spoken."
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PromptImage.json"
+          },
+          "description": "Only for a session with `image_input`. Text may be empty. Up to 16 PNG or JPEG files, 768000 bytes total, at most 16 megapixels each."
+        }
+      },
+      "required": [
+        "session_id",
+        "message_id",
+        "text"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.send`.",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "Id of the prompt's chat item."
+        }
+      },
+      "required": [
+        "item_id"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

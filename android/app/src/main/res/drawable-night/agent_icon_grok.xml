@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/agents/icons/grok.svg: do not edit. Regenerate with `go -C assets/agents run ./cmd/generate`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"
+        android:fillColor="#FF000000"/>
+    <path
+        android:pathData="M26.995 37.994L41.621 27.183C42.338 26.651 43.363 26.858 43.706 27.682C45.503 32.025 44.7 37.242 41.121 40.825C37.544 44.407 32.565 45.192 28.014 43.402L23.044 45.707C30.174 50.585 38.831 49.379 44.241 43.96C48.533 39.662 49.862 33.805 48.619 28.523L48.63 28.536C46.828 20.777 49.074 17.675 53.672 11.334C53.782 11.183 53.892 11.033 54 10.879L47.948 16.938L47.948 16.92L26.99 37.998M23.976 40.621C18.857 35.726 19.741 28.153 24.106 23.784C27.334 20.552 32.625 19.232 37.243 21.171L42.203 18.88C41.172 18.122 40.044 17.505 38.849 17.046C32.708 14.533 25.658 15.954 20.971 20.651C16.327 25.3 14.866 32.45 17.374 38.551C19.247 43.111 16.177 46.336 13.084 49.592C11.986 50.747 10.886 51.9 10 53.121L23.97 40.627"
+        android:fillType="evenOdd"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

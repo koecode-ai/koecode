@@ -1,0 +1,142 @@
+{
+  "@@locale": "en",
+  "git_action_failed": "Git did not do it: {reason}",
+  "@git_action_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "git_add_to_stage": "Add to stage",
+  "git_additions": "+{count}",
+  "@git_additions": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "git_back_to_working_tree": "Back to the working tree",
+  "git_binary": "No text changes to show (a binary file, or only its mode changed).",
+  "git_change_position": "{position}/{total}",
+  "@git_change_position": {
+    "placeholders": {
+      "position": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "git_changes": "Changes",
+  "@git_changes": {
+    "x-same-text-reason": "The heading of the unstaged changes in the Git tab."
+  },
+  "git_commit_action": "Commit",
+  "git_commit_failed": "The commit was not made: {reason}",
+  "@git_commit_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "git_commit_files": "Commit files",
+  "git_commit_message_hint": "Commit message",
+  "git_commit_no_visible_changes": "Commit with no visible changes",
+  "git_commit_no_visible_changes_hint": "The commit may not exist in this repo, or it does not touch any files.",
+  "git_commit_title": "Commit {sha}",
+  "@git_commit_title": {
+    "placeholders": {
+      "sha": {"type": "string"}
+    }
+  },
+  "git_content_too_large": "This version of the file is too large to show here.",
+  "git_delete_file": "Delete file",
+  "git_delete_message": "The file is not in git: it cannot be recovered.",
+  "git_delete_title": "Delete {name}?",
+  "@git_delete_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    },
+    "x-same-text-reason": "The title of the confirmation that deletes an untracked file in the Git tab, with the file's name."
+  },
+  "git_deletions": "−{count}",
+  "@git_deletions": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "git_diff_view": "Diff layout",
+  "git_directory_clean": "The directory is clean",
+  "git_discard_all_changes": "Discard all changes",
+  "@git_discard_all_changes": {
+    "x-same-text-reason": "The Git button that discards all changes, and the confirm button of its dialog."
+  },
+  "git_discard_all_title": "Discard all changes?",
+  "@git_discard_all_title": {
+    "x-same-text-reason": "The question of the confirmation dialog before all changes are discarded («¿…?»)."
+  },
+  "git_discard_changes": "Discard changes",
+  "@git_discard_changes": {
+    "x-same-text-reason": "The Git button that discards a file's changes in the working tree."
+  },
+  "git_discard_confirm_message": "This cannot be undone.",
+  "git_discard_confirm_title": "Discard the changes to {file}?",
+  "@git_discard_confirm_title": {
+    "placeholders": {
+      "file": {"type": "string"}
+    }
+  },
+  "git_discard_message": "They cannot be recovered.",
+  "git_inline": "Inline",
+  "git_new_file": "New file",
+  "git_next_change": "Next change",
+  "git_no_changes": "No changes",
+  "git_no_repository": "The project has no Git repository or the engine did not respond. Check the connection and retry.",
+  "git_open_changes": "Open the changes view",
+  "git_previous_change": "Previous change",
+  "git_reload": "Reload",
+  "@git_reload": {
+    "x-same-text-reason": "The button that reads the repository's state again, in the Git tab."
+  },
+  "git_renamed_from": "Renamed from: {path}",
+  "@git_renamed_from": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "git_repos_count": "{count} repos",
+  "@git_repos_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "git_root_folder": "/",
+  "git_save_failed": "The file was not saved: {reason}",
+  "@git_save_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "git_scope_all_repo": "Whole repo",
+  "git_scope_hint_check_repo": "Other folders in the repo have changes",
+  "git_scope_menu_header": "Scope",
+  "git_scope_no_changes_in_folder": "No changes in this folder",
+  "git_scope_show_all": "Show whole repo",
+  "git_scope_staged_outside": "{count, plural, one {{count} staged outside scope} other {{count} staged outside scope}}",
+  "@git_scope_staged_outside": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "git_select_file": "Select a file",
+  "git_select_file_hint": "Choose a file in the list to see its changes",
+  "git_side_by_side": "Side by side",
+  "git_stage": "Stage",
+  "git_stage_all": "Stage all",
+  "git_staged_changes": "Staged Changes",
+  "git_switch_repository": "Switch repository",
+  "git_toggle_sidebar": "Show or hide the file list",
+  "git_too_large": "The file is too large to show.",
+  "git_truncated": "The changes are too large: some files are not shown.",
+  "git_unavailable": "The Git viewer needs the project path.",
+  "git_unknown_branch": "…",
+  "git_unreadable": "The file could not be read.",
+  "git_unstage": "Unstage",
+  "git_unstage_all": "Unstage all",
+  "git_working_tree": "Working tree",
+  "view_git_changes": "View Git changes"
+}

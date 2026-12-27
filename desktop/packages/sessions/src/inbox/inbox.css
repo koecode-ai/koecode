@@ -1,0 +1,74 @@
+/* «Lo que te espera», the sidebar's third list (@koe/sessions; the Mac's: apple/Shared/Views/WaitingViews.swift).
+ * Rows are the shared ListRow; these rules only add what the
+ * inbox has of its own. */
+.koe-waiting { display: flex; flex-direction: column; gap: var(--koe-space-2); }
+/* The empty list, 24 above and below, as the Mac's WaitingEmptyStateView. */
+.koe-waiting-empty { padding: var(--koe-space-12) var(--koe-space-6); }
+
+
+.koe-inbox-group-title { margin: var(--koe-space-3) var(--koe-space-5) var(--koe-space-1); font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-inbox-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+
+/* A row: the ListRow at 6 × 10, a 20 × 20 symbol box on secondary 15 % or the
+ * project's badge, the title on one line and why it waits, then origin · age · engine, in caption. */
+.koe-inbox-row { padding-block: var(--koe-space-3); }
+.koe-inbox-icon { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--koe-inbox-icon-box); height: var(--koe-inbox-icon-box); border-radius: var(--koe-radius-sm); background: color-mix(in srgb, var(--koe-text-secondary) 15%, transparent); color: var(--koe-text-secondary); }
+.koe-inbox-decision .koe-inbox-title { font-weight: var(--koe-weight-semibold); }
+.koe-inbox-meta { display: flex; align-items: baseline; min-width: 0; overflow: hidden; white-space: nowrap; }
+/* A row's subtitle in two lines: why it waits (a long reason is cut at its end), then where it comes from, since when
+ * and its engine. The age never shrinks: the origin and the engine give way first. */
+.koe-inbox-why, .koe-inbox-where { display: flex; }
+.koe-inbox-where { margin-top: var(--koe-space-1); }
+.koe-inbox-why > .koe-inbox-reason { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-inbox-meta > * + *::before { content: "·"; margin: 0 var(--koe-space-2); color: var(--koe-text-tertiary); }
+.koe-inbox-meta > * { flex: none; }
+.koe-inbox-meta > :is(.koe-inbox-origin, .koe-inbox-engine) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-inbox-blocking { font-weight: var(--koe-weight-semibold); color: var(--koe-system-red); }
+.koe-inbox-plan-mark { font-weight: var(--koe-weight-semibold); color: var(--koe-system-orange); }
+.koe-inbox-kind, .koe-inbox-reason { font-weight: var(--koe-weight-medium); color: var(--koe-system-orange); }
+.koe-inbox-reason[data-attention="reply"] { color: var(--koe-accent); }
+/* An escalation's line is the engine's «Decide: …» or «Te toca: …» under its topic: plain secondary text, up to two
+ * lines. The line is one text, «Bloquea» inline before it, so its second line starts at the row's text edge. */
+.koe-inbox-why[data-reason="escalation"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: break-word; }
+.koe-inbox-why[data-reason="escalation"] > * { display: inline; }
+.koe-inbox-reason[data-reason="escalation"] { font-weight: normal; color: var(--koe-text-secondary); }
+
+/* The inline answer: the compact prompt card under its row, aligned with the row's padding (no name inset). */
+.koe-inbox-prompts { min-width: 0; padding: 0 var(--koe-space-5) var(--koe-space-2); }
+
+/* A permission answered in place (the Mac's InboxInlineAnswerView), indented to the name: the row's padding, the badge
+ * and the gap after it. The tool in semibold and its command in the secondary colour; the three buttons as wide as
+ * each other, «Rechazar» red at 14 %, «Aprobar» the accent, «Siempre» green at 14 %. */
+.koe-inbox-answer { display: flex; flex-direction: column; gap: var(--koe-space-3); min-width: 0; padding-inline-start: calc(var(--koe-inbox-icon-box) + var(--koe-space-4)); }
+.koe-inbox-answer-subject { display: flex; align-items: baseline; gap: var(--koe-space-2); min-width: 0; margin: 0; font-size: var(--koe-text-caption); }
+.koe-inbox-answer-tool { flex: none; font-weight: var(--koe-weight-semibold); }
+.koe-inbox-answer-command { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--koe-text-secondary); overflow-wrap: anywhere; }
+.koe-inbox-answer-command[data-expanded="true"] { display: block; white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.koe-inbox-answer-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.koe-inbox-answer-buttons { display: flex; gap: var(--koe-space-3); }
+.koe-inbox-answer-choice { flex: 1 1 0; min-width: 0; height: auto; padding: var(--koe-space-2) var(--koe-space-3); border-color: transparent; border-radius: var(--koe-radius-md); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--koe-text-callout); font-weight: var(--koe-weight-semibold); }
+.koe-inbox-answer-choice[data-decision="deny"] { background-color: color-mix(in srgb, var(--koe-system-red) 14%, transparent); color: var(--koe-system-red); }
+.koe-inbox-answer-choice[data-decision="allow"] { background-color: var(--koe-accent); color: var(--koe-text-on-accent); }
+.koe-inbox-answer-choice[data-decision="allow_always"] { background-color: color-mix(in srgb, var(--koe-system-green) 14%, transparent); color: var(--koe-system-green); }
+
+.koe-decision-body { display: flex; flex-direction: column; gap: var(--koe-space-5); }
+.koe-decision-blocking { margin: 0; font-size: var(--koe-text-callout); font-weight: var(--koe-weight-semibold); color: var(--koe-system-red); }
+.koe-decision-origin { margin: 0; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-decision-plan-text { margin: 0; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-md); background: var(--koe-fill-subtle); }
+.koe-decision-plan-text-label { margin-bottom: var(--koe-space-3); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-decision-context { margin: 0; font-size: var(--koe-text-body); line-height: var(--koe-line-height); color: var(--koe-text-secondary); white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.koe-decision-options { display: flex; flex-direction: column; gap: var(--koe-space-3); }
+.koe-decision-option { display: flex; flex-direction: column; gap: var(--koe-space-2); height: auto; padding: var(--koe-space-6) var(--koe-space-5); border: 0; border-radius: var(--koe-radius-md); text-align: start; color: inherit; background-color: color-mix(in srgb, var(--koe-text) 6%, transparent); }
+.koe-decision-option[data-recommended="true"] { background-color: color-mix(in srgb, var(--koe-accent) 14%, transparent); }
+.koe-decision-option[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--koe-focus-ring-width) var(--koe-accent); opacity: 1; }
+.koe-decision-feedback { color: var(--koe-accent); font-size: var(--koe-text-callout); font-weight: var(--koe-weight-medium); }
+.koe-decision-option .koe-decision-feedback { margin-top: var(--koe-space-3); }
+.koe-decision-feedback[role="alert"] { color: var(--koe-system-red); }
+.koe-decision-option-head { display: flex; align-items: baseline; gap: var(--koe-space-3); }
+.koe-decision-option-label { flex: 1; font-weight: var(--koe-weight-medium); }
+.koe-decision-recommended { flex: none; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-accent); }
+.koe-decision-option-detail { font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-decision-reason { margin: 0; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-decision-free { display: flex; align-items: flex-end; gap: var(--koe-space-3); }
+.koe-decision-text { flex: 1; resize: vertical; }
+.koe-decision-done { align-self: stretch; }

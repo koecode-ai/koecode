@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-clipboard-images"
+description = "Enables the clipboard_images command without any pre-configured scope."
+commands.allow = ["clipboard_images"]
+
+[[permission]]
+identifier = "deny-clipboard-images"
+description = "Denies the clipboard_images command without any pre-configured scope."
+commands.deny = ["clipboard_images"]

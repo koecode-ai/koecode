@@ -1,0 +1,433 @@
+{
+  "description": "Tailcat addresses (the tc of a pairing link and of remote.tailcat), for every client's address check: well-formed ones and a corpus of malformed ones. valid is what the engine's tailcatnet.ParseAddress says, which is what docs/protocol.md asks of every client. Each address check runs the whole list in its normal tests and its fuzz target starts from these addresses. A client whose check gives another answer for an address says so in that address's differences, with the reason. The server key of the well-formed ones is 01..20; they reach no engine.",
+  "max_length": 1024,
+  "addresses": [
+    {
+      "name": "minimal",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": true,
+      "differences": {}
+    },
+    {
+      "name": "disco and psk",
+      "tc": "tcpGFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFrWCAhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhIWFxWCBCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQmFpGQOE",
+      "valid": true,
+      "differences": {}
+    },
+    {
+      "name": "empty",
+      "tc": "",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "prefix only",
+      "tc": "tc",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "no prefix",
+      "tc": "xxomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "upper-case prefix",
+      "tc": "TComFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "another prefix",
+      "tc": "txomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "truncated",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fI",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "one stray base64 character",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOEA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "padding",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE==",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "standard base64 alphabet",
+      "tc": "tc+/omFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "bad character",
+      "tc": "tcomFwWCABAg!MEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "percent-escaped bytes",
+      "tc": "tc%FF%FE",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "non-ASCII",
+      "tc": "tcomFwWéCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "space inside",
+      "tc": "tcomFwWCA BAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "over 1 KiB",
+      "tc": "tcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "well-formed but over 1 KiB",
+      "tc": "tco2FwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOEYXhZAuQHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw",
+      "valid": false,
+      "differences": {}
+    },
+    {
+      "name": "not CBOR",
+      "tc": "tcAAAA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "array, not a map",
+      "tc": "tcggEC",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "empty map",
+      "tc": "tcoA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "map without the server key",
+      "tc": "tcoWFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "server key is an integer",
+      "tc": "tcomFwBWFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "server key is a text string",
+      "tc": "tcomFwYXhhaRkDhA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "server key of 31 bytes",
+      "tc": "tcomFwWB8CAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gYWkZA4Q",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "reserved additional info",
+      "tc": "tcoWFwXA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "server key all zero",
+      "tc": "tcomFwWCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        },
+        "swift": {
+          "valid": true,
+          "why": "The Apple apps check that tc is base64url of one well-formed CBOR map holding a 32-byte server key, and leave the other fields to the Tailcat package, which refuses this address when it dials."
+        }
+      }
+    },
+    {
+      "name": "region id is a text string",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpYXg",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        },
+        "swift": {
+          "valid": true,
+          "why": "The Apple apps check that tc is base64url of one well-formed CBOR map holding a 32-byte server key, and leave the other fields to the Tailcat package, which refuses this address when it dials."
+        }
+      }
+    },
+    {
+      "name": "region id is a float",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFp-z_wAAAAAAAA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        },
+        "swift": {
+          "valid": true,
+          "why": "The Apple apps check that tc is base64url of one well-formed CBOR map holding a 32-byte server key, and leave the other fields to the Tailcat package, which refuses this address when it dials."
+        }
+      }
+    },
+    {
+      "name": "regions is a text string",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFyYXg",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        },
+        "swift": {
+          "valid": true,
+          "why": "The Apple apps check that tc is base64url of one well-formed CBOR map holding a 32-byte server key, and leave the other fields to the Tailcat package, which refuses this address when it dials."
+        }
+      }
+    },
+    {
+      "name": "region is null",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFygfY",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        },
+        "swift": {
+          "valid": true,
+          "why": "The Apple apps check that tc is base64url of one well-formed CBOR map holding a 32-byte server key, and leave the other fields to the Tailcat package, which refuses this address when it dials."
+        }
+      }
+    },
+    {
+      "name": "map claims more pairs than it has",
+      "tc": "tco2FwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "trailing byte",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOEAA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "two addresses back to back",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOEomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "byte string claims 2^64-1 bytes",
+      "tc": "tcoWFwW___________",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "map claims 2^32-1 pairs",
+      "tc": "tcuv____9hcA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "map claims 2^64-1 pairs",
+      "tc": "tcu___________",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "indefinite-length map never closed",
+      "tc": "tcv2FwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "closed indefinite-length map",
+      "tc": "tcv2FwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFpGQOE_w",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "200 nested arrays",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFygYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGg",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "tagged map",
+      "tc": "tcwKJhcFggAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyBhaRkDhA",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "key is an integer",
+      "tc": "tcogFYIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gYWkZA4Q",
+      "valid": false,
+      "differences": {
+        "typescript": {
+          "valid": true,
+          "why": "The desktop app does not decode tc: it checks 1 to 1024 base64url characters and hands the address to its own engine, which runs the full check (tailcatnet.ParseAddress) before it dials."
+        }
+      }
+    },
+    {
+      "name": "duplicate server key",
+      "tc": "tcomFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIGFwWCABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIA",
+      "valid": true,
+      "differences": {
+        "kotlin": {
+          "valid": false,
+          "why": "The Android app's CBOR decoder refuses a map with a repeated key; the engine's keeps the last value. Both refusing would be stricter, and the address is still the engine's own key."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-client-identity-spki"
+description = "Enables the client_identity_spki command without any pre-configured scope."
+commands.allow = ["client_identity_spki"]
+
+[[permission]]
+identifier = "deny-client-identity-spki"
+description = "Denies the client_identity_spki command without any pre-configured scope."
+commands.deny = ["client_identity_spki"]

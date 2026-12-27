@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DeviceRoute.json",
+  "title": "DeviceRoute",
+  "description": "How a connected device reaches the engine (`PairedDevice.route`), from its latest connection.\n\n- `tcp`: over the engine's TCP port (LAN, Tailscale or the user's own network).\n- `tailcat_direct`: through Tailcat, on a direct path between both machines.\n- `tailcat_relay`: through Tailcat, through a relay, because no direct path was possible. The relay forwards encrypted packets only.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "tcp",
+    "tailcat_direct",
+    "tailcat_relay"
+  ]
+}

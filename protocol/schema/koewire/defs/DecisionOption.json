@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionOption.json",
+  "title": "DecisionOption",
+  "description": "One option of a decision.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The option's stable id when the engine words it (approve_series, not_yet), for the client to label it in its language; absent for an option Koe wrote, whose label is shown as it is."
+    },
+    "label": {
+      "type": "string",
+      "description": "The option's label: as Koe wrote it, or the English fallback of an option with an id."
+    },
+    "detail": {
+      "type": "string",
+      "description": "A line that explains it."
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

@@ -1,0 +1,76 @@
+/*
+ * Checkbox: the Mac's check box (.toggleStyle(.checkbox)): a 14 px box with a 4 px corner, the control fill and
+ * border when off, the accent and a white checkmark (the shared Icon) when on. Base UI's checkbox button is the box,
+ * so the base layer's keyboard focus ring follows its shape; the checkmark inside it is laid over it.
+ */
+@layer koe-ui {
+  .koe-ui-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-3);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    vertical-align: middle;
+    cursor: default;
+  }
+
+  .koe-ui-checkbox-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .koe-ui-checkbox-box {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .koe-ui-checkbox-control {
+    appearance: none;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--koe-checkbox-size);
+    height: var(--koe-checkbox-size);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-checkbox-radius);
+    background: var(--koe-control-bg);
+    cursor: default;
+  }
+
+  .koe-ui-checkbox-control[data-checked] {
+    border-color: var(--koe-accent);
+    background: var(--koe-accent);
+  }
+
+  .koe-ui-checkbox-mark {
+    position: absolute;
+    color: var(--koe-text-on-accent);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .koe-ui-checkbox-control[data-checked] .koe-ui-checkbox-mark {
+    visibility: visible;
+  }
+
+  /* The whole control dims, label included, as a disabled Toggle does. */
+  .koe-ui-checkbox[data-disabled="true"] {
+    opacity: 0.5;
+  }
+
+  .koe-ui-checkbox-control:disabled {
+    opacity: 1;
+  }
+}

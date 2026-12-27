@@ -1,0 +1,43 @@
+[package]
+name = "koecode-desktop"
+description = "KoeCode desktop app (Tauri 2)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+# The _lib suffix keeps the lib name apart from the bin's (cargo issue 8519 on Windows).
+name = "koecode_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# A build for the package tests: its updater may also take the local manifest server's `http`. Only
+# scripts/package.sh enables it, with tauri.test-updates.conf.json and a test key (KOE_UPDATER_TEST_PUBKEY).
+test-updates = ["koe-distribution/test-updates"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# macos-private-api: the transparent window under the vibrancy of tauri.macos.conf.json (macOSPrivateApi in
+# tauri.conf.json, set for every OS so the CLI finds the features and the config in step). It keeps the app out of the
+# Mac App Store, where the desktop app is not distributed.
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+# generate_context! writes the plugins' configuration (tauri.conf.json's plugins) as serde_json values.
+serde_json = "1"
+# Features' crates, one line each.
+koe-connections = { path = "../crates/koe-connections", features = ["tauri"] }
+koe-engine-supervisor = { path = "../crates/koe-engine-supervisor", features = ["tauri"] }
+koe-platform = { path = "../crates/koe-platform", features = ["tauri"] }
+koe-voice = { path = "../crates/koe-voice", features = ["tauri"] }
+koe-organization = { path = "../crates/koe-organization", features = ["tauri"] }
+koe-distribution = { path = "../crates/koe-distribution", features = ["tauri"] }
+koe-engines = { path = "../crates/koe-engines", features = ["tauri"] }
+koe-project = { path = "../crates/koe-project", features = ["tauri"] }
+koe-account = { path = "../crates/koe-account", features = ["tauri"] }
+
+[dev-dependencies]
+# `test`: the mock runtime, for the test that the window's capability lets it call what the page needs of the core.
+tauri = { version = "2", features = ["test"] }
+# The answers of a fake notification system, for the test that `notify` tells the page how it went.
+tokio = { version = "1", default-features = false, features = ["sync"] }

@@ -1,0 +1,10 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+export COPILOT_HOOK_ALLOW_LOCALHOST='1'; exec '$REC/recexe' '--no-auto-update' '--no-ask-user' '--plugin-dir' '$SESSION' '--session-id' '0b6c7a3e-1111-4222-8333-944445555666' '--mode' 'interactive' '--model' 'example' '--allow-tool' 'koecode(open_webview)' '--allow-tool' 'koecode(list_tasks)' '--allow-tool' 'koecode(create_task)' '--allow-tool' 'koecode(update_task)' '--allow-tool' 'koecode(delete_task)' '--allow-tool' 'koecode(list_sessions)' '--allow-tool' 'koecode(list_agents)' '--allow-tool' 'koecode(open_session)' '--allow-tool' 'koecode(create_session)' '--allow-tool' 'koecode(stop_session)' '--allow-tool' 'koecode(clear_session)' '--allow-tool' 'koecode(send_message)' '--allow-tool' 'koecode(list_recipients)' '--allow-tool' 'koecode(withdraw_message)' '--allow-tool' 'koecode(end_voice_mode)' '--allow-tool' 'koecode(webview_console_logs)' '--allow-tool' 'koecode(webview_screenshot)' '--allow-tool' 'koecode(get_sessions_overview)' '--allow-tool' 'koecode(get_session_history)' '--allow-tool' 'koecode(list_projects)' '--allow-tool' 'koecode(list_plans)' '--allow-tool' 'koecode(get_plan)' '--allow-tool' 'koecode(plan_status)' '--allow-tool' 'koecode(plan_templates)' '--allow-tool' 'koecode(list_processes)' '--allow-tool' 'koecode(get_process_output)' '--allow-tool' 'koecode(list_mcp_servers)' '--allow-tool' 'koecode(list_global_mcp_servers)' '--allow-tool' 'koecode(get_editor_state)' '--allow-tool' 'koecode(list_decisions)' '--allow-tool' 'koecode(app_guide)' '--allow-tool' 'koecode(ask_user)' '--additional-mcp-config' '@$SESSION/mcp.json'
+[dir]
+$CWD
+[env]
+COPILOT_HOOK_ALLOW_LOCALHOST=1

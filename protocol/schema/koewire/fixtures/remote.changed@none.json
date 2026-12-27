@@ -1,0 +1,14 @@
+{
+  "type": "remote.changed",
+  "seq": 515,
+  "enabled": true,
+  "state": "off",
+  "reason": {
+    "code": "remote_no_relay",
+    "text": "Remote access is off because no relay is selected."
+  },
+  "relay": {
+    "kind": "none"
+  },
+  "relay_fixed": false
+}

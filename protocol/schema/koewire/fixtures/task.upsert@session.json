@@ -1,0 +1,13 @@
+{
+  "type": "task.upsert",
+  "seq": 212,
+  "scope": "session",
+  "scope_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "task": {
+    "id": "d4c3b2a1-0f9e-4d8c-b7a6-958473625140",
+    "title": "Escribir la guía",
+    "status": "in_progress",
+    "priority": "medium",
+    "created_at": 1762608000000
+  }
+}

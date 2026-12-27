@@ -1,0 +1,42 @@
+/*
+ * Badge: a count of pending things on a capsule of the tint, in bold white.
+ * - tab: the tab rail's (apple/Shared/Views/SharedSessionTabBar.swift): .caption2, 1 × 5 padding, orange unless
+ *   the caller gives a tint; the rail places it.
+ * - corner: «Lo que te espera»'s (`WaitingCountBadge`, apple/Shared/Views/WaitingViews.swift): 9 px, at least
+ *   14 × 14 with 4 px at the sides, red; on its parent's top-trailing corner, 5 px out of it
+ *   (`.overlay(alignment: .topTrailing) { … .offset(x: 5, y: -5) }`, apple/Shared/Views/SessionListFilterViews.swift).
+ */
+@layer koe-ui {
+  .koe-ui-badge {
+    --koe-ui-tint: var(--koe-system-orange);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    padding: var(--koe-badge-padding);
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-ui-tint);
+    color: var(--koe-text-on-accent);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-caption);
+    font-weight: var(--koe-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--koe-line-height);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .koe-ui-badge[data-placement="corner"] {
+    --koe-ui-tint: var(--koe-system-red);
+    position: absolute;
+    top: calc(-1 * var(--koe-badge-corner-offset));
+    inset-inline-end: calc(-1 * var(--koe-badge-corner-offset));
+    min-width: var(--koe-badge-corner-size);
+    height: var(--koe-badge-corner-size);
+    padding: var(--koe-badge-corner-padding);
+    font-size: var(--koe-badge-corner-text);
+    line-height: var(--koe-badge-corner-size);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-direct-network"
+description = "Enables the direct_network command without any pre-configured scope."
+commands.allow = ["direct_network"]
+
+[[permission]]
+identifier = "deny-direct-network"
+description = "Denies the direct_network command without any pre-configured scope."
+commands.deny = ["direct_network"]

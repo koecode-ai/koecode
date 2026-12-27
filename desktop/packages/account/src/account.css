@@ -1,0 +1,51 @@
+/*
+ * Settings › KoeCode Pro, as the Mac's grouped form: what the shared FormGroups,
+ * FormRows and Buttons do not draw, from tokens only. Texts in callout, as the settings' lines; a failure in the
+ * system's red.
+ */
+.koe-account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-8);
+}
+
+.koe-account-form {
+  display: contents;
+}
+
+.koe-account-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--koe-space-4);
+  padding: var(--koe-space-4) var(--koe-space-5);
+}
+
+.koe-account-failure {
+  color: var(--koe-system-red);
+}
+.koe-pro-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  padding-block: var(--koe-space-2);
+}
+.koe-pro-choice small {
+  display: block;
+  color: var(--koe-text-secondary);
+}
+.koe-pro-status {
+  color: var(--koe-system-green);
+}
+.koe-pro-status[data-phase="trial"] {
+  color: var(--koe-system-blue);
+}
+.koe-pro-status[data-phase="ending"] {
+  color: var(--koe-system-orange);
+}
+.koe-pro-code {
+  display: grid;
+  gap: var(--koe-space-3);
+  padding: var(--koe-space-4) var(--koe-space-5);
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentOrigin.json",
+  "title": "AgentOrigin",
+  "description": "Where an agent of the catalogue comes from.\n\n- `included`: the engine knows it (the native agents and the ACP agents it ships with); it cannot be removed.\n- `user`: the user added it by its command (`agents.add`). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "included",
+    "user"
+  ]
+}

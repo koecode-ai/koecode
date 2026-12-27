@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Node's types for the tests that read the sources (MachinesPurityTest); src itself never imports Node, and that
+    // test checks it.
+    "types": ["node"]
+  },
+  "include": ["src", "testFixtures", "test", "real", "vitest.real.config.ts"]
+}

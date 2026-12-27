@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatStatus.json",
+  "title": "ChatStatus",
+  "description": "A status line in the chat.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "$ref": "../defs/ChatStatusCode.json",
+      "description": "What happened."
+    },
+    "text": {
+      "type": "string",
+      "description": "Fallback text in English, for codes a client does not know."
+    },
+    "message": {
+      "$ref": "../defs/Text.json",
+      "description": "What happened, when the code alone does not say it (`command_unsupported`; `voice_ended`)."
+    }
+  },
+  "required": [
+    "code"
+  ]
+}

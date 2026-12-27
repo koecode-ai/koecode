@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/pairing.close.json",
+  "title": "pairing.close",
+  "description": "Close the pairing window, if open. A client closes only the window it opened, by its `link`: another one may have replaced it.",
+  "type": "object",
+  "x-area": "pairing",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `pairing.close`.",
+      "properties": {
+        "link": {
+          "type": "string",
+          "description": "The `link` of the window to close, from `pairing.open`. When it is no longer the open window nothing is closed. Without it, whichever window is open closes."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `pairing.close`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

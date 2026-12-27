@@ -1,0 +1,74 @@
+/*
+ * ListRow: the Mac's session row (apple/Shared/Views/SessionRowView.swift). 8 × 10 padding (4 px vertical
+ * when compact, the popover row of apple/Shared/Views/SharedStatusBarView.swift), radius 8, 8 px between the
+ * leading symbol, the text and the accessory. The subtitle is .caption2 secondary, 2 px under the title. Hover is
+ * .primary at 6 %, selection the accent at 15 %.
+ */
+@layer koe-ui {
+  .koe-ui-list-row {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-4);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--koe-space-4) var(--koe-space-5);
+    border-radius: var(--koe-radius-md);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    cursor: default;
+  }
+
+  .koe-ui-list-row[data-density="compact"] {
+    padding-block: var(--koe-space-2);
+  }
+
+  .koe-ui-list-row:hover:not([data-selected]) {
+    background: var(--koe-hover);
+  }
+
+  .koe-ui-list-row[data-selected] {
+    background: var(--koe-selected);
+  }
+
+  .koe-ui-list-row-leading {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--koe-space-8);
+    color: var(--koe-text-secondary);
+  }
+
+  .koe-ui-list-row[data-selected] .koe-ui-list-row-leading {
+    color: var(--koe-accent);
+  }
+
+  .koe-ui-list-row-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--koe-space-1);
+    min-width: 0;
+  }
+
+  .koe-ui-list-row-title,
+  .koe-ui-list-row-subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .koe-ui-list-row-subtitle {
+    color: var(--koe-text-secondary);
+    font-size: var(--koe-text-caption);
+  }
+
+  .koe-ui-list-row-accessory {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-3);
+  }
+}

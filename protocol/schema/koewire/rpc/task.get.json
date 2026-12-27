@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.get.json",
+  "title": "task.get",
+  "description": "A task whole, with its notes and its resolution, which `task.list` leaves out. Errors: `not_found` for an unknown task.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.get`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the task. Absent: the engine looks for the task in every scope."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope; required with `scope`. Lower-case UUID string."
+        },
+        "task_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The task. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "task_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.get`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "task": {
+          "$ref": "../defs/Task.json",
+          "description": "The task as stored."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id",
+        "task"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

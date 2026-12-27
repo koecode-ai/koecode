@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "version": "3.0.0",
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://get.koecode.ai/desktop/windows/latest.json"]
+    }
+  },
+  "productName": "KoeCode",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "dragDropEnabled": true,
+        "title": "KoeCode",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 500,
+        "decorations": false,
+        "transparent": true,
+        "windowEffects": {
+          "effects": ["mica"]
+        }
+      }
+    ]
+  }
+}

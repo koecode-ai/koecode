@@ -1,0 +1,43 @@
+/* The Files tab (the Mac's FileExplorerView; its panes in common/panes.css). Tree rows are ListRows of the sidebar list: 24 px, 6 px between the chevron, the 16 px icon and the 12 px name, indented by their level (0 at the root). */
+.koe-files-spacer { flex: 1; }
+.koe-files-tree, .koe-files-children { margin: 0; padding-inline: 0; list-style: none; }
+.koe-files-row, .koe-files-note { --koe-files-depth: 0; min-height: var(--koe-tree-row-h); margin-inline: var(--koe-space-2); padding-inline-start: calc(var(--koe-space-4) + var(--koe-files-depth) * var(--koe-tree-indent)); }
+.koe-files-row { height: var(--koe-tree-row-h); padding-block: 0; padding-inline-end: var(--koe-space-4); gap: var(--koe-space-3); border-radius: var(--koe-radius-sm); font-size: var(--koe-text-callout); }
+.koe-files-row .koe-ui-list-row-leading { min-width: 0; }
+.koe-files-lead { display: inline-flex; align-items: center; gap: var(--koe-space-1); }
+.koe-files-chevron { color: var(--koe-text-secondary); transition: transform 0.12s; }
+.koe-files-chevron-space { flex: none; width: var(--koe-space-5); }
+.koe-files-name { display: flex; min-width: 0; }
+.koe-files-name-head { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.koe-files-name-tail { flex: none; white-space: pre; }
+.koe-files-row[data-git="deleted"] .koe-files-name { text-decoration: line-through; }
+.koe-files-note { display: flex; align-items: center; color: var(--koe-text-secondary); font-style: italic; }
+.koe-files-tabbar { flex: none; display: flex; align-items: center; box-sizing: border-box; height: var(--koe-header-h); padding-inline-end: var(--koe-space-3); box-shadow: var(--koe-shadow-hairline-bottom); background: var(--koe-editor-tab-bar-bg); } /* The strip of open files (FileExplorerView.swift): the hide-tree toggle in the accent while the tree is hidden, the regular TabStrip, then Save. */
+.koe-files-tabbar .koe-files-tree-toggle { margin-inline-start: var(--koe-space-3); color: var(--koe-accent); }
+.koe-files-tabs { flex: 1 1 auto; }
+.koe-files-image { flex: 1; display: flex; flex-direction: column; min-height: 0; } /* An image (FileExplorerView.swift): the checkerboard behind it, and under it the bar with its size, the zoom and the extension. */
+.koe-files-image-canvas { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--koe-space-8); overflow: hidden; }
+.koe-files-image-scroll { display: block; overflow: auto; padding: var(--koe-space-12); }
+.koe-files-image img { display: block; object-fit: contain; background-color: var(--koe-checker-light); background-image: conic-gradient(var(--koe-checker-dark) 25%, transparent 0 50%, var(--koe-checker-dark) 0 75%, transparent 0); background-size: calc(2 * var(--koe-checker-tile)) calc(2 * var(--koe-checker-tile)); }
+.koe-files-image-bar { flex: none; display: flex; align-items: center; gap: var(--koe-space-6); padding: var(--koe-space-3) var(--koe-space-6); border-top: 1px solid var(--koe-separator); background: var(--koe-image-bar-bg); color: var(--koe-text-secondary); font-size: var(--koe-text-caption); }
+.koe-files-zoom { display: inline-flex; align-items: center; gap: var(--koe-space-1); }
+.koe-files-zoom-mode[data-active="true"] { font-weight: var(--koe-weight-semibold); }
+/* A preview's download: the name, the bar with «x de y» under it, and «Cancelar». */
+.koe-files-download-progress { display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-3); width: min(100%, 320px); }
+.koe-files-download-progress .koe-ui-progress { width: 100%; }
+.koe-files-download-progress [data-info="progress"] { font-variant-numeric: tabular-nums; }
+/* The notice of a preview with its button; a failed download adds its line under the file's. */
+.koe-files-preview-offer { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.koe-files-preview-line { display: block; }
+/* A PDF: its pages one under another on the panel, each with the shadow of a sheet; the image viewer's bar under them. */
+.koe-files-pdf-pages { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-12); padding: var(--koe-space-12); }
+.koe-files-pdf[data-fit="false"] .koe-files-pdf-pages { align-items: flex-start; }
+.koe-files-pdf-page { flex: none; margin-inline: auto; background: var(--koe-checker-light); box-shadow: var(--koe-shadow-card); }
+.koe-files-pdf-page canvas { display: block; width: 100%; height: 100%; }
+/* Video and audio with the webview's player, centred in the panel. */
+.koe-files-media { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--koe-space-8); }
+.koe-files-media video { max-width: 100%; max-height: 100%; }
+.koe-files-media audio { width: min(100%, 480px); }
+
+/* Defer layout and painting of offscreen blocks in long files. */
+.koe-files-viewer .koe-markdown > * { content-visibility: auto; contain-intrinsic-block-size: auto 2em; }

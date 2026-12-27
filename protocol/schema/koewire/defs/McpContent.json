@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpContent.json",
+  "title": "McpContent",
+  "description": "One block of an MCP tool result, as `koecode mcp` hands it to the agent.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "$ref": "../defs/McpContentType.json",
+      "description": "What the block is."
+    },
+    "text": {
+      "type": "string",
+      "description": "The text (`text`)."
+    },
+    "data": {
+      "type": "string",
+      "description": "The image, base64 (`image`)."
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "The image's MIME type (`image`), `image/png` when the device did not say."
+    }
+  },
+  "required": [
+    "type"
+  ]
+}

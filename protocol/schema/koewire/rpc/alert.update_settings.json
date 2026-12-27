@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/alert.update_settings.json",
+  "title": "alert.update_settings",
+  "description": "Change the user's switches of alerts. The engine keeps them across restarts, sends `alert.settings_changed` to every client, and withdraws the alerts of a type turned off or publishes again, with their same ids, the ones still in force of a type turned on. A value with an `at` older than the one kept is ignored, so that a client of several engines brings each the latest change.",
+  "type": "object",
+  "x-area": "alerts",
+  "x-auth": [
+    "device",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `alert.update_settings`.",
+      "properties": {
+        "needs_you": {
+          "type": "boolean",
+          "description": "Waiting for a reply. Absent: unchanged."
+        },
+        "at": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "When the user made the change, Unix milliseconds. Absent: now."
+        },
+        "plan_finished": {
+          "type": "boolean",
+          "description": "Requires alert_switches. Absent: unchanged."
+        },
+        "koe_message": {
+          "type": "boolean",
+          "description": "Requires alert_switches. Absent: unchanged."
+        },
+        "turn_ended": {
+          "type": "boolean",
+          "description": "Requires alert_switches. Absent: unchanged."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `alert.update_settings`.",
+      "properties": {
+        "settings": {
+          "$ref": "../defs/AlertSettings.json",
+          "description": "The settings in force after the change."
+        }
+      },
+      "required": [
+        "settings"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

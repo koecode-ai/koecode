@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionUsage.json",
+  "title": "SessionUsage",
+  "description": "The tokens of a session's current conversation, as its agent reports them (`Session.usage`). Every field is optional: what the agent does not report is absent, never 0. The counts add up every message of the conversation since the session started in this run of the engine.",
+  "type": "object",
+  "properties": {
+    "input_tokens": {
+      "type": "integer",
+      "description": "Input tokens, added up."
+    },
+    "output_tokens": {
+      "type": "integer",
+      "description": "Output tokens, added up."
+    },
+    "cache_read_tokens": {
+      "type": "integer",
+      "description": "Tokens read from the prompt cache, added up, when the agent tells them."
+    },
+    "cache_write_tokens": {
+      "type": "integer",
+      "description": "Tokens written to the prompt cache, added up, when the agent tells them."
+    },
+    "model": {
+      "type": "string",
+      "description": "The model of the last message, when the agent tells it."
+    },
+    "context_tokens": {
+      "type": "integer",
+      "description": "Tokens in the agent's context now: Claude Code's status line `context_window.total_input_tokens` (input, cache reads and cache writes of its last answer), Codex's `last.totalTokens` of its last model call, an ACP agent's `usage_update` `used`. A count only: no client divides it by a window. Absent while the agent does not tell it, as after Claude Code's `/compact` until its next answer."
+    },
+    "compaction_window_used_percent": {
+      "type": "integer",
+      "description": "How much of the agent's auto-compact window its context takes, in whole percent, as the agent tells it: Claude Code's status line `context_window.used_percentage` from Claude Code 2.1.336 on (its status line's `version`), `total_input_tokens` over the auto-compact window, rounded to the nearest. Absent for every other agent and for an older Claude Code, whose percentage is of the model's whole window, and before the first answer and after `/compact` until the next. The agent compacts before 100 % (its threshold sits below the window, by a margin it does not publish) and may also compact while idle: the figure says how full the window is, not how much is left before a compaction. Clients show it as it comes, with no thresholds of their own."
+    },
+    "cost": {
+      "$ref": "../defs/UsageCost.json",
+      "description": "The cost of the conversation so far, when the agent tells it."
+    }
+  }
+}

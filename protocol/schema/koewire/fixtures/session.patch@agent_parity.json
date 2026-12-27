@@ -1,0 +1,22 @@
+{
+  "type": "session.patch",
+  "seq": 171,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "rev": 47,
+  "changes": {
+    "permission_mode": "default",
+    "permission_mode_saved": true,
+    "usage": {
+      "input_tokens": 18234,
+      "output_tokens": 2210,
+      "cache_read_tokens": 120400,
+      "model": "claude-haiku-5-5",
+      "context_tokens": 40210,
+      "compaction_window_used_percent": 10,
+      "cost": {
+        "amount_micros": 420000,
+        "unit": "USD"
+      }
+    }
+  }
+}

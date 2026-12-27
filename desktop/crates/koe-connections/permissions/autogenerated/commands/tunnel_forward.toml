@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-tunnel-forward"
+description = "Enables the tunnel_forward command without any pre-configured scope."
+commands.allow = ["tunnel_forward"]
+
+[[permission]]
+identifier = "deny-tunnel-forward"
+description = "Denies the tunnel_forward command without any pre-configured scope."
+commands.deny = ["tunnel_forward"]

@@ -1,0 +1,22 @@
+{
+  "type": "rpc",
+  "id": "r-mcp_config.save",
+  "method": "mcp_config.save",
+  "params": {
+    "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+    "scope": "local",
+    "name": "weather",
+    "original_name": "weather",
+    "definition": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@weather/mcp"
+      ],
+      "env": {
+        "WEATHER_PROFILE": "client"
+      }
+    }
+  }
+}

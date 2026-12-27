@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ConsoleLogEntry.json",
+  "title": "ConsoleLogEntry",
+  "description": "A message the page of a web view wrote to its console, or an uncaught error.",
+  "type": "object",
+  "properties": {
+    "level": {
+      "type": "string",
+      "description": "Its level: `log`, `info`, `warn`, `error`, `debug`… Open text."
+    },
+    "message": {
+      "type": "string",
+      "description": "The text."
+    },
+    "timestamp": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the page wrote it. Milliseconds since 1970-01-01 UTC."
+    }
+  },
+  "required": [
+    "level",
+    "message",
+    "timestamp"
+  ],
+  "x-capability": "device_rpc"
+}

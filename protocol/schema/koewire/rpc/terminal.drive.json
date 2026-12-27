@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/terminal.drive.json",
+  "title": "terminal.drive",
+  "description": "Become the terminal's driver, with this size, and open it on this device (`open_on`).",
+  "type": "object",
+  "x-area": "terminal",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `terminal.drive`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "slot": {
+          "type": "string",
+          "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or a project process. Open text."
+        },
+        "cols": {
+          "type": "integer",
+          "description": "Columns."
+        },
+        "rows": {
+          "type": "integer",
+          "description": "Rows."
+        }
+      },
+      "required": [
+        "session_id",
+        "slot",
+        "cols",
+        "rows"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `terminal.drive`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

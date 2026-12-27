@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/UsageWindow.json",
+  "title": "UsageWindow",
+  "description": "A window of an agent's subscription (five hours, a week…) and how much of it the user has spent, as the agent itself last reported it. Nothing is estimated: a figure the agent did not give is absent. The engine stops publishing a window once its `resets_at` has passed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable id of the window within its agent: `primary` and `secondary` for Codex, `five_hour` and `seven_day` for Claude Code, and `seven_day_<model>` for its weekly limit of one model. Readers keep ids they do not know."
+    },
+    "label": {
+      "$ref": "../defs/Text.json",
+      "description": "A short label for the window («5 h», «weekly», «weekly · Fable» for a window of one model, or one built from its duration)."
+    },
+    "duration_mins": {
+      "type": "integer",
+      "description": "The length of the window in minutes, when the agent tells it."
+    },
+    "used_percent": {
+      "type": "integer",
+      "description": "How much of the window is spent, in whole percent, rounded to the nearest: 0 or more, and it may go past 100. Absent while the agent has given a reset time but no percentage (`claude -p` sometimes does)."
+    },
+    "resets_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the window starts again, when the agent tells it. Milliseconds since 1970-01-01 UTC."
+    },
+    "reported_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the agent last reported this window. Milliseconds since 1970-01-01 UTC."
+    },
+    "model": {
+      "type": "string",
+      "description": "The model a window of one model counts (Claude Code's weekly limit of a model), as the agent names it. Absent for a window of the whole subscription."
+    },
+    "source": {
+      "$ref": "../defs/UsageSource.json",
+      "description": "Where the figures shown came from."
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "reported_at"
+  ]
+}

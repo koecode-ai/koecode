@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/WebViewNavAction.json",
+  "title": "WebViewNavAction",
+  "description": "A move in the history of a web view: `back`, `forward` or `reload`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "back",
+    "forward",
+    "reload"
+  ],
+  "x-capability": "device_rpc"
+}

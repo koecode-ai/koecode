@@ -1,0 +1,4 @@
+/* The localized texts of the app's Info.plist on macOS (English). */
+
+/* Microphone usage description: voice mode */
+"NSMicrophoneUsageDescription" = "Used to capture your voice and send commands to the coding agent.";

@@ -1,0 +1,59 @@
+{
+  "@@locale": "en",
+  "bluetooth_always_usage_description_ios": "Needed to connect to your Meta Ray-Ban glasses and stream their camera during a take.",
+  "@bluetooth_always_usage_description_ios": {
+    "x-platforms": ["ios"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSBluetoothAlwaysUsageDescription"
+  },
+  "bluetooth_always_usage_description_mac": "KoeCode lets the tools and agents you launch use Bluetooth, for example to test BLE devices.",
+  "@bluetooth_always_usage_description_mac": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSBluetoothAlwaysUsageDescription"
+  },
+  "camera_usage_description_ios": "To scan the QR code on your computer and, if you want, record your coding sessions.",
+  "@camera_usage_description_ios": {
+    "x-platforms": ["ios"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSCameraUsageDescription"
+  },
+  "local_network_usage_description_ios": "To find and connect to your computer on the local network.",
+  "@local_network_usage_description_ios": {
+    "x-platforms": ["ios"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSLocalNetworkUsageDescription"
+  },
+  "local_network_usage_description_mac": "Used to find other KoeCode engines on the local network, and to let iPhone and iPad find this Mac's engine and connect to it.",
+  "@local_network_usage_description_mac": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSLocalNetworkUsageDescription"
+  },
+  "microphone_usage_description_ios": "Used to capture your voice and send commands to the coding agent in the KoeCode engine.",
+  "@microphone_usage_description_ios": {
+    "x-platforms": ["ios"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSMicrophoneUsageDescription"
+  },
+  "microphone_usage_description_mac": "Used to capture your voice and send commands to the coding agent.",
+  "@microphone_usage_description_mac": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSMicrophoneUsageDescription"
+  },
+  "speech_recognition_usage_description_ios": "Used to convert your speech into text commands for the coding agent.",
+  "@speech_recognition_usage_description_ios": {
+    "x-platforms": ["ios"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSSpeechRecognitionUsageDescription",
+    "x-same-text-reason": "The Info.plist permission text of the iPhone and iPad bundle: it cannot reach the Mac's bundle."
+  },
+  "speech_recognition_usage_description_mac": "Used to convert your speech into text commands for the coding agent.",
+  "@speech_recognition_usage_description_mac": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "An Info.plist permission text of one Apple app: the system shows it when the app asks, and the Mac and iOS apps ask for different reasons.",
+    "x-apple-key": "NSSpeechRecognitionUsageDescription",
+    "x-same-text-reason": "The Info.plist permission text of the Mac bundle: it cannot reach the iPhone's bundle."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TaskStatus.json",
+  "title": "TaskStatus",
+  "description": "Where a task is on the board.\n\n- `pending`: not started.\n- `in_progress`: being worked on.\n- `done`: finished.\n- `verified`: only from peers of before, when the user checked by hand what an agent finished. It is `done`: the engine takes it so and never sends it, and a client shows it so. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "pending",
+    "in_progress",
+    "done",
+    "verified"
+  ]
+}

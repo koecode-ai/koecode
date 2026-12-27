@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ApnsEnvironment.json",
+  "title": "ApnsEnvironment",
+  "description": "APNs environment of an `apns` device token: `development` for builds signed for development (run from Xcode), `production` for TestFlight and App Store builds. The engine registers the token with the push relay in that environment (`development` is the relay's `sandbox`). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "development",
+    "production"
+  ]
+}

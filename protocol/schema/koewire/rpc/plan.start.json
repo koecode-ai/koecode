@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.start.json",
+  "title": "plan.start",
+  "description": "Launch a plan, as the user: from now on it runs unattended and is no longer edited. The engine creates a git worktree per repository on a new branch `plan/<n>-<slug>` (taken: with the plan's id, then numbered), a lane for each step with its own working copy, and the build folder, without touching the user's checkout; a start that fails half-way removes what it created. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan or a project that is gone, `invalid_params` for a plan without steps, with a dependency cycle or a workspace outside a git repository and `conflict` for a plan that is not being defined, has invalid steps, is starting, overlaps the folders of a launched plan of its project, or whose worktrees could not be created.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.start`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.start`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan, now running."
+        },
+        "branch": {
+          "type": "string",
+          "description": "The plan branch."
+        },
+        "worktrees": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The plan worktrees, one per repository."
+        },
+        "warning": {
+          "type": "string",
+          "description": "Completed plans, not integrated yet, that work in the same folders: integrating both may conflict. Repositories whose checked-out branch is behind its upstream as last fetched (the plan starts from the local branch and leaves those commits out), or whose upstream could not be compared, with git's reason; the start goes ahead."
+        }
+      },
+      "required": [
+        "plan",
+        "branch",
+        "worktrees"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

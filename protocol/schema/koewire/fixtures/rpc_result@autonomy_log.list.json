@@ -1,0 +1,52 @@
+{
+  "type": "rpc_result",
+  "id": "r-autonomy_log.list",
+  "result": {
+    "items": [
+      {
+        "id": "9b8a7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+        "at": 1762698060000,
+        "kind": "delegation",
+        "outcome": "verified",
+        "session_id": "6a1f0c3e-2b4d-4c8e-9f10-112233445566",
+        "session_name": "weather-api",
+        "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+        "project_name": "Weather",
+        "text": "Sigue con la fase 2",
+        "reason": "Terminó la fase 1 y los tests pasan.",
+        "needs_look": true
+      },
+      {
+        "id": "entry-3",
+        "at": 1762698000000,
+        "kind": "decision",
+        "session_id": "6a1f0c3e-2b4d-4c8e-9f10-112233445566",
+        "session_name": "weather-api",
+        "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+        "project_name": "Weather",
+        "text": "¿MQTT o HTTP para la telemetría?",
+        "answer": "MQTT — y documenta el tópico",
+        "decision_status": "answered",
+        "needs_look": false
+      },
+      {
+        "id": "entry-1",
+        "at": 1762694400000,
+        "kind": "wake",
+        "wake_sessions": [
+          "weather-api"
+        ],
+        "wake_event_count": 2,
+        "needs_look": false
+      },
+      {
+        "id": "entry-0",
+        "at": 1762690800000,
+        "kind": "pause",
+        "paused": false,
+        "needs_look": false
+      }
+    ],
+    "has_more": true
+  }
+}

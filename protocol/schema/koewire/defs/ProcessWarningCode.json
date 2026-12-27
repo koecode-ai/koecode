@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProcessWarningCode.json",
+  "title": "ProcessWarningCode",
+  "description": "Why `process.define` saved a definition with a warning.\n\n- `folder_unresolved`: its folder cannot be resolved now (the project has no root folder and the folder is relative or absent, or the folder does not exist); starting it will fail until that changes.\n- `restart_required`: its `command` or `folder` changed while it runs; it keeps running the previous definition until restarted. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "folder_unresolved",
+    "restart_required"
+  ]
+}

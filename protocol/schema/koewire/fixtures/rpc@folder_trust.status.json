@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-folder_trust.status",
+  "method": "folder_trust.status",
+  "params": {
+    "path": "/home/ana/projects/web"
+  }
+}

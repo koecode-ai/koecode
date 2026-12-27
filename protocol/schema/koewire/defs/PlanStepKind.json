@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepKind.json",
+  "title": "PlanStepKind",
+  "description": "What a step of a plan is for.\n\n- `work`: its agent does the work of its brief. The default.\n- `contract`: its agent writes the contract of its parent step.\n- `review`: its agent judges, against a contract and without writing, what the steps before it left. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "work",
+    "contract",
+    "review"
+  ]
+}

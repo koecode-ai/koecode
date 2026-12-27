@@ -1,0 +1,50 @@
+/*
+ * IconButton: a symbol-only button, as in the Mac's panel headers and bars (apple/Shared/GitDiff/Views/GitDiffSplitView.swift,
+ * apple/Shared/Processes/ProjectProcessesPanel.swift). Square, at the control heights; the base layer gives it
+ * the hover and pressed tint and the keyboard focus ring.
+ */
+@layer koe-ui {
+  .koe-ui-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--koe-control-h);
+    height: var(--koe-control-h);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--koe-radius-sm);
+    background-color: transparent;
+    color: var(--koe-text-secondary);
+    line-height: 1;
+    vertical-align: middle;
+    cursor: default;
+  }
+
+  .koe-ui-icon-button[data-size="sm"] {
+    width: var(--koe-control-h-sm);
+    height: var(--koe-control-h-sm);
+  }
+
+  .koe-ui-icon-button[data-variant="default"] {
+    border-color: var(--koe-control-border);
+    background-color: var(--koe-control-bg);
+    color: var(--koe-text);
+  }
+
+  .koe-ui-icon-button:hover:not(:disabled, [aria-pressed="true"]) {
+    color: var(--koe-text);
+  }
+
+  /* A toggle that is on: the selected tab's look (Color.accentColor.opacity(0.15),
+   * apple/Shared/Views/SharedSessionTabBar.swift). */
+  .koe-ui-icon-button[aria-pressed="true"] {
+    background-color: var(--koe-selected);
+    color: var(--koe-accent);
+  }
+
+  .koe-ui-icon-button:disabled {
+    opacity: 0.5;
+  }
+}

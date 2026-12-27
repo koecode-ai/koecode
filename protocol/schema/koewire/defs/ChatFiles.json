@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatFiles.json",
+  "title": "ChatFiles",
+  "description": "Files the agent changed in a turn.",
+  "type": "object",
+  "properties": {
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/FileChange.json"
+      },
+      "description": "The files."
+    }
+  },
+  "required": [
+    "files"
+  ]
+}

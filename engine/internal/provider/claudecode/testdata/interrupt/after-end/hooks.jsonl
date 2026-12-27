@@ -1,0 +1,10 @@
+{"at_ms":475,"hook":"SessionStart","body":{"session_id":"734343ff-611f-4d28-abed-7da1a510805a","transcript_path":"/home/user/.claude/projects/-work-project/734343ff-611f-4d28-abed-7da1a510805a.jsonl","cwd":"/work/project","hook_event_name":"SessionStart","source":"startup","model":"claude-haiku-5-5","session_title":"001"}}
+{"at_ms":486,"hook":"(probe)"}
+{"at_ms":519,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":2476,"hook":"(typed)","body":{"prompt":"Reply with the single word OK."}}
+{"at_ms":2650,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":2655,"hook":"UserPromptSubmit","body":{"session_id":"734343ff-611f-4d28-abed-7da1a510805a","transcript_path":"/home/user/.claude/projects/-work-project/734343ff-611f-4d28-abed-7da1a510805a.jsonl","cwd":"/work/project","prompt_id":"2ec8999d-710c-41ee-aac9-78f71b79ae0e","permission_mode":"auto","hook_event_name":"UserPromptSubmit","prompt":"Reply with the single word OK.","session_title":"001"}}
+{"at_ms":3795,"hook":"Stop","body":{"session_id":"734343ff-611f-4d28-abed-7da1a510805a","transcript_path":"/home/user/.claude/projects/-work-project/734343ff-611f-4d28-abed-7da1a510805a.jsonl","cwd":"/work/project","prompt_id":"2ec8999d-710c-41ee-aac9-78f71b79ae0e","permission_mode":"auto","effort":{"level":"medium"},"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"OK","background_tasks":[],"session_crons":[]}}
+{"at_ms":3818,"hook":"(status)","body":{"state":"done","app":"claude-code"}}
+{"at_ms":4795,"hook":"(escape)"}
+{"at_ms":4796,"hook":"(box)","body":{"box":""}}

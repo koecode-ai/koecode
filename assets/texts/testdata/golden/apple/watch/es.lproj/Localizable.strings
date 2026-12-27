@@ -1,0 +1,10 @@
+/* Generated from assets/texts by its generator. Do not edit: edit the catalog. */
+
+"actual_size" = "Tamaño original (100%)";
+"apostrophe" = "No me «cites», l'ami";
+"at_start" = "@menciona a alguien";
+"escapes" = "A < B & C\nSiguiente línea";
+"percent_used" = "%1$lld %% usado";
+"question_start" = "?Desconocido";
+"spaces" = "  dos  espacios ";
+"two_args" = "A %2$@ se movió %1$@";

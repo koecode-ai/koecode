@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-engine.update_apply",
+  "method": "engine.update_apply",
+  "params": {
+    "force": true
+  }
+}

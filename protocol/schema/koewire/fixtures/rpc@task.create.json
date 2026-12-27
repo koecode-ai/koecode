@@ -1,0 +1,12 @@
+{
+  "type": "rpc",
+  "id": "r-task.create",
+  "method": "task.create",
+  "params": {
+    "id": "3f0e6b2a-1c4d-4e5f-8a9b-0c1d2e3f4a52",
+    "scope": "project",
+    "scope_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "title": "Desplegar",
+    "area": " web "
+  }
+}

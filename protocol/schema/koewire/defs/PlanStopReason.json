@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStopReason.json",
+  "title": "PlanStopReason",
+  "description": "Why a step is stopped and waits for its owner.\n\n- `question`: its agent asked something that is not its own to decide.\n- `cannot`: its agent says it cannot be done as asked.\n- `approval`: it is finished and waits for an approval, a checkpoint to accept or a contract to approve (`PlanStop.approval`).\n- `cut_off`: its agent was cut off twice in a row without closing it.\n- `agent`: its agent cannot be run.\n- `git`: git could not do its part in its working copy.\n- `rounds`: it is a review that still has blocking findings after two rounds of corrections.\n- `ownership`: its working copy changed files that are another step's own (`PlanStep.paths`).\n- `growth`: its agent tried to add steps past the plan's limit of steps added while it runs. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "question",
+    "cannot",
+    "approval",
+    "cut_off",
+    "agent",
+    "git",
+    "rounds",
+    "ownership",
+    "growth"
+  ]
+}

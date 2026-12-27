@@ -1,0 +1,118 @@
+== processes/empty: list_processes {}
+ok:
+{
+  "processes": [],
+  "project": "Shop"
+}
+
+== processes/valid: define_process {"command":"echo hi","name":"dev","url":"http://localhost:1"}
+ok:
+{
+  "created": true,
+  "process": {
+    "command": "echo hi",
+    "id": "<id1>",
+    "name": "dev",
+    "state": "idle",
+    "url": "http://localhost:1",
+    "working_directory": "$TMP/002"
+  },
+  "success": true
+}
+
+== processes/change: define_process {"folder":"sub","process":"DEV"}
+ok:
+{
+  "created": false,
+  "process": {
+    "command": "echo hi",
+    "folder": "sub",
+    "id": "<id1>",
+    "name": "dev",
+    "state": "idle",
+    "url": "http://localhost:1"
+  },
+  "success": true,
+  "warning": "folder does not exist: $TMP/002/sub"
+}
+
+== processes/not-found: define_process {"command":"x","process":"nope"}
+error:
+define_process failed: process 'nope' not found; omit `process` to create a new one
+
+== processes/valid: list_processes {"project":"shop"}
+ok:
+{
+  "processes": [
+    {
+      "command": "echo hi",
+      "folder": "sub",
+      "id": "<id1>",
+      "name": "dev",
+      "state": "idle",
+      "url": "http://localhost:1"
+    }
+  ],
+  "project": "Shop"
+}
+
+== processes/project-not-found-name: list_processes {"project":"Nope"}
+error:
+list_processes failed: project 'Nope' not found (use UUID or exact name)
+
+== processes/project-not-found-uuid: list_processes {"project":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+list_processes failed: project '0c000000-0000-4000-8000-0000000000cc' not found (use UUID or exact name)
+
+== processes/no-project: list_processes {}
+error:
+list_processes failed: this session has no project; pass `project` (UUID or exact name)
+
+== processes/missing: stop_process {}
+error:
+stop_process failed: missing `process` (UUID or name, see list_processes)
+
+== processes/not-found-name: stop_process {"process":"nope"}
+error:
+stop_process failed: process 'nope' not found in project 'Shop' (see list_processes)
+
+== processes/not-found-uuid: get_process_output {"process":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+get_process_output failed: process '0c000000-0000-4000-8000-0000000000cc' not found in project 'Shop' (see list_processes)
+
+== processes/valid: get_process_output {"lines":"5","process":"dev"}
+ok:
+{
+  "command": "echo hi",
+  "folder": "sub",
+  "id": "<id1>",
+  "name": "dev",
+  "state": "idle",
+  "url": "http://localhost:1"
+}
+
+Output:
+(no output yet)
+
+== processes/valid: stop_process {"process":"dev"}
+ok:
+{
+  "command": "echo hi",
+  "folder": "sub",
+  "id": "<id1>",
+  "name": "dev",
+  "state": "idle",
+  "url": "http://localhost:1"
+}
+
+== processes/valid: remove_process {"process":"dev"}
+ok:
+{
+  "removed": "dev",
+  "success": true
+}
+
+== processes/gone: remove_process {"process":"dev"}
+error:
+remove_process failed: process 'dev' not found in project 'Shop' (see list_processes)
+

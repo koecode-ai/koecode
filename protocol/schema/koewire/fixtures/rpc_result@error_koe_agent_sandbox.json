@@ -1,0 +1,15 @@
+{
+  "type": "rpc_result",
+  "id": "r-koe.update_agent",
+  "error": {
+    "code": "invalid_params",
+    "message": "Gemini CLI's auto mode works in a sandbox instead of judging each action, so it cannot run Koe",
+    "detail": {
+      "code": "koe_agent_auto_mode_sandbox",
+      "args": {
+        "agent": "Gemini CLI"
+      },
+      "text": "Gemini CLI's auto mode works in a sandbox instead of judging each action, so it cannot run Koe."
+    }
+  }
+}

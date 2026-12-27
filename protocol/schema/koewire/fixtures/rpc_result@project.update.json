@@ -1,0 +1,17 @@
+{
+  "type": "rpc_result",
+  "id": "r-project.update",
+  "result": {
+    "project": {
+      "id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+      "rev": 10,
+      "name": "KoeCode",
+      "color": "purple",
+      "icon": "waveform",
+      "root_directory": "/home/dev/code/sample-app",
+      "main_session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+      "agent": "codex",
+      "model": "gpt-5.5"
+    }
+  }
+}

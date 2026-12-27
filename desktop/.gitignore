@@ -1,0 +1,14 @@
+node_modules/
+dist/
+# Rust and Tauri outputs (with KOECODE_BUILD_DIR they go outside the tree)
+target/
+src-tauri/gen/schemas/
+# The engine sidecar, built by scripts/build-engine.sh
+src-tauri/binaries/
+*.tsbuildinfo
+.DS_Store
+# Screenshots of the harness (npm run screenshots), unless KOECODE_BUILD_DIR sends them outside the tree
+build/
+# Publisher settings for the build, never committed
+.env.local
+.env.*.local

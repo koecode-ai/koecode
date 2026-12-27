@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatSubagent.json",
+  "title": "ChatSubagent",
+  "description": "A subagent (Task tool) and its live progress. The item is sent again as it progresses.",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "Subagent id."
+    },
+    "tool_use_id": {
+      "type": "string",
+      "description": "The main agent's Task call that started it."
+    },
+    "subagent_type": {
+      "type": "string",
+      "description": "Subagent type."
+    },
+    "description": {
+      "type": "string",
+      "description": "Task description."
+    },
+    "current_tool": {
+      "type": "string",
+      "description": "Tool it runs now."
+    },
+    "tool_count": {
+      "type": "integer",
+      "description": "Tools it has run."
+    },
+    "running": {
+      "type": "boolean",
+      "description": "It still runs."
+    }
+  },
+  "required": [
+    "agent_id",
+    "tool_use_id",
+    "subagent_type",
+    "tool_count",
+    "running"
+  ]
+}

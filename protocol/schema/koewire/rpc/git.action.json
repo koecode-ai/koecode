@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.action.json",
+  "title": "git.action",
+  "description": "Stage, unstage or discard changes. A git that fails is an error (`conflict`, with git's message). The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.action`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        },
+        "action": {
+          "$ref": "../defs/GitActionKind.json",
+          "description": "What to do."
+        },
+        "path": {
+          "type": "string",
+          "description": "File, relative to `repo_root`, for `stage`, `unstage`, `discard` and `remove_untracked`: not empty, not absolute, no `..` component."
+        },
+        "pathspec": {
+          "type": "string",
+          "description": "Folder or file, relative to `repo_root`, that limits `stage_all`, `unstage_all` and `discard_all`; absent for the whole repository. A literal path, not a git pattern: not empty, not absolute, no `..` component."
+        }
+      },
+      "required": [
+        "repo_root",
+        "action"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.action`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

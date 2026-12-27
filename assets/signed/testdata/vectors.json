@@ -1,0 +1,35 @@
+{
+  "comment": "Test vectors of KoeCode signed objects and signed requests. TEST KEYS ONLY: never trust them in production.",
+  "signing_public_key": "ed25519:NKxTbKCqqfNrUoJRusZda2TTFj42rZKKotzvUhXfnZw=",
+  "signing_key_id": "135547a67a1c85f0",
+  "identity": {
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBzv8aMmuJY5AqLgqVNgDXAZr5twgK5j6M6ucIHR6i3UVGKrc0yPmVLQGYnZYvEt1nyK2fC8jpy4+YVq2KkAnmQ==",
+    "fingerprint": "8e33438d5d406e3abe4cadee6a9f195fa160bcf960ef822873ecab9ab9ac4918",
+    "engine_id": "8E33438D-5D40-8E3A-BE4C-ADEE6A9F195F"
+  },
+  "entitlement": {
+    "now": 1795003600,
+    "envelope": "{\"kid\":\"135547a67a1c85f0\",\"payload\":\"eyJ2IjoxLCJ0eXAiOiJrb2Vjb2RlLmVudGl0bGVtZW50LnYxIiwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUyNTkyMDAsImlkZW50aXR5IjoiOGUzMzQzOGQ1ZDQwNmUzYWJlNGNhZGVlNmE5ZjE5NWZhMTYwYmNmOTYwZWY4MjI4NzNlY2FiOWFiOWFjNDkxOCIsImVuZ2luZV9pZCI6IjhFMzM0MzhELTVENDAtOEUzQS1CRTRDLUFERUU2QTlGMTk1RiIsImtpbmQiOiJwYWlkIiwiZmVhdHVyZXMiOlsibXVsdGlfZW5naW5lIiwicHVzaCJdfQ==\",\"sig\":\"nStM3GkgDKfWW3rgq6bliibaU4xoiGY0muK0gixsVzXMt6YLlF5npCX0sRDcPo8KusanYTadzJa3wMrZ3O1IDA==\"}",
+    "envelope_flipped": "{\"kid\":\"135547a67a1c85f0\",\"payload\":\"eyJ2IjoxLCJ0eXAiOiJrb2Vjb2RlLmVudGl0bGVtZW50LnYxIiwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUyNTkyMDAsImlkZW50aXR5IjoiOGUzMzQzOGQ1ZDQwNmUzYWJlNGNhZGVlNmE5ZjE5NWZhMTYwYmNmOTYwZWY4MjI4NzNlY2FiOWFiOWFjNDkxOCIsImVuZ2luZV9pZCI6IjhFMzM0MzhELTVENDAtOEUzQS1CRTRDLUFERUU2QTlGMTk1RiIsImtpbmQiOiJwYWlkIiwiZmVhdHVyZXMiOlsibXVsdGlfZW5naW5lIiwicHVzaCJcfQ==\",\"sig\":\"nStM3GkgDKfWW3rgq6bliibaU4xoiGY0muK0gixsVzXMt6YLlF5npCX0sRDcPo8KusanYTadzJa3wMrZ3O1IDA==\"}"
+  },
+  "signed_request": {
+    "now": 1795000030,
+    "audience": "billing.example.invalid",
+    "method": "POST",
+    "path_query": "/v1/app/account",
+    "body": "{}",
+    "string_to_sign": "KoeCode signed request v1\nbilling.example.invalid\nPOST\n/v1/app/account\n44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\n1795000000\npyK3wuuKLaw1pQaszjpjZw\n8e33438d5d406e3abe4cadee6a9f195fa160bcf960ef822873ecab9ab9ac4918",
+    "headers": {
+      "KoeCode-Identity": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBzv8aMmuJY5AqLgqVNgDXAZr5twgK5j6M6ucIHR6i3UVGKrc0yPmVLQGYnZYvEt1nyK2fC8jpy4+YVq2KkAnmQ==",
+      "KoeCode-Nonce": "pyK3wuuKLaw1pQaszjpjZw",
+      "KoeCode-Signature": "MEQCIHAwokN3QmJN7Za4EMgi4+p5QkzsXdSwqruS+fzGYIRWAiB2d8GmF9wJ5L09RAe7isjgFfHMQ1BAO9i6dDDs5O7m8g==",
+      "KoeCode-Timestamp": "1795000000"
+    },
+    "flipped_headers": {
+      "KoeCode-Identity": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBzv8aMmuJY5AqLgqVNgDXAZr5twgK5j6M6ucIHR6i3UVGKrc0yPmVLQGYnZYvEt1nyK2fC8jpy4+YVq2KkAnmQ==",
+      "KoeCode-Nonce": "pyK3wuuKLaw1pQaszjpjZw",
+      "KoeCode-Signature": "MEQCIHAwokN3QmJN7Za4EMgi4+p5QkzsXdSwqruS+fzGYIRWAiB2d8GmF9wJ5L09RAe7isjgFfHMQ1BAO9i6dDDs5O7m8w==",
+      "KoeCode-Timestamp": "1795000000"
+    }
+  }
+}

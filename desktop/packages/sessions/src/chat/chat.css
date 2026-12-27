@@ -1,0 +1,493 @@
+/*
+ * The chat of a session (@koe/sessions), as the Mac paints it (apple/Shared/Views/Chat/): entries and input in a
+ * centred column of at most 700 px with 12 between entries, bubbles, tool pills, diff cards, the thinking dots.
+ * Only tokens: no literal colour or font size.
+ */
+.koe-chat {
+  /* The column: a panel wider than the column centres it; a narrower one keeps its side padding. */
+  --koe-chat-side: max(var(--koe-space-8), calc((100% - var(--koe-chat-max-w)) / 2));
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--koe-content-bg);
+}
+/* At its end, room for the notes floating above the bar (`ChatBar`'s NOTES_ROOM), so they never cover the last message. */
+.koe-chat-list { flex: 1; min-height: 0; overflow-y: auto; padding: var(--koe-space-6) var(--koe-chat-side) calc(var(--koe-space-6) + var(--koe-chat-bar-notes-h)); display: flex; flex-direction: column; gap: var(--koe-space-6); }
+.koe-chat-top { display: flex; justify-content: center; align-items: center; gap: var(--koe-space-4); min-height: var(--koe-control-h-sm); }
+.koe-chat-note { font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+
+/* Small symbols: the peer's arrow, the permission's shield, a status line's and an error's. */
+.koe-chat-mark { flex: none; display: inline-flex; align-items: center; }
+
+/* Messages: a bubble on its side; under the user's, its mark only when there is something to say (SharedChatBubbleView.swift). */
+.koe-chat-message { display: flex; flex-direction: column; gap: var(--koe-space-2); max-width: 100%; }
+.koe-chat-message[data-outgoing="true"] { align-items: flex-end; padding-left: var(--koe-bubble-inset); }
+.koe-chat-message[data-outgoing="false"] { align-items: flex-start; padding-right: var(--koe-bubble-inset); }
+.koe-chat-bubble { border-radius: var(--koe-radius-bubble); padding: var(--koe-bubble-padding); max-width: 100%; font-size: var(--koe-text-callout); line-height: var(--koe-line-height); overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.koe-chat-message[data-kind="user"] .koe-chat-bubble { background: var(--koe-accent-fill); color: var(--koe-text-on-accent); }
+.koe-chat-message[data-kind="user"][data-delivery="discarded"] .koe-chat-bubble { background: var(--koe-bubble-fill); color: var(--koe-text); }
+.koe-chat-plain { white-space: pre-wrap; }
+.koe-chat-footer { display: flex; align-items: center; gap: var(--koe-space-2); font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-chat-delivery { display: inline-flex; align-items: center; }
+.koe-chat-delivery[data-failure] { color: var(--koe-system-red); }
+.koe-chat-link { font-size: var(--koe-text-callout); }
+
+/* The agent's text, without a bubble: its Markdown in the chat's column of at most 700 px, at the body's size
+   (the work thread). */
+.koe-chat-text { box-sizing: border-box; max-width: min(100%, var(--koe-chat-max-w)); font-size: var(--koe-text-body); line-height: var(--koe-line-height); color: var(--koe-text); overflow-wrap: anywhere; }
+
+/* The steps and turn line share the same card and separators. */
+.koe-thread-steps { --koe-thread-lead: var(--koe-spinner-size); flex: none; min-width: 0; background: var(--koe-tool-fill); border: 1px solid var(--koe-separator); border-radius: var(--koe-radius-lg); }
+.koe-thread-steps > .koe-thread-meta { padding: var(--koe-space-4) var(--koe-space-6); border-top: 1px solid var(--koe-separator); }
+.koe-thread-step + .koe-thread-step { border-top: 1px solid var(--koe-separator); }
+.koe-thread-step { display: flex; flex-direction: column; min-width: 0; padding: var(--koe-space-1) var(--koe-space-6); }
+.koe-thread-step[data-row="call"] { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--koe-space-3); padding-block: var(--koe-space-2); }
+.koe-thread-line { display: flex; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--koe-control-h-sm); padding: var(--koe-space-2) 0; border: none; border-radius: var(--koe-radius-sm); background: none; color: var(--koe-text-secondary); font-family: var(--koe-font-ui); font-size: var(--koe-text-callout); line-height: var(--koe-line-height); text-align: start; }
+button.koe-thread-line { cursor: pointer; }
+button.koe-thread-line:hover { background: var(--koe-hover); }
+button.koe-thread-line:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: 1px; }
+.koe-thread-lead { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--koe-thread-lead); color: var(--koe-text-secondary); }
+.koe-thread-label { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--koe-space-3); overflow: hidden; white-space: nowrap; }
+.koe-thread-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.koe-thread-verb { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--koe-weight-medium); color: var(--koe-text); }
+.koe-thread-object { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-thread-object[data-mono] { font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); }
+.koe-thread-counts { flex: none; display: inline-flex; gap: var(--koe-space-2); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); white-space: nowrap; }
+.koe-thread-counts [data-count="added"] { color: var(--koe-system-green); }
+.koe-thread-counts [data-count="removed"] { color: var(--koe-system-red); }
+.koe-thread-secondary:empty { display: none; }
+.koe-thread-secondary, .koe-thread-answer { flex: none; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); white-space: nowrap; }
+.koe-thread-step[data-state="succeeded"] .koe-thread-lead {
+  color: light-dark(color-mix(in srgb, var(--koe-system-green) 75%, black), var(--koe-system-green));
+}
+.koe-thread-step[data-state="failed"] .koe-thread-lead { color: var(--koe-system-red); }
+.koe-thread-step[data-state="running"] .koe-thread-lead { color: var(--koe-accent); }
+@keyframes koe-thread-pulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: no-preference) {
+  .koe-thread-step[data-state="running"] .koe-thread-lead { animation: koe-thread-pulse 1.6s ease-in-out infinite; }
+}
+.koe-thread-chevron { flex: none; color: var(--koe-text-tertiary); transition: transform 0.18s ease-in-out; }
+button[aria-expanded="true"] .koe-thread-chevron { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .koe-thread-chevron { transition: none; }
+}
+.koe-thread-detail { display: flex; flex-direction: column; min-width: 0; margin: var(--koe-space-1) 0 var(--koe-space-4); }
+/* A group's paths, each with its line, on the tools' fill. */
+.koe-thread-files { list-style: none; margin: 0; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-lg); background: var(--koe-tool-fill); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); line-height: var(--koe-line-height); -webkit-user-select: text; user-select: text; }
+.koe-thread-files li { display: flex; gap: var(--koe-space-5); min-width: 0; }
+.koe-thread-file-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-thread-file-detail { flex: none; margin-left: auto; color: var(--koe-text-secondary); }
+/* File buttons sit above the disclosure hit area, without nesting controls. */
+.koe-chat-diff-name[data-path] { font-family: var(--koe-font-mono); }
+.koe-chat-diff-notice { padding: var(--koe-space-2) var(--koe-space-5); font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-thread-linked { position: relative; isolation: isolate; }
+.koe-thread-disclosure, .koe-thread-file { border: none; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.koe-thread-disclosure { flex: none; display: inline-flex; }
+.koe-thread-disclosure::after { content: ""; position: absolute; inset: 0; border-radius: var(--koe-radius-sm); }
+.koe-thread-disclosure:hover::after { background: var(--koe-hover); }
+.koe-thread-disclosure:focus-visible::after { outline: 2px solid var(--koe-accent); }
+.koe-thread-file { position: relative; z-index: 1; vertical-align: middle; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline var(--koe-text-tertiary); text-underline-offset: 0.18em; }
+.koe-thread-file:hover { color: var(--koe-accent); text-decoration-color: currentColor; }
+.koe-thread-file:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+@media (any-pointer: coarse) {
+  .koe-thread-file, .koe-thread-disclosure { min-height: 44px; min-width: min(44px, 100%); align-items: center; justify-content: center; }
+  .koe-thread-disclosure { justify-content: flex-end; }
+}
+/* A command's output in today's detail block, headed by «$ orden» and «Últimas N líneas». */
+.koe-thread-output-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--koe-space-1) var(--koe-space-4); }
+.koe-thread-prompt { white-space: pre-wrap; min-width: 0; font-family: var(--koe-font-mono); color: var(--koe-text); overflow-wrap: anywhere; }
+.koe-thread-exit { flex: none; color: var(--koe-system-red); font-size: var(--koe-text-caption); }
+.koe-thread-last-lines { color: var(--koe-text-secondary); font-weight: normal; }
+
+
+/* The permission the agent waits on, in the thread (the Mac's SharedPermissionPromptView in the thread): the prompt cards'
+   orange 30 % border and 5 % tint, the orange shield, its title, the command, diff or tool, and the app's buttons in a
+   row that wraps: the first filled with the accent, a rejection's text red. It never shrinks in the scrolling column. */
+.koe-thread-permission { flex: none; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--koe-space-4); max-width: min(100%, var(--koe-chat-max-w)); min-width: 0; padding: var(--koe-space-5) var(--koe-space-6) var(--koe-space-6); border: 1px solid color-mix(in srgb, var(--koe-system-orange) 30%, transparent); border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-system-orange) 5%, var(--koe-content-bg)); }
+.koe-thread-permission-head { display: flex; align-items: center; gap: var(--koe-space-4); min-width: 0; font-size: var(--koe-text-body); }
+.koe-thread-permission-title { min-width: 0; font-weight: var(--koe-weight-semibold); overflow-wrap: anywhere; }
+.koe-thread-permission-command { margin: 0; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-md); background: var(--koe-tool-fill); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); white-space: pre; overflow-x: auto; -webkit-user-select: text; user-select: text; }
+.koe-thread-permission-subject { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--koe-space-1) var(--koe-space-3); min-width: 0; font-size: var(--koe-text-subheadline); }
+.koe-thread-permission-tool { font-weight: var(--koe-weight-semibold); }
+.koe-thread-permission-buttons { display: flex; flex-wrap: wrap; gap: var(--koe-space-4); }
+.koe-thread-permission-option[data-style="reject"] { color: var(--koe-system-red); }
+
+/* The turn's line at its end, in the caption style: its time, duration and steps; while it works, the spinner and its count. */
+.koe-thread-meta { display: flex; align-items: center; gap: var(--koe-space-3); font-size: var(--koe-text-caption); font-variant-numeric: tabular-nums; color: var(--koe-text-tertiary); }
+.koe-thread-meta[data-working="true"] { color: var(--koe-text-secondary); }
+
+/* A message between sessions: teal, with who sent it (SharedChatBubbleView.swift). */
+.koe-chat-peer { padding: var(--koe-space-4) var(--koe-space-6); max-width: 100%; border-radius: var(--koe-radius-peer); border: 1px solid color-mix(in srgb, var(--koe-system-teal) 35%, transparent); background: color-mix(in srgb, var(--koe-system-teal) 8%, transparent); font-size: var(--koe-text-callout); overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.koe-chat-peer-fox { flex: none; }
+.koe-chat-peer-name { display: flex; align-items: center; gap: var(--koe-space-2); margin-bottom: var(--koe-space-1); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-system-teal); }
+
+/* A subagent's report: the tools' pill, folded; unfolded, the report in the tools' fill below it. */
+.koe-chat-subagent-report { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-3); max-width: 100%; }
+.koe-chat-subagent-report-text { box-sizing: border-box; max-width: 100%; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-lg); background: var(--koe-tool-fill); font-size: var(--koe-text-callout); -webkit-user-select: text; user-select: text; }
+
+/* A tool: a pill as wide as its text, its symbol green or red, or the spinner while it runs (SharedChatBubbleView.swift). */
+.koe-chat-tool { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-3); max-width: 100%; }
+.koe-chat-tool-pill { display: inline-flex; align-items: center; gap: var(--koe-space-3); box-sizing: border-box; max-width: 100%; min-width: 0; padding: var(--koe-tool-pill-padding); border: none; border-radius: var(--koe-radius-lg); background: var(--koe-tool-fill); color: var(--koe-text-secondary); font-family: var(--koe-font-ui); font-size: var(--koe-text-caption); line-height: var(--koe-line-height); text-align: left; }
+button.koe-chat-tool-pill:hover { background: color-mix(in srgb, var(--koe-system-gray) 16%, transparent); }
+/* A call the agent's automatic mode blocked, with the engine's reason (the Mac's toolBlockedNote): orange 8 % on a 30 % line. */
+.koe-chat-tool-blocked { display: flex; align-items: flex-start; gap: var(--koe-space-3); box-sizing: border-box; max-width: 100%; min-width: 0; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-lg); border: 1px solid color-mix(in srgb, var(--koe-system-orange) 30%, transparent); background: color-mix(in srgb, var(--koe-system-orange) 8%, transparent); font-size: var(--koe-text-caption); }
+.koe-chat-tool-blocked-icon { flex: none; margin-top: var(--koe-space-1); color: var(--koe-system-orange); }
+.koe-chat-tool-blocked-text { display: flex; flex-direction: column; gap: var(--koe-space-1); min-width: 0; }
+.koe-chat-tool-blocked-title { font-weight: var(--koe-weight-semibold); color: var(--koe-text); }
+.koe-chat-tool-blocked-reason { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--koe-text-secondary); -webkit-user-select: text; user-select: text; }
+.koe-chat-tool-state { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--koe-spinner-size); height: var(--koe-spinner-size); }
+.koe-chat-tool-state[data-state="succeeded"] { color: var(--koe-system-green); }
+.koe-chat-tool-state[data-state="failed"], .koe-chat-tool-state[data-state="denied"] { color: var(--koe-system-red); }
+.koe-chat-tool-text { min-width: 0; display: flex; gap: var(--koe-space-2); overflow: hidden; white-space: nowrap; }
+.koe-chat-tool-name { flex: none; font-weight: var(--koe-weight-medium); }
+.koe-chat-tool-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-chat-chevron { flex: none; }
+/* The mark of a call the engine approved on its own, in place of a permission card. */
+.koe-chat-tool-approval { flex: none; display: inline-flex; align-items: center; color: var(--koe-system-green); }
+.koe-chat-tool-detail { align-self: stretch; display: flex; flex-direction: column; gap: var(--koe-space-2); }
+.koe-chat-detail-title { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); color: var(--koe-text-secondary); margin-bottom: var(--koe-space-1); }
+.koe-chat-detail-text { margin: 0; padding: var(--koe-space-4); border-radius: var(--koe-radius-md); background: var(--koe-tool-fill); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); overflow-x: auto; white-space: pre; -webkit-user-select: text; user-select: text; }
+
+/* An edit's diff card (DiffView.swift): its header, then numbered mono lines on green and red rows. */
+.koe-chat-diff { align-self: stretch; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--koe-radius-md); border: 0.5px solid color-mix(in srgb, var(--koe-system-gray) 40%, transparent); background: color-mix(in srgb, var(--koe-system-gray) 15%, transparent); }
+.koe-chat-diff-header { display: flex; align-items: center; gap: var(--koe-space-3); min-height: var(--koe-control-h-sm); padding: var(--koe-space-2) var(--koe-space-5); background: color-mix(in srgb, var(--koe-system-gray) 30%, transparent); font-size: var(--koe-text-caption); }
+.koe-chat-diff-icon { flex: none; display: inline-flex; color: var(--koe-system-blue); }
+.koe-chat-diff[data-new-file="true"] .koe-chat-diff-icon { color: var(--koe-system-green); }
+.koe-chat-diff-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--koe-weight-medium); color: var(--koe-text); }
+.koe-chat-diff-counts { flex: none; display: inline-flex; gap: var(--koe-space-2); font-weight: var(--koe-weight-medium); }
+.koe-chat-diff-counts [data-count="added"] { color: var(--koe-system-green); }
+.koe-chat-diff-counts [data-count="removed"] { color: var(--koe-system-red); }
+.koe-chat-diff-lines { overflow-x: auto; font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); line-height: var(--koe-line-height); -webkit-user-select: text; user-select: text; }
+.koe-diff-line { display: flex; width: max-content; min-width: 100%; box-sizing: border-box; padding: var(--koe-space-1) var(--koe-space-3); white-space: pre; color: var(--koe-text-secondary); }
+.koe-diff-line[data-line="added"] { background: var(--koe-diff-added); color: var(--koe-system-green); }
+.koe-diff-line[data-line="removed"] { background: var(--koe-diff-removed); color: var(--koe-system-red); }
+.koe-diff-number { flex: none; width: var(--koe-diff-line-number-w); padding-right: var(--koe-space-2); text-align: right; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); -webkit-user-select: none; user-select: none; }
+.koe-diff-prefix { flex: none; width: var(--koe-space-6); text-align: center; -webkit-user-select: none; user-select: none; }
+.koe-chat-diff-more { padding: var(--koe-space-3) 0; text-align: center; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); background: color-mix(in srgb, var(--koe-system-gray) 15%, transparent); }
+.koe-thread-detail .koe-chat-diff { background: var(--koe-thread-detail-bg); }
+.koe-thread-detail .koe-diff-line[data-line="added"] { color: var(--koe-thread-detail-added); }
+.koe-thread-detail .koe-diff-line[data-line="removed"] { color: var(--koe-thread-detail-removed); }
+.koe-thread-detail .koe-thread-file:hover { color: var(--koe-thread-detail-file-hover); }
+
+
+/* A subagent: the Mac's card, the spinner or its green symbol beside type, task and progress (SharedChatBubbleView.swift). */
+.koe-chat-subagent { display: flex; align-items: flex-start; gap: var(--koe-space-4); align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-lg); background: var(--koe-tool-fill); }
+.koe-chat-subagent-state { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--koe-spinner-size); height: calc(var(--koe-text-caption) * var(--koe-line-height)); color: var(--koe-text-secondary); }
+.koe-chat-subagent[data-running="false"] .koe-chat-subagent-state { color: var(--koe-system-green); }
+.koe-chat-subagent-text { min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-chat-subagent-type { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-chat-subagent-description { font-size: var(--koe-text-caption); color: var(--koe-text); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.koe-chat-subagent-progress { font-size: var(--koe-text-caption); color: var(--koe-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* A permission as it stays in the chat: orange 15 % with its shield (SharedChatBubbleView.swift). */
+.koe-chat-permission { display: flex; flex-wrap: wrap; align-items: center; align-self: flex-start; max-width: 100%; box-sizing: border-box; gap: var(--koe-space-2) var(--koe-space-3); padding: var(--koe-space-3) var(--koe-space-6); border-radius: var(--koe-radius-note); background: color-mix(in srgb, var(--koe-system-orange) 15%, transparent); font-size: var(--koe-text-caption); }
+.koe-chat-permission > .koe-chat-mark { color: var(--koe-system-orange); }
+.koe-chat-permission-tool { font-weight: var(--koe-weight-semibold); }
+.koe-chat-permission-outcome { color: var(--koe-system-green); }
+.koe-chat-permission[data-outcome="pending"] .koe-chat-permission-outcome { color: var(--koe-system-orange); }
+.koe-chat-permission[data-outcome="denied"] .koe-chat-permission-outcome { color: var(--koe-system-red); }
+.koe-chat-permission-message { flex-basis: 100%; color: var(--koe-text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The files a turn changed. */
+.koe-chat-files { align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: var(--koe-space-3) var(--koe-space-5); border-radius: var(--koe-radius-lg); background: var(--koe-tool-fill); font-size: var(--koe-text-caption); }
+.koe-chat-files-title { font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-chat-files ul { list-style: none; margin: var(--koe-space-2) 0 0; padding: 0; }
+.koe-chat-files li { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; }
+.koe-chat-file-path { flex: 1; min-width: 0; font-family: var(--koe-font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-chat-file-lines { flex: none; color: var(--koe-text-secondary); }
+
+/* A status line and an unknown item: the Mac's info line, grey 15 % (SharedChatBubbleView.swift). */
+.koe-chat-status { display: inline-flex; align-items: center; align-self: flex-start; gap: var(--koe-space-2); max-width: 100%; box-sizing: border-box; padding: var(--koe-space-3) var(--koe-space-6); border-radius: var(--koe-radius-note); background: var(--koe-bubble-fill); color: var(--koe-text-secondary); font-size: var(--koe-text-caption); }
+
+/* An error of the agent. */
+.koe-chat-error { display: flex; align-items: flex-start; gap: var(--koe-space-4); align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: var(--koe-space-3) var(--koe-space-6); border-radius: var(--koe-radius-note); background: color-mix(in srgb, var(--koe-system-red) 15%, transparent); font-size: var(--koe-text-callout); }
+.koe-chat-error > .koe-chat-mark { color: var(--koe-system-red); }
+
+/* The agent's markdown, at the bubble's size. Selectable, as the Mac's chat (SharedChatBubbleView.swift). */
+.koe-markdown { -webkit-user-select: text; user-select: text; }
+
+.koe-markdown p, .koe-markdown ul, .koe-markdown ol, .koe-markdown blockquote, .koe-markdown pre { margin: 0 0 var(--koe-space-4); }
+.koe-markdown h3, .koe-markdown h4, .koe-markdown h5, .koe-markdown h6 { margin: var(--koe-space-8) 0 var(--koe-space-2); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); }
+.koe-markdown h3 { font-size: var(--koe-text-title2); }
+.koe-markdown h4 { font-size: var(--koe-text-title3); }
+.koe-markdown ul, .koe-markdown ol { padding-left: var(--koe-space-10); }
+.koe-markdown li > p:first-child:has(+ :is(ul, ol)) { margin-bottom: 0; }
+.koe-markdown .koe-md-task { margin-left: calc(-1 * var(--koe-space-10)); display: flex; align-items: flex-start; gap: var(--koe-space-3); list-style: none; }
+.koe-md-task > .koe-ui-checkbox { height: 1lh; font: inherit; flex: none; }
+.koe-md-task > div { min-width: 0; }
+.koe-md-task > div > :last-child { margin-bottom: 0; }
+.koe-chat-plain code, .koe-markdown code { font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); border-radius: var(--koe-radius-sm); padding: 0 var(--koe-space-1); }
+.koe-markdown code, .koe-markdown pre { background: color-mix(in srgb, var(--koe-system-gray) 18%, transparent); }
+.koe-chat-plain code { background: var(--koe-chat-plain-code-bg); }
+.koe-markdown pre { padding: var(--koe-space-4); border-radius: var(--koe-radius-md); overflow-x: auto; }
+.koe-markdown pre code { background: none; padding: 0; }
+.koe-markdown blockquote { padding-left: var(--koe-space-5); border-left: var(--koe-space-1) solid var(--koe-separator); color: var(--koe-text-secondary); }
+.koe-markdown a { color: var(--koe-accent); }
+.koe-md-table { overflow-x: auto; margin: 0 0 var(--koe-space-4); }
+.koe-markdown > :first-child { margin-top: 0; }
+.koe-markdown > :last-child, .koe-markdown :is(li, blockquote) > :last-child { margin-bottom: 0; }
+.koe-markdown table { border-collapse: collapse; font-size: var(--koe-text-callout); }
+.koe-markdown th, .koe-markdown td { border: 1px solid var(--koe-separator); padding: var(--koe-space-1) var(--koe-space-3); text-align: left; }
+.koe-markdown th { font-weight: var(--koe-weight-semibold); background: var(--koe-fill-subtle); }
+.koe-markdown hr { border: none; border-top: 1px solid var(--koe-separator); }
+
+/* The line at the end while the session is in a turn: three pulsing dots and the words (ChatActivityIndicators.swift),
+ * or a discreet grey line for the engine's own. */
+.koe-chat-processing { display: flex; align-items: center; gap: var(--koe-space-3); font-size: var(--koe-text-callout); color: var(--koe-text); padding: var(--koe-space-1) var(--koe-space-2); }
+.koe-chat-processing[data-processing="background"] { font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); }
+.koe-chat-processing-dots { display: inline-flex; gap: var(--koe-space-2); }
+.koe-chat-processing-dots > span { width: var(--koe-thinking-dot); height: var(--koe-thinking-dot); border-radius: 50%; background: var(--koe-system-gray); animation: koe-chat-pulse 1.2s ease-in-out infinite; }
+.koe-chat-processing-dots > span:nth-child(2) { animation-delay: 0.2s; }
+.koe-chat-processing-dots > span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes koe-chat-pulse { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .koe-chat-processing-dots > span { animation: none; opacity: 0.6; }
+}
+
+/* The chat bar: 6 above and below and 12 at the sides (the shell's slot), a 28-high
+   capsule with its buttons, 22 across, inside its right end, 4 apart. The capsule grows with the field's lines into a
+   rounded rectangle, its buttons by the last line. */
+.koe-chat-bar { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: var(--koe-space-4); }
+.koe-chat-bar-start, .koe-chat-bar-start > .koe-slot, .koe-chat-bar-start .koe-voice-start { flex: none; display: flex; align-items: center; gap: var(--koe-space-2); min-height: var(--koe-chat-bar-field-h); }
+.koe-chat-bar-send { flex: none; display: flex; align-items: center; }
+.koe-chat-bar-gap { flex: 1; min-height: var(--koe-chat-bar-field-h); }
+/* Out of voice mode the stop is a circle as high as the field. */
+.koe-chat-bar-start:not([data-voice="true"]) .koe-chat-bar-button { width: var(--koe-chat-bar-stop); height: var(--koe-chat-bar-stop); }
+/* In voice mode the stop is one of voice's group: a glyph alone, as the mic and the speaker, all of them the old voice
+   bar's 32 across and 8 apart; 4 higher than the field, they take 2 of the bar's padding above and below. */
+.koe-chat-bar-start[data-voice="true"], .koe-chat-bar-start[data-voice="true"] > .koe-slot, .koe-chat-bar-start[data-voice="true"] .koe-voice-start { gap: var(--koe-voice-control-gap); }
+.koe-chat-bar-start[data-voice="true"] .koe-chat-bar-button { width: var(--koe-voice-control); height: var(--koe-voice-control); margin-block: calc((var(--koe-chat-bar-field-h) - var(--koe-voice-control)) / 2); background: none; }
+.koe-chat-bar-start[data-voice="true"] .koe-chat-bar-button:hover:not(:disabled) { background: var(--koe-hover); }
+.koe-chat-bar > .koe-chat-bar-end { min-height: var(--koe-chat-bar-field-h); }
+.koe-chat-bar > .koe-chat-bar-end .koe-chat-bar-main { height: var(--koe-chat-bar-field-h); }
+/* «Finalizar» is 34, 6 higher than the field: it takes those 6 from the bar's padding, so the bar
+   keeps its 48 in voice mode. */
+.koe-chat-bar > .koe-chat-bar-end .koe-voice-finish { margin-block: calc((var(--koe-chat-bar-field-h) - var(--koe-voice-finish-h)) / 2); }
+.koe-chat-bar > .koe-chat-bar-end .koe-chat-bar-main { width: var(--koe-chat-bar-field-h); }
+.koe-chat-bar-frame { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: var(--koe-space-2); box-sizing: border-box; min-height: var(--koe-chat-bar-field-h); padding: var(--koe-chat-bar-inset); padding-left: 0; border: 1px solid var(--koe-chat-bar-field-border); border-radius: var(--koe-radius-chat-bar); background: var(--koe-chat-bar-field-bg); }
+.koe-chat-input { flex: 1; min-width: 0; min-height: 0; align-self: stretch; box-sizing: border-box; resize: none; overflow-y: auto; margin: 0; padding: var(--koe-chat-bar-inset) 0 var(--koe-chat-bar-inset) var(--koe-space-6); border: none; border-radius: 0; background: transparent; box-shadow: none; outline: none; font-size: var(--koe-text-body); line-height: var(--koe-line-height); color: var(--koe-text); }
+.koe-chat-bar[data-shows="voice"] .koe-chat-input { max-height: calc(1lh + 2 * var(--koe-chat-bar-inset)); }
+.koe-chat-input:focus, .koe-chat-input:focus-visible { outline: none; box-shadow: none; }
+/* The engine away: a glyph at the field's leading end, by its first line; the text starts closer to it. */
+.koe-chat-bar-offline { flex: none; align-self: flex-start; display: inline-flex; align-items: center; height: var(--koe-chat-bar-button); margin-left: var(--koe-space-5); color: var(--koe-text-secondary); }
+.koe-chat-bar-offline + .koe-chat-input { padding-left: var(--koe-space-3); }
+.koe-chat-bar-end, .koe-chat-bar-end > .koe-slot { flex: none; display: flex; align-items: center; gap: var(--koe-space-2); }
+
+/* The buttons: a circle of the text colour at 10 % (the stop, «Saltar»), and the main one filled with the accent (send),
+   its glyph white. The wave is voice's (voice.css). */
+.koe-chat-bar-button { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--koe-chat-bar-button); height: var(--koe-chat-bar-button); padding: 0; border: none; border-radius: 50%; background: var(--koe-chat-bar-button-bg); color: var(--koe-text); cursor: pointer; }
+.koe-chat-bar-button:hover:not(:disabled) { background: color-mix(in srgb, var(--koe-text) 16%, transparent); }
+.koe-chat-bar-button:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: 1px; }
+.koe-chat-bar-button:disabled { cursor: default; opacity: 0.5; }
+.koe-chat-bar-main { background: var(--koe-accent-fill); color: var(--koe-text-on-accent); }
+.koe-chat-bar-main:hover:not(:disabled) { background: var(--koe-accent-fill); filter: brightness(1.08); }
+.koe-chat-bar-main:disabled { background: color-mix(in srgb, var(--koe-system-gray) 35%, transparent); opacity: 1; }
+
+/* What floats above the bars, without moving them: the notes on an opaque fill, at the right, at the foot of the
+   session's panels (over the tab, above the dock and the project bar), lined up with the bar's field. Outside a
+   session's column they stay over the bar itself. */
+.koe-chat-bar-notes { position: absolute; right: var(--koe-space-6); bottom: var(--koe-space-4); z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: var(--koe-space-2); width: min(var(--koe-voice-notes-w), calc(100% - var(--koe-space-6) - var(--koe-space-6))); pointer-events: none; }
+.koe-chat-bar > .koe-chat-bar-notes { right: 0; bottom: calc(100% + var(--koe-space-4) + var(--koe-space-4)); width: min(var(--koe-voice-notes-w), 100%); }
+.koe-chat-bar-notes > *, .koe-chat-bar-notes > .koe-slot > * { pointer-events: auto; }
+.koe-chat-bar-notes > .koe-slot { display: flex; flex-direction: column; align-items: flex-end; gap: var(--koe-space-2); width: 100%; }
+.koe-chat-bar-note { width: 100%; box-sizing: border-box; background: color-mix(in srgb, var(--koe-ui-tint) 10%, var(--koe-content-bg)); box-shadow: var(--koe-shadow-card); }
+
+/* The end of the chat: voice's provisional message. */
+.koe-chat-list > .koe-slot[data-slot="session.chatTail"] { display: contents; }
+
+/* The session's state in the status bar: its dot, its words and the tool in progress. */
+/* The Agent tab's status bar (apple/Shared/Views/SharedStatusBarView.swift): the 8 px dot and the state in 11 pt medium
+ * secondary text; the chips in the system's 10 pt medium with tabular figures (`StatusChipFont.figures`, so a
+ * percentage does not move its neighbours) on the secondary colour at 10 %, 6 × 2 padding, a 4 corner. */
+.koe-status-bar-session { display: inline-flex; align-items: center; gap: var(--koe-space-3); min-width: 0; font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-medium); }
+.koe-status-bar-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.koe-status-chip { flex: 0 1 auto; display: inline-flex; align-items: center; gap: var(--koe-space-2); min-width: 0; height: auto; padding: 2px 6px; border: none; border-radius: var(--koe-chip-radius); background: color-mix(in srgb, var(--koe-text-secondary) 10%, transparent); color: var(--koe-text-secondary); font-family: var(--koe-font-ui); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); font-variant-numeric: tabular-nums; line-height: var(--koe-line-height); white-space: nowrap; }
+.koe-status-chip > span { overflow: hidden; text-overflow: ellipsis; }
+/* A session's agent: a long name added by command is cut on its one line. */
+.koe-status-bar-agent { max-width: 40%; }
+
+/* The usage button (the Mac's `usageIndicators`): a plain button around its chips, 6 apart; nothing of its own on
+ * screen but the base focus ring. Its chips stay whole: the agent's chip and the tool give way first. */
+.koe-status-usage { flex: none; display: inline-flex; align-items: center; gap: var(--koe-space-3); padding: 0; border: none; border-radius: var(--koe-chip-radius); background: none; color: var(--koe-text-secondary); font: inherit; cursor: pointer; }
+.koe-status-usage .koe-status-chip { flex: none; }
+.koe-status-usage-symbol { display: inline-flex; align-items: center; }
+/* An agent's use: amber near the limit, red used up, on its own colour at 15 % (`SubscriptionUsageLine.Level`). */
+.koe-status-bar-subscription[data-level="warning"] { background: color-mix(in srgb, var(--koe-system-orange) 15%, transparent); color: var(--koe-system-orange); }
+.koe-status-bar-subscription[data-level="exhausted"] { background: color-mix(in srgb, var(--koe-system-red) 15%, transparent); color: var(--koe-system-red); }
+/* The context gauge (the Mac's ContextGaugeBar, SharedStatusBarView.swift): a 36 × 5 capsule of the secondary colour
+ * at 20 %, filled with the secondary colour to the share the code sets inline (--koe-status-gauge-fill, 0…1), at least 2 px
+ * so a low share still shows. Neutral for context, tinted for subscription warnings. */
+.koe-status-bar-gauge { flex: none; display: block; width: 36px; height: 5px; border-radius: var(--koe-radius-pill); background: color-mix(in srgb, var(--koe-text-secondary) 20%, transparent); overflow: hidden; }
+.koe-status-bar-gauge-fill { --koe-status-gauge-fill: 0; display: block; width: calc(var(--koe-status-gauge-fill) * 100%); min-width: 2px; height: 100%; border-radius: var(--koe-radius-pill); background: var(--koe-text-secondary); }
+
+/* The usage panel (the Mac's SessionUsageDetailView in a 260-wide popover): sections 12 apart with a divider between
+ * them, their lines 6 apart; the titles in caption bold, the rest in caption2, labels secondary, figures monospaced. */
+.koe-usage-detail { display: flex; flex-direction: column; gap: var(--koe-space-6); font-size: var(--koe-text-caption); }
+.koe-usage-detail-section { display: flex; flex-direction: column; gap: var(--koe-space-3); min-width: 0; }
+.koe-usage-detail-section + .koe-usage-detail-section { padding-top: var(--koe-space-6); border-top: 1px solid var(--koe-separator); }
+.koe-usage-detail-title { margin: 0; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-bold); }
+.koe-usage-detail-header, .koe-usage-detail-row { display: flex; align-items: center; justify-content: space-between; gap: var(--koe-space-3); min-width: 0; }
+.koe-usage-detail-account, .koe-usage-detail-warning { display: flex; align-items: center; gap: var(--koe-space-2); min-width: 0; }
+.koe-usage-detail-account { color: var(--koe-text-secondary); }
+.koe-usage-detail-account > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-usage-detail-warning { align-items: flex-start; color: var(--koe-system-orange); }
+.koe-usage-detail-warning > .koe-icon { flex: none; margin-top: 2px; }
+.koe-usage-detail-window, .koe-usage-detail-token { display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-usage-detail-token { gap: var(--koe-space-3); }
+.koe-usage-detail-label, .koe-usage-detail-note { color: var(--koe-text-secondary); }
+.koe-usage-detail-value { font-family: var(--koe-font-mono); }
+.koe-usage-detail-window[data-level="warning"] { --window-color: var(--koe-system-orange); }
+.koe-usage-detail-window[data-level="exhausted"] { --window-color: var(--koe-system-red); }
+.koe-usage-detail-window .koe-usage-detail-value { color: var(--window-color, inherit); }
+.koe-usage-detail-window .koe-status-bar-gauge-fill { background: var(--window-color, var(--koe-text-secondary)); }
+.koe-usage-detail-model { min-width: 0; padding: 2px 6px; border-radius: var(--koe-chip-radius); background: color-mix(in srgb, var(--koe-text-secondary) 15%, transparent); color: var(--koe-text-secondary); font-family: var(--koe-font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-usage-detail .koe-status-bar-gauge { width: 100%; height: 4px; }
+.koe-usage-detail-full { width: 100%; }
+
+/* What the agent waits on, between the chat and its input: a question, or a prompt of its terminal (its permission is in the thread).
+ * The Mac's floating card (apple/Shared/Views/SharedPermissionPromptView.swift,
+ * SharedAskUserQuestionView.swift): centred, at most 400 px, a 16 corner, an orange 30 % border and the
+ * card shadow. The bottom padding leaves the shadow room inside the scrolling area. */
+.koe-chat-prompts { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-4); padding: var(--koe-space-4) var(--koe-space-8) var(--koe-space-6); max-height: 50%; overflow-y: auto; }
+.koe-prompt-card { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-6); width: 100%; max-width: var(--koe-prompt-max-w); min-width: 0; padding: var(--koe-space-8); border: 1px solid color-mix(in srgb, var(--koe-system-orange) 30%, transparent); border-radius: var(--koe-radius-xl); background: color-mix(in srgb, var(--koe-system-orange) 5%, var(--koe-content-bg)); box-shadow: var(--koe-shadow-card); text-align: center; }
+.koe-prompt-header { display: flex; align-items: center; justify-content: center; gap: var(--koe-space-3); max-width: 100%; }
+.koe-prompt-icon { flex: none; color: var(--koe-system-orange); }
+.koe-prompt-title { min-width: 0; font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); overflow-wrap: anywhere; }
+.koe-prompt-progress { flex: none; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-prompt-subject { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--koe-space-1) var(--koe-space-3); max-width: 100%; font-size: var(--koe-text-subheadline); }
+.koe-prompt-tool { font-weight: var(--koe-weight-bold); }
+.koe-prompt-message { min-width: 0; max-height: 8lh; overflow-y: auto; color: var(--koe-text-secondary); font-size: var(--koe-text-subheadline); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.koe-prompt-question { font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+/* A question routed to Koe first: a quiet line under the title; the options stay answerable. */
+.koe-prompt-koe-looking { font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+/* Koe's recommendation on a question, apart under its label. */
+.koe-prompt-koe-note { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-2); width: 100%; min-width: 0; padding-top: var(--koe-space-4); border-top: 1px solid var(--koe-separator); }
+.koe-prompt-koe-note-label { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-prompt-koe-note-text { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+/* A card's capsules sharing the width (the plan's approval). */
+.koe-prompt-buttons { display: flex; gap: var(--koe-space-6); width: 100%; }
+.koe-prompt-choice { flex: 1 1 0; height: auto; padding: var(--koe-prompt-choice-padding) var(--koe-space-4); border-radius: var(--koe-radius-pill); font-size: var(--koe-text-title3); font-weight: var(--koe-weight-medium); }
+
+/* A question's options: the accent at 10 % with a 30 % border; hover strengthens the border, the option whose
+ * answer is on its way is the accent's selection. */
+.koe-prompt-options { display: flex; flex-direction: column; gap: var(--koe-space-4); width: 100%; }
+.koe-prompt-option { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-1); width: 100%; min-width: 0; padding: var(--koe-prompt-option-padding); border: 1px solid color-mix(in srgb, var(--koe-accent) 30%, transparent); border-radius: var(--koe-radius-prompt-option); background-color: color-mix(in srgb, var(--koe-accent) 10%, transparent); color: var(--koe-text); line-height: var(--koe-line-height); text-align: start; }
+.koe-prompt-option:hover:not(:disabled) { border-color: color-mix(in srgb, var(--koe-accent) 60%, transparent); }
+.koe-prompt-option[data-selected] { border-color: var(--koe-accent); background-color: var(--koe-selected); }
+.koe-prompt-option[data-selected]:disabled { opacity: 1; }
+.koe-prompt-option-label { max-width: 100%; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-medium); overflow-wrap: anywhere; }
+.koe-prompt-option-description { max-width: 100%; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); overflow-wrap: anywhere; }
+
+/* The compact card of «Lo que te espera»: no frame, aligned to the
+ * start, caption text, 8-corner buttons that share the row's width and truncate rather than overflow it. */
+.koe-chat-prompts[data-density="compact"] { align-items: stretch; gap: var(--koe-space-3); padding: 0; max-height: none; overflow: visible; }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-card { align-items: stretch; gap: var(--koe-space-3); max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: start; }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-header { justify-content: flex-start; gap: var(--koe-space-2); color: var(--koe-text-secondary); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-title { font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-subject { justify-content: flex-start; font-size: var(--koe-text-caption); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-message { max-height: 3lh; font-size: var(--koe-text-caption); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-question { font-size: var(--koe-text-caption); font-weight: normal; }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-buttons { gap: var(--koe-space-3); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-choice { min-width: 0; padding: var(--koe-prompt-compact-pad-y) var(--koe-space-3); border-color: transparent; border-radius: var(--koe-radius-md); font-size: var(--koe-text-callout); font-weight: var(--koe-weight-semibold); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-options { gap: var(--koe-space-2); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-option { padding: var(--koe-prompt-compact-pad-y) var(--koe-space-4); border-radius: var(--koe-radius-md); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-option-label { font-size: var(--koe-text-callout); }
+.koe-chat-prompts[data-density="compact"] .koe-prompt-option-description { font-size: var(--koe-text-caption); }
+
+/* The agent's plan while its turn works (the Mac's ThreadPlanBarView, strip style): a line across the chat's foot, over
+ * the waiting messages' line, on the bar's faint fill; ListChecks, «Plan», the app's progress track 64 px wide, «N de M»
+ * and the step in course cut at its end, with a chevron up. Unfolded, its steps above the line, in a list of at most
+ * 240 px: done with a green check and its text grey, in course with the spinner, pending with an empty circle, and
+ * «Prioridad alta» in orange. */
+.koe-thread-plan-bar { flex: none; display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--koe-separator); background: color-mix(in srgb, var(--koe-text) 2.5%, var(--koe-content-bg)); }
+.koe-thread-plan-line { display: flex; align-items: center; gap: var(--koe-space-4); width: 100%; min-width: 0; padding: var(--koe-space-3) var(--koe-chat-side); border: 0; background: none; color: var(--koe-text); font: inherit; font-size: var(--koe-text-callout); text-align: start; cursor: pointer; }
+.koe-thread-plan-line:hover { background: var(--koe-hover); }
+.koe-thread-plan-line:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+.koe-thread-plan-icon { flex: none; color: var(--koe-text-secondary); }
+.koe-thread-plan-title { flex: none; font-weight: var(--koe-weight-semibold); }
+.koe-thread-plan-progress { flex: none; width: 64px; }
+.koe-thread-plan-count { flex: none; color: var(--koe-text-secondary); font-variant-numeric: tabular-nums; }
+.koe-thread-plan-current { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--koe-text-secondary); }
+.koe-thread-plan-chevron { flex: none; color: var(--koe-text-tertiary); transition: transform 0.18s ease-in-out; }
+.koe-thread-plan-line[aria-expanded="true"] .koe-thread-plan-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .koe-thread-plan-chevron { transition: none; }
+}
+.koe-thread-plan-list { display: flex; flex-direction: column; gap: var(--koe-space-2); max-height: 240px; margin: 0; padding: var(--koe-space-3) var(--koe-chat-side) var(--koe-space-2); overflow-y: auto; list-style: none; }
+.koe-thread-plan-entry { display: flex; align-items: center; gap: var(--koe-space-4); min-width: 0; font-size: var(--koe-text-callout); line-height: var(--koe-line-height); }
+.koe-thread-plan-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--koe-space-8); color: var(--koe-text-secondary); }
+.koe-thread-plan-entry[data-state="done"] .koe-thread-plan-mark { color: var(--koe-system-green); }
+.koe-thread-plan-entry[data-state="pending"] .koe-thread-plan-mark { color: var(--koe-text-tertiary); }
+.koe-thread-plan-text { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--koe-text); }
+.koe-thread-plan-entry[data-state="done"] .koe-thread-plan-text { color: var(--koe-text-secondary); }
+.koe-thread-plan-priority { flex: none; font-size: var(--koe-text-caption); color: var(--koe-system-orange); }
+
+/* The messages waiting for the session (the Mac's SessionQueueLineView): one line above the chat bar, teal like the
+ * peer messages, that unfolds the entries in a list of at most 240 px. Long excerpts wrap anywhere, never wider than
+ * the chat. */
+.koe-chat-queue { flex: none; display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--koe-separator); background: color-mix(in srgb, var(--koe-system-teal) 6%, transparent); }
+.koe-chat-queue-line { display: flex; align-items: center; gap: var(--koe-space-3); width: 100%; min-width: 0; padding: var(--koe-space-3) var(--koe-chat-side); border: 0; background: none; color: inherit; font: inherit; font-size: var(--koe-text-subheadline); text-align: start; cursor: pointer; }
+.koe-chat-queue-icon { flex: none; color: var(--koe-system-teal); }
+.koe-chat-queue-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.koe-chat-queue-chevron { flex: none; color: var(--koe-text-secondary); transition: transform 0.2s ease-in-out; }
+.koe-chat-queue[data-expanded="true"] .koe-chat-queue-chevron { transform: rotate(180deg); }
+.koe-chat-queue-list { display: flex; flex-direction: column; gap: var(--koe-space-5); max-height: 240px; margin: 0; padding: var(--koe-space-4) var(--koe-chat-side); overflow-y: auto; border-top: 1px solid var(--koe-separator); list-style: none; }
+.koe-chat-queue-entry { display: flex; flex-direction: column; gap: var(--koe-space-1); min-width: 0; }
+.koe-chat-queue-head { display: flex; align-items: baseline; gap: var(--koe-space-3); min-width: 0; }
+.koe-chat-queue-sender { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); }
+.koe-chat-queue-time { flex: none; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-chat-queue-excerpt { font-size: var(--koe-text-callout); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.koe-chat-queue-waits { display: flex; align-items: center; gap: var(--koe-space-2); font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+
+/* The Agent tab: its status bar on top (the Mac's `AgentStatusHeader`), then the chat or the agent's terminal filling
+ * the rest. Chat or Terminal is chosen in the session's header, as the Mac does in the window's toolbar
+ * (apple/macOS/Views/SessionTitleBar.swift). */
+.koe-agent-tab { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; }
+/* Neither view yet: the panel's background, and the spinner once the engine takes long enough to be noticed. */
+.koe-agent-deciding { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; color: var(--koe-text-secondary); animation: koe-agent-deciding 0s 400ms both; }
+@keyframes koe-agent-deciding { from { visibility: hidden; } }
+.koe-agent-tab > .koe-chat, .koe-agent-tab > .koe-slot[data-slot="session.agentTerminal"] { flex: 1; min-height: 0; }
+.koe-agent-tab > .koe-slot[data-slot="session.agentTerminal"] { display: flex; flex-direction: column; }
+
+
+.koe-chat-composer { position: relative; flex: 1; min-width: 0; }
+.koe-chat-attachments {
+  position: absolute; inset-inline: 1px; bottom: 100%; z-index: 1; pointer-events: none;
+  text-align: left; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary);
+}
+.koe-chat-attachment-list {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px var(--koe-space-6) 8px;
+}
+.koe-chat-attachments [data-image-notice]:not(:empty) {
+  width: fit-content; background: var(--koe-bar-bg); padding: var(--koe-space-2) var(--koe-space-6);
+}
+.koe-chat-attachment { position: relative; display: flex; flex: none; pointer-events: auto; }
+.koe-chat-attachment .koe-chat-image-open {
+  border-radius: var(--koe-radius-lg); box-shadow: var(--koe-shadow-card);
+}
+.koe-chat-attachment .koe-chat-remove { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--koe-chat-attachment-remove-fg); background: var(--koe-chat-attachment-remove-bg); }
+.koe-chat-thumbnail { width: 144px; height: 104px; display: grid; place-items: center; border-radius: var(--koe-radius-chat-thumbnail); overflow: hidden; color: var(--koe-text-secondary); font-size: var(--koe-text-callout); }
+.koe-chat-image-dialog {
+  --photo-height: max(1px, 100dvh - 144px);
+  --photo-width: min(100vw - 40px, var(--photo-height) * var(--photo-ratio));
+  width: max(360px, var(--photo-width));
+  overflow: hidden;
+}
+.koe-chat-image-dialog .koe-slot { display: flex; }
+.koe-chat-image-dialog .koe-files-image-canvas {
+  flex: none;
+  height: calc(var(--photo-width) / var(--photo-ratio));
+  padding: 0;
+}
+.koe-chat-image-dialog .koe-files-image-bar { flex-wrap: wrap; }
+.koe-chat-thumbnail[data-expired] { background: color-mix(in srgb, var(--koe-text) 10%, transparent); }
+.koe-chat-attachment .koe-chat-image-open img {
+  display: block; width: 56px; height: 56px; object-fit: cover; border-radius: inherit;
+  outline: 1px solid var(--koe-border); outline-offset: -1px;
+}
+.koe-chat-image-open:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.koe-chat-image-open, .koe-chat-thumbnail button { padding: 0; background: transparent; border: none; color: inherit; }
+.koe-chat-thumbnail img { display: block; max-width: 144px; max-height: 104px; width: auto; height: auto; border-radius: var(--koe-radius-chat-thumbnail); }

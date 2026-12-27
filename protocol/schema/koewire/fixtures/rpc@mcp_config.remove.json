@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-mcp_config.remove",
+  "method": "mcp_config.remove",
+  "params": {
+    "scope": "user",
+    "name": "weather"
+  }
+}

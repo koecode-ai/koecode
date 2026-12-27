@@ -1,0 +1,105 @@
+[package]
+name = "koe-platform"
+description = "KoeCode desktop: the platform's services (the window's chrome and frame, system notifications, the app's files, the system's language, the window's state, a single instance, the clipboard, the browser and whether there is a tray)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-platform"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain services, which its tests use.
+tauri = [
+    "dep:tauri",
+    "dep:tauri-plugin",
+    "dep:tauri-plugin-dialog",
+    "dep:tauri-plugin-single-instance",
+    "dep:tauri-plugin-window-state",
+    "dep:gtk",
+]
+
+[dependencies]
+# The system's clipboard (`copy_text`, the engine's `clipboard.copy`). Text only.
+arboard = { version = "3", default-features = false }
+gethostname = "1"
+# The system's browser (`open_url`, the engine's `browser.open_url`).
+open = "5"
+serde = { version = "1", features = ["derive"] }
+# The window's size between launches on Linux (`frame`).
+serde_json = "1"
+# The local engine's named pipe on Windows: its name is a SHA-256 of the socket's path (`local`).
+sha2 = "0.10"
+sys-locale = "0.3"
+tauri = { version = "2", optional = true }
+# The system's folder picker (`pick_folder`): a new session in a folder of this computer.
+tauri-plugin-dialog = { version = "2", optional = true }
+tauri-plugin-single-instance = { version = "2", optional = true }
+tauri-plugin-window-state = { version = "2", optional = true }
+thiserror = "2"
+# How a notification shown out of the window's way went (`notifications`): a one-shot answer the `notify` command
+# awaits. Already in the app through Tauri.
+tokio = { version = "1", default-features = false, features = ["sync"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+# Whether the desktop shows tray icons: a StatusNotifierWatcher on the session bus; the logind inhibitor.
+dbus = "0.9"
+# The freedesktop notifications, over one connection to the session bus for the app's life (`notifications`).
+zbus = "5"
+# GTK's frame for the window and the radius of its corners (`frame`), on the window Tauri made: Tauri's own GTK.
+gtk = { version = "0.18", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+# Toasts (WinRT): shown with a tag, withdrawn by it, a click and a button heard as their `Activated` event.
+windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "UI_Notifications"] }
+# The app's AppUserModelID registered for the user, so its toasts carry its name (`notifications`).
+windows-registry = "0.6"
+# Whether the window has Mica (Windows 11, build 22000 and later): the effect the core reports (`chrome`).
+windows-version = "0.1"
+# The system calls of Windows: the local engine's folder, its pipe and its server's user (`local`); the power
+# request that keeps the computer awake (`sleep`); the process's AppUserModelID and the toasts' apartment
+# (`notifications`); whether the app's job lets a program leave it (`process`); the window's rounded corners
+# (`chrome`).
+windows-sys = { version = "0.61", features = [
+    "Win32_Media_Audio",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_JobObjects",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+mac-notification-sys = "0.6"
+# The app the notifications go as: the main bundle and whether KoeCode's identifier is registered.
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSWorkspace"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSBundle", "NSString", "NSURL"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+# The notifications' tests: a fake notification server at the other end of a pair of sockets (a peer-to-peer
+# connection). Also on macOS, so the freedesktop notifications' code is checked there.
+[target.'cfg(unix)'.dev-dependencies]
+zbus = { version = "5", features = ["p2p"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dev-dependencies]
+# A thread like the app's main one (a single-threaded apartment with a window) for the toasts' apartment test, and a
+# window for the rounded corners' test.
+windows-sys = { version = "0.61", features = ["Win32_Graphics_Gdi", "Win32_System_Com", "Win32_System_LibraryLoader", "Win32_UI_WindowsAndMessaging"] }

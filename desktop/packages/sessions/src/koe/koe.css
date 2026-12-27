@@ -1,0 +1,76 @@
+/* Koe's band, pinned at the foot of the session list (the Mac's `OrchestratorBandView`, SessionRowView.swift):
+   the pixel fox in a 20 px column, «Koe» semibold while it runs, the dot at the end; 12 × 6 padding, radius 6, and
+   the accent at 20 % when Koe's chat is the one shown. */
+.koe-band.koe-ui-list-row { padding: var(--koe-space-3) var(--koe-sidebar-row-button-inset) var(--koe-space-3) var(--koe-space-6); border-radius: var(--koe-radius-sidebar-footer); line-height: var(--koe-line-body); }
+/* «Koe» and the engine 1 apart, each at the Mac's leading (VStack(spacing: 1), SessionRowView.swift): the band is
+   41 tall, as the Mac's. */
+.koe-band > .koe-ui-list-row-text { gap: 1px; }
+.koe-band .koe-ui-list-row-subtitle { line-height: var(--koe-line-caption); }
+.koe-band.koe-ui-list-row[data-selected] { background: color-mix(in srgb, var(--koe-accent) 20%, transparent); }
+.koe-band-icon { flex: none; display: inline-flex; justify-content: center; width: 20px; }
+.koe-band-name[data-running="true"] { font-weight: var(--koe-weight-semibold); }
+/* The «⋯» is centred in the rows' last column, and the dot stays in theirs. */
+.koe-band .koe-band-dot { margin-inline-end: calc(var(--koe-sidebar-row-button-gap) - var(--koe-space-3)); }
+.koe-band-error { color: var(--koe-system-red); }
+/* Under «Koe»: the engine's computer and name (the Mac's EngineNameTag, 3 apart). */
+.koe-band-engine { display: flex; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
+/* The engine's line cuts its own name (the ellipsis below), so the subtitle must not clip: it starts at the computer's
+   left edge, and an icon's stroke reaches just past its box (Icon.tsx, ICON_OPTICAL_SCALE), which the subtitle's
+   overflow: hidden cut off on the left. */
+.koe-band .koe-ui-list-row-subtitle:has(> .koe-band-engine) { overflow: visible; }
+.koe-band-engine > .koe-icon { flex: none; }
+.koe-band-engine-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* «Sobre Koe»: its texts centred in the shared Dialog. */
+.koe-about-koe-body { text-align: center; }
+/* The fox over the text, 16 apart (the Mac's card: `VStack(spacing: 16)`). */
+.koe-about-koe-fox { display: block; margin: 0 auto var(--koe-space-8); }
+.koe-about-koe-tagline { margin: 0 0 var(--koe-space-6); color: var(--koe-text-secondary); }
+.koe-about-koe-story { margin: 0 0 var(--koe-space-6); line-height: var(--koe-line-height); white-space: pre-line; }
+.koe-about-koe-memory { margin: 0; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); }
+
+/* Koe's agent under Defaults. */
+.koe-koe-settings { display: flex; flex-direction: column; gap: var(--koe-space-5); }
+.koe-koe-settings-note { margin: 0; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-koe-settings-error { margin: 0; font-size: var(--koe-text-subheadline); color: var(--koe-system-red); }
+
+/* «Lo que hizo Koe» (the Mac's `AutonomyLogView`). */
+.koe-log-filter { display: flex; align-items: center; gap: var(--koe-space-4); margin-bottom: var(--koe-space-5); }
+.koe-log-error { margin: 0 0 var(--koe-space-4); color: var(--koe-system-orange); }
+.koe-log-empty, .koe-log-loading { margin: var(--koe-space-4) 0; color: var(--koe-text-secondary); }
+.koe-log-day-title { margin: var(--koe-space-6) 0 var(--koe-space-2); font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); text-transform: capitalize; }
+.koe-log-items { list-style: none; margin: 0; padding: 0; }
+.koe-log-item { border-bottom: 1px solid var(--koe-separator); }
+.koe-log-item[data-needs-look="true"] .koe-log-title { font-weight: var(--koe-weight-semibold); }
+.koe-log-item[data-outcome="imitation"] .koe-log-title { color: var(--koe-system-red); }
+.koe-log-chevron { color: var(--koe-text-secondary); }
+.koe-log-meta { display: flex; gap: var(--koe-space-2); }
+.koe-log-look { font-weight: var(--koe-weight-semibold); color: var(--koe-system-orange); }
+.koe-log-detail { display: flex; flex-direction: column; gap: var(--koe-space-2); padding: var(--koe-space-1) var(--koe-space-5) var(--koe-space-3) var(--koe-space-12); font-size: var(--koe-text-callout); }
+.koe-log-detail p { margin: 0; }
+.koe-log-outcome, .koe-log-reason, .koe-log-wake-sessions { color: var(--koe-text-secondary); }
+.koe-log-text { white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.koe-log-context { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-2); }
+.koe-log-context-note { color: var(--koe-text-secondary); }
+.koe-log-context-lines { align-self: stretch; margin: 0; padding: var(--koe-space-1) 0; list-style: none; border-radius: var(--koe-radius-sm); background: var(--koe-fill-subtle); font-family: var(--koe-font-mono); font-size: var(--koe-text-subheadline); -webkit-user-select: text; user-select: text; }
+.koe-log-context-line { display: flex; gap: var(--koe-space-2); padding: 0 var(--koe-space-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.koe-log-context-line[data-line="added"] { background: var(--koe-diff-added); }
+.koe-log-context-line[data-line="removed"] { background: var(--koe-diff-removed); }
+.koe-log-context-line[data-line="skip"] { color: var(--koe-text-secondary); font-family: var(--koe-font-ui); font-style: italic; }
+.koe-log-context-mark { flex: none; width: 1ch; color: var(--koe-text-secondary); }
+.koe-log-actions { display: flex; flex-wrap: wrap; gap: var(--koe-space-4); margin-top: var(--koe-space-1); }
+.koe-log-disagree { display: flex; flex-direction: column; gap: var(--koe-space-3); margin-top: var(--koe-space-3); }
+.koe-log-disagree-title { margin: 0; font-size: var(--koe-text-callout); }
+.koe-log-disagree-message { margin: 0; }
+.koe-log-disagree-actions { display: flex; justify-content: flex-end; gap: var(--koe-space-4); }
+.koe-log-more { margin-top: var(--koe-space-5); }
+/* The band's «⋯», Koe's menu, in the secondary colour as the Mac's (KoeMenu.swift). */
+.koe-band-menu-button { color: var(--koe-text-secondary); }
+
+/* «Or just ask Koe», under the empty home's cards (AskKoe.tsx): the fox, the words and the example in the text
+   colour, on a faint fill; the example goes under the words when the line has no room for both. */
+.koe-home-ask-koe { margin-top: 26px; display: inline-flex; align-items: center; gap: var(--koe-space-5); max-width: 100%; padding: var(--koe-space-4) var(--koe-space-7) var(--koe-space-4) var(--koe-space-5); border: 0; border-radius: var(--koe-radius-home-tip); background: var(--koe-fill-subtle); color: var(--koe-text-secondary); font: inherit; text-align: left; cursor: pointer; }
+.koe-home-ask-koe:hover:not(:disabled) { background: var(--koe-hover); color: var(--koe-text); }
+.koe-home-ask-koe > .koe-fox { flex: none; }
+.koe-home-ask-koe-text { display: flex; flex-wrap: wrap; column-gap: 0.3em; min-width: 0; }
+.koe-home-ask-koe-prompt { color: var(--koe-text); text-wrap: balance; }

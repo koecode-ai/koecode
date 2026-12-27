@@ -1,0 +1,458 @@
+/* The window's frame (@koe/shell). The app's entry imports it once, after theme/tokens.css and theme/base.css,
+   which hold the design tokens and the look of the bare controls and the body text. */
+
+html, body, #root { height: 100%; margin: 0; }
+/* The document never scrolls nor bounces as a web page does: only the panes inside the window scroll (otherwise a
+   wheel over the sidebar's empty space moves the whole app). */
+html, body { overflow: hidden; overscroll-behavior: none; }
+
+/* The window (window/Window.tsx): the sidebar card in its frame, the divider, and the main column with the strip over
+   the centre. With a window effect the document is transparent (the effect shows only in the card): the frame paints
+   the window's background around the card, and the main column paints its own.
+   The layers are the Mac's: the card floats over the window, so the frame stacks above the main column
+   (--koe-z-sidebar-card) and the card's shadow falls on the centre, as it falls on the Mac's content. Only the
+   window's background around the card is clipped to the frame: it is the spread shadow of a box the card's size
+   (::before), never the card's own, so the shadow is not cut at the card's edge. */
+:root[data-window-effect="vibrancy"] body, :root[data-window-effect="mica"] body { background: transparent; }
+.koe-window { display: flex; height: 100%; min-height: 0; position: relative; }
+.koe-window-sidebar-frame { flex: none; display: flex; box-sizing: border-box; padding: var(--koe-sidebar-card-inset) 0 var(--koe-sidebar-card-inset) var(--koe-sidebar-card-inset); position: relative; z-index: var(--koe-z-sidebar-card); }
+.koe-window-sidebar-frame::before { content: ""; position: absolute; inset: var(--koe-sidebar-card-inset) 0 var(--koe-sidebar-card-inset) var(--koe-sidebar-card-inset); border-radius: var(--koe-sidebar-card-radius); box-shadow: 0 0 0 var(--koe-titlebar-h) var(--koe-window-bg); clip-path: inset(calc(-1 * var(--koe-sidebar-card-inset)) 0 calc(-1 * var(--koe-sidebar-card-inset)) calc(-1 * var(--koe-sidebar-card-inset))); pointer-events: none; }
+.koe-window-sidebar { position: relative; flex: none; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; border: 1px solid var(--koe-sidebar-card-border); border-radius: var(--koe-sidebar-card-radius); background: var(--koe-sidebar-bg); background-clip: padding-box; box-shadow: var(--koe-sidebar-card-shadow); overflow: hidden; }
+.koe-window-sidebar-body { flex: 1; display: flex; min-width: 0; min-height: 0; }
+.koe-window-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--koe-window-bg); }
+.koe-window-main > .koe-session { flex: 1; }
+/* The sidebar card sits above the separator, and a single native page has no panel
+   padding. Give this separator its own space between them, clear of both scrollbars. */
+.koe-window > .koe-separator[aria-orientation="vertical"] { margin: 0; }
+/* The divider next to the card is invisible until it is used: the Mac's card has nothing beside it. It is painted in
+   the window's background, as the frame around the card is: transparent, its pixel column let the window effect
+   through from top to bottom, a line above and below the card. */
+.koe-window > .koe-separator:not(:focus-visible) { background-color: var(--koe-window-bg); }
+
+/* The rows that drag the window (ui/DragRegion.tsx): the card's top row, from the window's top to --koe-titlebar-h
+   (the collapse button's centre 26 from the window's top and 23.5 from the card's right edge, as measured), and the
+   strip over the centre. A filler lets the press through to its row, which is the one that drags. */
+.koe-window-card-top { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; height: calc(var(--koe-titlebar-h) - var(--koe-sidebar-card-inset)); padding: 0 var(--koe-space-5) var(--koe-sidebar-card-inset) var(--koe-space-4); }
+.koe-window-strip { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; height: var(--koe-titlebar-h); padding-left: calc(var(--koe-window-controls-leading) + var(--koe-space-4)); }
+.koe-window-strip-fill { flex: 1; align-self: stretch; pointer-events: none; }
+.koe-window[data-sidebar-collapsed="false"] .koe-window-strip { padding-left: 0; }
+/* The hairline under the main column's strip, as under the Mac's toolbar. The welcome's strip floats over its page
+   without one. */
+.koe-window-main > .koe-window-strip { box-shadow: var(--koe-shadow-hairline-bottom); }
+/* The session's header in the strip (window/SessionHeader.tsx): islands together in the centre of the row, as Xcode's
+   toolbar, the title first, then the view button and clear context paired in one. The title gives way first, truncated with
+   «…». Each island (`data-island`) is the system's button for a title bar, at one height: libadwaita's header bar
+   buttons on Linux, the view and clear context «linked»; Fluent's title bar controls on Windows; on macOS (only the tests and
+   the harness: the Mac's own app draws its glass) a plain pill. Nothing in the islands is translucent. */
+.koe-session-header { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 var(--koe-space-4); }
+/* A screen without a session (the start, Settings) has its title in the row, as the Mac's Settings window: a header
+   bar's title on Linux (libadwaita's, bold), the title bar's on Windows (Fluent's caption, regular). Pressing it drags
+   the window, as the row around it. */
+.koe-screen-title-row { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 var(--koe-space-4); }
+.koe-screen-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--koe-weight-semibold); pointer-events: none; }
+:root[data-window-os="windows"] .koe-screen-title { font-weight: normal; }
+.koe-session-islands, .koe-session-islands .koe-slot, .koe-session-header-actions { display: flex; align-items: center; gap: var(--koe-island-gap); min-width: 0; }
+.koe-session-islands { pointer-events: none; }
+.koe-session-islands [data-island] { pointer-events: auto; }
+.koe-session-header-actions { flex: none; }
+.koe-session-title { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; max-width: 100%; white-space: nowrap; }
+.koe-session-title > .koe-badge-frame { flex: none; }
+.koe-session-title > .koe-session-title-fox { flex: none; }
+.koe-footprint { display: inline-flex; flex: none; align-items: center; }
+.koe-session-title-project { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--koe-text-secondary); }
+.koe-session-title-separator { flex: none; color: var(--koe-text-tertiary); }
+.koe-session-title-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--koe-weight-medium); }
+.koe-session-title-chevron { flex: none; color: var(--koe-text-secondary); }
+
+/* The buttons of the title rows that are not islands (the main menu's and the collapse button, window/WindowFrame.tsx
+   and window/MainMenu.tsx): Fluent's subtle button on Windows, at its ControlCornerRadius (4 px, the islands'
+   --koe-island-radius of theme/tokens.css), the same corners as the islands' beside them; elsewhere the plain icon
+   button's. */
+:root[data-window-os="windows"] :is(.koe-window-collapse, .koe-window-main-menu) { border-radius: var(--koe-island-radius); }
+
+/* The islands' look, by system: the --koe-island-* tokens of theme/tokens.css. */
+.koe-session-islands [data-island] {
+  box-sizing: border-box;
+  height: var(--koe-island-h);
+  margin: 0;
+  border: 1px solid var(--koe-island-border);
+  border-bottom-color: var(--koe-island-border-bottom);
+  border-radius: var(--koe-island-radius);
+  background: var(--koe-island-bg);
+  color: var(--koe-text);
+  font: inherit;
+  font-size: var(--koe-text-body);
+}
+.koe-session-islands button[data-island]:hover:not(:disabled) { background: var(--koe-island-hover); }
+.koe-session-islands button[data-island]:active:not(:disabled),
+.koe-session-islands button[data-island][aria-expanded="true"] { background: var(--koe-island-pressed); }
+.koe-session-islands button[data-island]:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: 1px; }
+.koe-session-islands button[data-island]:disabled { opacity: 0.45; }
+.koe-session-islands .koe-session-title[data-island] { padding: 0 var(--koe-space-5); }
+span.koe-session-title[data-island] { pointer-events: none; }
+.koe-session-islands .koe-ui-icon-button[data-island] { width: var(--koe-island-h); padding: 0; color: var(--koe-text); }
+
+/* The capsule of the focused panel (window/SessionHeader.tsx, `panelIsland`): its buttons in one island as Xcode's
+   pairs of buttons, each with the island's fill, its own hover and pressed, and a thin line between them. macOS (the
+   harness) a pill with a short line; Windows one Fluent control, its divider DividerStrokeColorDefault the full height,
+   as a split button's; Linux libadwaita's linked buttons, joined with no line, the outer corners rounded. The tab's own
+   buttons come from its feature's slot, laid out as the capsule's own (`display: contents`); a capsule whose features
+   drew nothing is not shown. With two panels or more it starts with the panel's mark: the focused tab's symbol, small,
+   in the secondary text's grey, on the island's fill, not a button. */
+.koe-session-islands .koe-session-pair[data-island] { display: flex; align-items: stretch; padding: 0; overflow: hidden; background: none; }
+.koe-session-islands .koe-session-capsule > .koe-slot { display: contents; }
+.koe-session-islands .koe-session-capsule:not(:has(button)) { display: none; }
+.koe-session-capsule-mark {
+  display: flex; flex: none; align-items: center; justify-content: center;
+  padding: 0 var(--koe-space-1) 0 var(--koe-space-4);
+  background: var(--koe-island-bg); color: var(--koe-text-secondary);
+}
+.koe-session-islands .koe-session-pair .koe-ui-icon-button {
+  width: calc(var(--koe-island-h) + 6px);
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: var(--koe-island-bg);
+  color: var(--koe-text);
+}
+.koe-session-islands .koe-session-pair .koe-ui-icon-button:hover:not(:disabled) { background: var(--koe-island-hover); }
+.koe-session-islands .koe-session-pair .koe-ui-icon-button:active:not(:disabled) { background: var(--koe-island-pressed); }
+.koe-session-islands .koe-session-pair .koe-ui-icon-button:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+.koe-session-islands .koe-session-pair .koe-ui-icon-button:disabled { opacity: 1; color: color-mix(in srgb, var(--koe-text) 45%, transparent); }
+.koe-session-pair-separator {
+  flex: none; width: 1px;
+  background: linear-gradient(var(--koe-island-pair-line), var(--koe-island-pair-line)) center / 1px calc(100% - 2 * var(--koe-island-pair-inset)) no-repeat, var(--koe-island-bg);
+}
+:root[data-window-os="linux"] .koe-session-islands .koe-session-pair[data-island] { gap: 1px; border: none; }
+:root[data-window-os="linux"] .koe-session-pair-separator { display: none; }
+
+/* The title's island: two parts pressed apart inside it, as Xcode's scheme and destination, «›» between them. A part
+   lights up under the pointer, and the one whose menu is open is marked, pressed. */
+.koe-session-islands .koe-session-title-menu[data-island] { display: flex; align-items: center; gap: 0; min-width: 0; padding: 2px; }
+.koe-session-title-part {
+  display: flex; align-items: center; gap: var(--koe-space-3); box-sizing: border-box; min-width: 0; height: 100%;
+  margin: 0; padding: 0 var(--koe-space-4); border: none; border-radius: var(--koe-island-part-radius);
+  background: transparent; color: var(--koe-text); font: inherit; white-space: nowrap; cursor: default;
+}
+.koe-session-title-part > .koe-badge-frame, .koe-session-title-part > .koe-session-title-fox { flex: none; }
+.koe-session-title-part[data-part="project"] { flex: 0 1 auto; }
+.koe-session-title-part[data-part="session"] { flex: 0 2 auto; }
+.koe-session-title-part:hover { background: var(--koe-island-hover); }
+.koe-session-title-part:active, .koe-session-title-part[aria-expanded="true"] { background: var(--koe-island-checked); }
+.koe-session-title-part:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+.koe-session-title-menu > .koe-session-title-separator { margin: 0 var(--koe-space-1); }
+:root[data-window-os="windows"] .koe-session-title-part[aria-expanded="true"] { box-shadow: var(--koe-island-part-open-shadow); }
+
+/* Settings' island (window/SettingsIsland.tsx): the back button, an island as the title's, and the breadcrumbs with the
+   gear, the places over the one shown in grey and the one shown in bold. What does not fit is cut from the start, so
+   the page shown is the last to give way. Only the places that are pressed take the pointer: the rest drags the window. */
+.koe-session-islands > .koe-ui-icon-button[data-island] { flex: none; }
+.koe-session-islands .koe-settings-crumbs[data-island] { gap: var(--koe-space-2); pointer-events: none; }
+.koe-settings-crumbs-gear { flex: none; margin-right: var(--koe-space-1); color: var(--koe-text-secondary); }
+.koe-settings-crumb { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin: 0; padding: 0; border: none; background: none; color: var(--koe-text-secondary); font: inherit; white-space: nowrap; cursor: default; }
+/* One gives way only once the one before it has: the weights are so far apart that its share rounds to no pixel. */
+span.koe-settings-crumb:not([aria-current]) { flex-shrink: 10000000000; }
+button.koe-settings-crumb { flex-shrink: 100000; padding: 2px var(--koe-space-2); margin: 0 calc(-1 * var(--koe-space-2)); border-radius: var(--koe-island-part-radius); pointer-events: auto; }
+button.koe-settings-crumb:hover { background: var(--koe-island-hover); color: var(--koe-text); }
+button.koe-settings-crumb:active { background: var(--koe-island-pressed); }
+button.koe-settings-crumb:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+.koe-settings-crumb[aria-current] { color: var(--koe-text); font-weight: var(--koe-weight-semibold); }
+
+/* The menus the title's parts open (`koe-island-menu`), anchored under their part in the system's way: on Linux
+   libadwaita's popover, with its arrow, its 12 px corners and its quiet highlight; on Windows Fluent's flyout, no
+   arrow, 8 px corners, 4 px rows of 32 px and the subtle fill; on macOS (the harness only) a popover with its arrow. */
+:root[data-window-os="linux"] .koe-island-menu {
+  padding: 6px;
+  border: 1px solid var(--koe-island-menu-border);
+  border-radius: var(--koe-island-menu-radius);
+  background: var(--koe-island-menu-bg);
+  box-shadow: var(--koe-island-menu-shadow);
+}
+:root[data-window-os="linux"] .koe-island-menu .koe-ui-menu-item { min-height: 34px; padding: 0 12px; border-radius: var(--koe-island-menu-item-radius); }
+:root[data-window-os="linux"] .koe-island-menu .koe-ui-menu-item:focus,
+:root[data-window-os="linux"] .koe-island-menu .koe-ui-menu-submenu-trigger[data-open] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+}
+:root[data-window-os="linux"] .koe-island-menu .koe-ui-menu-item[data-destructive]:focus { color: var(--koe-system-red); }
+:root[data-window-os="linux"] .koe-island-menu .koe-ui-menu-separator { margin: 6px 0; }
+:root[data-window-os="windows"] .koe-island-menu {
+  padding: 4px;
+  border: 1px solid var(--koe-island-menu-border);
+  border-radius: var(--koe-island-menu-radius);
+  background: var(--koe-island-menu-bg);
+  box-shadow: var(--koe-island-menu-shadow);
+}
+:root[data-window-os="windows"] .koe-island-menu .koe-ui-menu-item { min-height: 32px; padding: 0 12px; border-radius: var(--koe-island-menu-item-radius); }
+:root[data-window-os="windows"] .koe-island-menu .koe-ui-menu-item:focus,
+:root[data-window-os="windows"] .koe-island-menu .koe-ui-menu-submenu-trigger[data-open] {
+  background: var(--koe-island-menu-highlight);
+  color: inherit;
+}
+:root[data-window-os="windows"] .koe-island-menu .koe-ui-menu-item[data-destructive]:focus { color: var(--koe-system-red); }
+:root[data-window-os="windows"] .koe-island-menu .koe-ui-menu-separator { margin: 4px -4px; background: var(--koe-island-menu-separator); }
+.koe-window-welcome { height: 100%; position: relative; }
+.koe-window-welcome > .koe-window-welcome-strip { position: absolute; top: 0; left: 0; right: 0; padding-left: 0; }
+
+/* The page's own window buttons (Windows and Linux; window/WindowFrame.tsx). Windows: 46×32 caption buttons at the
+   window's top corner, the close one red on hover. Linux: round 24 px buttons, Adwaita-like, centred in the row. */
+.koe-window-buttons { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); align-self: stretch; }
+.koe-window-buttons[data-side="left"] { padding-left: var(--koe-space-2); }
+.koe-window-buttons[data-side="right"] { padding-right: var(--koe-space-6); }
+.koe-window-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0; border: none; background: transparent; color: var(--koe-text); cursor: default; }
+.koe-window-buttons[data-os="linux"] .koe-window-button { width: var(--koe-window-button-linux); height: var(--koe-window-button-linux); border-radius: var(--koe-radius-pill); background: var(--koe-fill-subtle); }
+.koe-window-buttons[data-os="linux"] .koe-window-button:hover { background: var(--koe-pressed); }
+.koe-window-buttons[data-os="windows"] { align-items: flex-start; gap: 0; }
+.koe-window-buttons[data-os="windows"][data-side="right"] { padding-right: 0; }
+.koe-window-buttons[data-os="windows"] .koe-window-button { width: var(--koe-window-button-w-windows); height: var(--koe-window-button-h-windows); }
+.koe-window-buttons[data-os="windows"] .koe-window-button:hover { background: var(--koe-hover); }
+.koe-window-buttons[data-os="windows"] .koe-window-button[data-button="close"]:hover { background: var(--koe-window-button-close-hover); color: var(--koe-window-button-close-hover-text); }
+.koe-window-button:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
+
+/* The window's rounded corners on Linux (window/WindowFrame.tsx): GTK draws the frame around the page, its shadow and
+   the theme's rounded corners (koe-platform's frame.rs), but GTK 3 does not clip the page to them. While they are
+   rounded the page clips itself to their radius. The document's background would be painted on the whole canvas,
+   outside any clip, so it goes transparent and #root paints the window's instead; the clip is the body's, so the
+   menus and dialogs drawn over the window are clipped too. */
+:root[data-window-corners="rounded"] body { background: transparent; clip-path: inset(0 round var(--koe-window-corner-radius)); }
+:root[data-window-corners="rounded"] #root { background: var(--koe-content-bg); }
+
+/* The edges and corners that resize a window without a system frame (Windows). */
+.koe-window-resize-edge { position: fixed; z-index: 2147483646; }
+.koe-window-resize-edge[data-edge="North"] { top: 0; left: var(--koe-resize-corner); right: var(--koe-resize-corner); height: var(--koe-resize-edge); cursor: ns-resize; }
+.koe-window-resize-edge[data-edge="South"] { bottom: 0; left: var(--koe-resize-corner); right: var(--koe-resize-corner); height: var(--koe-resize-edge); cursor: ns-resize; }
+.koe-window-resize-edge[data-edge="West"] { left: 0; top: var(--koe-resize-corner); bottom: var(--koe-resize-corner); width: var(--koe-resize-edge); cursor: ew-resize; }
+.koe-window-resize-edge[data-edge="East"] { right: 0; top: var(--koe-resize-corner); bottom: var(--koe-resize-corner); width: var(--koe-resize-edge); cursor: ew-resize; }
+.koe-window-resize-edge[data-edge="NorthWest"] { top: 0; left: 0; width: var(--koe-resize-corner); height: var(--koe-resize-corner); cursor: nwse-resize; }
+.koe-window-resize-edge[data-edge="SouthEast"] { bottom: 0; right: 0; width: var(--koe-resize-corner); height: var(--koe-resize-corner); cursor: nwse-resize; }
+.koe-window-resize-edge[data-edge="NorthEast"] { top: 0; right: 0; width: var(--koe-resize-corner); height: var(--koe-resize-corner); cursor: nesw-resize; }
+.koe-window-resize-edge[data-edge="SouthWest"] { bottom: 0; left: 0; width: var(--koe-resize-corner); height: var(--koe-resize-corner); cursor: nesw-resize; }
+/* Settings (apple/macOS/Views/Settings/SettingsView.swift): the settings page fills the centre. */
+.koe-window-settings { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--koe-content-bg); }
+.koe-window-settings > .koe-ui-settings-page { flex: 1; }
+
+.koe-separator { flex: none; background: var(--koe-border); outline: none; }
+/* The grab zone is the line and --koe-divider-reach on each side, all of it with the resize cursor and above the panels. */
+.koe-separator[aria-orientation="vertical"] { width: 1px; cursor: col-resize; padding: 0 var(--koe-divider-reach); margin: 0 calc(var(--koe-divider-reach) * -1); background-clip: content-box; z-index: 1; }
+.koe-separator[aria-orientation="horizontal"] { height: 1px; cursor: row-resize; padding: var(--koe-divider-reach) 0; margin: calc(var(--koe-divider-reach) * -1) 0; background-clip: content-box; z-index: 1; }
+/* As on the Mac, a divider does not light up under the pointer or while dragged: only the cursor changes. The accent
+   is the keyboard's focus ring. */
+.koe-separator:focus-visible { background-color: var(--koe-accent); }
+
+/* The sidebar (apple/macOS/Views/Sidebar/MacSidebarView.swift): the header with its title and `plus` (16/10, the
+   title in the headline style and secondary, SessionList.swift:558-588), a separator, the scrolling list, Koe's band
+   pinned under it after a separator, and the footer. */
+.koe-sidebar { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.koe-sidebar-header { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); padding: var(--koe-space-5) var(--koe-space-8); border-bottom: 1px solid var(--koe-separator); }
+.koe-sidebar-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--koe-text-secondary); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
+.koe-sidebar-header .koe-slot { flex: none; display: flex; align-items: center; gap: var(--koe-space-2); }
+/* «‹ Proyectos» inside a project (the Mac's SessionListHeader): secondary, the headline's size, no button chrome. */
+.koe-sidebar-back { flex: 1; display: inline-flex; align-items: center; gap: var(--koe-space-2); min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--koe-text-secondary); font: inherit; cursor: default; }
+.koe-sidebar-back .koe-sidebar-title { flex: 0 1 auto; }
+/*
+ * The list selector (the Mac's SessionListFilterSelector): icons only on a faint rounded track, the selected one in
+ * the accent colour on an accent tint (18 %), no raised thumb. Its names stay for tooltips and assistive technology.
+ */
+.koe-sidebar-list-selector.koe-ui-segmented { flex: none; gap: 1px; height: auto; padding: 2px; border-radius: var(--koe-radius-field-inset); background: color-mix(in srgb, var(--koe-text) 6%, transparent); }
+.koe-sidebar-list-selector .koe-ui-segmented-segment { position: relative; width: 22px; height: 16px; padding: 0; border-radius: var(--koe-radius-sm); color: var(--koe-text-secondary); }
+.koe-sidebar-list-selector .koe-ui-segmented-segment[aria-checked="true"] { background: color-mix(in srgb, var(--koe-accent) 18%, transparent); box-shadow: none; color: var(--koe-accent); }
+.koe-sidebar-list-selector .koe-ui-segmented-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.koe-sidebar-groups { flex: 1; overflow-y: auto; padding: var(--koe-space-4); }
+/* Every engine's Koe. With many engines in a low window they scroll, so the list keeps its place. */
+.koe-sidebar-pinned { flex: none; display: flex; flex-direction: column; gap: var(--koe-space-1); box-sizing: border-box; max-height: 40%; padding: var(--koe-space-2) calc(var(--koe-space-4) + var(--koe-list-scroller, 0px)) var(--koe-space-2) var(--koe-space-4); overflow-y: auto; scrollbar-width: none; border-top: 1px solid var(--koe-separator); }
+/* No engine contributes a foot (none was ever connected): no separator, no space. */
+.koe-sidebar-pinned:not(:has(.koe-slot > *)) { display: none; }
+/* The foot, the Mac's `SidebarBottomView`: full-width rows 4 px apart, 8 px around, pinned under the list. */
+.koe-sidebar-footer { flex: none; display: flex; flex-direction: column; gap: var(--koe-space-2); padding: var(--koe-space-4); border-top: 1px solid var(--koe-separator); }
+.koe-sidebar-footer .koe-slot { display: flex; flex-direction: column; gap: var(--koe-space-2); min-width: 0; }
+.koe-sidebar-footer .koe-slot:empty { display: none; }
+/* «Ajustes»: gear and word, 12 × 8 padding, radius 6, the accent at 20 % while Settings is open. */
+.koe-sidebar-settings { display: flex; align-items: center; gap: var(--koe-space-4); width: 100%; padding: var(--koe-space-4) var(--koe-space-6); border: none; border-radius: var(--koe-radius-sidebar-footer); background: transparent; color: var(--koe-text); font: inherit; font-size: var(--koe-text-body); line-height: var(--koe-line-body); text-align: start; cursor: default; }
+.koe-sidebar-settings:hover:not([data-selected]) { background: var(--koe-hover); }
+.koe-sidebar-settings[data-selected] { background: color-mix(in srgb, var(--koe-accent) 20%, transparent); }
+.koe-sidebar-settings:focus-visible { outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color); outline-offset: calc(var(--koe-focus-ring-width) * -1); }
+.koe-sidebar-settings > .koe-icon { flex: none; }
+.koe-sidebar-settings-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-empty { color: var(--koe-text-secondary); margin: var(--koe-space-4); }
+
+/* An engine's group. The header of an engine alone, only while it is not connected, is a
+   discreet section header, as the Mac's sidebar drew MacEngineGroupHeader before its capsule: the icon of its
+   computer, the name in subheadline semibold in the secondary colour and its state's dot (the state in words is the
+   dot's name and its text under the pointer), with a little more room above it. The engine's colour (data-color, its
+   --koe-engine-tint), the same on every device, tints only the icon. The header of an engine without connection is
+   pressed to explain it. */
+.koe-engine-group + .koe-engine-group { margin-top: var(--koe-space-6); }
+/* Folded cards are rows of one list: only what an unfolded one lists stands apart from the next card. */
+.koe-engine-group[data-folded] + .koe-engine-group { margin-top: var(--koe-space-4); }
+/* The one «Sin sesiones» of every engine stands apart from the last group as the groups stand apart from each other
+   (their space, and the room a header has above its name), so it reads as the whole list's, not the last engine's. */
+.koe-engine-group + .koe-sidebar-empty { margin-top: var(--koe-space-6); padding-top: var(--koe-space-3); }
+.koe-engine-header { display: flex; align-items: center; padding: var(--koe-space-3) var(--koe-space-5) var(--koe-space-1); }
+.koe-engine-heading { display: flex; flex: 1; min-width: 0; margin: 0; font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); }
+.koe-engine-tag, .koe-engine-toggle { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; max-width: 100%; }
+.koe-engine-toggle { cursor: pointer; border-radius: var(--koe-radius-xs); }
+.koe-engine-icon { flex: none; display: inline-flex; color: var(--koe-text-secondary); }
+.koe-engine-tag[data-color] .koe-engine-icon, .koe-engine-toggle[data-color] .koe-engine-icon { color: var(--koe-engine-tint); }
+.koe-engine-toggle:focus-visible { outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color); outline-offset: var(--koe-focus-ring-offset); }
+.koe-engine-name { min-width: 0; overflow: hidden; color: var(--koe-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.koe-engine-dot { flex: none; }
+/* Among several engines the header is its machine's card: one line, its icon in the project icons' column, its dot in the
+   rows' and the arrow that folds the group in their last one. The rows stay loose under it. */
+.koe-engine-header[data-card] { gap: var(--koe-sidebar-row-button-gap); box-sizing: border-box; min-height: var(--koe-sidebar-machine-h); margin-bottom: var(--koe-space-1); padding: 0 var(--koe-sidebar-row-button-inset) 0 var(--koe-space-5); border-radius: var(--koe-radius-sidebar-footer); background: var(--koe-control-bg-solid); box-shadow: var(--koe-shadow-engine-card); }
+.koe-engine-header[data-card] .koe-engine-heading { align-items: center; gap: var(--koe-space-3); font-size: var(--koe-text-body); }
+.koe-engine-header[data-card] .koe-engine-tag { flex: 1; }
+/* Without connection, only the icon and the name explain it: the rest of the card folds. */
+.koe-engine-header[data-card] .koe-engine-toggle + * { margin-inline-start: auto; }
+.koe-engine-header[data-card] .koe-engine-icon { justify-content: center; width: var(--koe-space-12); margin-inline-end: var(--koe-space-1); }
+.koe-engine-header[data-card] .koe-engine-name { color: var(--koe-text); }
+.koe-engine-header[data-card] .koe-engine-tag .koe-engine-name { flex: 1; }
+.koe-engine-header[data-card] .koe-engine-dot:has(.koe-ui-spinner) { width: var(--koe-dot-size); justify-content: center; }
+.koe-engine-fold .koe-icon { width: var(--koe-sidebar-row-end); height: var(--koe-sidebar-row-end); }
+.koe-engine-explanation-host { padding: var(--koe-space-2) var(--koe-space-5) var(--koe-space-4); }
+.koe-engine-status { flex: none; color: var(--koe-text-secondary); font-size: var(--koe-text-subheadline); }
+.koe-engine-status[data-status="unreachable"], .koe-engine-status[data-status="incompatible"], .koe-engine-status[data-status="disconnected"] { color: var(--koe-system-orange); }
+.koe-engine-dot:has(.koe-ui-spinner) { display: flex; color: var(--koe-text-secondary); }
+
+/* A project's header (the Mac's SessionListView): its icon and its name in the headline style. */
+.koe-session-group + .koe-session-group { margin-top: var(--koe-space-4); }
+.koe-session-group-title { display: flex; align-items: center; gap: var(--koe-space-4); margin: 0; padding: var(--koe-space-2) var(--koe-space-5); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); }
+.koe-session-group-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-session-list { list-style: none; margin: 0; padding: 0; }
+.koe-session-item + .koe-session-item { margin-top: var(--koe-space-1); }
+/* A session's row is a ListRow. A project's main session is in the headline weight, and any other when it runs. */
+.koe-sidebar .koe-session-row { padding-inline-end: var(--koe-sidebar-row-dot-inset); }
+.koe-session-row[data-strong="true"] .koe-session-name { font-weight: var(--koe-weight-semibold); }
+/* The bell of a row that needs the user (SessionRowView.swift): orange in an orange circle at 18 %. */
+.koe-session-bell { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--koe-sidebar-bell); height: var(--koe-sidebar-bell); border-radius: var(--koe-radius-pill); background: color-mix(in srgb, var(--koe-system-orange) 18%, transparent); color: var(--koe-system-orange); }
+.koe-badge-frame { flex: none; display: inline-flex; }
+.koe-badge { flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; line-height: 1; }
+.koe-badge-image { object-fit: contain; }
+/* White initials with a faint sheen; dark ones (black at 75 %) on the light colours, as the iPhone's ProjectIconView. */
+.koe-badge-monogram { color: var(--koe-text-on-accent); font-weight: var(--koe-weight-bold); background-image: linear-gradient(color-mix(in srgb, var(--koe-text-on-accent) 12%, transparent), transparent); }
+.koe-badge-monogram[data-dark-text] { color: color-mix(in srgb, black 75%, transparent); }
+
+.koe-icon, .koe-file-icon { flex: none; }
+/* A logo where a symbol would be (SourceIcon): in its own colours, fitted to the symbol's box. */
+.koe-icon-image { object-fit: contain; }
+/* A logo with a light and a dark picture (SourceIcon): the one of the appearance the page shows, the system's unless
+   Settings forces one (data-theme), switched live as the tokens are (theme/tokens.css). */
+.koe-icon-themed { display: inline-flex; flex: none; }
+.koe-icon-themed .koe-icon-image { display: block; }
+.koe-icon-themed .koe-icon-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .koe-icon-themed .koe-icon-light { display: none; }
+  :root:not([data-theme="light"]) .koe-icon-themed .koe-icon-dark { display: block; }
+}
+:root[data-theme="dark"] .koe-icon-themed .koe-icon-light { display: none; }
+:root[data-theme="dark"] .koe-icon-themed .koe-icon-dark { display: block; }
+.koe-folder-icon { color: var(--koe-accent); }
+.koe-file-icon-fallback { color: var(--koe-text-secondary); }
+
+/* The session (apple/macOS/ContentView.swift): the tab rail, a separator, and the column of the panels, the
+   dock, the project bar and the session's bar. */
+.koe-session { flex: 1; display: flex; min-width: 0; min-height: 0; background: var(--koe-content-bg); }
+.koe-session[data-empty="true"] { align-items: center; justify-content: center; }
+.koe-session-rail { border-right: 1px solid var(--koe-separator); }
+.koe-session-content { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.koe-panels { flex: 1; display: flex; min-height: 0; }
+.koe-split { flex: 1; display: flex; min-width: 0; min-height: 0; }
+.koe-split[data-axis="vertical"] { flex-direction: column; }
+.koe-split-pane { display: flex; min-width: 0; min-height: 0; }
+/* A child not drawn (the others than the focused panel in compact mode) stays mounted, out of the layout. */
+.koe-split-pane[hidden] { display: none; }
+/* Panels open and close at once, with no animation or transition, whatever the motion preference (reduced motion
+   included): nothing here, nor in the splits, moves on its own. */
+.koe-panel { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+/* The panels' live region (window/SessionView.tsx, `panelNews`): read by the screen reader, never drawn. */
+.koe-connection-news, .koe-panels-news { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* With two panels or more, each leaves the dividers' reach around its content, out of their grab zone, where the
+   focused one draws its frame (the only place that draws it). One panel alone, or compact mode, has neither. */
+.koe-panel[data-framed] { padding: var(--koe-divider-reach); }
+.koe-panel[data-focused] { box-shadow: var(--koe-shadow-panel-focus); }
+/* A panel takes the keyboard itself only after a shortcut (SessionView's `focusPanel`): its frame already says it. */
+.koe-panel:focus { outline: none; }
+.koe-panel-body { flex: 1; min-height: 0; overflow: auto; }
+/* The host a tab's view is kept in while the tab moves between panels (SessionView's useTabViews): it lays nothing
+   out, so the view sits in the panel's body as its own child would. */
+.koe-panel-view { display: contents; }
+
+.koe-session-summary { display: grid; grid-template-columns: max-content 1fr; gap: var(--koe-space-3) var(--koe-space-8); margin: var(--koe-space-8); }
+.koe-session-summary dt { color: var(--koe-text-secondary); }
+.koe-session-summary dd { margin: 0; display: flex; gap: var(--koe-space-4); align-items: baseline; }
+
+/* The session's bar: 48 high at one line, 8 above and below and 12 at the sides,
+   under a separator, at the very bottom on every tab; it grows with the chat field's lines. What floats above
+   it (voice's notes, the provisional message) is not cut. The line above it takes no room while nothing is in it. */
+.koe-slot[data-slot="session.statusBar"] { flex: none; display: flex; align-items: flex-end; box-sizing: border-box; min-height: var(--koe-bar-h); padding: var(--koe-space-5) var(--koe-space-6); border-top: 1px solid var(--koe-separator); background: var(--koe-bar-bg); font-size: var(--koe-text-callout); }
+.koe-slot[data-slot="session.aboveBar"] { flex: none; display: flex; flex-direction: column; }
+/* What floats above the bar clears the project bar over it. */
+/* The project bar (apple/Shared/Processes/ProjectBarView.swift): 26 px, 12 px sides, 11 px secondary text, under a
+   separator, right over the session's bar. */
+.koe-slot[data-slot="session.projectBar"] { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; min-height: var(--koe-project-bar-h); padding: 0 var(--koe-space-6); border-top: 1px solid var(--koe-separator); font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); }
+/* The bar heading the Agent tab (apple/Shared/Views/SharedStatusBarView.swift): 28 px, 12 px sides, the control
+   background at 50 %; the state at the leading edge, everything else pushed to the trailing one, 8 apart. */
+/* The Agent tab's header is a panel header, 36 high like Files', Git's and Tasks': the Mac frames its 28-high status
+   bar in PanelHeaderMetrics.height (apple/macOS/ContentView.swift:316). */
+.koe-slot[data-slot="session.agentStatus"] { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); box-sizing: border-box; height: var(--koe-header-h); min-width: 0; padding: 0 var(--koe-space-6); background: var(--koe-header-bg); box-shadow: var(--koe-shadow-hairline-bottom); color: var(--koe-text-secondary); font-size: var(--koe-text-caption); white-space: nowrap; overflow: hidden; }
+.koe-slot[data-slot="session.agentStatus"] > :first-child { margin-right: auto; }
+.koe-slot[data-slot="session.dock"] { flex: none; display: flex; flex-direction: column; min-height: 0; }
+/* A row's accessory gives way before its name: the name keeps at least 40 % of the row, the slot (a git summary) shrinks. */
+.koe-session-row > .koe-ui-list-row-text { min-width: 40%; }
+.koe-session-row > .koe-ui-list-row-accessory { flex: 0 1 auto; min-width: 0; }
+.koe-slot[data-slot="sidebar.sessionRowAccessory"] { flex: 0 1 auto; display: flex; align-items: center; gap: var(--koe-space-2); min-width: 0; overflow: hidden; }
+/* A row that shows the bell has no room left for the slot: the bell, which asks for the user, keeps it. */
+.koe-session-row:has(.koe-session-bell) .koe-slot[data-slot="sidebar.sessionRowAccessory"] { display: none; }
+/* A slot whose contributions all went away takes no space. */
+.koe-slot:empty { display: none; }
+
+.koe-quit-message { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+
+/* Dragging a rail tab (apple/Shared/Views/PanelDropOverlay.swift): while the drag is on, one target covers the panels,
+   and the preview of what a drop does is the rectangle of the panel that will show the tab, in the accent, translucent
+   (the only place that draws it). The tab follows the pointer as a chip with its icon and its name. */
+.koe-panels { position: relative; }
+.koe-panel-drop { position: absolute; inset: 0; pointer-events: none; }
+.koe-panel-drop-preview { position: absolute; box-sizing: border-box; border-radius: var(--koe-radius-sm); background: var(--koe-drop-preview-fill); box-shadow: var(--koe-shadow-drop-preview); }
+.koe-session-rail-drag { display: flex; flex: none; }
+.koe-tab-drag-chip { display: inline-flex; align-items: center; gap: var(--koe-space-3); width: max-content; height: var(--koe-rail-tab-size); box-sizing: border-box; padding: 0 var(--koe-space-5) 0 var(--koe-space-4); border-radius: var(--koe-radius-md); background: var(--koe-control-bg-solid); box-shadow: var(--koe-shadow-outline), var(--koe-shadow-card); color: var(--koe-accent); }
+.koe-tab-drag-chip-name { color: var(--koe-text); font-size: var(--koe-text-body); font-weight: var(--koe-weight-medium); white-space: nowrap; }
+
+/* The header of the project's screens (ScreenHeader; the Mac's apple/Shared/Views/ProjectScreenHeader.swift): the tab's
+   symbol 24 in a 34 frame in the accent, 12 from the text; the title2 semibold title with its «?» 6 after it; the
+   callout secondary line 2 under it; the actions at the end. No divider: the screen puts its own where it has one. */
+.koe-screen-header { flex: none; display: flex; align-items: center; gap: var(--koe-space-6); }
+.koe-screen-header-symbol { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--koe-accent); }
+.koe-screen-header-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-screen-header-title { display: flex; align-items: center; gap: var(--koe-space-3); min-width: 0; }
+.koe-screen-header-title h2 { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--koe-text-title2); font-weight: var(--koe-weight-semibold); }
+.koe-screen-header-title .koe-ui-icon-button { color: var(--koe-text-secondary); }
+.koe-screen-header-subtitle { margin: 0; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+.koe-screen-header-actions { flex: none; display: flex; align-items: center; gap: var(--koe-space-4); }
+
+/* The keyboard shortcuts window (window/MainMenu.tsx): a group's title as a form section's, then one row per action,
+   its name at the start and its keys at the end, each key in its keycap as GNOME's shortcuts window draws them. */
+.koe-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 32px; }
+.koe-shortcuts-column { display: flex; flex-direction: column; gap: var(--koe-space-8); min-width: 0; }
+.koe-shortcuts-title { margin: 0 0 var(--koe-space-3); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); }
+.koe-shortcuts-rows { margin: 0; display: flex; flex-direction: column; }
+.koe-shortcuts-row { display: flex; align-items: center; justify-content: space-between; gap: var(--koe-space-6); min-height: 30px; border-bottom: 1px solid var(--koe-separator); }
+.koe-shortcuts-row:last-child { border-bottom: none; }
+.koe-shortcuts-row > dt { min-width: 0; color: var(--koe-text); }
+.koe-shortcuts-row > dd { flex: none; margin: 0; display: flex; align-items: center; gap: var(--koe-space-4); }
+.koe-shortcuts-combination { display: inline-flex; align-items: center; gap: var(--koe-space-2); }
+.koe-shortcuts-or { margin-right: var(--koe-space-2); color: var(--koe-text-secondary); font-size: var(--koe-text-callout); }
+.koe-shortcuts kbd {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 22px; height: 22px; padding: 0 var(--koe-space-3);
+  border: 1px solid var(--koe-control-border); border-bottom-width: 2px; border-radius: var(--koe-radius-xs);
+  background: var(--koe-control-bg); color: var(--koe-text); font: inherit; font-size: var(--koe-text-callout); line-height: 1;
+}
+
+.koe-settings-group:empty { display: none; }
+.koe-settings-group:not(:empty) ~ .koe-settings-group:not(:empty) {
+  border-top: 1px solid var(--koe-separator);
+  margin-top: var(--koe-space-4);
+  padding-top: var(--koe-space-4);
+}
+.koe-settings-crumbs [data-action="open-guide-page"] { pointer-events: auto; flex: none; }

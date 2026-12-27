@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.restart_when_idle",
+  "result": {
+    "outcome": "now"
+  }
+}

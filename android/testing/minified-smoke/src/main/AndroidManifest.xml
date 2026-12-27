@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The minified app, whose strings the test reads to find its buttons (package visibility, Android 11+). -->
+    <queries>
+        <package android:name="ai.koecode.android.minified" />
+    </queries>
+
+    <!-- The fake hosts' control port, on the Mac (10.0.2.2 from the emulator). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:usesCleartextTraffic="true" />
+</manifest>

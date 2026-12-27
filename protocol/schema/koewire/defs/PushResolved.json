@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PushResolved.json",
+  "title": "PushResolved",
+  "description": "The plaintext of a `resolved` push, version 2: the alert `id` is no longer in force (what it was about is over, or the user turned its switch off), so the device withdraws it if it is up, as `alert.removed` does over the connection. Sent to the devices the alert reached that are still registered.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "type": "integer",
+      "description": "Version of the plaintext: 2. A device drops a version it does not know."
+    },
+    "id": {
+      "type": "string",
+      "description": "The `Alert.id` to withdraw."
+    },
+    "engine_id": {
+      "type": "string",
+      "description": "The engine that sent it."
+    }
+  },
+  "required": [
+    "v",
+    "id",
+    "engine_id"
+  ]
+}

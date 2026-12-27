@@ -1,0 +1,17 @@
+{
+  "type": "rpc_result",
+  "id": "r-pairing.pin_confirm",
+  "result": {
+    "device_id": "9f8e7d6c-5b4a-4321-9876-0fedcba98765",
+    "engine_certificate": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v",
+    "engine": {
+      "engine_id": "5d1c9a2e-7b3f-8c4d-9e5f-0a1b2c3d4e5f",
+      "engine_name": "dev-box",
+      "kind": "linux",
+      "os": "linux",
+      "arch": "amd64",
+      "engine_version": "0.4.0"
+    },
+    "confirmation": "h1KQifTbbV+ztslpDMig8ytAv6Fhj2MU+8p1rB0+zbZ0MUmcgdGeDqYUyaV9hEPWMq1rB4kllCclW01IMikadQ=="
+  }
+}

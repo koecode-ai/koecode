@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-bundled-engine-version"
+description = "Enables the bundled_engine_version command without any pre-configured scope."
+commands.allow = ["bundled_engine_version"]
+
+[[permission]]
+identifier = "deny-bundled-engine-version"
+description = "Denies the bundled_engine_version command without any pre-configured scope."
+commands.deny = ["bundled_engine_version"]

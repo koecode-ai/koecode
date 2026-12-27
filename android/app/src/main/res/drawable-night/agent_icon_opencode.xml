@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/agents/icons/opencode.svg: do not edit. Regenerate with `go -C assets/agents run ./cmd/generate`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"
+        android:fillColor="#FF0A0A0A"/>
+    <path
+        android:pathData="M39.04 42.56L24.96 42.56L24.96 28.48L39.04 28.48L39.04 42.56Z"
+        android:fillColor="#FF4B4B4B"/>
+    <path
+        android:pathData="M39.04 21.44L24.96 21.44L24.96 42.56L39.04 42.56L39.04 21.44ZM46.08 49.6L17.92 49.6L17.92 14.4L46.08 14.4L46.08 49.6Z"
+        android:fillColor="#FFEEEEEE"/>
+</vector>

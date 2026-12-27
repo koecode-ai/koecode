@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/hello.json",
+  "title": "hello",
+  "description": "The client's first frame after `auth_status`, also when it is not authenticated: its protocol line and what it is. The engine answers `welcome`, or `close` with `protocol_incompatible` when the versions do not overlap.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "c2s",
+  "x-area": "connection",
+  "properties": {
+    "protocol_version": {
+      "type": "integer",
+      "description": "Highest protocol the client speaks (5)."
+    },
+    "min_protocol_version": {
+      "type": "integer",
+      "description": "Lowest protocol the client speaks."
+    },
+    "client": {
+      "$ref": "../defs/ClientInfo.json",
+      "description": "What the client is."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/Capability.json"
+      },
+      "description": "Additions the client supports."
+    },
+    "device_capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/DeviceCapability.json"
+      },
+      "description": "What the client's device can do for the engine."
+    },
+    "watch": {
+      "$ref": "../defs/ChatWatch.json",
+      "description": "The chats the connection watches from its first event, as `chat.watch` sets them. Omitted: none."
+    }
+  },
+  "required": [
+    "protocol_version",
+    "min_protocol_version",
+    "client"
+  ]
+}

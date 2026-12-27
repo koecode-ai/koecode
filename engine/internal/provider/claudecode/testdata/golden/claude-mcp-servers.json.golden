@@ -1,0 +1,1 @@
+{"mcpServers":{"bare":{"args":[],"command":"bare","type":"stdio"},"events":{"type":"sse","url":"https://y/sse"},"local":{"args":["-v"],"command":"srv","env":{"TOKEN":"s3cr3t-value"},"type":"stdio"},"remote":{"headers":{"Authorization":"Bearer s3cr3t-value"},"type":"http","url":"https://x/mcp"}}}

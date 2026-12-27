@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/git.changed.json",
+  "title": "git.changed",
+  "description": "A watched repository changed (its working tree, or git's state: a commit, a stage, a checkout): refresh it. Sent, once per watched scope, to the connections with a `git.watch` on it. Bursts are grouped: at most about one per second.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "git",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The watched session, when the watch named one. Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The watched project, when the watch named one. Lower-case UUID string."
+    },
+    "repo_root": {
+      "type": "string",
+      "description": "The repository, as the watch named it."
+    }
+  },
+  "required": [
+    "repo_root"
+  ]
+}

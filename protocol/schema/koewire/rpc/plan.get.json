@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.get.json",
+  "title": "plan.get",
+  "description": "A whole plan, with the derived `status` of every step, and the plans whose folders overlap it. Errors: `not_found` for an unknown plan.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.get`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.get`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/Plan.json",
+          "description": "The plan, without approved texts."
+        },
+        "overlaps": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PlanFolderOverlap.json",
+            "description": "An overlap."
+          },
+          "description": "Launched or completed plans of the project whose folders overlap this one's."
+        }
+      },
+      "required": [
+        "plan",
+        "overlaps"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

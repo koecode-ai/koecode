@@ -1,0 +1,24 @@
+{
+  "type": "hello",
+  "protocol_version": 5,
+  "min_protocol_version": 5,
+  "client": {
+    "kind": "android",
+    "is_tablet": true,
+    "device_name": "Pixel Tablet",
+    "app_version": "0.4.0",
+    "os_version": "Android 16 (API 36)",
+    "device_model": "Pixel Tablet"
+  },
+  "device_capabilities": [
+    "webview",
+    "screenshot",
+    "console_logs",
+    "clipboard"
+  ],
+  "watch": {
+    "session_ids": [
+      "0b6f3c6e-6a43-4d8e-9a43-3f1d2c7a9e01"
+    ]
+  }
+}

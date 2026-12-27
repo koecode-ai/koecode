@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Announcement.json",
+  "title": "Announcement",
+  "description": "Discovery of the direct listener during pairing. A failure leaves manual pairing available.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "string",
+      "description": "Current DNS-SD registration state.",
+      "enum": [
+        "off",
+        "starting",
+        "announced",
+        "denied",
+        "conflict",
+        "unavailable"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Actual instance name when announced."
+    },
+    "reason": {
+      "$ref": "../defs/Text.json",
+      "description": "Why discovery was denied, in conflict or unavailable."
+    }
+  },
+  "required": [
+    "state"
+  ]
+}

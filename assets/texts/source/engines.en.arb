@@ -1,0 +1,884 @@
+{
+  "@@locale": "en",
+  "add_engine_add": "Add",
+  "@add_engine_add": {
+    "x-same-text-reason": "The button that adds the engine at the end of the Add engine dialog."
+  },
+  "add_engine_already_paired": "This engine already knows this computer: no PIN is needed.",
+  "add_engine_checking": "Checking the PIN…",
+  "add_engine_confirm_hint": "Continue only if you copied the link from the computer you want to link.",
+  "add_engine_confirm_title": "Pair with {engine}?",
+  "@add_engine_confirm_title": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "add_engine_connecting": "Connecting to {address}…",
+  "@add_engine_connecting": {
+    "placeholders": {
+      "address": {"type": "string"}
+    }
+  },
+  "add_engine_error_certificate_changed": "The engine's certificate is not the one seen when connecting. Nothing was saved. Try again.",
+  "add_engine_error_closed_link": "The link is no longer active. Request a new one on the other computer.",
+  "add_engine_error_closed_pin": "The PIN is no longer active. Request a new code on the other computer.",
+  "add_engine_error_connection_lost": "The connection with the engine was lost while pairing. Nothing was saved. Try again.",
+  "add_engine_error_handshake": "The secure connection with the engine could not be set up.",
+  "add_engine_error_invalid_token": "This code expired or was already used. Request a new one on the other computer and try again.",
+  "add_engine_error_no_client_certificate": "The engine did not get this computer's certificate, so it cannot pair it. This is not a wrong PIN. Try again; if it keeps happening, restart the app.",
+  "add_engine_error_not_saved": "The engine could not be paired. Try again.",
+  "add_engine_error_not_the_engine": "The server that answered is not the engine of this link: the fingerprint does not match. Nothing was sent. Check that you are on the right network and try again.",
+  "add_engine_error_not_verified": "The engine's identity could not be verified: the connection may not be with that engine, someone on this network may be in the middle. Nothing was saved. Pair with the engine's link instead.",
+  "add_engine_error_protocol": "This engine and this app do not share a protocol version. Update KoeCode on the other computer or on this one.",
+  "add_engine_error_refused": "The engine refused the pairing. Start again on the other computer.",
+  "add_engine_error_unreachable": "Cannot connect to the engine. Check that its computer is on and online.",
+  "add_engine_host_placeholder": "server.local or 192.168.1.20",
+  "add_engine_known_hint": "This engine is already in your list.",
+  "add_engine_known_message": "This engine was already paired with this computer: it was not added again.",
+  "add_engine_known_title": "{engine} is already in your list",
+  "@add_engine_known_title": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "add_engine_linking": "Pairing with {engine}…",
+  "@add_engine_linking": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "add_engine_linking_unnamed": "Pairing with the engine…",
+  "add_engine_own_message": "The engine of this code is the one running on this computer: it is already in your list.",
+  "add_engine_own_title": "This is this computer's engine",
+  "add_engine_paired_message": "The engine is connecting. Its sessions show up in the sidebar, in its own group.",
+  "add_engine_paired_title": "{engine} added",
+  "@add_engine_paired_title": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "add_engine_pin_field": "PIN shown by the engine",
+  "add_engine_show_engines": "Show engines",
+  "add_engine_start_over": "Start over",
+  "add_engine_unavailable": "Engines cannot be added here: this window has no connection to the app's core.",
+  "add_engine_use_link": "Use the link",
+  "cert_encoding_failed": "Encoding error",
+  "cert_generation_failed": "Error generating certificate",
+  "cert_identity_not_found": "Identity not found",
+  "cert_invalid": "Invalid certificate",
+  "cert_key_generation_failed": "Error generating private key",
+  "cert_keychain_error": "Keychain error: {status}",
+  "@cert_keychain_error": {
+    "placeholders": {
+      "status": {"type": "int"}
+    }
+  },
+  "connect": "Connect",
+  "connect_now": "Connect now",
+  "connected": "Connected",
+  "connecting": "Connecting…",
+  "@connecting": {
+    "x-same-text-reason": "The state of the connection to an engine or a device."
+  },
+  "connection_address_ip": "IP address",
+  "connection_address_local_name": "Local name",
+  "connection_address_short_name": "Computer name",
+  "connection_addresses": "Addresses advertised by the engine",
+  "connection_check_engine": "Check that its computer is on and online. KoeCode will keep trying.",
+  "connection_check_engines": "Check that their computers are on and online. KoeCode will keep trying.",
+  "connection_failed_engine": "Cannot connect to {name}",
+  "@connection_failed_engine": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "connection_failed_engines": "Cannot connect to your engines",
+  "connection_no_network": "This device is offline",
+  "connection_no_network_advice": "KoeCode will connect as soon as it is back.",
+  "connection_pair_again": "Pair it again with a new code or link.",
+  "connection_path": "Connected through",
+  "connection_path_lan": "Direct connection · local network",
+  "connection_path_last": "{route} · {duration} ago",
+  "@connection_path_last": {
+    "placeholders": {
+      "route": {"type": "string"},
+      "duration": {"type": "string"}
+    }
+  },
+  "connection_path_recent": "{route} · just now",
+  "@connection_path_recent": {
+    "placeholders": {
+      "route": {"type": "string"}
+    }
+  },
+  "connection_path_tailcat_direct": "From any network · direct",
+  "connection_path_tailcat_relay": "From any network · via relay",
+  "connection_path_tailscale": "Tailscale",
+  "connection_path_vpn": "Direct connection · {vpn}",
+  "@connection_path_vpn": {
+    "placeholders": {
+      "vpn": {"type": "string"}
+    }
+  },
+  "connection_see_settings": "Open Settings to see what each one needs.",
+  "connection_settings_confirm": "Apply changes",
+  "connection_settings_denied": "This device does not have permission to change the engine’s connections.",
+  "connection_settings_disconnect": "This change may disconnect this device. You may need to change settings on the computer running the engine to reconnect.",
+  "connection_settings_engine": "Engine connections",
+  "connection_settings_local_only": "Only this computer will be able to use the engine",
+  "connection_settings_local_warning": "Other devices will lose access. You can only restore it on the computer running the engine.",
+  "connection_settings_lost": "Connection lost. Check the engine settings when you reconnect.",
+  "connection_settings_private": "This engine does not use KoeCode servers to connect",
+  "connection_settings_read_failed": "Could not load the engine’s connection settings.",
+  "connection_settings_scope": "These settings affect all devices linked to the engine.",
+  "connection_settings_title": "Connections",
+  "connection_update_app": "Update KoeCode on this device.",
+  "cut_over_failed_message": "Step {step} of 5 failed: {what}. KoeCode already runs on the engine, but some projects or data from the previous version may be missing: it will try again the next time it starts.",
+  "@cut_over_failed_message": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "what": {"type": "string"}
+    }
+  },
+  "cut_over_failed_title": "Could not move to the engine",
+  "cut_over_repair_message": "KoeCode now runs on the engine, but it could not take along the key your devices were paired with. Pair each iPhone and iPad again with “Pair device”.",
+  "cut_over_repair_title": "Pair your iPhones and iPads again",
+  "cut_over_step_hand_over": "remove the previous version's hooks and open the engine to your devices",
+  "cut_over_step_identity": "hand the Mac's identity to the engine",
+  "cut_over_step_import": "import the projects and the data",
+  "cut_over_step_koe": "bring Koe to the engine",
+  "cut_over_step_marker": "record that the move is done",
+  "cut_over_update_devices_message": "This version of KoeCode on the Mac only connects with the same version on iPhone and iPad. Update them from the App Store to keep using them with this Mac.",
+  "cut_over_update_devices_title": "Update KoeCode on your iPhones and iPads",
+  "disconnected": "Disconnected",
+  "engine": "Engine",
+  "@engine": {
+    "x-same-text-reason": "The Engine field of the New session and New project dialogs and of a session's details."
+  },
+  "engine_action_failed": "The engine could not do it: {reason}",
+  "@engine_action_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_action_not_connected": "The engine is not connected: nothing was sent",
+  "engine_action_session_not_running": "The session is not running in the engine: open it again",
+  "engine_action_start_failed": "The session could not be started: {reason}",
+  "@engine_action_start_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_agent_enabled": "Enabled",
+  "engine_agent_label": "Login agent",
+  "@engine_agent_label": {
+    "x-same-text-reason": "The label of the Mac's engine settings row that shows the login agent's state («Agente de inicio»)."
+  },
+  "engine_agent_not_found": "Not available in this build",
+  "engine_agent_not_registered": "Not registered",
+  "engine_agent_requires_approval": "Waiting for approval",
+  "@engine_agent_requires_approval": {
+    "x-same-text-reason": "The state of an agent the engine must approve before it runs, in the engine settings («Pendiente de aprobación»)."
+  },
+  "engine_alert_title": "{title} · {engine}",
+  "@engine_alert_title": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "engine": {"type": "string"}
+    }
+  },
+  "engine_card_accept": "Accepted connections",
+  "engine_card_addresses": "For connecting directly to this engine.",
+  "engine_card_again": "Nothing on the engine will be deleted. To use it again, you will need to link it again.",
+  "engine_card_ask": "Change relay?",
+  "engine_card_auto": "Engines connect automatically when you reopen the app.",
+  "engine_card_away": "This connection will close and no devices will be able to connect. Only the computer running the engine can turn connections back on.",
+  "engine_card_change": "Change",
+  "engine_card_cut_far": "Turn off “From any network”?",
+  "engine_card_cut_near": "Turn off “From your network”?",
+  "engine_card_direct": "Direct",
+  "engine_card_disable": "Turn off",
+  "engine_card_extra": "Alternative address",
+  "engine_card_extra_hint": "Also included in the QR code. For example, a domain or public IP address.",
+  "engine_card_far_hint": "Even away from home, with no setup.",
+  "engine_card_free": "Without Pro, KoeCode connects to one engine. The others stay linked and return automatically when you sign in with Pro.",
+  "engine_card_handover": "Devices connected now will receive the new address. Others will need to connect once from your local network or link again.",
+  "engine_card_last": "Turn off all connections to this engine?",
+  "engine_card_list": "My engines",
+  "engine_card_local": "Only this computer will be able to use it until you turn either connection back on.",
+  "engine_card_log": "Engine log",
+  "engine_card_lose_far": "This connection will close. You can only reconnect from the same network or over a VPN such as Tailscale.",
+  "engine_card_lose_near": "This direct connection will close. To reconnect, use “From any network”.",
+  "engine_card_near": "From your network",
+  "engine_card_near_hint": "Direct connection over your local network, Tailscale or another VPN.",
+  "engine_card_old": "Update the engine",
+  "engine_card_pair": "Link again…",
+  "engine_card_pin": "Identifies this engine when linking.",
+  "engine_card_relay": "Via relay",
+  "engine_card_relay_hint": "Helps connect from other networks. Everything is encrypted.",
+  "engine_card_restart": "Restart engine…",
+  "engine_card_scope": "Changes affect all linked devices.",
+  "engine_card_unlink": "Unlink this engine…",
+  "engine_card_unlink_title": "Unlink {name}?",
+  "@engine_card_unlink_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "engine_card_window_add": "Add…",
+  "engine_card_window_address": "Enter the address",
+  "engine_card_window_address_help": "Find it on the engine’s page on the other computer.",
+  "engine_card_window_address_hint": "A name or an IP address. Include the port only if it differs from 8765.",
+  "engine_card_window_address_invalid": "Check the address and port.",
+  "engine_card_window_alternatives": "Other ways",
+  "engine_card_window_another": "Can’t scan it?",
+  "engine_card_window_change": "Change…",
+  "engine_card_window_code": "Enter the PIN shown on the other computer when you click “Link device”.",
+  "engine_card_window_confirm": "Link",
+  "engine_card_window_continue": "Continue",
+  "engine_card_window_copy": "Copy the link",
+  "engine_card_window_copy_fail": "Could not copy the link.",
+  "engine_card_window_copy_hint": "Paste it on your other device. Don’t share it with anyone else.",
+  "engine_card_window_empty": "No engines yet",
+  "engine_card_window_empty_help": "Check that the other computer is on, on this network and has “From your network” turned on. Click “Link device” there.",
+  "engine_card_window_failed": "Could not link",
+  "engine_card_window_help": "On the other computer, open KoeCode, go to Engines and click “Link device”.",
+  "engine_card_window_local": "Only works on your network",
+  "engine_card_window_local_help": "To use it away from home, turn on “From any network” on this engine.",
+  "engine_card_window_network": "On your network",
+  "engine_card_window_off": "This engine does not accept connections",
+  "engine_card_window_off_help": "To link a device, turn on “From your network” or “From any network” first.",
+  "engine_card_window_one": "You’re already using an engine",
+  "engine_card_window_paste_fail": "Could not read the link. Copy it and press Ctrl+V in this window.",
+  "engine_card_window_pin_help": "Only if both are on the same network.",
+  "engine_card_window_qr": "On the other device, open KoeCode and scan this code.",
+  "engine_card_window_search": "Looking for engines…",
+  "engine_card_window_title": "Link a device",
+  "engine_card_window_unnamed": "Link to this engine?",
+  "engine_card_window_with": "Link to {name}",
+  "@engine_card_window_with": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "engine_card_window_wrong": "Incorrect PIN. Check the PIN currently displayed on the other computer.",
+  "engine_client_identity_unreadable": "This computer's identity cannot be read from the keychain",
+  "engine_color": "Color",
+  "@engine_color": {
+    "x-same-text-reason": "The color that marks an engine in the lists."
+  },
+  "engine_color_blue": "Blue",
+  "engine_color_brown": "Brown",
+  "engine_color_indigo": "Indigo",
+  "engine_color_mint": "Mint",
+  "engine_color_orange": "Orange",
+  "engine_color_pink": "Pink",
+  "engine_color_purple": "Purple",
+  "engine_color_teal": "Teal",
+  "engine_data_failed": "The engine returned an error: {reason}",
+  "@engine_data_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_data_loading": "Connecting to the engine…",
+  "@engine_data_loading": {
+    "x-same-text-reason": "The state of a project's data while the app is still connecting to its engine, in the session's panels."
+  },
+  "engine_data_offline": "No connection to the engine",
+  "engine_data_project_unknown": "The engine does not know this project: {reason}",
+  "@engine_data_project_unknown": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_data_stale": "What you see may not be up to date.",
+  "engine_data_write_failed": "Could not save to the engine: {reason}",
+  "@engine_data_write_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_details": "Engine details",
+  "engine_device_revoke_failed_title": "Could not unpair the device",
+  "engine_duration_days": "{days} d",
+  "@engine_duration_days": {
+    "placeholders": {
+      "days": {"type": "string"}
+    },
+    "x-same-text-reason": "The days of a duration, with a space, beside _hours and _minutes: Android's engine durations and Apple's plan durations."
+  },
+  "engine_duration_hours": "{hours} h",
+  "@engine_duration_hours": {
+    "placeholders": {
+      "hours": {"type": "string"}
+    },
+    "x-same-text-reason": "The hours of a duration, with a space, beside _days and _minutes: Android's engine durations and Apple's plan durations."
+  },
+  "engine_duration_milliseconds": "{milliseconds} ms",
+  "@engine_duration_milliseconds": {
+    "placeholders": {
+      "milliseconds": {"type": "string"}
+    },
+    "x-same-text-reason": "Android's unit for an engine duration under a second, beside engine_duration_seconds, _minutes, _hours and _days."
+  },
+  "engine_duration_minutes": "{minutes} min",
+  "@engine_duration_minutes": {
+    "placeholders": {
+      "minutes": {"type": "string"}
+    }
+  },
+  "engine_duration_seconds": "{seconds} s",
+  "@engine_duration_seconds": {
+    "placeholders": {
+      "seconds": {"type": "string"}
+    },
+    "x-same-text-reason": "One unit of a duration the Android app builds unit by unit («4 min 20 s»), with the other engine_duration_* units; its argument is already formatted."
+  },
+  "engine_exit_code": "exit code {code}",
+  "@engine_exit_code": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+  "engine_exit_signal": "signal {signal}",
+  "@engine_exit_signal": {
+    "placeholders": {
+      "signal": {"type": "int"}
+    }
+  },
+  "engine_failure_binary_missing": "The engine binary is missing: {path}",
+  "@engine_failure_binary_missing": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "engine_failure_binary_not_executable": "The engine binary cannot be run: {path}",
+  "@engine_failure_binary_not_executable": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "engine_failure_connection": "Could not connect to the engine",
+  "engine_failure_exited_repeatedly": "The engine quit {failures} times in a row ({lastExit})",
+  "@engine_failure_exited_repeatedly": {
+    "placeholders": {
+      "failures": {"type": "int"},
+      "lastExit": {"type": "string"}
+    }
+  },
+  "engine_failure_launch": "The engine could not be launched: {error}",
+  "@engine_failure_launch": {
+    "placeholders": {
+      "error": {"type": "string"}
+    }
+  },
+  "engine_failure_not_authenticated": "The engine did not accept the app",
+  "engine_failure_socket_not_ready": "The engine did not open its socket in time: {path}",
+  "@engine_failure_socket_not_ready": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "engine_fallback_name": "Engine",
+  "@engine_fallback_name": {
+    "x-same-text-reason": "The name shown for an engine that has none of its own."
+  },
+  "engine_filter_all": "All",
+  "@engine_filter_all": {
+    "x-same-text-reason": "The filter that shows every engine's sessions; masculine in Spanish («Todos»: los motores)."
+  },
+  "engine_group_fold": "Fold {name}",
+  "@engine_group_fold": {
+    "description": "The arrow of an engine's card in the sidebar, which hides its projects.",
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "engine_group_unfold": "Unfold {name}",
+  "@engine_group_unfold": {
+    "description": "The arrow of an engine's card in the sidebar, which shows its projects.",
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "engine_koe_failed": "The engine could not bring Koe up",
+  "engine_koe_no_connection": "No connection to the engine: Koe is not available",
+  "engine_koe_unavailable": "The engine cannot start Koe now: it has no agent available",
+  "engine_list_separator": ", ",
+  "engine_mobile_failed": "The engine could not apply the change. Try again.",
+  "engine_mobile_limit": "Sign in with Pro to use several engines at once, or unlink your current engine to add another one.",
+  "engine_mode_agent": "Login agent",
+  "@engine_mode_agent": {
+    "x-same-text-reason": "The name of the engine's run mode as a login agent, as opposed to a child of the app («Agente de inicio de sesión»)."
+  },
+  "engine_mode_child": "Process of the app",
+  "engine_name_blank": "The engine's name can't be blank.",
+  "engine_name_field": "Engine name",
+  "engine_name_with_host": "{name} ({host})",
+  "@engine_name_with_host": {
+    "placeholders": {
+      "name": {"type": "string"},
+      "host": {"type": "string"}
+    }
+  },
+  "engine_not_connected_reason": "The engine is not connected.",
+  "engine_notice_connecting": "Connecting to the engine",
+  "@engine_notice_connecting": {
+    "x-same-text-reason": "The initial connection notice title, without a trailing ellipsis."
+  },
+  "engine_notice_detail": "{reason}. {detail}",
+  "@engine_notice_detail": {
+    "placeholders": {
+      "reason": {"type": "string"},
+      "detail": {"type": "string"}
+    }
+  },
+  "engine_notice_failed": "No connection to the engine: {reason}",
+  "@engine_notice_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_notice_hint": "Show connection details",
+  "engine_notice_not_found": "Agent not available in this build: the engine runs as a process of the app.",
+  "engine_notice_queue": "Your conversation is still here. Your messages will go out when the engine reconnects.",
+  "engine_notice_reconnecting": "Reconnecting to the engine",
+  "engine_notice_registration_failed": "The agent could not be registered ({error}): the engine runs as a process of the app.",
+  "@engine_notice_registration_failed": {
+    "placeholders": {
+      "error": {"type": "string"}
+    }
+  },
+  "engine_notice_requires_approval": "Allow KoeCode in Login Items so the engine keeps running when you quit the app. Meanwhile it runs as a process of the app.",
+  "engine_of_row": "Engine: {name}",
+  "@engine_of_row": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "engine_of_this_computer": "Engine of this computer",
+  "engine_offline": "Offline",
+  "engine_offline_reason": "Offline: {reason}",
+  "@engine_offline_reason": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_open_login_items": "Open Login Items",
+  "engine_open_settings": "Engine settings",
+  "engine_os_darwin": "macOS",
+  "engine_page_addresses_footer": "Only this device uses this address. Removing it keeps the addresses advertised by the engine.",
+  "engine_page_connection": "Connection",
+  "engine_page_forget_confirm": "Remove",
+  "@engine_page_forget_confirm": {
+    "x-same-text-reason": "The confirming button that removes an engine from this app."
+  },
+  "engine_page_last_connected": "Last connected",
+  "engine_page_other_address": "Additional address",
+  "engine_page_save_addresses": "Save and reconnect",
+  "engine_pairing_failed_title": "Could not open pairing",
+  "engine_protocol_mismatch": "App protocol {app}, engine protocol {engine}",
+  "@engine_protocol_mismatch": {
+    "placeholders": {
+      "app": {"type": "string"},
+      "engine": {"type": "string"}
+    }
+  },
+  "engine_remedy_local_start": "The engine on this computer has stopped.",
+  "engine_remedy_repair": "Get a new code or link on the computer running the engine.",
+  "engine_remedy_unreachable": "Check that the computer running the engine is on and online. The app will keep trying automatically.",
+  "engine_remedy_update_app": "Update this app to connect to this engine.",
+  "engine_remedy_update_engine": "Update KoeCode on the engine's machine and try again.",
+  "engine_rename_blank": "Type a name for the engine.",
+  "engine_restart_confirm_button": "Restart",
+  "@engine_restart_confirm_button": {
+    "x-same-text-reason": "The button that confirms restarting the engine, in the engine settings."
+  },
+  "engine_restart_confirm_message": "Whatever is running in the engine's sessions is cut. The sessions come back with their conversation when the engine starts again.",
+  "engine_restart_confirm_title": "Restart the engine now?",
+  "engine_restart_failed": "The engine could not be restarted: {error}",
+  "@engine_restart_failed": {
+    "placeholders": {
+      "error": {"type": "string"}
+    }
+  },
+  "engine_restart_outcome_now": "The engine is restarting.",
+  "engine_restart_outcome_scheduled": "The engine will restart once it is idle.",
+  "engine_restart_waits_for_idle": "Restart pending: it waits until no turn, permission or plan is running.",
+  "engine_row_connects_hint": "Tries to connect",
+  "engine_row_opens_details_hint": "Opens the engine's details",
+  "engine_settings_error_generic": "The engine could not do it.",
+  "engine_settings_error_unavailable": "This engine does not allow it from here.",
+  "engine_settings_name": "Name",
+  "@engine_settings_name": {
+    "x-same-text-reason": "The name row of an engine's settings, which can be renamed."
+  },
+  "engine_settings_offline": "Its version, system and updates show once the engine is connected.",
+  "engine_settings_system_value": "{system} ({arch})",
+  "@engine_settings_system_value": {
+    "placeholders": {
+      "system": {"type": "string"},
+      "arch": {"type": "string"}
+    }
+  },
+  "engine_show_log": "Show the log",
+  "engine_state_app_too_old": "Update KoeCode to use this engine",
+  "engine_state_connected": "Engine connected",
+  "engine_state_failed": "The engine could not start",
+  "engine_state_not_started": "The engine is not running",
+  "engine_state_starting": "Starting the engine…",
+  "engine_state_stopped": "Engine stopped",
+  "engine_state_updating": "Updating the engine…",
+  "engine_state_version_mismatch": "This version of the engine is not compatible with the app",
+  "engine_status_incompatible": "Incompatible",
+  "engine_status_label": "{engine}: {status}",
+  "@engine_status_label": {
+    "placeholders": {
+      "engine": {"type": "string"},
+      "status": {"type": "string"}
+    }
+  },
+  "engine_status_unreachable": "Unreachable",
+  "engine_update_applying": "An update is being installed.",
+  "engine_update_available": "Available",
+  "engine_update_channel_beta": "Beta",
+  "engine_update_channel_stable": "Stable",
+  "engine_update_disabled_dev_build": "This engine is a development build: it does not update itself.",
+  "engine_update_disabled_managed_by_app": "This engine is updated by the app it came with: it updates when the app does.",
+  "engine_update_disabled_not_configured": "This engine has no updates set up (its release key is missing).",
+  "engine_update_disabled_unknown": "Updates are turned off on this engine.",
+  "engine_update_error_conflict": "an update is already being applied.",
+  "engine_update_error_download": "the new version could not be downloaded.",
+  "engine_update_error_install": "the new version could not be installed.",
+  "engine_update_error_no_platform": "there is no version for this system.",
+  "engine_update_error_not_writable": "the engine's install folder is not writable.",
+  "engine_update_error_other": "the update failed.",
+  "engine_update_error_updater_off": "updates are not available on this engine.",
+  "engine_update_error_verify": "the downloaded version did not pass verification.",
+  "engine_update_failed": "The engine could not be updated: {reason}",
+  "@engine_update_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_update_held": "Version {version} was rolled back before: it only installs if you ask for it.",
+  "@engine_update_held": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "engine_update_last_error": "Last failure ({when}): {reason}",
+  "@engine_update_last_error": {
+    "placeholders": {
+      "when": {"type": "string"},
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_update_loading": "Checking the updates…",
+  "engine_update_never_checked": "Not yet",
+  "@engine_update_never_checked": {
+    "x-same-text-reason": "The value of the desktop's engine updates row when the engine has never checked for one."
+  },
+  "engine_update_now": "Update now",
+  "engine_update_outcome_now": "Updating to {version}: the engine restarts.",
+  "@engine_update_outcome_now": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "engine_update_outcome_other": "The engine got the request.",
+  "engine_update_outcome_scheduled": "It will update to {version} once the engine is idle.",
+  "@engine_update_outcome_scheduled": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "engine_update_outcome_up_to_date": "The engine is already up to date ({version}).",
+  "@engine_update_outcome_up_to_date": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "engine_update_restart_requested": "A restart was asked for and has not happened yet.",
+  "engine_update_rollback": "Version {version} was rolled back to {restoredTo} ({when}): {reason}",
+  "@engine_update_rollback": {
+    "placeholders": {
+      "version": {"type": "string"},
+      "restoredTo": {"type": "string"},
+      "when": {"type": "string"},
+      "reason": {"type": "string"}
+    }
+  },
+  "engine_update_rollback_crash_loop": "it kept crashing on start.",
+  "engine_update_rollback_deadline": "it did not confirm in time that it worked.",
+  "engine_update_rollback_other": "it did not start properly.",
+  "engine_update_up_to_date": "Up to date",
+  "engine_update_waiting_idle": "An update or a restart waits for the engine to be idle.",
+  "engine_version_label": "Version",
+  "@engine_version_label": {
+    "x-same-text-reason": "The label of an engine's version on its page in the Mac's and the desktop's settings."
+  },
+  "engines_add": "Add engine…",
+  "@engines_add": {
+    "x-same-text-reason": "The Mac's button in Engines settings that opens the add-engine sheet; its ellipsis says a dialog follows."
+  },
+  "engines_add_address": "Address",
+  "engines_add_address_placeholder": "IP, name.local or Tailscale name",
+  "engines_add_fingerprint": "Fingerprint",
+  "engines_add_local_network_denied": "Looking for engines needs the local network permission: turn it on in System Settings › Privacy & Security › Local Network. You can still pair with a link or an address.",
+  "engines_add_name": "Name",
+  "@engines_add_name": {
+    "x-same-text-reason": "The name of the engine being paired, shown in the Mac's add-engine confirmation."
+  },
+  "engines_add_pin": "PIN",
+  "engines_add_port": "Port",
+  "engines_add_try_again": "Try again",
+  "@engines_add_try_again": {
+    "x-same-text-reason": "The button that starts adding an engine again after it failed, on the Mac («Volver a intentarlo»)."
+  },
+  "engines_add_verifying": "Checking…",
+  "@engines_add_verifying": {
+    "x-same-text-reason": "The progress line of the Mac's add-engine sheet while the PIN is checked."
+  },
+  "engines_forgotten_hint": "The engine revoked this computer, or this computer's identity changed. It is not retried: pair it again with a new code from that engine, or remove it.",
+  "engines_hidden_message": "Without Pro, KoeCode works with one engine. Your other engines stay in Settings › Connection, where you can sign in to an account with Pro or unpair them.",
+  "engines_hidden_message_computer": "Without Pro, KoeCode works with this computer's engine. Your other engines stay in Settings › Engines, where you can sign in to an account with Pro or remove them.",
+  "engines_hidden_title": "Your other engines need Pro",
+  "engines_identity_in_file": "This computer's identity for remote engines is not in the system keyring: it is kept in a file only you can read, because the system has no keyring.",
+  "engines_identity_lost": "The system keyring no longer has this computer's identity, so remote engines stay disconnected. If you can get the keyring back, try again. If not, create another identity in Settings › Engines and pair those engines again.",
+  "engines_identity_replace": "Create another identity",
+  "engines_identity_unreadable": "The system keyring did not let the app read this computer's identity, so remote engines stay disconnected. Unlock the keyring and try again.",
+  "engines_needs_pro_hint": "Without Pro, KoeCode doesn't connect to this engine. It stays paired and comes back as soon as you sign in to an account with Pro.",
+  "engines_needs_pro_sign_in": "Sign in",
+  "@engines_needs_pro_sign_in": {
+    "x-same-text-reason": "The button of an engine's «needs Pro» notice that opens Settings › Account."
+  },
+  "engines_never_connected": "Never",
+  "@engines_never_connected": {
+    "x-same-text-reason": "The last connection of an engine that never connected, on its page."
+  },
+  "engines_remote_access": "From any network",
+  "@engines_remote_access": {
+    "x-same-text-reason": "The connection method on the paired engine page."
+  },
+  "engines_removed_still_paired": "{engine} was removed from this computer, but it could not be told: it still has this computer as a paired device until you revoke it there (koecode devices revoke).",
+  "@engines_removed_still_paired": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "engines_removing": "Removing…",
+  "engines_state_forgotten": "No longer recognizes this computer",
+  "engines_state_needs_pro": "Needs Pro",
+  "engines_this_computer": "This computer",
+  "engines_this_computer_version": "This computer · v{version}",
+  "@engines_this_computer_version": {
+    "placeholders": {
+      "version": {"type": "string"}
+    }
+  },
+  "engines_unavailable": "The engines cannot be shown here: this window has no connection to the app's core.",
+  "error_certificate_changed": "The engine's certificate is not the one paired: it was reinstalled, or another server answered. Pair it again if you trust it.",
+  "error_connection_lost": "The connection with the engine was lost.",
+  "error_protocol_incompatible": "This engine and this app do not share a protocol version. Update KoeCode on the engine's computer or on this device.",
+  "error_unpaired": "The engine no longer knows this device. Pair it again.",
+  "error_unreachable": "Check that the computer running the engine is on and online.",
+  "health_warning_body": "A thread pool has been stuck for several seconds. A diagnostic was saved in the debug panel.",
+  "health_warning_engine_client_body": "The engine client has not read anything for a while although it is connected. A diagnostic was saved in the debug panel.",
+  "health_warning_engine_client_title": "KoeCode is not hearing the engine",
+  "health_warning_title": "KoeCode is slow",
+  "host_address": "{host}:{port}",
+  "@host_address": {
+    "placeholders": {
+      "host": {"type": "string"},
+      "port": {"type": "int"}
+    }
+  },
+  "host_none": "None",
+  "@host_none": {
+    "x-same-text-reason": "The local address of an engine on Android's engine page when it has none; masculine in Spanish."
+  },
+  "host_remote_hint": "Tailscale or ZeroTier name, or your own domain",
+  "host_remote_not_saved": "Could not save the additional address",
+  "host_remote_saved": "Additional address saved",
+  "host_removed_by_connection": "{engine} was unpaired. {reason}",
+  "@host_removed_by_connection": {
+    "placeholders": {
+      "engine": {"type": "string"},
+      "reason": {"type": "string"}
+    }
+  },
+  "host_repair_action": "Pair again",
+  "host_status_certificate_rejected": "Engine certificate not recognised",
+  "host_status_mac_needs_update": "This engine needs an update",
+  "host_status_not_paired": "This device is not paired with this engine",
+  "host_status_repair_needed": "This engine needs to be paired again",
+  "host_status_revoked": "The engine has revoked this device’s access",
+  "host_status_unreachable": "Cannot connect to the engine",
+  "host_status_update_koecode": "Update KoeCode",
+  "host_unpair_failed": "The engine could not be unpaired on this device. Try again.",
+  "keep_engine_failed": "The system did not allow the change.",
+  "@keep_engine_failed": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "keep_engine_running": "Keep the engine running after logging out",
+  "@keep_engine_running": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "keep_engine_running_description": "Your sessions keep running after you log out of the desktop.",
+  "@keep_engine_running_description": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "keep_engine_unavailable_no_systemd": "Unavailable on this computer.",
+  "@keep_engine_unavailable_no_systemd": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "keep_engine_unavailable_other": "This computer does not support this option.",
+  "@keep_engine_unavailable_other": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "local_network_address_invalid": "Enter a host name or IP address with an optional port. Use brackets around an IPv6 address when adding a port.",
+  "local_network_address_scope": "The engine advertises this address to all linked devices when direct connection is on.",
+  "local_network_awaiting_identity": "Waiting for the app’s identity",
+  "local_network_awaiting_port": "Port already in use",
+  "local_network_footer": "Opens a port on every network of the computer running the engine, including VPNs. Devices can connect directly and pair with a PIN.",
+  "local_network_listening": "Port open",
+  "local_network_no_port": "This engine started without a network port, so the setting opens none.",
+  "local_network_port_taken": "Another program holds the engine’s address ({address}). Close it and turn the switch on again.",
+  "@local_network_port_taken": {
+    "placeholders": {
+      "address": {"type": "string"}
+    }
+  },
+  "local_network_set_failed": "Could not change direct connection settings",
+  "local_network_title": "Direct connection",
+  "local_network_turn_on": "Turn on",
+  "local_network_unknown": "The direct connection status is unknown.",
+  "local_network_windows_cancel": "If you cancel, Windows will block direct connections and will not ask again.",
+  "@local_network_windows_cancel": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The Windows firewall's question, which only the desktop app on Windows meets."
+  },
+  "local_network_windows_message": "Windows will ask whether “koecode”, KoeCode’s engine, may communicate on your network. Keep private networks (home or work) checked and select “Allow access”.",
+  "local_network_windows_title": "Before you open the engine to your network",
+  "own_engine_adopted": "Running (already started outside the app)",
+  "@own_engine_adopted": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_binary_missing": "The engine is missing from the app",
+  "@own_engine_error_binary_missing": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_exited": "The engine stopped as it started",
+  "@own_engine_error_exited": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_launch_failed": "The engine could not be launched",
+  "@own_engine_error_launch_failed": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_no_data_dir": "No data folder for the engine",
+  "@own_engine_error_no_data_dir": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_not_running": "No engine is running (development: only adopted)",
+  "@own_engine_error_not_running": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_socket_too_long": "The engine's socket path is too long",
+  "@own_engine_error_socket_too_long": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_timeout": "The engine did not answer in time",
+  "@own_engine_error_timeout": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way.",
+    "x-same-text-reason": "One of the desktop's statuses of its own engine, without a final stop like the others: the engine did not start in time."
+  },
+  "own_engine_error_unknown": "Unknown error",
+  "@own_engine_error_unknown": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_error_unsupported_system": "This system cannot run the engine",
+  "@own_engine_error_unsupported_system": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_how_it_runs": "How the engine runs",
+  "@own_engine_how_it_runs": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_started": "Started by the app",
+  "@own_engine_started": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way."
+  },
+  "own_engine_unknown": "Unknown",
+  "@own_engine_unknown": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "How the desktop app runs its own engine on Windows and Linux (its own process, a systemd unit or a task of the Windows session); no other app runs its engine this way.",
+    "x-same-text-reason": "The state of the desktop's own engine when it cannot be read; masculine in Spanish («Desconocido»: el motor)."
+  },
+  "port": "Port: 8765",
+  "reconnecting": "Reconnecting…",
+  "@reconnecting": {
+    "x-same-text-reason": "The state of an engine reconnecting after a successful connection."
+  },
+  "remote_access": "From any network",
+  "@remote_access": {
+    "x-same-text-reason": "The switch in Connections, also named on the paired engine page."
+  },
+  "remote_access_details": "Details",
+  "remote_access_fixed": "The relay was set at engine startup and cannot be changed here.",
+  "remote_access_koecode": "KoeCode (recommended)",
+  "remote_access_none_hint": "Without a relay, other devices need a direct connection even when “From any network” is on.",
+  "remote_access_own": "Custom",
+  "remote_access_relay": "Relay",
+  "remote_access_relay_failed": "Could not verify the relay. The previous setting is unchanged.",
+  "remote_access_rotate": "Change the remote address",
+  "remote_access_rotate_confirm": "Change address",
+  "remote_access_rotate_confirm_message": "The old address will stop working. Devices that miss the new address will need to connect directly or pair again.",
+  "remote_access_rotate_confirm_title": "Change the engine's remote address?",
+  "remote_access_rotate_failed": "Could not change the remote address",
+  "remote_access_rotated": "New address: the next pairing codes carry it",
+  "remote_access_set_failed": "Could not change “From any network”",
+  "remote_access_state_failed": "Not available",
+  "remote_access_state_label": "Status",
+  "@remote_access_state_label": {
+    "x-same-text-reason": "The label of the state row in the From any network section."
+  },
+  "remote_access_state_off": "Off",
+  "remote_access_state_running": "Running",
+  "@remote_access_state_running": {
+    "x-same-text-reason": "The state of the engine's tunnel while it listens, in Connections."
+  },
+  "remote_access_state_starting": "Starting",
+  "@remote_access_state_starting": {
+    "x-same-text-reason": "The state of the engine's tunnel while it starts («Arrancando»)."
+  },
+  "remote_access_unknown": "The status of “From any network” is unknown.",
+  "remote_access_url": "Relay URL",
+  "remote_access_url_invalid": "Enter a valid HTTPS URL for the relay.",
+  "remote_dictation_waits": "This session's engine is not connected: what you dictate waits until it is back.",
+  "syncing_with_mac": "Syncing with {name}...",
+  "@syncing_with_mac": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  }
+}

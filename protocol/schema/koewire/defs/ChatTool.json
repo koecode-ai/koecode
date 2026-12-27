@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatTool.json",
+  "title": "ChatTool",
+  "description": "A tool call of the agent or of one of its subagents.",
+  "type": "object",
+  "properties": {
+    "tool_use_id": {
+      "type": "string",
+      "description": "Tool call id."
+    },
+    "name": {
+      "type": "string",
+      "description": "Tool name."
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Subagent that made the call. Absent for the main agent."
+    },
+    "input": {
+      "type": "object",
+      "x-any": true,
+      "description": "The tool's input. In `chat.upsert` and `chat.history` each text of it is clipped to 4 KiB, and all of it to 32 KiB."
+    },
+    "input_truncated": {
+      "type": "boolean",
+      "description": "The engine clipped `input`: a cut text ends in `…`, and what did not fit is left out. `chat.item` gives the item with the whole input."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "denied"
+      ],
+      "description": "State of the call. Readers keep values they do not know."
+    },
+    "detail": {
+      "$ref": "../defs/ToolDetail.json",
+      "description": "Summary for display, once finished."
+    },
+    "diff": {
+      "$ref": "../defs/Diff.json",
+      "description": "Diff of a file edit: once finished, or as soon as the agent sends it (an ACP agent sends it with the call, before asking its permission)."
+    },
+    "approval": {
+      "$ref": "../defs/ToolApproval.json",
+      "description": "How the engine approved the call on its own, without a permission card: automatically or by an earlier «always». Absent when the call needed no permission or the user answered a card (whose `permission` item has the outcome)."
+    },
+    "denial_reason": {
+      "type": "string",
+      "description": "Why the agent's own auto mode denied the call, verbatim as the agent gave it (Claude Code's classifier, Codex's reviewer). Only with state `denied`. Absent when the agent gave no reason, and on an item rebuilt from the agent's history, which keeps no reason."
+    },
+    "kind": {
+      "$ref": "../defs/ChatToolKind.json",
+      "description": "What the call does, for its icon and how it is shown."
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/ToolLocation.json"
+      },
+      "description": "The files the call works on, from its structured data."
+    },
+    "output": {
+      "$ref": "../defs/ToolOutput.json",
+      "description": "The tail of what the command printed, with its exit code: set on every finished call of kind `execute`."
+    },
+    "duration_ms": {
+      "type": "integer",
+      "description": "How long the call took, in milliseconds, once finished: the agent's own figure when it gives one, otherwise the engine's time between the call's start and its end."
+    }
+  },
+  "required": [
+    "tool_use_id",
+    "name",
+    "state"
+  ]
+}

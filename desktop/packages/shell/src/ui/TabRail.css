@@ -1,0 +1,84 @@
+/*
+ * TabRail: the session's vertical tab rail (apple/Shared/Views/SharedSessionTabBar.swift). A 44 px
+ * column with 8 px vertical padding and 4 px between tabs, on NSColor.windowBackgroundColor. Tabs are 36 × 36 with
+ * radius 8 and a 16 px symbol: the accent on the accent at 15 % when selected, the accent at 70 % on the accent at
+ * 8 % in a side panel, secondary text at rest, and the primary colour at 8 % on hover. The badge sits on the bottom
+ * edge of the tab, 2 px lower. The group divider is 24 px wide with 4 px above and below.
+ */
+@layer koe-ui {
+  .koe-ui-tab-rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--koe-space-2);
+    box-sizing: border-box;
+    width: var(--koe-rail-w);
+    min-height: 0;
+    padding-block: var(--koe-space-4);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--koe-window-bg);
+    scrollbar-width: none;
+  }
+
+  .koe-ui-tab-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The rail's foot: what follows the tabs sits at its bottom. */
+  .koe-ui-tab-rail-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .koe-ui-tab-rail-tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--koe-rail-tab-size);
+    height: var(--koe-rail-tab-size);
+    padding: 0;
+    border: none;
+    border-radius: var(--koe-radius-md);
+    background: none;
+    color: var(--koe-text-secondary);
+    line-height: 1;
+    cursor: default;
+  }
+
+  .koe-ui-tab-rail-tab:hover:not([data-state]) {
+    background-color: var(--koe-pressed);
+  }
+
+  .koe-ui-tab-rail-tab[data-state="selected"] {
+    background-color: var(--koe-selected);
+    color: var(--koe-accent);
+  }
+
+  .koe-ui-tab-rail-tab[data-state="side"] {
+    background-color: var(--koe-selected-secondary);
+    color: color-mix(in srgb, var(--koe-accent) 70%, transparent);
+  }
+
+  .koe-ui-tab-rail-badge {
+    position: absolute;
+    bottom: calc(-1 * var(--koe-space-1));
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .koe-ui-tab-rail-separator {
+    flex: none;
+    width: var(--koe-rail-divider-w);
+    height: 1px;
+    margin-block: var(--koe-space-2);
+    background: var(--koe-separator);
+  }
+}

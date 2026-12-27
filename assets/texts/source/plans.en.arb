@@ -1,0 +1,959 @@
+{
+  "@@locale": "en",
+  "autonomy_log_all_projects": "All projects",
+  "autonomy_log_answer": "Answer: {answer}",
+  "@autonomy_log_answer": {
+    "placeholders": {
+      "answer": {"type": "string"}
+    }
+  },
+  "autonomy_log_answered_on": "On {device} · {time}",
+  "@autonomy_log_answered_on": {
+    "placeholders": {
+      "device": {"type": "string"},
+      "time": {"type": "string"}
+    }
+  },
+  "autonomy_log_closed_by_event": "It closed itself when what it waited for happened",
+  "autonomy_log_closed_by_koe": "Koe resolved it",
+  "autonomy_log_closed_by_session": "Session {session} resolved it",
+  "@autonomy_log_closed_by_session": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "autonomy_log_closed_by_user": "You closed it on {device}",
+  "@autonomy_log_closed_by_user": {
+    "placeholders": {
+      "device": {"type": "string"}
+    }
+  },
+  "autonomy_log_closed_by_you": "You closed it",
+  "autonomy_log_context_added": "Added",
+  "@autonomy_log_context_added": {
+    "x-same-text-reason": "The mark of an added line in a context change of Koe's log; feminine in Spanish («Añadida»: una línea)."
+  },
+  "autonomy_log_context_after": "After",
+  "autonomy_log_context_before": "Before",
+  "autonomy_log_context_changes": "Changes to the context",
+  "autonomy_log_context_cleared": "The context was cleared.",
+  "autonomy_log_context_empty": "(empty)",
+  "autonomy_log_context_folded": "{count, plural, one {… {count} line unchanged} other {… {count} lines unchanged}}",
+  "@autonomy_log_context_folded": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "autonomy_log_context_hide": "Hide the change",
+  "autonomy_log_context_line": "{mark} {line}",
+  "@autonomy_log_context_line": {
+    "placeholders": {
+      "mark": {"type": "string"},
+      "line": {"type": "string"}
+    }
+  },
+  "autonomy_log_context_removed": "Removed",
+  "autonomy_log_context_show": "Show the change",
+  "autonomy_log_context_show_all": "Show it all",
+  "autonomy_log_context_unchanged": "The project still has no context.",
+  "autonomy_log_context_was_empty": "The project had no context before.",
+  "autonomy_log_decision_answered": "You answered: {title}",
+  "@autonomy_log_decision_answered": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "autonomy_log_decision_posted": "Asked you: {title}",
+  "@autonomy_log_decision_posted": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "autonomy_log_decision_resolved": "Resolved without you: {title}",
+  "@autonomy_log_decision_resolved": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "autonomy_log_decision_withdrawn": "Withdrew the question: {title}",
+  "@autonomy_log_decision_withdrawn": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "autonomy_log_delegation": "Koe wrote to {session}",
+  "@autonomy_log_delegation": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "autonomy_log_delegation_refused": "Koe tried to write to {session}",
+  "@autonomy_log_delegation_refused": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "autonomy_log_disagree": "I didn't agree",
+  "autonomy_log_disagree_message": "Tell Koe what you would have done. It will keep it as a preference for next time.",
+  "autonomy_log_disagree_placeholder": "What you would have done",
+  "autonomy_log_disagree_send": "Send to Koe",
+  "autonomy_log_disagree_title": "You didn't agree",
+  "autonomy_log_empty": "Koe hasn't done anything on its own yet.",
+  "autonomy_log_go_to_session": "Go to session",
+  "autonomy_log_imitation": "Koe imitation in {session}",
+  "@autonomy_log_imitation": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "autonomy_log_load_more": "Show more",
+  "@autonomy_log_load_more": {
+    "x-same-text-reason": "The button at the end of Koe's log that loads its next page of entries."
+  },
+  "autonomy_log_look": "Review",
+  "@autonomy_log_look": {
+    "x-same-text-reason": "The mark on an entry of Koe's log that the user should look at."
+  },
+  "autonomy_log_outcome_discarded": "Dropped before it was delivered",
+  "autonomy_log_outcome_expired": "Expired without being delivered",
+  "autonomy_log_outcome_imitation": "Imitation: someone typed Koe's header without going through KoeCode",
+  "autonomy_log_outcome_queued": "Queued: the session was busy",
+  "autonomy_log_outcome_refused": "Refused: the engine didn't let it through",
+  "autonomy_log_outcome_sent": "Typed into the session, not confirmed yet",
+  "autonomy_log_outcome_verified": "Delivered and verified by the session",
+  "autonomy_log_paused": "You paused Koe",
+  "autonomy_log_plan_integrate_refused": "Tried to integrate plan {plan}",
+  "@autonomy_log_plan_integrate_refused": {
+    "placeholders": {
+      "plan": {"type": "string"}
+    }
+  },
+  "autonomy_log_plan_integrated": "Integrated plan {plan}",
+  "@autonomy_log_plan_integrated": {
+    "placeholders": {
+      "plan": {"type": "string"}
+    }
+  },
+  "autonomy_log_plan_start_refused": "Tried to start plan {plan}",
+  "@autonomy_log_plan_start_refused": {
+    "placeholders": {
+      "plan": {"type": "string"}
+    }
+  },
+  "autonomy_log_plan_started": "Started plan {plan}",
+  "@autonomy_log_plan_started": {
+    "placeholders": {
+      "plan": {"type": "string"}
+    }
+  },
+  "autonomy_log_project": "Project",
+  "@autonomy_log_project": {
+    "x-same-text-reason": "The project column of Koe's log of autonomous actions."
+  },
+  "autonomy_log_project_context": "{session} changed the context of {project}",
+  "@autonomy_log_project_context": {
+    "placeholders": {
+      "session": {"type": "string"},
+      "project": {"type": "string"}
+    }
+  },
+  "autonomy_log_reason": "Why: {reason}",
+  "@autonomy_log_reason": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "autonomy_log_resumed": "Koe decides again",
+  "autonomy_log_title": "What Koe did",
+  "autonomy_log_unknown_project": "a project",
+  "autonomy_log_wake": "Koe woke up (events: {count})",
+  "@autonomy_log_wake": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "decision_blocking": "Blocking",
+  "@decision_blocking": {
+    "x-same-text-reason": "The mark of a decision that blocks the session, in the inbox; a verb in Spanish («Bloquea»)."
+  },
+  "decision_blocking_detail": "Something is stopped until you answer",
+  "decision_open_plan": "View plan",
+  "decision_recommendation_reason": "Why Koe recommends it: {reason}",
+  "@decision_recommendation_reason": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "koe_agent_blocked": "Koe runs on {agent}: {state}. Koe does not start until you choose another agent or fix this one.",
+  "@koe_agent_blocked": {
+    "placeholders": {
+      "agent": {"type": "string"},
+      "state": {"type": "string"}
+    }
+  },
+  "koe_agent_change_failed": "Koe's agent did not change",
+  "koe_agent_confirm_change": "Change agent",
+  "koe_agent_confirm_message": "Koe will start a new conversation in {agent} with a handoff of where it was. Its memory, mode and plans stay, and the previous conversation is kept.",
+  "@koe_agent_confirm_message": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "koe_agent_confirm_title": "Move Koe to {agent}?",
+  "@koe_agent_confirm_title": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "koe_agent_field": "Koe's agent",
+  "koe_agent_none": "None yet",
+  "koe_agent_state_not_eligible": "Cannot run Koe",
+  "koe_agent_unavailable_note": "Koe does not start until you choose another agent or fix {agent}.",
+  "@koe_agent_unavailable_note": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "koe_footprint_failed": "Could not change who looks after the session",
+  "koe_footprint_give": "Koe, Look After It",
+  "koe_footprint_mark": "Koe looks after it",
+  "koe_footprint_take": "I'll Look After It",
+  "koe_looking_at_it": "Koe is looking at it",
+  "koe_menu": "Koe options",
+  "koe_menu_pause": "Pause Koe",
+  "koe_menu_resume": "Resume Koe",
+  "koe_message_from": "From Koe",
+  "koe_message_to": "To Koe",
+  "koe_note_lead": "Koe's note",
+  "koe_paused_note": "Paused",
+  "@koe_paused_note": {
+    "x-same-text-reason": "The note beside Koe's row of the Android session list while Koe is paused; feminine-neutral in Spanish («En pausa»)."
+  },
+  "koe_settings_loading": "Loading Koe's settings…",
+  "koe_settings_read_only_reason": "This engine can't check that this app is yours, so it won't let you change this from here. Change it in KoeCode's Mac app or on a linked phone.",
+  "koe_settings_unauthorized": "The engine did not allow this change from this connection. Nothing changed.",
+  "koe_voice": "Koe's voice",
+  "orchestrator_session_name": "Koe",
+  "@orchestrator_session_name": {
+    "x-same-text-reason": "Koe's name: its session in the lists, the sender of its messages and the author of its knowledge entries."
+  },
+  "plan_abort": "Abort",
+  "plan_abort_confirm": "Abort the plan “{title}”? The agents stop; the branch and the work done are kept.",
+  "@plan_abort_confirm": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "plan_action_failed": "The action could not be completed",
+  "plan_agents_worked": "{agents}, with {time} of agent time",
+  "@plan_agents_worked": {
+    "description": "In «More plan data», how many agents worked on the plan and for how long, all their times added («8 h 02 min»).",
+    "placeholders": {
+      "agents": {"type": "int"},
+      "time": {"type": "string"}
+    }
+  },
+  "plan_agents_worked_turns": "{agents}, with {time} of agent time and {turns} turns",
+  "@plan_agents_worked_turns": {
+    "description": "In «More plan data», how many agents worked on the plan, for how long and in how many turns.",
+    "placeholders": {
+      "agents": {"type": "int"},
+      "time": {"type": "string"},
+      "turns": {"type": "string"}
+    }
+  },
+  "plan_all_reviewed": "All reviewed",
+  "@plan_all_reviewed": {
+    "description": "In the header of a completed plan whose changes are all covered by a review."
+  },
+  "plan_answer_send": "Answer and continue",
+  "plan_archive": "Archive plan",
+  "plan_block_fold": "Fold the block",
+  "plan_block_unfold": "Unfold the block",
+  "plan_card_progress": "{done}/{total}",
+  "@plan_card_progress": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_chip": "{title} · {status}",
+  "@plan_chip": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "status": {"type": "string"}
+    }
+  },
+  "plan_chips_more": "+{count}",
+  "@plan_chips_more": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_chips_more_help": "More open plans: {plans}",
+  "@plan_chips_more_help": {
+    "placeholders": {
+      "plans": {"type": "string"}
+    }
+  },
+  "plan_choose_hint": "Shows the other plans to pick another",
+  "plan_closed_item": "{title} · {when}",
+  "@plan_closed_item": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "when": {"type": "string"}
+    }
+  },
+  "plan_closed_plans": "Closed plans",
+  "plan_closed_plans_count": "Closed ({count})",
+  "@plan_closed_plans_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_column_step": "Step",
+  "plan_column_time": "Time",
+  "@plan_column_time": {
+    "description": "The heading of the column of a plan's table that says how long each step took, has been going or has been waiting."
+  },
+  "plan_column_type": "Type",
+  "@plan_column_type": {
+    "x-same-text-reason": "The column of the step's type in the Mac's plan step table."
+  },
+  "plan_contract_approve_starts": "Approving it starts “{step}”.",
+  "@plan_contract_approve_starts": {
+    "description": "Under «Approve this contract?»: the step that starts once the contract is approved.",
+    "placeholders": {
+      "step": {"type": "string"}
+    }
+  },
+  "plan_contract_criteria": "{count, plural, one {It has {count} criterion.} other {It has {count} criteria.}}",
+  "@plan_contract_criteria": {
+    "description": "Under «Approve this contract?», how long the contract is. What approving it does follows.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_control_busy": "Waiting for the engine…",
+  "plan_correction_rounds": "{count, plural, one {{count} round of corrections} other {{count} rounds of corrections}}",
+  "@plan_correction_rounds": {
+    "description": "After «All reviewed», how many times what a review found was corrected.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_criteria_title": "Criteria",
+  "@plan_criteria_title": {
+    "description": "In a review's verdict, the heading of the criteria of the contract it judged; «17 of 19» follows."
+  },
+  "plan_data_agents": "Agents",
+  "@plan_data_agents": {
+    "description": "In «More plan data», the label of how many agents worked on the plan and how much.",
+    "x-same-text-reason": "The label of a plan's agents, in «More plan data»."
+  },
+  "plan_data_branch": "Branch",
+  "@plan_data_branch": {
+    "description": "In «More plan data», the label of the plan's Git branch."
+  },
+  "plan_data_cost": "Cost (as the agents tell it)",
+  "@plan_data_cost": {
+    "description": "In «More plan data», the label of the cost the plan's agents reported."
+  },
+  "plan_data_worktrees": "{count, plural, one {Worktree} other {Worktrees}}",
+  "@plan_data_worktrees": {
+    "description": "In «More plan data», the label of the plan's worktrees. Git's own word, not translated.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_delete": "Delete plan",
+  "plan_delete_confirm": "Delete the plan “{title}”? Its state and steps are removed for good.",
+  "@plan_delete_confirm": {
+    "placeholders": {
+      "title": {"type": "string"}
+    }
+  },
+  "plan_depends_on": "Depends on {list}",
+  "@plan_depends_on": {
+    "placeholders": {
+      "list": {"type": "string"}
+    }
+  },
+  "plan_disk_paused": "Paused for lack of disk: {free} free, and a build needs about {need} on top of the {minimum} kept free. Free some space and resume it.",
+  "@plan_disk_paused": {
+    "placeholders": {
+      "free": {"type": "string"},
+      "need": {"type": "string"},
+      "minimum": {"type": "string"}
+    }
+  },
+  "plan_disk_waiting": "Waiting for disk: the next step needs about {need} and {free} are free ({minimum} kept free). It starts when another build ends.",
+  "@plan_disk_waiting": {
+    "placeholders": {
+      "need": {"type": "string"},
+      "free": {"type": "string"},
+      "minimum": {"type": "string"}
+    }
+  },
+  "plan_elapsed_going": "Running for {duration}",
+  "@plan_elapsed_going": {
+    "description": "In a plan's header, the time since it started, with its duration («5 h 31 min»).",
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_elapsed_took": "Took {duration}",
+  "@plan_elapsed_took": {
+    "description": "In the header of a plan that ended, the time it took, with its duration («9 h 48 min»).",
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_findings_blocking": "{count, plural, one {{count} blocking} other {{count} blocking}}",
+  "@plan_findings_blocking": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_findings_blocking_title": "Blocking",
+  "@plan_findings_blocking_title": {
+    "x-same-text-reason": "The heading of a review's blocking findings in a plan; a plural adjective in Spanish («Bloqueantes»)."
+  },
+  "plan_findings_notes": "{count, plural, one {{count} note} other {{count} notes}}",
+  "@plan_findings_notes": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_findings_notes_title": "Notes",
+  "@plan_findings_notes_title": {
+    "x-same-text-reason": "The heading of a review's notes (findings that do not block) in a plan."
+  },
+  "plan_findings_preexisting": "{count, plural, one {{count} preexisting} other {{count} preexisting}}",
+  "@plan_findings_preexisting": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_findings_preexisting_title": "Preexisting",
+  "plan_gone": "This plan was deleted or archived.",
+  "plan_hold_network": "No connection to the service for {agent}. The plan will try again at {retryAt}.",
+  "@plan_hold_network": {
+    "placeholders": {
+      "agent": {"type": "string"},
+      "retryAt": {"type": "string"}
+    }
+  },
+  "plan_integrate": "Integrate",
+  "plan_integrate_help": "Brings the plan branch into your branch. It stops without touching anything of yours on conflicts or uncommitted changes in the way; when done it removes the worktree, the builds and the branch.",
+  "plan_integrate_unreviewed_accept": "Integrate unreviewed",
+  "plan_integrate_unreviewed_title": "This plan is unreviewed",
+  "plan_load_failed": "Couldn't load the plan.",
+  "plan_mac_slept": "The engine's computer slept {duration} while the plan ran: its agents were frozen and carried on after waking.",
+  "@plan_mac_slept": {
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_mode_approve": "Approve the plan and go on",
+  "plan_mode_card_detail": "The agent only plans while in plan mode. Approve the plan so it carries it out in the same conversation.",
+  "plan_mode_card_title": "Plan mode",
+  "plan_more_data": "More plan data",
+  "@plan_more_data": {
+    "description": "The fold under a plan's steps with its branch, its worktrees, its agents and their cost."
+  },
+  "plan_no_open_plans": "No open plans",
+  "plan_no_steps": "This plan has no steps yet. Ask Koe, or the agent that drafted it, to add them; once it has some you can launch it.",
+  "plan_no_steps_to_launch": "A plan without steps cannot be launched.",
+  "plan_on_battery_engine": "This engine's machine is on battery: if it sleeps, the plan stops until it wakes up.",
+  "plan_open_plans": "{count, plural, one {{count} open plan} other {{count} open plans}}",
+  "@plan_open_plans": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_overlap_blocks_start": "Can't start while the plan “{title}” ({status}) works in {folders}",
+  "@plan_overlap_blocks_start": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "status": {"type": "string"},
+      "folders": {"type": "string"}
+    }
+  },
+  "plan_overlap_unintegrated": "The plan “{title}” is completed but not integrated and also works in {folders}: integrating both may conflict",
+  "@plan_overlap_unintegrated": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "folders": {"type": "string"}
+    }
+  },
+  "plan_parallel_worktrees": "each block in its worktree",
+  "@plan_parallel_worktrees": {
+    "description": "On the label over the steps of a plan that run at the same time, after its title. «Worktree» is Git's word and is not translated."
+  },
+  "plan_pause": "Pause",
+  "@plan_pause": {
+    "x-same-text-reason": "The action that pauses a running plan."
+  },
+  "plan_pieces_progress": "{total, plural, one {{done} of {total} piece} other {{done} of {total} pieces}}",
+  "@plan_pieces_progress": {
+    "description": "The state of a step whose agent split it into pieces, which are the rows under it: how many are done.",
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_resume": "Resume",
+  "plan_review_fix_done": "#{fix} corrected it, and review #{review} judges it.",
+  "@plan_review_fix_done": {
+    "description": "In a review that did not pass: the correction is done, and the review after it has given no verdict yet.",
+    "placeholders": {
+      "fix": {"type": "int"},
+      "review": {"type": "int"}
+    }
+  },
+  "plan_review_fix_going": "#{fix} corrects it, and review #{review} judges it afterwards.",
+  "@plan_review_fix_going": {
+    "description": "In a review that did not pass: the step that corrects what it found and the review after it.",
+    "placeholders": {
+      "fix": {"type": "int"},
+      "review": {"type": "int"}
+    }
+  },
+  "plan_review_fix_not_passed": "#{fix} corrected it in round {round}, and review #{review} does not pass: {met} of {total}.",
+  "@plan_review_fix_not_passed": {
+    "description": "In a review that did not pass: its correction did not pass either, with how many criteria were met.",
+    "placeholders": {
+      "fix": {"type": "int"},
+      "review": {"type": "int"},
+      "round": {"type": "int"},
+      "met": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_review_fix_passed": "#{fix} corrected it in round {round}, and review #{review} passes {met} of {total}.",
+  "@plan_review_fix_passed": {
+    "description": "In a review that did not pass: its correction, and how many criteria the review after it found met.",
+    "placeholders": {
+      "fix": {"type": "int"},
+      "review": {"type": "int"},
+      "round": {"type": "int"},
+      "met": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_review_not_passed": "Not passed",
+  "plan_review_outdated": "Outdated",
+  "plan_review_passed": "Passed",
+  "plan_show_less": "Show less",
+  "@plan_show_less": {
+    "x-same-text-reason": "The button that folds back a plan's long text (its request, a report) in the plan tab."
+  },
+  "plan_show_more": "Show all",
+  "plan_show_plan": "Show plan",
+  "plan_spend_agents": "{count, plural, one {{count} agent} other {{count} agents}}",
+  "@plan_spend_agents": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_spend_agents_help": "Agents launched for its steps and the time they worked, as the engine measures it",
+  "plan_start": "Start plan",
+  "plan_status_aborted": "Aborted",
+  "plan_status_archived": "Archived",
+  "plan_status_completed": "Completed",
+  "plan_status_drafting": "Drafting",
+  "plan_status_merged": "Integrated",
+  "plan_status_needs_attention": "Needs attention",
+  "plan_status_paused": "Paused",
+  "@plan_status_paused": {
+    "x-same-text-reason": "The status of a paused plan («En pausa»), in the plan's header and the session list."
+  },
+  "plan_status_running": "Running",
+  "@plan_status_running": {
+    "x-same-text-reason": "The status of a running plan, in the plan's header and the session list."
+  },
+  "plan_step_accept": "Accept",
+  "plan_step_added_by": "Added by #{number}",
+  "@plan_step_added_by": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "plan_step_added_by_agent": "Added by an agent",
+  "plan_step_added_by_engine": "Added by the engine",
+  "plan_step_agent_time": "Agent time",
+  "@plan_step_agent_time": {
+    "description": "In what a step spent, the label of the time its agents worked."
+  },
+  "plan_step_answer_hint": "With a text, a fresh agent does the step again with your answer.",
+  "plan_step_answer_placeholder": "Your answer for its next agent",
+  "plan_step_approve_contract": "Approve",
+  "@plan_step_approve_contract": {
+    "description": "The button that approves what waits for the person: a step's contract."
+  },
+  "plan_step_approve_question": "Approve this contract?",
+  "@plan_step_approve_question": {
+    "description": "The title of the box of a step whose contract waits for approval."
+  },
+  "plan_step_brief": "Brief",
+  "plan_step_card_answer": "Answer",
+  "plan_step_card_contract": "Review contract",
+  "@plan_step_card_contract": {
+    "description": "The button of the card of a contract that waits for the person's approval, which opens it."
+  },
+  "plan_step_card_review": "Review",
+  "@plan_step_card_review": {
+    "x-same-text-reason": "The button of a plan step stopped for the user's approval, which opens what to approve."
+  },
+  "plan_step_changed_contract_hint": "Approving it freezes it, and what is left of the step is done and judged against it.",
+  "plan_step_changes_hint": "A fresh agent writes the contract again with what you write.",
+  "@plan_step_changes_hint": {
+    "description": "Under the field where the changes to a contract are written."
+  },
+  "plan_step_contract": "Contract",
+  "@plan_step_contract": {
+    "x-same-text-reason": "The heading of a step's contract, in the step's details."
+  },
+  "plan_step_contract_later": "The contract comes when its agent closes the step.",
+  "plan_step_contract_placeholder": "What must change in the contract",
+  "plan_step_cost": "Cost (as the agent tells it)",
+  "@plan_step_cost": {
+    "description": "In what a step spent, the label of the cost its agent reported."
+  },
+  "plan_step_criteria_met": "{total, plural, one {{met} of {total} criterion} other {{met} of {total} criteria}}",
+  "@plan_step_criteria_met": {
+    "placeholders": {
+      "met": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_step_criterion_check": "Checked by: {check}",
+  "@plan_step_criterion_check": {
+    "placeholders": {
+      "check": {"type": "string"}
+    }
+  },
+  "plan_step_criterion_met": "Met",
+  "plan_step_criterion_not_met": "Not met",
+  "plan_step_criterion_number": "Criterion {number}",
+  "@plan_step_criterion_number": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "plan_step_deliver_as_is": "Deliver as it is",
+  "plan_step_deliverable": "What it leaves done",
+  "plan_step_finished": "Finished {date}",
+  "@plan_step_finished": {
+    "placeholders": {
+      "date": {"type": "string"}
+    }
+  },
+  "plan_step_go_on": "Go on as it is",
+  "plan_step_gone": "The plan no longer has this step.",
+  "plan_step_handoff": "Handoff",
+  "plan_step_handoff_deviations": "What it decided on its own",
+  "plan_step_handoff_done": "What it did",
+  "plan_step_handoff_doubts": "Doubts",
+  "plan_step_handoff_later": "The handoff comes when its agent closes the step.",
+  "plan_step_handoff_next": "For the next one",
+  "plan_step_load_failed": "The step could not be read",
+  "plan_step_no_brief": "It only holds other steps: it has no brief of its own.",
+  "@plan_step_no_brief": {
+    "description": "In a step's details, in place of the brief of a step that only holds others."
+  },
+  "plan_step_no_findings": "No findings",
+  "plan_step_not_started": "This step has not started yet.",
+  "@plan_step_not_started": {
+    "description": "In a step's details, in place of the handoff, the verdict or the contract of a step that has not started."
+  },
+  "plan_step_nothing_left": "This step ended without leaving it.",
+  "@plan_step_nothing_left": {
+    "description": "In a step's details, in place of the handoff, the verdict or the contract a finished or skipped step did not leave."
+  },
+  "plan_step_on_hold": "The whole plan is paused, not only this step: it goes on where it left off when you resume the plan with “{resume}”.",
+  "@plan_step_on_hold": {
+    "placeholders": {
+      "resume": {"type": "string"}
+    }
+  },
+  "plan_step_open": "Show the step",
+  "@plan_step_open": {
+    "description": "In the menu of a block of a plan's table, whose click folds it: opens its detail."
+  },
+  "plan_step_planned": "Planned: {what}",
+  "@plan_step_planned": {
+    "description": "The agent and the model a step will run on, which no agent has told yet: «Planned: Claude Code · Opus 5.5».",
+    "placeholders": {
+      "what": {"type": "string"}
+    }
+  },
+  "plan_step_relaunched": "Its agent was cut off and launched again once",
+  "plan_step_request_changes": "Request changes",
+  "@plan_step_request_changes": {
+    "description": "The button of a contract that waits for approval that opens the field to say what must change in it."
+  },
+  "plan_step_retry": "Try again",
+  "@plan_step_retry": {
+    "x-same-text-reason": "The action that runs a stopped plan step again («Reintentar»)."
+  },
+  "plan_step_retry_unanswered": "Try again without answering",
+  "plan_step_round": "Round {round}",
+  "@plan_step_round": {
+    "placeholders": {
+      "round": {"type": "int"}
+    }
+  },
+  "plan_step_send_changes": "Send changes",
+  "@plan_step_send_changes": {
+    "description": "The button that sends back a contract with what must change in it."
+  },
+  "plan_step_skip": "Skip the step",
+  "plan_step_skip_message": "The plan goes on without it. The steps it holds are skipped with it: their agents are stopped, what they committed stays on its branch and what they left uncommitted is set aside.",
+  "plan_step_skip_title": "Skip step #{number}?",
+  "@plan_step_skip_title": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "plan_step_skipped_at": "Skipped {date}",
+  "@plan_step_skipped_at": {
+    "placeholders": {
+      "date": {"type": "string"}
+    }
+  },
+  "plan_step_spend_later": "Known once its agent closes the step.",
+  "@plan_step_spend_later": {
+    "description": "Under «What it spent», while the step's agent works."
+  },
+  "plan_step_started": "Started {date}",
+  "@plan_step_started": {
+    "placeholders": {
+      "date": {"type": "string"}
+    }
+  },
+  "plan_step_status_done": "Done",
+  "@plan_step_status_done": {
+    "x-same-text-reason": "The status of a plan step that has finished («Hecho»)."
+  },
+  "plan_step_status_pending": "Pending",
+  "@plan_step_status_pending": {
+    "x-same-text-reason": "The status of a plan step that waits for the steps before it."
+  },
+  "plan_step_status_ready": "Ready; waits for a free agent",
+  "@plan_step_status_ready": {
+    "description": "The status of a plan step that can start and has no agent yet."
+  },
+  "plan_step_status_running": "Working",
+  "@plan_step_status_running": {
+    "x-same-text-reason": "The status of a plan step an agent works on, in a plan's table and a step's details."
+  },
+  "plan_step_status_skipped": "Skipped",
+  "plan_step_status_stopped": "Stopped",
+  "@plan_step_status_stopped": {
+    "x-same-text-reason": "The status of a plan step that was stopped («Parado»: el paso)."
+  },
+  "plan_step_stop_agent": "Its agent cannot be run",
+  "plan_step_stop_approval": "Waiting for approval",
+  "@plan_step_stop_approval": {
+    "x-same-text-reason": "Why a plan step stopped: it waits for the user's approval («Aprobación pendiente»)."
+  },
+  "plan_step_stop_cannot": "Its agent says it cannot be done",
+  "plan_step_stop_checkpoint": "A checkpoint to accept",
+  "plan_step_stop_contract": "A contract to approve",
+  "plan_step_stop_cut_off": "Its agent was cut off twice",
+  "plan_step_stop_git": "Git failed in its working copy",
+  "plan_step_stop_growth": "Its agent asked for more steps than the plan allows",
+  "plan_step_stop_ownership": "It changed another step's files",
+  "plan_step_stop_question": "Its agent asks",
+  "plan_step_stop_rounds": "A review with blocking findings left",
+  "plan_step_take_as_is": "Accept as it is",
+  "plan_step_took": "What it spent",
+  "plan_step_turns": "Turns",
+  "@plan_step_turns": {
+    "description": "In what a step spent, the label of how many turns its agents took."
+  },
+  "plan_step_type_block": "Block",
+  "plan_step_type_build": "Build",
+  "@plan_step_type_build": {
+    "description": "The work a contract asks for: the type of that step in a plan's table."
+  },
+  "plan_step_type_contract": "Contract",
+  "@plan_step_type_contract": {
+    "x-same-text-reason": "A plan step's type, in the steps table and a step's details."
+  },
+  "plan_step_type_fix": "Correction",
+  "plan_step_type_parallel": "In parallel",
+  "plan_step_type_planner": "Planner",
+  "plan_step_type_review": "Review",
+  "@plan_step_type_review": {
+    "x-same-text-reason": "A plan step's type, a noun in Spanish («Revisión»), in the steps table and a step's details."
+  },
+  "plan_step_type_work": "Work",
+  "plan_step_verdict": "Verdict",
+  "plan_step_verdict_later": "The verdict comes when the reviewer closes the step.",
+  "plan_step_verdict_outdated": "It judged a contract that was changed since: it covers nothing.",
+  "plan_step_verdict_outdated_judged": "What it judged, against the contract before",
+  "plan_step_verdict_outdated_title": "Outdated review",
+  "plan_step_waits_approval": "To approve",
+  "@plan_step_waits_approval": {
+    "description": "The status of a plan step whose contract waits for the person to approve it."
+  },
+  "plan_step_waits_koe": "Waits for Koe",
+  "@plan_step_waits_koe": {
+    "description": "The status of a stopped step in a plan of Koe's, which Koe answers."
+  },
+  "plan_step_waits_person": "Waits for you",
+  "@plan_step_waits_person": {
+    "description": "The status of a stopped plan step the person has to answer. Also in the middle of a line («3 de 5 · te espera»), where the app writes its first letter in lower case."
+  },
+  "plan_steps_fold_all": "Fold all",
+  "@plan_steps_fold_all": {
+    "description": "The button over a plan's table that folds every block."
+  },
+  "plan_steps_in_blocks": "{blocks, plural, one {{steps} in {blocks} block} other {{steps} in {blocks} blocks}}",
+  "@plan_steps_in_blocks": {
+    "description": "Beside «Steps», over a plan's table: its steps and the blocks they are in.",
+    "placeholders": {
+      "steps": {"type": "int"},
+      "blocks": {"type": "int"}
+    }
+  },
+  "plan_steps_progress": "{done} of {total} steps finished",
+  "@plan_steps_progress": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_steps_settled": "{total, plural, one {{done} of {total} step} other {{done} of {total} steps}}",
+  "@plan_steps_settled": {
+    "description": "Beside the bar of a plan's header, how many of its steps are done or skipped.",
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plan_steps_title": "Steps",
+  "plan_steps_unfold_all": "Unfold all",
+  "@plan_steps_unfold_all": {
+    "description": "The button over a plan's table that unfolds every block."
+  },
+  "plan_time_going": "for {duration}",
+  "@plan_time_going": {
+    "description": "In a plan's table, how long a step has been going, with its duration («32 min», «1 h 05 min»).",
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_time_waiting": "{duration} ago",
+  "@plan_time_waiting": {
+    "description": "In a plan's table, how long ago a step stopped, with its duration («57 min»).",
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_to_integrate_detail": "Integrating it brings the branch {branch} into yours.",
+  "@plan_to_integrate_detail": {
+    "description": "On the card of a completed plan, what its «Integrate» button does.",
+    "placeholders": {
+      "branch": {"type": "string"}
+    }
+  },
+  "plan_to_integrate_title": "Done and reviewed: it's yours to integrate",
+  "@plan_to_integrate_title": {
+    "description": "The card of a completed plan that the person integrates."
+  },
+  "plan_to_integrate_unreviewed_title": "Done: it's yours to integrate",
+  "@plan_to_integrate_unreviewed_title": {
+    "description": "The card of a completed plan that the person integrates and that has changes no review covers."
+  },
+  "plan_tokens": "Tokens",
+  "@plan_tokens": {
+    "description": "In what a step spent, the label of the tokens its agents told, each count by its kind."
+  },
+  "plan_tokens_cache_read": "{count} cache read",
+  "@plan_tokens_cache_read": {
+    "placeholders": {
+      "count": {"type": "string"}
+    }
+  },
+  "plan_tokens_cache_write": "{count} cache write",
+  "@plan_tokens_cache_write": {
+    "placeholders": {
+      "count": {"type": "string"}
+    }
+  },
+  "plan_tokens_help": "Tokens as each agent splits them. A count no agent gave is not shown",
+  "plan_tokens_input": "{count} in",
+  "@plan_tokens_input": {
+    "placeholders": {
+      "count": {"type": "string"}
+    }
+  },
+  "plan_tokens_output": "{count} out",
+  "@plan_tokens_output": {
+    "placeholders": {
+      "count": {"type": "string"}
+    }
+  },
+  "plan_tokens_told_by": "as {told} of {agents} agents told",
+  "@plan_tokens_told_by": {
+    "placeholders": {
+      "told": {"type": "int"},
+      "agents": {"type": "int"}
+    }
+  },
+  "plan_tokens_untold": "Tokens not told",
+  "plan_total_cost_help": "Equivalent API cost as reported by Claude Code; not charged separately on a subscription",
+  "plan_total_elapsed_help": "Time since the plan was launched",
+  "plan_unreviewed": "Unreviewed",
+  "plan_unreviewed_help": "A step changed files that no review covers",
+  "plan_unreviewed_steps": "No review covers what these steps changed:",
+  "plan_waiting_since": "waiting for {duration}",
+  "@plan_waiting_since": {
+    "description": "On the card of a step that waits for the person, since when, with its duration («57 min»).",
+    "placeholders": {
+      "duration": {"type": "string"}
+    }
+  },
+  "plan_waits_person_count": "{count, plural, one {{count} waits for you} other {{count} wait for you}}",
+  "@plan_waits_person_count": {
+    "description": "In a plan's header and card, how many of its steps wait for the person.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_working_count": "{count} working",
+  "@plan_working_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_worktree_own": "The plan's own",
+  "@plan_worktree_own": {
+    "description": "In «More plan data», the worktree of a plan that has only one."
+  },
+  "plan_worktrees_lanes": "{count}: the plan's own and one for each parallel block",
+  "@plan_worktrees_lanes": {
+    "description": "In «More plan data», how many worktrees the plan has.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_worktrees_repositories": "{count}: one per repository",
+  "@plan_worktrees_repositories": {
+    "description": "In «More plan data», how many worktrees a plan of several repositories has.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "plan_worktrees_repositories_lanes": "{count}: one per repository and one for each parallel block",
+  "@plan_worktrees_repositories_lanes": {
+    "description": "In «More plan data», how many worktrees a plan of several repositories with parallel blocks has.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
+}

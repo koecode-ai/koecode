@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="128" viewBox="0 0 240 128">
+<g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M31 29H49Q52 29 54 31L59 36Q60 37 62 37H103A8 8 0 0 1 111 45V97A8 8 0 0 1 103 105H31A8 8 0 0 1 23 97V37A8 8 0 0 1 31 29Z" fill="#FFFFFF" stroke="#A1A1A6"/>
+  <line x1="23" y1="47" x2="111" y2="47" stroke="#A1A1A6"/>
+  <polyline points="54,69 47,76 54,83" stroke="#A1A1A6"/>
+  <line x1="70" y1="67" x2="64" y2="85" stroke="#A1A1A6"/>
+  <polyline points="80,69 87,76 80,83" stroke="#A1A1A6"/>
+  <rect x="117" y="68" width="2" height="2" fill="#A1A1A6"/>
+  <rect x="123" y="68" width="2" height="2" fill="#A1A1A6"/>
+  <rect x="129" y="68" width="2" height="2" fill="#A1A1A6"/>
+  <rect x="137" y="17" width="80" height="88" rx="8" fill="#FFFFFF" stroke="#A1A1A6"/>
+  <line x1="137" y1="33" x2="217" y2="33" stroke="#A1A1A6"/>
+  <line x1="145" y1="25" x2="169" y2="25" stroke="#C7C7CC"/>
+  <line x1="202" y1="25" x2="208" y2="25" stroke="#A1A1A6"/>
+  <line x1="205" y1="22" x2="205" y2="28" stroke="#A1A1A6"/>
+  <circle cx="151" cy="47" r="3" fill="#C7C7CC" stroke="#C7C7CC"/>
+  <line x1="159" y1="47" x2="183" y2="47" stroke="#C7C7CC"/>
+  <rect x="143" y="61" width="68" height="16" rx="4" fill="#E5F1FF" stroke="#007AFF"/>
+  <circle cx="151" cy="69" r="3" fill="#007AFF" stroke="#007AFF"/>
+  <line x1="159" y1="69" x2="191" y2="69" stroke="#007AFF"/>
+  <circle cx="151" cy="91" r="3" fill="#C7C7CC" stroke="#C7C7CC"/>
+  <line x1="159" y1="91" x2="187" y2="91" stroke="#C7C7CC"/>
+</g>
+</svg>

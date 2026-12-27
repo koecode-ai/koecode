@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/project.removed.json",
+  "title": "project.removed",
+  "description": "A project was deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "projects",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project id. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "project_id"
+  ]
+}

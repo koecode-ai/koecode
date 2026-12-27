@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>ai.koecode.engine</string>
+	<key>BundleProgram</key>
+	<string>Contents/Helpers/koecode</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>koecode</string>
+		<string>serve</string>
+		<string>--embedded</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>ai.koecode.mac</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentConfig.json",
+  "title": "AgentConfig",
+  "description": "One agent's configuration in the agent settings (`AgentSettings.agents`): what the user saved and what applies.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The agent's catalogue id (`CatalogAgent.id`)."
+    },
+    "permission_mode": {
+      "$ref": "../defs/PermissionMode.json",
+      "description": "The default mode the user saved, one of the agent's `permission_modes`. Absent: none saved. It keeps reading back after the agent stops offering it, but then `effective_permission_mode` is the agent's own."
+    },
+    "effective_permission_mode": {
+      "$ref": "../defs/PermissionMode.json",
+      "description": "The mode its sessions take when they have none of their own: the saved one while the agent offers it, else the agent's own default. `CatalogAgent.default_permission_mode` is this value."
+    },
+    "model": {
+      "type": "string",
+      "description": "The default model the user saved, one of the agent's `models`. Absent: none saved. It keeps reading back after the agent stops offering it, but then `effective_model` is absent."
+    },
+    "effective_model": {
+      "type": "string",
+      "description": "The model its sessions take when they have none of their own (`CatalogAgent.default_model`). Absent: the agent's own choice."
+    },
+    "effort": {
+      "type": "string",
+      "description": "The default effort the user saved, one of the agent's `efforts`. Absent: none saved. It keeps reading back after the agent stops offering it, but then `effective_effort` is absent."
+    },
+    "effective_effort": {
+      "type": "string",
+      "description": "The effort its sessions run with (`CatalogAgent.default_effort`). Absent: the agent's own."
+    },
+    "new_session": {
+      "type": "boolean",
+      "description": "It shows in «New session» (the default). Hiding is for the picker only: `session.create` still runs it."
+    },
+    "new_session_saved": {
+      "type": "boolean",
+      "description": "The user chose `new_session`. Absent: false."
+    },
+    "plans": {
+      "type": "boolean",
+      "description": "Plans may run it, in every role. Always false for an agent that cannot run unattended; true by default for the others."
+    },
+    "plans_saved": {
+      "type": "boolean",
+      "description": "The user chose `plans`. Absent: false."
+    }
+  },
+  "required": [
+    "id",
+    "new_session",
+    "plans"
+  ]
+}

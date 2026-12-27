@@ -1,0 +1,8 @@
+{
+  "backstopMinutes" : 60,
+  "hourlyBudget" : 6,
+  "includesUnfollowedTurns" : true,
+  "isEnabled" : true,
+  "kinds" : [ "processDown", "turnFinished" ],
+  "waitingThresholdMinutes" : 10
+}

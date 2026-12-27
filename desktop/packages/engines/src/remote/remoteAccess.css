@@ -1,0 +1,22 @@
+.koe-remote-access {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-4);
+  align-self: stretch;
+  min-width: 0;
+  text-align: start;
+}
+
+.koe-remote-access-line {
+  box-sizing: border-box;
+  min-height: var(--koe-control-h);
+  padding: var(--koe-space-4) var(--koe-space-5);
+  color: var(--koe-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.koe-remote-access-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding: var(--koe-space-4) var(--koe-space-5);
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertReason.json",
+  "title": "AlertReason",
+  "description": "What an alert is about.\n\n- `permission`: a session asks for permission to use a tool.\n- `question`: a session asks the user a question.\n- `blocked`: a session is blocked (`Alert.block_reason` says why, when the engine knows it).\n- `turn_ended`: a session ended its turn.\n- `plan_needs_you`: a plan whose owner is the user needs the user (a stopped step or an agent held by something only the user can do). A plan of a session or of Koe never alerts as a plan: it blocks the session that answers for it.\n- `plan_finished`: a plan finished. Informs.\n- `koe_message`: Koe tells the user something, without asking for anything.\n- `escalation`: Koe escalates to the user (a `Decision` open).\n- `test`: the test alert of `alert.test`, only through the push relay. Readers ignore an alert whose reason they do not know, or show it by its texts.",
+  "type": "string",
+  "enum": [
+    "permission",
+    "question",
+    "blocked",
+    "turn_ended",
+    "plan_needs_you",
+    "plan_finished",
+    "koe_message",
+    "escalation",
+    "test"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TurnOutcome.json",
+  "title": "TurnOutcome",
+  "description": "How a turn ended (`session.turn_ended`).\n\n- `finished`: the agent ended the turn on its own.\n- `interrupted`: the turn was interrupted (the user cancelled it), its prompt was dropped before the agent took it, or the session ended with the turn open.\n- `denied`: the agent ended the turn after one of its requests (a permission) was denied.\n- `failed`: the turn ended on an error of the agent (a rate limit, an authentication or billing error, a server error); `session.turn_ended.error` says which. The session is then blocked (`SessionWait` kind `blocked`) until the agent takes a prompt or the user stops it.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "finished",
+    "interrupted",
+    "denied",
+    "failed"
+  ]
+}

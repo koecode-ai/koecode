@@ -1,0 +1,23 @@
+/* Generated from assets/project-icons: do not edit. Regenerate with `go -C assets/project-icons run ./cmd/generate`. */
+/* The project icons' names (ProjectIcon.localizedName), by the icon's name. */
+
+"folder" = "Folder";
+"code" = "Code";
+"terminal" = "Terminal";
+"app" = "App";
+"gear" = "Gear";
+"star" = "Star";
+"heart" = "Heart";
+"bookmark" = "Bookmark";
+"flag" = "Flag";
+"bolt" = "Lightning bolt";
+"leaf" = "Leaf";
+"globe" = "Globe";
+"cloud" = "Cloud";
+"server" = "Server";
+"cpu" = "Chip";
+"doc" = "Document";
+"cube" = "Cube";
+"gamecontroller" = "Game controller";
+"music" = "Music";
+"photo" = "Photo";

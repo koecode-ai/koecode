@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TcpState.json",
+  "title": "TcpState",
+  "description": "Where the engine's TCP port for devices stands (`TcpStatus`).\n\n- `none`: the engine has no TCP port and will not open one (`serve --listen none`).\n- `awaiting_identity`: the Mac app's own engine (`serve --embedded`) waits for the app's identity (`identity.import`) before it opens its port.\n- `awaiting_port`: it has the identity, but the address was taken by another process at its last attempt; it tries again at the next `identity.import` or engine start, never on its own.\n- `off`: the user turned off connections from the local network (`local_network.set`): the port stays closed until they are turned on again. Devices still reach the engine through Tailcat.\n- `listening`: devices can connect on `address`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "none",
+    "awaiting_identity",
+    "awaiting_port",
+    "off",
+    "listening"
+  ]
+}

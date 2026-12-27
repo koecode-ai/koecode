@@ -1,0 +1,7 @@
+[
+  ["text follow", "keyboardShow follow", "keyboardHide follow", "open hidden stay", "text stay", "close visible follow", "text follow"],
+  ["up stay", "keyboardShow stay", "history stay", "keyboardHide stay", "permission stay", "send follow"],
+  ["open hidden stay", "keyboardShow stay", "keyboardHide stay", "close hidden stay", "text stay", "down follow", "text follow"],
+  ["open visible follow", "text follow", "close visible follow", "text follow"],
+  ["autoOpen follow", "finish follow", "up stay", "autoOpen stay", "finish stay", "send follow"]
+]

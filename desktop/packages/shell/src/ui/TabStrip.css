@@ -1,0 +1,141 @@
+/*
+ * TabStrip. Regular: the file editor's tabs (apple/Shared/FileExplorer/Views/FileExplorerView.swift), a 36 px
+ * strip with 6 px sides and 2 px between tabs; each tab has 8 × 4 padding and radius 5, 12 px text (medium and
+ * primary when active, secondary otherwise) at most 160 px wide, a 6 px orange dot when modified and an 8 pt
+ * semibold xmark; the active tab is on .secondary at 18 %. Small: the processes panel's tabs
+ * (apple/Shared/Processes/ProjectProcessesPanel.swift), 2 px apart, 22 px high with 10 px sides and radius 5,
+ * a 7 px status dot 6 px before 11 px text (semibold and primary when selected), the selected one on .primary at
+ * 9 %; a failed process has red text.
+ *
+ * The strip is a sliding row (slidingRow.ts), so the focus ring is drawn inside the tab, where it is never
+ * clipped.
+ */
+@layer koe-ui {
+  .koe-ui-tab-strip {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-1);
+    box-sizing: border-box;
+    color: var(--koe-text-secondary);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-callout);
+  }
+
+  .koe-ui-tab-strip[data-size="regular"] {
+    flex: none;
+    height: var(--koe-header-h);
+    padding-inline: var(--koe-space-3);
+  }
+
+  .koe-ui-tab-strip[data-size="small"] {
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-tab-strip-tab {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-width: 0;
+    border-radius: var(--koe-radius-sm);
+  }
+
+  .koe-ui-tab-strip-tab:hover:not([data-selected]) {
+    background-color: var(--koe-hover);
+  }
+
+  .koe-ui-tab-strip[data-size="regular"] .koe-ui-tab-strip-tab[data-selected] {
+    background-color: color-mix(in srgb, var(--koe-text-secondary) 18%, transparent);
+  }
+
+  .koe-ui-tab-strip[data-size="small"] .koe-ui-tab-strip-tab[data-selected] {
+    background-color: color-mix(in srgb, var(--koe-text) 9%, transparent);
+  }
+
+  .koe-ui-tab-strip-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--koe-space-2) var(--koe-space-4);
+    border: none;
+    border-radius: var(--koe-radius-sm);
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    white-space: nowrap;
+    cursor: default;
+  }
+
+  .koe-ui-tab-strip-button:focus-visible {
+    outline-offset: calc(-1 * var(--koe-focus-ring-width));
+  }
+
+  .koe-ui-tab-strip-tab[data-closable] .koe-ui-tab-strip-button {
+    padding-inline-end: 0;
+  }
+
+  .koe-ui-tab-strip[data-size="small"] .koe-ui-tab-strip-button {
+    gap: var(--koe-space-3);
+    height: var(--koe-control-h-sm);
+    padding-block: 0;
+    padding-inline: var(--koe-space-5);
+  }
+
+  .koe-ui-tab-strip-tab[data-selected] .koe-ui-tab-strip-button {
+    color: var(--koe-text);
+  }
+
+  .koe-ui-tab-strip[data-size="regular"] .koe-ui-tab-strip-tab[data-selected] .koe-ui-tab-strip-button {
+    font-weight: var(--koe-weight-medium);
+  }
+
+  .koe-ui-tab-strip[data-size="small"] .koe-ui-tab-strip-tab[data-selected] .koe-ui-tab-strip-button {
+    font-weight: var(--koe-weight-semibold);
+  }
+
+  .koe-ui-tab-strip .koe-ui-tab-strip-tab[data-error] .koe-ui-tab-strip-button {
+    color: var(--koe-system-red);
+  }
+
+  .koe-ui-tab-strip-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .koe-ui-tab-strip[data-size="regular"] .koe-ui-tab-strip-label {
+    max-width: var(--koe-tab-max-w);
+  }
+
+  .koe-ui-tab-strip .koe-ui-tab-strip-status {
+    --koe-ui-dot-size: var(--koe-dot-tab);
+  }
+
+  .koe-ui-tab-strip .koe-ui-tab-strip-modified {
+    --koe-ui-dot-size: var(--koe-dot-dirty);
+  }
+
+  .koe-ui-tab-strip-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--koe-space-8);
+    height: var(--koe-space-8);
+    margin-inline: var(--koe-space-1) var(--koe-space-2);
+    padding: 0;
+    border: none;
+    border-radius: var(--koe-radius-sm);
+    background: none;
+    color: var(--koe-text-secondary);
+    line-height: 1;
+    cursor: default;
+  }
+
+  .koe-ui-tab-strip-close:hover {
+    background-color: var(--koe-pressed);
+    color: var(--koe-text);
+  }
+}

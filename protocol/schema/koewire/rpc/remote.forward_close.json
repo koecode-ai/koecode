@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.forward_close.json",
+  "title": "remote.forward_close",
+  "description": "Close a local forward this connection opened (`remote.forward`): its port stops listening and its connections close. Accepted only over the engine's local Unix socket. Errors: `not_found` (no such forward of this connection).",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.forward_close`.",
+      "properties": {
+        "forward_id": {
+          "type": "string",
+          "description": "The forward, from `remote.forward`."
+        }
+      },
+      "required": [
+        "forward_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.forward_close`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "49b63987-472e-497a-8a32-82ba339adaa4",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "49b63987-472e-497a-8a32-82ba339adaa4",
+      "prompt": "first"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "49b63987-472e-497a-8a32-82ba339adaa4",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "PreCompact",
+      "session_id": "49b63987-472e-497a-8a32-82ba339adaa4"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "49b63987-472e-497a-8a32-82ba339adaa4",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "49b63987-472e-497a-8a32-82ba339adaa4": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "first"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "session.compaction_start",
+        "data": {
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "session.compaction_complete",
+        "data": {
+          "success": true
+        }
+      }
+    ]
+  }
+}

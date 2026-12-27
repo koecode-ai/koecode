@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.changes.json",
+  "title": "git.changes",
+  "description": "The repository's uncommitted changes as raw git output, unparsed: `git diff --cached`, `git diff` and `git ls-files --others --exclude-standard`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.changes`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        }
+      },
+      "required": [
+        "repo_root"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.changes`.",
+      "properties": {
+        "staged_diff": {
+          "type": "string",
+          "description": "Output of `git diff --cached`."
+        },
+        "unstaged_diff": {
+          "type": "string",
+          "description": "Output of `git diff`."
+        },
+        "untracked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Untracked files, relative to `repo_root`."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Some output was cut to fit in a frame: a diff at the start of a file's diff (`diff --git `), the list at an entry."
+        }
+      },
+      "required": [
+        "staged_diff",
+        "unstaged_diff",
+        "untracked"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

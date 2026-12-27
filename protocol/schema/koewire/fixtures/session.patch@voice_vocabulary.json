@@ -1,0 +1,22 @@
+{
+  "type": "session.patch",
+  "seq": 518,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "rev": 43,
+  "changes": {
+    "voice_vocabulary": {
+      "terms": [
+        "KoeCode",
+        "Web KoeCode",
+        "Señal Café",
+        "Koe",
+        "Parakeet",
+        "Tailcat"
+      ],
+      "boosted": [
+        "KoeCode",
+        "Web KoeCode"
+      ]
+    }
+  }
+}

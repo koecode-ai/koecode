@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.reorder.json",
+  "title": "task.reorder",
+  "description": "Reorder pending tasks: the tasks listed take the places they held, in the new order; every other task stays where it is. When an id is not a pending task of the scope, or repeats, nothing changes. The engine also sends `task.reordered`.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.reorder`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Pending tasks of the scope in their new order. Lower-case UUID strings."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id",
+        "task_ids"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.reorder`.",
+      "properties": {
+        "reordered": {
+          "type": "boolean",
+          "description": "False when nothing changed because the ids did not match."
+        }
+      },
+      "required": [
+        "reordered"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

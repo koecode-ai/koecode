@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/LocalNetworkStatus.json",
+  "title": "LocalNetworkStatus",
+  "description": "Connections from the local network: the user's setting and the engine's TCP port for devices (`local_network.status`, `local_network.set`, `local_network.changed`).",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "description": "The user's setting: devices may connect from the local network. With none saved, the engine's default for its system."
+    },
+    "tcp": {
+      "$ref": "../defs/TcpStatus.json",
+      "description": "The engine's TCP port now: `off` while the setting is off, `none` when the engine runs without a port (`serve --listen none`) whatever the setting."
+    },
+    "addresses": {
+      "type": "array",
+      "description": "Whole list in dial order (up to eight). Replace only this engine’s routes, always checking its fingerprint. Empty clears all routes.",
+      "items": {
+        "$ref": "../defs/DirectAddress.json"
+      },
+      "maxItems": 8
+    },
+    "additional_address": {
+      "type": "string",
+      "description": "Additional host or IP with optional port (up to 259 characters). Empty clears the setting.",
+      "maxLength": 259
+    },
+    "announcement": {
+      "$ref": "../defs/Announcement.json",
+      "description": "Discovery on the local network."
+    }
+  },
+  "required": [
+    "enabled",
+    "tcp"
+  ]
+}

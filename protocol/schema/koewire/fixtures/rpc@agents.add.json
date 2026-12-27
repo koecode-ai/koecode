@@ -1,0 +1,12 @@
+{
+  "type": "rpc",
+  "id": "r-agents.add",
+  "method": "agents.add",
+  "params": {
+    "name": "Qwen Code",
+    "command": "qwen",
+    "args": [
+      "--acp"
+    ]
+  }
+}

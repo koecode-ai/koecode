@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/pairing.open.json",
+  "title": "pairing.open",
+  "description": "Open a pairing window (5 minutes; closed by the first success, by `pairing.close` or after 5 failed attempts) and return its PIN and link. Only from a trusted connection.",
+  "type": "object",
+  "x-area": "pairing",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `pairing.open`.",
+      "properties": {
+        "refresh_link": {
+          "type": "string",
+          "description": "Refresh this window after remote.changed without opening another one. Wait while starting, up to the request deadline. Only send after receiving relay_state."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `pairing.open`.",
+      "properties": {
+        "relay_state": {
+          "$ref": "../defs/RemoteState.json",
+          "description": "Relay for this link. Off means disabled by the user. Refresh while starting before displaying a QR."
+        },
+        "pin": {
+          "type": "string",
+          "description": "6-digit PIN; empty when the engine has no TCP port on the local network (`TcpState` other than `listening`): the PIN only pairs over it, and the link is the way then."
+        },
+        "link": {
+          "type": "string",
+          "description": "`koecode://pair?h=…&p=…&fp=…&t=…&n=…` link for a QR code."
+        },
+        "expires_at": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "When the window closes. Milliseconds since 1970-01-01 UTC."
+        }
+      },
+      "required": [
+        "pin",
+        "link",
+        "expires_at"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

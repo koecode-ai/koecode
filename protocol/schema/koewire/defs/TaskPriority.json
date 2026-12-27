@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TaskPriority.json",
+  "title": "TaskPriority",
+  "description": "Priority of a task: `high` (P1), `medium` (P2) or `none`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "high",
+    "medium",
+    "none"
+  ]
+}

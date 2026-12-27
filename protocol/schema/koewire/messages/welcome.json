@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/welcome.json",
+  "title": "welcome",
+  "description": "The engine's answer to `hello`. When `authenticated` is false the client may only call `pairing.claim` and `engine.ping`.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "s2c",
+  "x-area": "connection",
+  "properties": {
+    "protocol_version": {
+      "type": "integer",
+      "description": "Protocol of this connection (5)."
+    },
+    "authenticated": {
+      "type": "boolean",
+      "description": "The client is trusted."
+    },
+    "engine": {
+      "$ref": "../defs/EngineInfo.json",
+      "description": "The engine's identity."
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Id the engine gives this connection for its lifetime: a lower-case UUID. Other frames name connections by it (`terminal.driver.driver_client_id`)."
+    },
+    "device_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The paired device behind this connection. Absent when not authenticated. Lower-case UUID string."
+    },
+    "terminal_device": {
+      "type": "string",
+      "description": "This device as the engine names it where a terminal is open (`terminal.driver.open_on_device`, `Session.agent_terminal_open_on`): the same on every connection of the device (a paired device, the app of the engine's machine); a client with no device that comes back (a command-line client) is its connection. Absent when not authenticated."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/Capability.json"
+      },
+      "description": "Additions the engine supports. Empty for the base catalogue."
+    },
+    "max_frame_bytes": {
+      "type": "integer",
+      "description": "Largest frame either side may send (1 MiB). History pages and terminal buffers are split below it."
+    },
+    "last_seq": {
+      "type": "integer",
+      "description": "The engine's current event sequence number. Events of this connection start after it."
+    },
+    "boot_id": {
+      "type": "string",
+      "description": "Random id of this run of the engine, new at every start. A client keeps it with the `seq` it applies and sends it back in `resync`: `seq` restarts from 0 when the engine restarts, so a different `boot_id` means the client's `last_seq` is meaningless."
+    }
+  },
+  "required": [
+    "protocol_version",
+    "authenticated",
+    "engine",
+    "client_id",
+    "capabilities",
+    "max_frame_bytes",
+    "last_seq"
+  ]
+}

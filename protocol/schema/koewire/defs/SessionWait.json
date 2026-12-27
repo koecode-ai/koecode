@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionWait.json",
+  "title": "SessionWait",
+  "description": "What a session waiting for the user waits for (`Session.waiting_for`), and where the engine learned it. It comes from the engine's one classifier, the same for every agent. When several things wait at once, it is the first of: a startup dialog, a question, a permission, any other block. A turn that ends on an error of the agent, an agent that ends on its own and a message the engine could not deliver are blocks too.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/SessionWaitKind.json",
+      "description": "What it waits for."
+    },
+    "signal": {
+      "$ref": "../defs/WaitSignal.json",
+      "description": "Where the engine learned it: `terminal` is read from the agent's screen and is not firm."
+    },
+    "reason": {
+      "$ref": "../defs/SessionBlockReason.json",
+      "description": "Why the session is blocked: only with kind `blocked`, and only when the engine knows it for certain."
+    },
+    "retry_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the agent said it can be used again (reason `usage_limit`, `credentials` or `service`). The block does not go by itself at that time: it goes when the agent takes a prompt."
+    },
+    "since": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the block began. A block the engine keeps (a failed turn, `agent_exited`, `message_not_delivered`, `auto_mode_denied`) keeps it across a restart of the engine. Only with kind `blocked`."
+    },
+    "plan_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "The plans the session owns that need something, whatever wait wins: present whenever there is one."
+    }
+  },
+  "required": [
+    "kind",
+    "signal"
+  ]
+}

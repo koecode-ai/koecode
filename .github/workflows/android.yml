@@ -1,0 +1,189 @@
+# The same checks as scripts/check.sh, plus the instrumented smoke test on an emulator.
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      # Engine resources and the exhaustive CatalogText mapping compile together.
+      - "assets/texts/**"
+      - "protocol/schema/koewire/texts.yaml"
+      - "protocol/clients/kotlin/koewire/**"
+      # The guide's source and generator: every build generates Android's guide from it.
+      - "assets/guide/**"
+      # The agent icons' source: the step agent-icons checks the drawables generated from it.
+      - "assets/agents/**"
+      # Koe's pixel art and the home's wave, which core/ui's KoePixelArtTest compares with Android's.
+      - "apple/Shared/Views/KoePixelView.swift"
+      # The local account service the account tests build and start.
+      - "engine/tools/appsim/**"
+      - "engine/internal/pushrelay/pushrelaytest/**"
+      - "engine/go.mod"
+      - "assets/signed/**"
+      - "assets/pro/**"
+      # The tables of cases the clients share, which the JVM tests read.
+      - "assets/chat-thread/**"
+      - "assets/connection-notice/**"
+      - "assets/connections/**"
+      - "assets/loopback/**"
+      - "assets/navigation/**"
+      - "assets/plan-table/**"
+      - "protocol/schema/koewire/fixtures/**"
+      - "protocol/schema/koewire/vectors/**"
+      - ".github/workflows/android.yml"
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: android
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # compileSdk of app and core:ui (app/build.gradle.kts).
+  ANDROID_PLATFORM: platforms;android-37.0
+
+jobs:
+  check:
+    name: scripts/check.sh
+    # GitHub's ubuntu-latest, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      # Build outputs outside the checkout, as on the Mac (scripts/check.sh passes it to koewire too).
+      - name: Build directory
+        run: echo "KOECODE_BUILD_DIR=$RUNNER_TEMP/build/android" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Go generates the guide's pages in the build (app/build.gradle.kts) and runs its check (scripts/check.sh), runs
+      # the agent icon generator in check mode and builds the app simulator the account tests
+      # start. The engine's Go is the newest any of them asks for.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      # Only platform-tools: the action's default also asks for the old 'tools' package, which GitHub's image has
+      # preinstalled but a clean SDK cannot install any more.
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+
+      - name: Android platform
+        run: sdkmanager "$ANDROID_PLATFORM"
+
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+
+      # Text("…") literals, the license headers, the guide, the Play documents, the agent icons, assembleDebug, lint, the
+      # JVM tests of every module, koewire's tests, the release without the voice debug commands and the release builds.
+      - name: Check
+        run: scripts/check.sh
+
+      - name: Reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: check-reports
+          path: |
+            ${{ env.KOECODE_BUILD_DIR }}/*/reports/
+            ${{ env.KOECODE_BUILD_DIR }}/koewire/reports/
+          if-no-files-found: ignore
+
+  smoke:
+    name: Smoke test (emulator)
+    # GitHub's ubuntu-latest, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
+    # A pull request from a fork always runs on GitHub's.
+    runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      # Build outputs outside the checkout, as on the Mac (scripts/check.sh passes it to koewire too).
+      - name: Build directory
+        run: echo "KOECODE_BUILD_DIR=$RUNNER_TEMP/build/android" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Go generates the guide's pages in the build (app/build.gradle.kts) and runs its check (scripts/check.sh). The
+      # same Go as the check job's.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      # Only platform-tools: the action's default also asks for the old 'tools' package, which GitHub's image has
+      # preinstalled but a clean SDK cannot install any more.
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+
+      - name: Android platform
+        run: sdkmanager "$ANDROID_PLATFORM"
+
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+
+      # Hardware acceleration for the emulator on GitHub's Linux runners. An own runner has it already: its user is in
+      # the kvm group, and it has no sudo.
+      - name: Enable KVM
+        if: runner.environment == 'github-hosted'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # FakeHostsRule skips engine-backed screens unless both addresses reach the runner.
+      - name: Start both demo engines and wait for their control ports
+        run: |
+          source scripts/common.sh
+          start_fake_hosts smoke 10.0.2.2 8777 2 --scenario demo
+          echo "FAKE_HOSTS_PID=$hosts_pid" >> "$GITHUB_ENV"
+          echo "FIRST_ENGINE_ARG=${host_args[0]}" >> "$GITHUB_ENV"
+          echo "SECOND_ENGINE_ARG=${host_args[1]}" >> "$GITHUB_ENV"
+
+      # The same system image and device as the local AVD koecode-f1 (android-35, google_apis, pixel_7), in the
+      # runner's architecture. Without a profile the action's device has a small screen, where the first run's welcome
+      # does not fit.
+      - name: Smoke test
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot-save -gpu swiftshader_indirect
+          disable-animations: true
+          # An action's step does not take the workflow's defaults.run.working-directory.
+          working-directory: android
+          script: ./gradlew --console=plain -Pkoewire.buildDir="$KOECODE_BUILD_DIR/koewire" connectedDebugAndroidTest "${FIRST_ENGINE_ARG:?}" "${SECOND_ENGINE_ARG:?}"
+
+      - name: Stop the demo engines
+        if: always() && env.FAKE_HOSTS_PID != ''
+        run: |
+          source scripts/common.sh
+          hosts_pid="$FAKE_HOSTS_PID"
+          stop_fake_hosts
+
+      - name: Reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-test-reports
+          path: ${{ env.KOECODE_BUILD_DIR }}/app/reports/androidTests/
+          if-no-files-found: ignore

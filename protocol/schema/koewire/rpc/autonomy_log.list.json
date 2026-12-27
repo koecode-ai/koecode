@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/autonomy_log.list.json",
+  "title": "autonomy_log.list",
+  "description": "A page of «What Koe did», newest first: at most 100 items older than `before`.",
+  "type": "object",
+  "x-area": "autonomy_log",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `autonomy_log.list`.",
+      "properties": {
+        "before": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "Only items older than this: the `at` of the oldest item shown. Missing for the first page. Milliseconds since 1970-01-01 UTC."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `autonomy_log.list`.",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/AutonomyLogItem.json",
+            "description": "An item."
+          },
+          "description": "The page."
+        },
+        "has_more": {
+          "type": "boolean",
+          "description": "Older items remain."
+        }
+      },
+      "required": [
+        "items",
+        "has_more"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

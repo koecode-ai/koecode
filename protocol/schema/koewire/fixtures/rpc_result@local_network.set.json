@@ -1,0 +1,13 @@
+{
+  "type": "rpc_result",
+  "id": "r-local_network.set",
+  "result": {
+    "status": {
+      "enabled": false,
+      "tcp": {
+        "state": "off",
+        "address": ":8765"
+      }
+    }
+  }
+}

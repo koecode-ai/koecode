@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/remote.changed.json",
+  "title": "remote.changed",
+  "description": "The engine's remote access changed: its setting (`remote.set`) or where it stands, a rotation (`remote.rotate`) included, which goes through `starting` and back to `running`. It never carries the address: a client that keeps the engine's `tc` gets the current one with `remote.tailcat` once it is `running`, and a local client with `remote.status`.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "remote",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "description": "The user's setting: remote access is on."
+    },
+    "state": {
+      "$ref": "../defs/RemoteState.json",
+      "description": "Where it stands now."
+    },
+    "reason": {
+      "$ref": "../defs/Text.json",
+      "description": "Why the tunnel failed, is starting or is off while enabled (waiting for a device or no relay selected)."
+    },
+    "relay": {
+      "$ref": "../defs/Relay.json",
+      "description": "Selected relay, independent of enabled."
+    },
+    "relay_fixed": {
+      "type": "boolean",
+      "description": "A startup override prevents changing the relay."
+    }
+  },
+  "required": [
+    "enabled",
+    "state"
+  ]
+}

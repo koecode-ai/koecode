@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/device.register_push.json",
+  "title": "device.register_push",
+  "description": "Register (or replace) this device's push channel. The engine sends every alert there, whether the device is connected or not.\n\n`apns` (iPhone and iPad) and `fcm` (Android) go through KoeCode's push relay (capability `push_relay`): the engine keeps the token, the keys and the relay's permit the device got for this engine (`relay_permit`), and sends each alert with that permit. The engine never asks the relay for a permit itself: a device registered without one gets no alert through the relay, only those over its connection. Each registration replaces the last one, permit included. Every registered device gets every alert of the engine; the user's four switches (`alert.settings`) only say which ones sound.\n\nErrors: `invalid_params` (a token the relay does not take: for `apns` hex digits, for `fcm` `[A-Za-z0-9_:-]`, at most 4096 bytes either way; missing or malformed `keys`; a `relay_permit` that is not JSON text of at most 8192 bytes; for `apns` a missing or unknown `environment`), `unavailable` (a provider this engine does not serve, which is every one when it was built without the relay).",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `device.register_push`.",
+      "properties": {
+        "provider": {
+          "$ref": "../defs/PushProvider.json",
+          "description": "Push channel."
+        },
+        "token": {
+          "type": "string",
+          "description": "Device token: for `apns` the APNs device token in hex digits, for `fcm` the registration token."
+        },
+        "environment": {
+          "$ref": "../defs/ApnsEnvironment.json",
+          "description": "APNs environment of the token (`apns`, where it is required): the one of the build that got it.",
+          "x-capability": "push_relay"
+        },
+        "keys": {
+          "$ref": "../defs/PushKeys.json",
+          "description": "Subscription keys, required."
+        },
+        "relay_permit": {
+          "type": "string",
+          "description": "The push relay's permit for this device and this engine, as the relay gave it to the device (its JSON text, at most 8192 bytes): opaque to the engine, which sends it unchanged with each alert for this device. Absent: the device has no permit, and gets no alert through the relay. A permit the relay refuses is dropped until the device registers a new one.",
+          "x-capability": "push_relay"
+        }
+      },
+      "required": [
+        "provider"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `device.register_push`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

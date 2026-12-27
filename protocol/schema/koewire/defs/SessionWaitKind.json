@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionWaitKind.json",
+  "title": "SessionWaitKind",
+  "description": "What a session waiting for the user waits for (`SessionWait.kind`).\n\n- `question`: a question the agent asks (`pending_permission.question`), answered with `session.answer_question`.\n- `permission`: a tool waiting for permission (`pending_permission`), or a message of another session that the agent's CLI holds for the user's approval in its terminal (`holding_peer_message`), which only the user answers.\n- `blocked`: the session cannot go on until the user sees to something, said by `SessionWait.reason` when the engine knows it for certain: a dialog of the agent answered in its terminal, a usage limit, the agent's credentials or service, the agent that ended on its own, a message the engine could not deliver, a call the agent's auto mode denied, or a plan of the session that needs something.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "question",
+    "permission",
+    "blocked"
+  ]
+}

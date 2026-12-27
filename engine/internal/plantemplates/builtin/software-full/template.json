@@ -1,0 +1,33 @@
+{
+  "when": "Delicate software work: a protocol, security, storage, a piece others build on, or anything where what «done» means has to be written down and agreed before it is built. It writes the requirements and the design of a block once, and reviews the block against a contract that cites them.",
+  "steps": [
+    {
+      "title": "<The block: what it delivers>",
+      "template": "software-full",
+      "brief": "<What this block delivers and why, what is in and what is out, and what is already decided.>",
+      "steps": [
+        {
+          "title": "Requirements and contract",
+          "template": "software-full",
+          "kind": "contract",
+          "checkpoint": true,
+          "brief": "Write the requirements of this block, and then distil its contract from them.\n\nRequirements first. Read what the block is asked, and the code and the documents it touches, until you can say what must be true when it is done. Write them to `<specs folder>/spec.md`, following the document `spec-template.md` of this template: `plan_templates` with `name` `software-full` and `document` `spec-template.md` gives its text. Adapt it instead of filling it in: drop its header lines about a feature branch, a date, a status and an input, remove its HTML comments and the sections that do not apply, and leave no placeholder. Say what and why, never how: the user stories in order of priority, each with acceptance scenarios (Given, When, Then) that someone can check by running the product, a command or a test, or by reading the code; the functional requirements; the edge cases; and what you assumed. Commit the file.\n\nThen the contract. Its criteria are the acceptance scenarios that decide whether the block is right, distilled: a few, each naming the scenario of spec.md it comes from and how it is checked. The specification reasons, at length; the contract is what a reviewer checks one by one. If the block is too big for one contract, say so in your handoff and propose how to split it.",
+          "deliverable": "`<specs folder>/spec.md`, committed, and the contract of the block"
+        },
+        {
+          "title": "Design and breakdown",
+          "template": "software-full",
+          "planner": true,
+          "brief": "Design this block and break it into the steps that build it. You build nothing of it yourself.\n\nRead `<specs folder>/spec.md`, the block's contract and the code the block touches. Write the design to `<specs folder>/plan.md`, following the document `plan-template.md` of this template (`plan_templates` with `name` `software-full` and `document` `plan-template.md` gives its text): the approach, the pieces it touches and how they fit, each decision with its reason, and what is left out. Adapt the document as the specification was adapted: no placeholders, no sections that do not apply. Commit it.\n\nThen add the steps that build it, with `add_steps`, in the order they must be done. The document `tasks-template.md`, fetched the same way, shows how a breakdown is ordered (what everything else needs first, then one user story at a time, each checkable alone); the steps you add are that breakdown, so write no tasks.md. Each step is a piece that one fresh agent builds in one sitting, and its brief stands alone: what to build, which part of spec.md and plan.md it follows, the quick check it runs before closing (the project's fast check; the full one is the review's, once) and what it leaves done. Give every step you add `template`: `software-full`. Parts that can be built at the same time go inside a step of mode `parallel`, each with `workspace` and its own `paths`, with a step after it that makes them fit. Add no review: the review of the block comes after your steps and judges them all.",
+          "deliverable": "`<specs folder>/plan.md`, committed, and the steps that build the block"
+        },
+        {
+          "title": "Review of the block",
+          "template": "software-full",
+          "kind": "review",
+          "brief": "The criteria of the contract cite the scenarios of `<specs folder>/spec.md`, and `<specs folder>/plan.md` is the design the block was built to."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentUsage.json",
+  "title": "AgentUsage",
+  "description": "What agents spent, added up over every agent of a step.",
+  "type": "object",
+  "properties": {
+    "wall_clock_ms": {
+      "type": "integer",
+      "description": "Time the agents ran, in milliseconds."
+    },
+    "turns": {
+      "type": "integer",
+      "description": "Turns."
+    },
+    "input_tokens": {
+      "type": "integer",
+      "description": "Input tokens."
+    },
+    "output_tokens": {
+      "type": "integer",
+      "description": "Output tokens."
+    },
+    "cost_micro_usd": {
+      "type": "integer",
+      "description": "Cost the agents reported, in millionths of a US dollar. Absent when none reported it."
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The model each agent ran on, as the CLI reported it at start; several when a step ran more than once with different models."
+    }
+  },
+  "required": [
+    "wall_clock_ms",
+    "turns",
+    "input_tokens",
+    "output_tokens"
+  ]
+}

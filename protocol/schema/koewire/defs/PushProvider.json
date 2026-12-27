@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PushProvider.json",
+  "title": "PushProvider",
+  "description": "Push channel of a device.\n\n- `apns`: an APNs device token, through KoeCode's push relay (capability `push_relay`): iPhone and iPad.\n- `fcm`: a Firebase Cloud Messaging registration token, through KoeCode's push relay (capability `push_relay`): Android.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "apns",
+    "fcm"
+  ]
+}

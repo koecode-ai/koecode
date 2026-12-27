@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DirectAddress.json",
+  "title": "DirectAddress",
+  "description": "One direct route to the pinned engine.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "description": "How the engine obtained this route.",
+      "enum": [
+        "local_name",
+        "short_name",
+        "additional",
+        "ip"
+      ]
+    },
+    "host": {
+      "type": "string",
+      "description": "ASCII DNS name or unbracketed IP literal (1–253 characters).",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "port": {
+      "type": "integer",
+      "description": "Effective TCP port (1–65535).",
+      "minimum": 1,
+      "maximum": 65535
+    }
+  },
+  "required": [
+    "kind",
+    "host",
+    "port"
+  ]
+}

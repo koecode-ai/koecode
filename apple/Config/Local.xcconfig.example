@@ -1,0 +1,44 @@
+// Your own build settings. Copy this file to Config/Local.xcconfig (git ignores
+// it) and fill in what you use; anything you leave out keeps the neutral
+// default of Config/Base.xcconfig. Write `//` in URLs as `/$()/`: in an
+// xcconfig file `//` starts a comment.
+
+// Official Think Big Labs builds only. Remove the team, signing identity,
+// bundle prefix and app service overrides below, including SDK-specific ones.
+// Keep Sparkle, telemetry and Meta settings. To use the publisher's team and
+// shared CloudKit container, uncomment this line and move it to the end of Local.xcconfig.
+// #include "ThinkBigLabs.xcconfig"
+
+// Your Apple developer team id (Xcode > Settings > Accounts), and the Mac
+// app signed with your development certificate instead of ad hoc.
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_IDENTITY[sdk=macosx*] = Apple Development
+
+// Your reverse-DNS prefix for the bundle identifiers.
+KOECODE_BUNDLE_ID_PREFIX = com.example.koecode
+
+// YES once your App IDs have CloudKit, push notifications and
+// the associated domain. The pushes come through KoeCode's relay, whose APNs
+// key belongs to the team that publishes KoeCode: a build with another team or
+// bundle id gets no pushes from it.
+// KOECODE_APP_SERVICES = YES
+// KOECODE_ASSOCIATED_DOMAIN = example.com
+// KOECODE_ICLOUD_CONTAINER = iCloud.com.example.koecode.shared
+// YES once Apple has granted your team the notification filtering entitlement.
+// KOECODE_NOTIFICATION_FILTERING = YES
+
+// TelemetryDeck: one app id per platform. Leave them out for no telemetry.
+// KOECODE_TELEMETRYDECK_APP_ID_MACOS = 00000000-0000-0000-0000-000000000000
+// KOECODE_TELEMETRYDECK_APP_ID_IOS = 00000000-0000-0000-0000-000000000000
+
+// Sparkle: your appcast and the EdDSA public key of the key that signs your
+// updates (Sparkle's generate_keys). Leave them out for no automatic updates.
+// KOECODE_SPARKLE_FEED_URL = https:/$()/example.com/appcast.xml
+// KOECODE_SPARKLE_PUBLIC_KEY = <base64 EdDSA public key>
+
+// Meta Ray-Ban glasses on iOS, in Debug and Fast builds. Release builds (App
+// Store) leave them out while Meta does not allow its toolkit there.
+// KOECODE_GLASSES = YES
+// Your app in Meta's Wearables Developer Center, used by Release builds.
+// KOECODE_META_APP_ID = 0
+// KOECODE_META_CLIENT_TOKEN = AR|<app id>|<client token>

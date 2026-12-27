@@ -1,0 +1,81 @@
+/*
+ * Settings › Conversation: what the shared form primitives (FormGroup, FormRow, Select, Switch, Button, Progress)
+ * do not draw, from tokens only.
+ * - slider row: the slider and its value, the value right-aligned in secondary tabular figures in a slot as wide as
+ *   the Mac's `Text(…).frame(width: 45)` (apple/Shared/Views/SharedConversationSettingsView.swift);
+ * - a line of a group that is not a label/control row (the test buttons, «Cargando voces…»), padded as a row;
+ * - a model's progress bar beside «Cancelar», so a running download keeps the row's height.
+ */
+.koe-voice-slider,
+.koe-voice-model-actions {
+  --koe-voice-slider-w: 180px;
+  --koe-voice-slider-value-w: 45px;
+  --koe-voice-model-progress-w: 96px;
+}
+
+.koe-voice-settings-line {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  box-sizing: border-box;
+  min-height: var(--koe-control-h);
+  padding: var(--koe-space-4) var(--koe-space-5);
+}
+
+.koe-voice-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+}
+
+.koe-voice-slider-control {
+  inline-size: var(--koe-voice-slider-w);
+  min-width: 0;
+  margin: 0;
+}
+
+.koe-voice-slider-value {
+  flex: none;
+  min-width: var(--koe-voice-slider-value-w);
+  color: var(--koe-text-secondary);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.koe-voice-model[data-state="failed"] [data-role="status"] {
+  color: var(--koe-system-red);
+}
+
+.koe-voice-model-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+}
+
+.koe-voice-model-progress {
+  inline-size: var(--koe-voice-model-progress-w);
+}
+
+.koe-voice-model-confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 0 var(--koe-space-5) var(--koe-space-4);
+  font-size: var(--koe-text-subheadline);
+}
+
+.koe-voice-model-confirm-text {
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.koe-voice-missing,
+[data-group="detection"] [data-state="absent"] [data-role="status"] {
+  color: var(--koe-system-red);
+}
+
+[data-unavailable="true"] > .koe-ui-form-group-rows > .koe-ui-form-row:not(:first-child) {
+  opacity: 0.5;
+}

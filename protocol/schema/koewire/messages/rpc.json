@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/rpc.json",
+  "title": "rpc",
+  "description": "A call. Client → engine: every request of the protocol (the methods of `rpc/`). Engine → client: device RPC, only with the `device_rpc` capability. The callee answers with exactly one `rpc_result` with the same `id`, to the calling connection only. A method the callee does not know, or does not implement, answers `error.code = unknown_method`: that is also how a client answers a device RPC it cannot do.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "both",
+  "x-area": "engine",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Call id, unique per connection and direction."
+    },
+    "method": {
+      "type": "string",
+      "description": "Method name (`session.send`)."
+    },
+    "params": {
+      "type": "object",
+      "x-any": true,
+      "description": "The method's params (`rpc/<method>.json`). Absent when the method takes none."
+    }
+  },
+  "required": [
+    "id",
+    "method"
+  ]
+}

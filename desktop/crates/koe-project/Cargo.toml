@@ -1,0 +1,68 @@
+[package]
+name = "koe-project"
+description = "KoeCode desktop: what the work in a project needs of the system, opening a file of this computer with its default app, showing it in the file manager, and the Web tab's page webview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-project"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain launcher, which its tests use.
+tauri = [
+    "dep:tauri",
+    "dep:tauri-plugin",
+    "dep:block2",
+    "dep:objc2",
+    "dep:cairo-rs",
+    "dep:webkit2gtk",
+    "dep:webview2-com",
+    "dep:windows",
+]
+
+[dependencies]
+# A remote engine's page reaches that engine's loopback through its own tunnel proxy, over the engine's connection.
+koe-connections = { path = "../koe-connections" }
+koe-tunnel-proxy = { path = "../koe-tunnel-proxy" }
+serde = { version = "1", features = ["derive"] }
+# The previews' random ids (the version koe-tunnel-proxy uses).
+getrandom = "0.3"
+# `unstable`: the multiwebview (`Window::add_child`), for the Web tab's page webview.
+tauri = { version = "2", features = ["unstable"], optional = true }
+thiserror = "2"
+url = "2"
+
+# The page webview's screenshot, history and load failures on macOS (WKWebView), as wry reaches it.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = { version = "0.6", optional = true }
+objc2 = { version = "0.6", optional = true }
+
+# The same on WebKitGTK (Linux and the BSDs): the versions wry uses; cairo for the snapshot's PNG.
+[target.'cfg(any(target_os = "linux", target_os = "dragonfly", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))'.dependencies]
+cairo-rs = { version = "0.18", features = ["png"], optional = true }
+# v2_38: the `authenticate` signal's request (`is_for_proxy`, `is_retry`, its host and port), as wry builds it.
+webkit2gtk = { version = "2.0", features = ["v2_38"], optional = true }
+
+# The screenshot on Windows: WebView2's `CapturePreview` into a memory stream, the versions wry uses.
+[target.'cfg(windows)'.dependencies]
+webview2-com = { version = "0.39", optional = true }
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell"], optional = true }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+base64 = "0.22"
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread"] }
+tempfile = "3"
+# `test`: a context without tauri.conf.json, for the real page webview's test.
+tauri = { version = "2", features = ["unstable", "test"] }
+# The page webview test reads the screenshot's pixels.
+png = "0.18"
+
+# A real page webview in a window: it needs a display, so it only runs with KOE_WEBVIEW_TEST=1.
+[[test]]
+name = "page_webview"
+harness = false
+required-features = ["tauri"]

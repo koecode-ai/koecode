@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-plan.delete",
+  "method": "plan.delete",
+  "params": {
+    "plan_id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b"
+  }
+}

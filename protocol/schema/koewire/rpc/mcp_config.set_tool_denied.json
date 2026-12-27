@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.set_tool_denied.json",
+  "title": "mcp_config.set_tool_denied",
+  "description": "Deny or allow one tool of a server in a project: `mcp__<server>__<tool>` in `permissions.deny` of `.claude/settings.local.json` of every folder of the project. A denied tool is not offered to the model; the server still starts. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.set_tool_denied`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "server": {
+          "type": "string",
+          "description": "Server name."
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name."
+        },
+        "denied": {
+          "type": "boolean",
+          "description": "Deny it, or allow it again."
+        }
+      },
+      "required": [
+        "project_id",
+        "server",
+        "tool",
+        "denied"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.set_tool_denied`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

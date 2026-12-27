@@ -1,0 +1,15 @@
+[argv]
+$REC/recexe
+-p
+--input-format
+stream-json
+--output-format
+stream-json
+--verbose
+--no-session-persistence
+--strict-mcp-config
+--settings
+{"disableAllHooks":true}
+[env]
+MODELS=1
+-CLAUDE_CODE_SESSION_ID

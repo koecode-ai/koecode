@@ -1,0 +1,6 @@
+{
+  "type": "rpc",
+  "id": "r-local_network.status",
+  "method": "local_network.status",
+  "params": {}
+}

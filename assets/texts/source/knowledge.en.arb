@@ -1,0 +1,140 @@
+{
+  "@@locale": "en",
+  "knowledge_attached_files": "Attached files",
+  "knowledge_author_user": "You",
+  "@knowledge_author_user": {
+    "x-same-text-reason": "Who wrote a knowledge entry, when it was the user."
+  },
+  "knowledge_body_failed": "The entry could not be read.",
+  "knowledge_byline": "{author} · {when}",
+  "@knowledge_byline": {
+    "placeholders": {
+      "author": {"type": "string"},
+      "when": {"type": "string"}
+    }
+  },
+  "knowledge_changed": "Changed {when}",
+  "@knowledge_changed": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When a knowledge entry was changed («Cambiada»: la entrada)."
+  },
+  "knowledge_changed_by_orchestrator": "Changed {when} by Koe",
+  "@knowledge_changed_by_orchestrator": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When Koe changed a knowledge entry («Cambiada»: la entrada)."
+  },
+  "knowledge_changed_by_session": "Changed {when} by the session “{session}”",
+  "@knowledge_changed_by_session": {
+    "placeholders": {
+      "when": {"type": "string"},
+      "session": {"type": "string"}
+    },
+    "x-same-text-reason": "When a session changed a knowledge entry («Cambiada»: la entrada)."
+  },
+  "knowledge_changed_by_user": "Changed {when} by you",
+  "@knowledge_changed_by_user": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When the user changed a knowledge entry («Cambiada»: la entrada)."
+  },
+  "knowledge_changed_while_editing": "This entry changed while you were editing it. If you save, your version will replace it.",
+  "knowledge_context_row_empty": "Not written yet",
+  "knowledge_context_row_summary": "What the project is. Loaded whole into every session.",
+  "knowledge_convert_to_note": "Convert to note",
+  "knowledge_convert_to_procedure": "Convert to procedure",
+  "knowledge_delete_message": "It will be moved to the Trash and agents will stop seeing it.",
+  "knowledge_delete_title": "Delete “{title}”?",
+  "@knowledge_delete_title": {
+    "placeholders": {
+      "title": {"type": "string"}
+    },
+    "x-same-text-reason": "The title of the confirmation that deletes a knowledge entry, with its title in quotes."
+  },
+  "knowledge_edit_title": "Edit entry",
+  "knowledge_editing": "Editing",
+  "@knowledge_editing": {
+    "x-same-text-reason": "The title of a knowledge entry open to be edited."
+  },
+  "knowledge_empty_message": "Keep here how things are done (procedures) and what's worth knowing (notes): agents see the index and read each entry when they need it. You can also ask Koe to save one.",
+  "knowledge_empty_title": "Nothing saved yet",
+  "knowledge_error_not_found": "This entry no longer exists.",
+  "knowledge_error_slug_taken": "Another entry here already uses that name.",
+  "knowledge_field_body": "Content (Markdown)",
+  "knowledge_field_description": "Description: when to use it",
+  "knowledge_field_kind": "Kind",
+  "knowledge_field_slug": "Identifier",
+  "knowledge_field_slug_help": "Optional. Lowercase letters, digits and hyphens; left empty, it comes from the title. It is the skill's name and how agents refer to the entry.",
+  "knowledge_field_summary": "Description",
+  "knowledge_field_summary_prompt": "One line: when to use it",
+  "knowledge_field_tags": "Tags",
+  "knowledge_field_tags_prompt": "Comma separated",
+  "knowledge_field_title": "Title",
+  "@knowledge_field_title": {
+    "x-same-text-reason": "The title field of the knowledge entry editor."
+  },
+  "knowledge_field_title_prompt": "Publish a release",
+  "knowledge_global_explanation": "Procedures and notes for all your projects. Every session sees them; only you and Koe write them.",
+  "knowledge_global_footnote": "What applies to all your projects lives in Koe's “Knowledge” tab.",
+  "knowledge_global_footnote_iphone": "What applies to all your projects is in Koe's knowledge: in the ⋯ menu of its chat, or by long-pressing its band in the list.",
+  "knowledge_global_title": "Global knowledge",
+  "knowledge_kind_note": "Note",
+  "@knowledge_kind_note": {
+    "x-same-text-reason": "The kind of a knowledge entry that is a note."
+  },
+  "knowledge_kind_procedure": "Procedure",
+  "knowledge_list_failed": "The knowledge base could not be loaded.",
+  "knowledge_list_none": "No entries",
+  "knowledge_load_failed": "Couldn't load the knowledge base.",
+  "knowledge_loading": "Loading the knowledge base…",
+  "knowledge_make_note": "Turn into a note",
+  "knowledge_make_procedure": "Turn into a procedure",
+  "knowledge_mark_reviewed": "Mark as reviewed",
+  "knowledge_more_actions": "More actions",
+  "knowledge_new": "Add",
+  "@knowledge_new": {
+    "x-same-text-reason": "The button that adds an entry to the knowledge base."
+  },
+  "knowledge_new_note": "New note",
+  "knowledge_new_procedure": "New procedure",
+  "knowledge_not_reviewed": "Not reviewed",
+  "knowledge_not_reviewed_by_orchestrator": "Koe wrote it and you haven't reviewed it yet.",
+  "knowledge_not_reviewed_by_session": "The session “{session}” wrote it and you haven't reviewed it yet.",
+  "@knowledge_not_reviewed_by_session": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "knowledge_not_reviewed_note": "You haven't reviewed it yet.",
+  "knowledge_not_saved_yet": "Not saved",
+  "knowledge_note_help": "Information: a decision and its reasons, history, a detail. Agents see its description and read it when they need it.",
+  "knowledge_procedure_help": "How to do something. Agents see it as a skill and load it when needed; you can call it with {skill}.",
+  "@knowledge_procedure_help": {
+    "placeholders": {
+      "skill": {"type": "string"}
+    }
+  },
+  "knowledge_remote_invalid_request": "Invalid request",
+  "knowledge_remote_loading": "Loading the engine's knowledge base…",
+  "knowledge_remote_no_connection": "Not connected to the engine",
+  "@knowledge_remote_no_connection": {
+    "x-same-text-reason": "The error of a call to the engine made while it is not connected, under the screen that made it."
+  },
+  "knowledge_remote_no_response": "The engine did not answer",
+  "knowledge_scope_global": "Global",
+  "knowledge_search": "Search",
+  "knowledge_search_clear": "Clear the search",
+  "knowledge_search_empty": "No entry has those words.",
+  "knowledge_search_failed": "Couldn't search the knowledge base.",
+  "knowledge_section_title": "Knowledge base",
+  "knowledge_skill_name_help": "Skill name: type it in the agent's terminal to load it.",
+  "knowledge_tab": "Knowledge",
+  "knowledge_use_new": "Use the new one",
+  "@knowledge_use_new": {
+    "x-same-text-reason": "The button that takes the newer version of a knowledge entry («Usar la nueva»: la entrada)."
+  }
+}

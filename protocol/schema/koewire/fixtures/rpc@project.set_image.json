@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-project.set_image",
+  "method": "project.set_image",
+  "params": {
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP438HwHwAGmAKHfbWTmQAAAABJRU5ErkJggg=="
+  }
+}

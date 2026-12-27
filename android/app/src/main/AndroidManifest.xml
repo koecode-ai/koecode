@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The hosts (engines and the Mac app) over WebSocket; Wi-Fi or cellular decides which host first. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- The QR scanner of the pairing screen (asked when the user scans); without a camera, the link is pasted. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!--
+      Voice: the microphone (asked in context when voice is turned on), and the audio routes
+      (setCommunicationDevice and the communication mode for Bluetooth headsets).
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!--
+      VoiceService, the app's only foreground service: the mic goes on with the screen locked while voice mode
+      is on (type microphone). In the background the engines reach the phone by push.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Android 13+: the notifications (permissions, questions, turns, voice mode), asked in context. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <queries>
+        <!-- Android 11+ filters the speech services used by SpeechRecognizer and TextToSpeech. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- The file viewer checks for handlers before opening the chooser. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".KoeCodeApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/full_backup_content"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="33"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KoeCode">
+
+        <!--
+          TelemetryDeck's SDK would start itself from its manifest settings at every launch: removed, so only
+          KoeCodeApplication starts it, and only when the build has the publisher's app id (docs/android.md, «Telemetry»).
+        -->
+        <provider
+            android:name="com.telemetrydeck.sdk.TelemetryDeckInitProvider"
+            android:authorities="${applicationId}.TelemetryDeckInitProvider"
+            tools:node="remove" />
+
+        <!--
+          Firebase would start itself from its manifest provider at every launch: removed, so only the push code
+          starts it, and only when the build has the publisher's Firebase app and the phone has Google Play
+          services. Its automatic token, its analytics and its delivery metrics stay off.
+        -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="firebase_analytics_collection_deactivated"
+            android:value="true" />
+        <meta-data
+            android:name="delivery_metrics_exported_to_big_query_enabled"
+            android:value="false" />
+
+        <!--
+          The only activity. Links (AppLink) arrive in onCreate or, with the app open, in onNewIntent.
+          Turning the device, a keyboard or a window resize do not rebuild it: Compose follows the new
+          configuration, and the views it holds (a session's WebView with its history, the terminal) stay.
+          adjustResize: the keyboard does not pan the window; each screen makes room for it itself
+          (imePadding), so the header stays and only what is under it goes up, once.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--
+              The app's links, listed in AppLink: koecode://pair?… (pairing), koecode://session/… (a session's
+              chat), koecode://web/… (its web view), koecode://plan/… (a plan), koecode://escalation/… (one of
+              Koe's escalations) and koecode://sessions (the list).
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="koecode" />
+                <data android:host="pair" />
+                <data android:host="session" />
+                <data android:host="web" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Voice mode: started by VoiceCoordinator when voice goes on (with the app in front), stopped by itself
+          when it ends. Its notification's buttons (mute, skip, finish) are intents to it.
+        -->
+        <service
+            android:name=".voice.VoiceService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- FCM's data messages: every push of the relay, encrypted for this install. -->
+        <service
+            android:name=".push.KoePushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!--
+          «Abrir con…» in the files' viewer (docs/android.md): the app's own FileProvider, which shares only the viewer's
+          copies (res/xml/viewer_paths.xml, in the cache, out of the backup), read-only and per URI to the app chosen.
+        -->
+        <provider
+            android:name=".feature.files.ViewerFileProvider"
+            android:authorities="${applicationId}.viewer"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <!-- Read by FileProvider.getUriForFile (static), which does not see a path resource given to the constructor. -->
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/viewer_paths" />
+        </provider>
+
+        <!-- The buttons of an alert's notification (permission, question, escalation): answered without opening the app. -->
+        <receiver
+            android:name=".notifications.AlertActionReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

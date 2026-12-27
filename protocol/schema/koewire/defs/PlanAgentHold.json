@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanAgentHold.json",
+  "title": "PlanAgentHold",
+  "description": "An agent of a launched plan that failed through no fault of the step (a usage limit, its credentials, its service, its launch): the engine launches none of the plan's jobs on it until `retry_at`, spends no attempt and blocks no step; the jobs on other agents go on. An agent the user does not allow in plans is held too (`plan_hold_not_allowed`), with no `retry_at`: its jobs are launched again when the user allows it. It goes from the plan's state by itself when the hold ends.",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "string",
+      "description": "The agent held: an id of the agent catalogue (`agents.list`)."
+    },
+    "cause": {
+      "$ref": "../defs/PlanHoldCause.json",
+      "description": "Why it is held."
+    },
+    "retry_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When the engine launches the agent again: the reset time plus a margin, or the end of a backoff (1 to 30 min) when the agent gave no time. Missing for `plan_hold_not_allowed`: that hold has no time, and the agent is launched again when the user allows it in plans. Milliseconds since 1970-01-01 UTC."
+    },
+    "resets_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "The reset time the agent gave; missing when it did not say. Milliseconds since 1970-01-01 UTC."
+    },
+    "text": {
+      "$ref": "../defs/Text.json",
+      "description": "The hold for the user: the agent, the cause and until when (or until what, for a hold with no time), or what to do."
+    }
+  },
+  "required": [
+    "agent",
+    "cause",
+    "text"
+  ]
+}

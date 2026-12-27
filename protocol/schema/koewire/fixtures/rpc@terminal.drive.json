@@ -1,0 +1,11 @@
+{
+  "type": "rpc",
+  "id": "r-terminal.drive",
+  "method": "terminal.drive",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "slot": "agent",
+    "cols": 100,
+    "rows": 30
+  }
+}

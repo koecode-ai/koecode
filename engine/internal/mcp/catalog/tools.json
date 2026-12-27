@@ -1,0 +1,2633 @@
+[
+  {
+    "name": "copy_to_clipboard",
+    "description": "Copy text to the user's clipboard: on the device they last wrote or spoke to you from, and on every computer of theirs with the KoeCode app. Chat cards cannot be selected, so this is the way to hand the user text to paste elsewhere. Returns which devices got it.",
+    "inputSchema": {
+      "properties": {
+        "text": {
+          "description": "The exact text, verbatim (no added quotes or code fences)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "open_webview",
+    "description": "Open a web page for the user, on the device they last wrote or spoke to you from (iPhone, iPad, Android or a computer's KoeCode app), in a web preview the webview_* tools can inspect; if it cannot show it, on this computer. Pass `target` only when the user asks for another place. A page that opens in a browser instead (the result says so) cannot be inspected. Never open pages with a shell command (`open`, `xdg-open`). Only open pages the user asked for or that are clearly part of the task.\n\nFor a local HTML file or folder (a mockup with its assets) pass its path as `url`: KoeCode serves it, so start no server.\n\nFor a server on this machine always pass a localhost URL as it is (http://localhost:5173): the preview reaches this machine's localhost through KoeCode, so keep the server on localhost (no --host). Never use the LAN IP or .local name: it may be unreachable from the device.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "presentation": {
+          "description": "Preview layout on an iPad or a computer: fullscreen (default), the whole session, or split, on the right of the panel on screen",
+          "enum": [
+            "fullscreen",
+            "split"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "description": "Where to open it, only when the user asks for a place: `computer` for this computer, or a connected device by its name or kind (as a result's Target line names it, e.g. `iPad`). Omit it to open on the device the user last wrote or spoke to you from",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title (iOS preview only)",
+          "type": "string"
+        },
+        "url": {
+          "description": "The URL to open; or a local HTML file or folder (absolute, or relative to your session's folder), which KoeCode serves read-only and opens like a localhost page",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "webview_navigate",
+    "description": "Navigate the web preview open_webview opened, on the device where it is: load a `url` in it, or go back, forward or reload with `action`. Pages in a browser cannot be driven.",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "description": "back, forward or reload (instead of `url`)",
+          "enum": [
+            "back",
+            "forward",
+            "reload"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute URL to load (instead of `action`); for a server on this machine its localhost URL as it is, which the preview reaches through KoeCode",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "webview_console_logs",
+    "description": "Read the console messages, uncaught errors and unhandled rejections of the web preview open_webview opened, on the device where it is.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {
+        "clear": {
+          "description": "Empty the buffer after reading, so the next call returns only new messages (default false)",
+          "type": "boolean"
+        },
+        "level": {
+          "description": "Only this level",
+          "enum": [
+            "log",
+            "info",
+            "warn",
+            "error",
+            "debug"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "description": "How many of the latest messages (default 200)",
+          "type": "integer"
+        },
+        "pattern": {
+          "description": "Regex a message must match",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "webview_screenshot",
+    "description": "A screenshot of the web preview open_webview opened, on the device where it is, to check how a page renders.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_tasks",
+    "description": "List the project's tasks, a page at a time: the open ones first, then the last finished. The list leaves out the long texts (`has_notes`, `resolution_excerpt`): before working on a task, read it whole with `task_id`. By default your session's area plus the general tasks (no area), or the whole project if your session has no area.",
+    "permission": {
+      "read_only": true,
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "all": {
+          "description": "Every task of the project, whatever its area",
+          "type": "boolean"
+        },
+        "area": {
+          "description": "Only this area (case-insensitive); \"\" for only the general tasks",
+          "type": "string"
+        },
+        "cursor": {
+          "description": "The next page: the cursor the answer before ended with, with the same arguments",
+          "type": "string"
+        },
+        "project": {
+          "description": "Another project: UUID or (partial) name, case-insensitive. Default: your session's.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Only this status",
+          "enum": [
+            "pending",
+            "in_progress",
+            "done"
+          ],
+          "type": "string"
+        },
+        "task_id": {
+          "description": "Only this task (UUID), whole, with its notes and its resolution; every other argument is ignored",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_task",
+    "description": "Create a task in your session's project and area; returns its id. `area` leaves it for another part of the project (\"\" makes it general), `project` puts it in another project.\n\nAnother agent may pick it up later in a fresh session, with no memory of this conversation and no way to ask you: write `notes` as a self-contained brief. A task with only a title gives poor results.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "area": {
+          "description": "Area of the project; default: your session's. \"\" makes it general.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "The brief: why (the goal), what to change, where (files, areas), constraints, what not to change and what you already ruled out, and how to verify it is done. Include context the next agent would otherwise rediscover.",
+          "type": "string"
+        },
+        "priority": {
+          "description": "high, medium or none",
+          "enum": [
+            "high",
+            "medium",
+            "none"
+          ],
+          "type": "string"
+        },
+        "project": {
+          "description": "Another project: UUID or (partial) name, case-insensitive. Default: your session's.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Short and imperative, naming the outcome; it is what the user sees in the list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_task",
+    "description": "Update a task of any project by its UUID; only the fields you pass change. Set `status` in_progress when you start it. When you finish it, fill `resolution` with what you did and how to verify it: a resolution without `status` sets it to done. Keep `notes` for the original requirement; never overwrite it with the resolution.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "area": {
+          "description": "New area; \"\" makes the task general",
+          "type": "string"
+        },
+        "edits": {
+          "description": "Changes to part of `notes` or `resolution` (an edited resolution counts as one for the status), instead of resending it whole: each replaces `old_string`, the exact current text, with `new_string`. `old_string` must appear once (add text around it until it does) unless `replace_all`. Applied in order, all or nothing.",
+          "items": {
+            "properties": {
+              "field": {
+                "description": "Which text: notes or resolution",
+                "enum": [
+                  "notes",
+                  "resolution"
+                ],
+                "type": "string"
+              },
+              "new_string": {
+                "description": "Its replacement (empty deletes `old_string`)",
+                "type": "string"
+              },
+              "old_string": {
+                "description": "The exact text to replace, as it is now",
+                "type": "string"
+              },
+              "replace_all": {
+                "description": "Replace every occurrence (default false)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "old_string",
+              "new_string"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "description": "The requirement and its context. \"\" clears it.",
+          "type": "string"
+        },
+        "priority": {
+          "description": "high, medium or none",
+          "enum": [
+            "high",
+            "medium",
+            "none"
+          ],
+          "type": "string"
+        },
+        "resolution": {
+          "description": "What you did and how to verify it. \"\" clears it.",
+          "type": "string"
+        },
+        "status": {
+          "description": "New status",
+          "enum": [
+            "pending",
+            "in_progress",
+            "done"
+          ],
+          "type": "string"
+        },
+        "task_id": {
+          "description": "UUID of the task (list_tasks)",
+          "type": "string"
+        },
+        "title": {
+          "description": "New title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "delete_task",
+    "description": "Delete a task by its UUID, from whichever project holds it.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "task_id": {
+          "description": "UUID of the task",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sessions",
+    "description": "List the sessions: name, project, folder, running status and state (idle, working, compacting, waiting_for_user, starting, stopped), waiting_for while it waits for the user ({kind: question, permission or blocked, with a block's reason (such as usage_limit, agent_exited, startup_dialog) and retry_at when known; signal: hook, protocol or engine when reported, terminal when only read from its screen}), waiting_since and queued_messages (messages waiting to be delivered to it); each project's main session is is_main. Sessions that need the user are needs_attention, with attention_reason (permission, question, blocked with its block_reason and retry_at when known, or turn_ended: it ended a turn the user has not answered), waiting_since and attention_rank (1 = waiting longest). When the user asks to go to the next session that needs them, open the one marked is_next_needing_attention with open_session, by its id. To write to a session use send_message.",
+    "permission": {
+      "read_only": true,
+      "allowed": true,
+      "koe_allowed": true
+    },
+    "always_load": [
+      "orchestrator"
+    ],
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_agents",
+    "description": "List the agents this engine can run sessions with, as «New session» offers them: id (create_session's `agent`, a plan step's), name, can_start (installed and not asking to sign in) with why_not, models and default_model, in_plans, and which is default_for_sessions and default_for_plans, in a project without an agent of its own. Read only.",
+    "permission": {
+      "read_only": true,
+      "allowed": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "open_session",
+    "description": "Open a session by name (partial, case-insensitive; a project's name opens its main session) or UUID, making it the user's active session; a stopped one is launched. From Koe it puts Koe's footprint on the session; a session the user took from Koe is refused unless the user opened Koe's turn.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "open": {
+          "description": "false starts it in the background without moving the user and returns once its agent can take messages (up to ~45 s); it fails at once if a git repository opened for the first time waits for the user to trust it",
+          "type": "boolean"
+        },
+        "session": {
+          "description": "Session name or UUID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_session",
+    "description": "Create a session for a folder (created if missing) and launch it, with its project's agent (else the default agent of sessions) or the one in `agent`. Pass `prompt` to hand it its work: it becomes its first message. From Koe the session gets Koe's footprint.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true,
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "agent": {
+          "description": "Its agent, by catalogue id (claude_code, codex, opencode, gemini…; list_agents lists them and which can start). Default: the project's own agent while it can run, else the default agent of sessions. One not installed or asking to sign in creates nothing.",
+          "type": "string"
+        },
+        "model": {
+          "description": "Its agent's model, one it offers (list_agents); default: the project's model when it runs the project's agent, else the agent's default model. One it does not offer creates nothing.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Session name; default: the folder's",
+          "type": "string"
+        },
+        "open": {
+          "description": "Switch the user's screen to it (default true; false for Koe)",
+          "type": "boolean"
+        },
+        "path": {
+          "description": "The folder: absolute ('~' expanded), or relative to the root of `project`. Created if missing.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project to put it in (UUID or name). A name that matches none creates that project, with this folder as root and this session as its main one (`name` is ignored). Default: the project whose root holds `path`.",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "First message for its agent, sent as yours once it is ready (the call waits up to ~45 s). Write it self-contained (what to do, which task, where the context is) and say which session it comes from. If the folder waits for the user to trust it, it goes when they do; the result says so, or why it was not delivered.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "delete_session",
+    "description": "Delete a session from KoeCode: its folder, files and agent conversations stay. A project's main session goes only with its project (delete_project); for a moved folder use update_session `path` instead. Needs the UUID or exact name (list_sessions first). A session cannot delete itself, and Koe is never deleted.",
+    "permission": {
+      "koe_allowed": true,
+      "effect": true,
+      "ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "session": {
+          "description": "UUID or exact name (case-insensitive) of the session",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "stop_session",
+    "description": "Stop a session's agent, like closing it in the sidebar: it stays saved with its conversation and open_session resumes it. Use it for sessions whose work is done. A session that is working or waiting for the user is not stopped: the call says what it is doing. UUID or exact name; not your own session.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true,
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "force": {
+          "description": "Stop it even if it is working or waiting for the user: only when the user confirmed it",
+          "type": "boolean"
+        },
+        "session": {
+          "description": "UUID or exact name (case-insensitive) of the session",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "clear_session",
+    "description": "Clear your session's conversation and start fresh in the same session, when the user moves to another topic. To go on with the current work in a clean context, pass `handoff`.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true,
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "handoff": {
+          "description": "Brief for the fresh conversation, which gets nothing else: the goal, what is done (commits, files), decisions and why, what remains and the next step, relevant files. Sent as its first message after your turn.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "send_message",
+    "description": "Send a message to another session of this engine, whatever its agent. It arrives marked as from your session; unless you are Koe it is not the user's word and approves nothing the user did not ask for. Use it to coordinate, not to hand out work the user did not ask for. An idle session gets it now, a working one inside its turn or when the turn ends, one waiting for the user after they answer. A stopped session is not started: open_session with `open` false first. The result says whether it was delivered or queued, or why not, with the session's state; when queued, its id (withdraw_message takes it back while it waits), what it waits for and how many messages wait for the session, this one included. Your limit is 20 messages waiting for one session; other sessions are not held back by it. From Koe it puts Koe's footprint on the session; a session the user took from Koe takes it only in a turn the user opened.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true,
+      "effect": true
+    },
+    "always_load": [
+      "standard",
+      "orchestrator"
+    ],
+    "inputSchema": {
+      "properties": {
+        "message": {
+          "description": "The message, as the other session will read it",
+          "type": "string"
+        },
+        "to": {
+          "description": "The session: name, project/name or UUID (list_recipients gives the `to` that names it alone)",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Koe only: why you send it on your own; required outside a turn the user opened",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_recipients",
+    "description": "List the sessions you can write to with send_message (not your own): `to` (the form that names each one alone), name, project, agent, state (idle, working, compacting, waiting_for_user, starting, stopped), waiting_for while it waits for the user ({kind: question, permission or blocked, with a block's reason (such as usage_limit, agent_exited, startup_dialog) and retry_at when known; signal: hook, protocol or engine when reported, terminal when only read from its screen}), waiting_since, queued_messages (messages waiting to be delivered to it) and your_waiting_messages (yours among them: message_id, waits_for, queued_at, excerpt; withdraw_message takes one back). A Claude Code session other than Koe also has claude_code_address, for Claude Code's own SendMessage.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "withdraw_message",
+    "description": "Take back one of your messages that is still waiting to be delivered (send_message queued it): the session never gets it and is not told. message_id is the id send_message gave, or one of list_recipients' your_waiting_messages. A message already delivered, dropped or being delivered now cannot be withdrawn. To merge several waiting messages into one, withdraw them and send one.",
+    "permission": {
+      "allowed": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "message_id": {
+          "description": "The id of your waiting message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sessions_overview",
+    "description": "The live state of every session but yours in one call: state (idle, working, compacting, waiting_for_user, starting, stopped), waiting_for while it waits for the user ({kind: question, permission or blocked, with a block's reason (such as usage_limit, agent_exited, startup_dialog) and retry_at when known; signal: hook, protocol or engine when reported, terminal when only read from its screen}), waiting_since and queued_messages (messages waiting to be delivered to it), project, pending permission (its tool and message), current tool, subagents, whether it finished unseen, last activity and the start of its last reply. For Koe, koe_footprint: koe on the sessions with your footprint, taken_by_user on those the user took from you; absent on the rest.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_session_history",
+    "description": "The last turns of a session's conversation (text only, truncated), messages with other sessions included; stopped sessions too.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "session": {
+          "description": "UUID or exact name (case-insensitive) of the session",
+          "type": "string"
+        },
+        "turns": {
+          "description": "How many recent turns (1-40, default 10)",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_session",
+    "description": "Rename a session, move it to another project and/or point it at another folder; nothing moves on disk. With `path` (after a folder moved) it keeps its id and its agent conversation and memory are copied to the new folder. The session must be closed. A project's main session cannot change project or folder (use update_project `root`); renaming it renames the project. Koe is never renamed.",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "description": "New name",
+          "type": "string"
+        },
+        "path": {
+          "description": "New folder (absolute, ~ allowed); it must exist",
+          "type": "string"
+        },
+        "project": {
+          "description": "Target project (UUID or exact name; it must exist); \"none\" leaves it without project",
+          "type": "string"
+        },
+        "session": {
+          "description": "UUID or exact name (case-insensitive) of the session",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_projects",
+    "description": "List the projects with color, icon, root folder, main session, context and session count, and the colors and icons create_project and update_project take.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_project",
+    "description": "Create a project (a group of sessions in the sidebar) with its root folder, where its main session is created (named after the project, not launched). Move other sessions in with update_session.",
+    "inputSchema": {
+      "properties": {
+        "color": {
+          "description": "Color name (list_projects); default: the next unused one",
+          "type": "string"
+        },
+        "context": {
+          "description": "Durable project description added to the system prompt of every new session of the project (under ~20 lines, no status or task lists). Replaces the text; \"none\" clears it.",
+          "type": "string"
+        },
+        "icon": {
+          "description": "Icon name (list_projects); default: folder",
+          "type": "string"
+        },
+        "image": {
+          "description": "Absolute path of an image file (PNG, JPEG, PDF…) for the project's picture instead of the icon, e.g. a logo in its folder; it is copied and fitted to a square.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Project name",
+          "type": "string"
+        },
+        "root": {
+          "description": "Absolute path ('~' expanded) of an existing folder: the main session lives there and relative session paths start there",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "root"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_project",
+    "description": "Rename a project or change its color, icon, picture, root folder or context (whole, or parts with `edits`). UUID or exact name (list_projects).",
+    "inputSchema": {
+      "properties": {
+        "color": {
+          "description": "Color name (list_projects)",
+          "type": "string"
+        },
+        "context": {
+          "description": "Durable project description added to the system prompt of every new session of the project (under ~20 lines, no status or task lists). Replaces the text; \"none\" clears it.",
+          "type": "string"
+        },
+        "edits": {
+          "description": "Changes to part of the project's context, instead of resending it whole: each replaces `old_string`, the exact current text, with `new_string`. `old_string` must appear once (add text around it until it does) unless `replace_all`. Applied in order, all or nothing.",
+          "items": {
+            "properties": {
+              "field": {
+                "description": "Which text: context, the only one here, so it may be omitted",
+                "enum": [
+                  "context"
+                ],
+                "type": "string"
+              },
+              "new_string": {
+                "description": "Its replacement (empty deletes `old_string`)",
+                "type": "string"
+              },
+              "old_string": {
+                "description": "The exact text to replace, as it is now",
+                "type": "string"
+              },
+              "replace_all": {
+                "description": "Replace every occurrence (default false)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "old_string",
+              "new_string"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "icon": {
+          "description": "Icon name (list_projects)",
+          "type": "string"
+        },
+        "image": {
+          "description": "Absolute path of an image file (PNG, JPEG, PDF…) for the project's picture instead of the icon, e.g. a logo in its folder; it is copied and fitted to a square. \"none\" goes back to the icon.",
+          "type": "string"
+        },
+        "name": {
+          "description": "New name",
+          "type": "string"
+        },
+        "project": {
+          "description": "UUID or exact name (case-insensitive) of the project",
+          "type": "string"
+        },
+        "root": {
+          "description": "New root folder (absolute, must exist). The main session moves with it, with its conversation, so it must be closed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "delete_project",
+    "description": "Delete a project. Its main session goes with it; its other sessions stay, without project. Its tasks and knowledge go to the Trash and its processes are stopped and removed; folders are never touched. Confirm with the user first when it still has sessions.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "project": {
+          "description": "UUID or exact name (case-insensitive) of the project",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "project_context",
+    "description": "Read or change your project's context: the text KoeCode adds to the system prompt of every new session of the project. Without `context` or `edits` it returns it. Only the main session may change it; each change goes to the user's log and to Koe, who reviews it. Other sessions propose a change to the main session with send_message. Keep it short (under ~20 lines) and durable: what the project is, how its parts fit, long-lived decisions and why. No session names, task lists, incidents or status, nothing that belongs in a repo's instruction file for agents. Read it before changing it.",
+    "inputSchema": {
+      "properties": {
+        "context": {
+          "description": "The whole new text, replacing the current one (\"none\" clears it)",
+          "type": "string"
+        },
+        "edits": {
+          "description": "Changes to part of the context, instead of resending it whole: each replaces `old_string`, the exact current text, with `new_string`. `old_string` must appear once (add text around it until it does) unless `replace_all`. Applied in order, all or nothing.",
+          "items": {
+            "properties": {
+              "field": {
+                "description": "Which text: context, the only one here, so it may be omitted",
+                "enum": [
+                  "context"
+                ],
+                "type": "string"
+              },
+              "new_string": {
+                "description": "Its replacement (empty deletes `old_string`)",
+                "type": "string"
+              },
+              "old_string": {
+                "description": "The exact text to replace, as it is now",
+                "type": "string"
+              },
+              "replace_all": {
+                "description": "Replace every occurrence (default false)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "old_string",
+              "new_string"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_plans",
+    "description": "List a project's plans, newest first, with status and progress. A project may have several open plans: drafting, running, paused or needing attention.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_plan",
+    "description": "A plan in full: goal and its tree of steps, each step with its number, status and dependencies, a review step that was judged with what it found (`review`: whether it passed, the criteria met and its findings by kind), what it took (`took`: its agents and what they spent, with their tokens as each agent told them, a review's round and the corrections a reviewed step needed), `spent` for the whole plan and `spent_by_template`, the same by the `template` of its steps, `unreviewed`, which names the steps that changed files that no review covers, `completed`, what is done with a completed plan, and `koe_may_integrate`, whether Koe may integrate it in a turn the user did not open (`allowed`) and, when not, what of it fails (`why`); `step` gives one in full.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "step": {
+          "description": "A step (number, UUID or exact title): answers that step in full, with its brief, deliverable, paths, contract, handoff and, in a review step, verdict, instead of the plan.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "plan_status",
+    "description": "A plan's short status: owner; its steps per status; the stopped steps with their question or reason, and the running ones; what each review found (whether it passed, the criteria met and its findings by kind) and whether the plan is unreviewed; what its agents spent so far; a held agent or disk wait; and its last 10 events, the routine ones too. Without `plan`, one line per launched plan of the project (of the engine, for Koe).",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number); without it, every launched plan",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe passes it with a plan number, or omits it for every project's plans.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_plan",
+    "description": "Create a plan for the project: a tree of steps (`steps`, which it needs), each done by a fresh agent. A plan is one-shot: defined, run and closed; later changes go into a new plan. With several open plans, pass `plan` in every call. Start from a template: plan_templates lists them, and with `name` gives one's guide and the skeleton to adapt into `steps`. Write it (add_steps, update_step, remove_step) and launch it with start_plan. It stops a step for you when its agent asks or cannot do it, at a checkpoint, when a contract waits for your approval, when a review is left with blocking findings, and when something fails: answer_step lets it go on, skip_step gives it up. get_plan with `step` gives a contract or a review's verdict in full, and plan_status where the plan is. Completed, integrate_plan integrates it; one that is unreviewed, only once the user accepts that.",
+    "inputSchema": {
+      "properties": {
+        "agent_timeout_minutes": {
+          "description": "Time limit of each of its agents, in minutes (15–720): raise it for long builds or deploys; it also lifts the 10-minute cap of one Bash command. 0: the app's setting (60).",
+          "type": "integer"
+        },
+        "max_added_steps": {
+          "description": "The most steps its agents may add while it runs (a planner's, and those a step splits into), 0–200. Default 30. An agent that asks for more stops its step for you: raise it, remove steps that have not started, answer the step or skip it. null: the default.",
+          "type": "integer"
+        },
+        "goal": {
+          "description": "What the plan delivers and why",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "steps": {
+          "description": "The plan's tree, each step as in add_steps; at least one. A step may have a contract, given written or written by a contract step inside it, which you approve before the steps after it are built. Give a block a review step after its work: a plan with changes that no review covers ends unreviewed.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Short name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_plan",
+    "description": "Change a plan's title or goal while it is defined, its agents' time limit (also while it runs, for agents launched afterwards), and the limit of steps its agents may add (`max_added_steps`, also while it runs or is stopped at it).",
+    "inputSchema": {
+      "properties": {
+        "agent_timeout_minutes": {
+          "description": "Time limit of each of its agents, in minutes (15–720): raise it for long builds or deploys; it also lifts the 10-minute cap of one Bash command. 0: the app's setting (60).",
+          "type": "integer"
+        },
+        "max_added_steps": {
+          "description": "The most steps its agents may add while it runs (a planner's, and those a step splits into), 0–200. Default 30. An agent that asks for more stops its step for you: raise it, remove steps that have not started, answer the step or skip it. null: the default.",
+          "type": "integer"
+        },
+        "edits": {
+          "description": "Changes to part of the plan's goal, instead of resending it whole: each replaces `old_string`, the exact current text, with `new_string`. `old_string` must appear once (add text around it until it does) unless `replace_all`. Applied in order, all or nothing.",
+          "items": {
+            "properties": {
+              "field": {
+                "description": "Which text: goal, the only one here, so it may be omitted",
+                "enum": [
+                  "goal"
+                ],
+                "type": "string"
+              },
+              "new_string": {
+                "description": "Its replacement (empty deletes `old_string`)",
+                "type": "string"
+              },
+              "old_string": {
+                "description": "The exact text to replace, as it is now",
+                "type": "string"
+              },
+              "replace_all": {
+                "description": "Replace every occurrence (default false)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "old_string",
+              "new_string"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "goal": {
+          "description": "New goal",
+          "type": "string"
+        },
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "title": {
+          "description": "New title",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "add_steps",
+    "description": "Add steps to a plan, a tree: one fresh agent does a step, or it holds steps that run in series or in parallel. Up to 200 steps, 6 levels. plan_templates gives skeletons to adapt. A step may have a `contract`: written, or with a step of kind `contract` inside it, whose agent writes it for you to approve (answer_step); approved, it is frozen. A launched plan takes yours only while stopped, where nothing has started; an agent's step that yours go inside or depend on becomes yours (update_step). A step's agent adds them while the plan runs, only where it is: in its own step, which splits it (outcome `split`), in steps it added and, a `planner`, behind its own. It gives no written contract, and what it adds goes before the review of the nearest reviewed block that holds its step, even with a review of its own. All or nothing; a call sent again adds again: the answer lists what its step added (`added_by_your_step`). Over `max_added_steps`, its step stops for the plan's owner.",
+    "inputSchema": {
+      "properties": {
+        "before": {
+          "description": "A step of the same parent to put them before (number, UUID or exact title). Default: after its last one; behind a planner, after the steps it added before. A planner names one of the steps after its own: nothing it adds goes before its own step.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The step that will hold them (number, UUID or exact title). Default: the plan itself; from the agent of a step, its own step, or the step that holds it when it is a planner.",
+          "type": "string"
+        },
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "steps": {
+          "description": "The steps",
+          "items": {
+            "properties": {
+              "agent": {
+                "description": "Agent that does it, by its catalogue id. Default: the project's own agent when plans may run it, else the default agent of plans; from the agent of a step, its own step's (a review: that of the review of its block).",
+                "type": "string"
+              },
+              "brief": {
+                "description": "What its agent must do, self-contained: the agent sees nothing of this conversation (up to 20000 characters). A step that only holds others needs none.",
+                "type": "string"
+              },
+              "checkpoint": {
+                "description": "Once finished it stops until you accept it (default false; true for a contract step)",
+                "type": "boolean"
+              },
+              "check_level": {
+                "description": "In a review step, which of the project's checks its reviewer runs besides what proves each criterion: full, quick, or contract (none of them: only what the contract says each criterion is checked with). The first review defaults to full. Correction reviews verify unresolved findings and the correction diff, testing only changed packages or retaining contract-only checks. quick or contract for a small plan or a project whose full check is long; a project with no checks is judged by its contract whatever it says.",
+                "enum": [
+                  "full",
+                  "quick",
+                  "contract"
+                ],
+                "type": "string"
+              },
+              "contract": {
+                "description": "The criteria its work is reviewed against by a fresh agent.",
+                "properties": {
+                  "criteria": {
+                    "items": {
+                      "properties": {
+                        "check": {
+                          "description": "How it is checked: a command, a test, something to look at",
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "What must hold",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "check"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array",
+                    "description": "The criteria, a short list (up to 20). Empty: a contract step will write them."
+                  }
+                },
+                "type": "object"
+              },
+              "deliverable": {
+                "description": "What it leaves done",
+                "type": "string"
+              },
+              "depends_on": {
+                "description": "Steps that must be done before it starts, besides its place in a serial parent: numbers, UUIDs or exact titles (also of steps in this call). Only real dependencies, up to 20; cycles are rejected.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "description": "work (default), contract (its agent writes the contract of the step that holds it) or review (its agent judges the steps before it against a contract, without writing)",
+                "type": "string"
+              },
+              "mode": {
+                "description": "How it runs the steps it holds: serial (default; each waits for the one before) or parallel (all at once; each needs `workspace`)",
+                "type": "string"
+              },
+              "model": {
+                "description": "Its agent's model. Default: the project's when it runs the project's agent, else the agent's; from the agent of a step, its own step's, when it runs that step's agent.",
+                "type": "string"
+              },
+              "paths": {
+                "description": "With `workspace`: the files and folders that are its own, relative to the project's folder (up to 20). The steps of a parallel step declare paths that do not overlap, and one whose working copy changed a file of another's stops before it is delivered",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "planner": {
+                "description": "A planner: its agent does not build, it adds the steps that come after it (add_steps), behind its own in the step that holds it. A work step among steps in series.",
+                "type": "boolean"
+              },
+              "steps": {
+                "description": "The steps it holds, in order, each of this same shape",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "template": {
+                "description": "Label of the template it came from, for the plan's metrics",
+                "type": "string"
+              },
+              "title": {
+                "description": "Short title",
+                "type": "string"
+              },
+              "workspace": {
+                "description": "It gets a working copy of its own (in a repository, a worktree on its branch), where it and the steps it holds work one at a time. A working copy cannot be inside another.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_step",
+    "description": "Change a step of a plan: only the fields given. Its place in the tree stays: to move it, remove it and add it again. Once the plan is launched, only while it is stopped (paused, or waiting for an answer) and only a step that has not started. One an agent added becomes yours when you change it, with the block that agent added it in, what it depends on and the contract step and review that cover it: they stay when a fresh agent of that agent's step plans again, which removes the rest. A call that changes nothing keeps nothing; a change the plan could not run with then is refused. The one change of a step that started is its frozen contract, on purpose: give the new criteria in `contract` with `unfreeze`, alone. They are not frozen: the step stops for your approval (answer_step without `answer` freezes them), nothing starts inside it meanwhile, and what a review judged against the contract they replace is told so and covers nothing.",
+    "inputSchema": {
+      "properties": {
+        "agent": {
+          "description": "Agent that does it, by its catalogue id. Default: the project's own agent when plans may run it, else the default agent of plans. \"\" goes back to it. Another agent without `model` drops the old one's model and runs its own default.",
+          "type": "string"
+        },
+        "brief": {
+          "description": "What its agent must do, self-contained: the agent sees nothing of this conversation (up to 20000 characters). A step that only holds others needs none.",
+          "type": "string"
+        },
+        "checkpoint": {
+          "description": "Once finished it stops until you accept it (default false; true for a contract step)",
+          "type": "boolean"
+        },
+        "check_level": {
+          "description": "In a review step, which of the project's checks its reviewer runs besides what proves each criterion: full, quick, or contract (none of them: only what the contract says each criterion is checked with). The first review defaults to full. Correction reviews verify unresolved findings and the correction diff, testing only changed packages or retaining contract-only checks. quick or contract for a small plan or a project whose full check is long; a project with no checks is judged by its contract whatever it says. \"\" or null goes back to the default.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contract": {
+          "description": "The criteria its work is reviewed against by a fresh agent. Replaces its contract; null removes it.",
+          "properties": {
+            "criteria": {
+              "items": {
+                "properties": {
+                  "check": {
+                    "description": "How it is checked: a command, a test, something to look at",
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "What must hold",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "check"
+                ],
+                "type": "object"
+              },
+              "type": "array",
+              "description": "The criteria, a short list (up to 20). Empty: a contract step will write them."
+            }
+          },
+          "type": "object"
+        },
+        "unfreeze": {
+          "description": "With `contract` alone, in a launched plan that is stopped: change a contract that is frozen. It waits for your approval again. A contract that is not frozen yet, because its contract step is writing it or waits for your approval, is not changed here: answer that contract step with what to change (answer_step with `answer`).",
+          "type": "boolean"
+        },
+        "deliverable": {
+          "description": "What it leaves done",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Replaces its dependencies. Steps that must be done before it starts, besides its place in a serial parent: numbers, UUIDs or exact titles. Only real dependencies, up to 20; cycles are rejected.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "work (default), contract (its agent writes the contract of the step that holds it) or review (its agent judges the steps before it against a contract, without writing). A kind that changes sets `checkpoint` to the new kind's default unless you give it.",
+          "type": "string"
+        },
+        "mode": {
+          "description": "How it runs the steps it holds: serial (default; each waits for the one before) or parallel (all at once; each needs `workspace`)",
+          "type": "string"
+        },
+        "model": {
+          "description": "Its agent's model. Default: the project's when it runs the project's agent, else the agent's. \"\" goes back to it.",
+          "type": "string"
+        },
+        "paths": {
+          "description": "Replaces its paths. With `workspace`: the files and folders that are its own, relative to the project's folder (up to 20). The steps of a parallel step declare paths that do not overlap, and one whose working copy changed a file of another's stops before it is delivered",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "planner": {
+          "description": "A planner: its agent does not build, it adds the steps that come after it (add_steps), behind its own in the step that holds it. A work step among steps in series.",
+          "type": "boolean"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "step": {
+          "description": "Step number, UUID or exact title",
+          "type": "string"
+        },
+        "template": {
+          "description": "Label of the template it came from, for the plan's metrics",
+          "type": "string"
+        },
+        "title": {
+          "description": "Short title",
+          "type": "string"
+        },
+        "workspace": {
+          "description": "It gets a working copy of its own (in a repository, a worktree on its branch), where it and the steps it holds work one at a time. A working copy cannot be inside another.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "remove_step",
+    "description": "Remove a step of a plan with every step it holds, also from the other steps' dependencies. Once the plan is launched, only while it is stopped (paused, or waiting for an answer) and only a step that has not started: skip_step gives up one that has. A step you had kept of what an agent added only for the removed one (it held it, was what it depended on, or covered it) is that agent's again, and goes when that agent plans again.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "step": {
+          "description": "Step number, UUID or exact title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "plan_templates",
+    "description": "The templates of plans: starting points for whoever plans. Each has a name, when to use it, a guide and a skeleton of steps as create_plan and add_steps take them. Without `name`, the list: each with when to use it and its `origin` (`project`: the project's own, in its repository; `engine`: the user's and Koe's, in the engine's data; `built_in`: the engine's). A name several places have is the template of the most own one (`also_in` names the others); one that cannot be served is listed with why (`problem`). `not_read`, in any answer, says what was not read of a whole place: a template not found may be there. With `name`, that template: its `guide`, its skeleton (`steps`) and the name and size of each document that goes with it (`documents`); with `document` too, the text of that document alone. Read the guide, copy the skeleton and adapt it: nothing fills it in for you. It only reads: a template is written as files, in the folders the list names (`folders`).",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "description": "With `name`: one of the documents that go with the template, by its name in `documents`. Answers the text of that document alone.",
+          "type": "string"
+        },
+        "name": {
+          "description": "A template, by its name in the list. Answers that template (its guide, its skeleton and its documents by name and size) instead of the list.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "archive_plan",
+    "description": "Archive a plan that is not running; it is kept for history.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "start_plan",
+    "description": "Launch a plan: from then on it runs unattended. It needs a tree it can run (a review step needs a contract to judge) and no other launched plan of the project in the same folders. KoeCode works in git worktrees on a new branch plan/<n>-<title>, never in the user's checkout: a fresh agent does each step, in series or in parallel as the tree says, each parallel one in its own copy. Its owner (the session that launches it, or Koe) gets its events: a step stopped, an agent held, a block of steps delivered to the plan branch (news), its end. Koe, outside a turn the user opened, may start only the next plan of a series the user approved (post_decision with `plan_series`), once the one before it is integrated.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "integrate_plan",
+    "description": "Integrate a completed plan into the user's branch, once the user agrees: their branch goes into the plan branch first, then theirs is fast-forwarded. All or nothing across the plan's repositories: on a conflict, a checkout on another branch or uncommitted changes in the way, it stops without touching the user's checkouts and says why. Then the plan is merged and its worktrees, builds and branch are removed. A plan that is unreviewed (plan_status and get_plan say which steps changed files that no review covers) is not integrated until you pass `accept_unreviewed`: without it nothing is integrated and the answer names those steps. Koe, outside a turn the user opened, integrates only a completed plan get_plan's `koe_may_integrate` allows (completed; no step skipped; no review answered with a text, failed and taken as it is, or of a changed contract; all changes reviewed, parallel ones together), never with `accept_unreviewed`.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "by_hand": {
+          "description": "The user already integrated it by hand: only mark it merged and remove its worktrees and builds. The user's checkouts are not touched, uncommitted work in the worktrees is parked, and the branch stays while its commits are not in the user's branch.",
+          "type": "boolean"
+        },
+        "accept_unreviewed": {
+          "description": "Integrate a plan although it is unreviewed. Pass it only once the user, told which steps changed files that no review covers, agreed to integrate them: it is kept among what the plan's owner decided, and the plan's document says it.",
+          "type": "boolean"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "pause_plan",
+    "description": "Pause a running plan: agents already working finish their step, nothing new starts.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "resume_plan",
+    "description": "Resume a paused plan.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "abort_plan",
+    "description": "Abort a launched plan: its agents are stopped and it closes; its branch and worktrees stay for the user. Ask the user first.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "set_plan_owner",
+    "description": "Change who owns a launched plan: a session of its project, Koe or the user. Only the owner gets the plan's events (a step stopped, an agent held, the plan's end): a session or Koe as a [KoeCode] message, the user as an alert in the app. The new owner gets at once what the plan needs now, and the old one stops being blocked by it. A pause for lack of disk always goes to Koe, whoever owns the plan. Only the user, Koe or the current owner may; Koe takes a plan only when the user asks. Ask the user first.",
+    "inputSchema": {
+      "properties": {
+        "owner": {
+          "description": "«koe», «user», or a session of the plan's project (UUID or exact name)",
+          "type": "string"
+        },
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "answer_step",
+    "description": "Let a stopped step of a plan go on; its stop says what each answer does. Without `answer` it goes on as it is: a checkpoint is accepted, a contract (written by a contract step, or changed by you with `unfreeze`) is approved and frozen, a review is taken with its blocking findings, a working copy is delivered with the files of another step, what failed (agent cut off, git, the limit of added steps once raised) is tried again, and so is a step its agent said cannot be done, once you changed what stood in the way (its fresh agent is told why). A question needs `answer`. With `answer`, a fresh agent does the step again and is given your text: the answer to its question, what to do instead, or why a contract is sent back. With `another_round`, a review stopped after its rounds of corrections gets one more. Read a contract first (get_plan with `step`). Decide yourself when the decision is not the user's.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "answer": {
+          "description": "The decision or instructions for the step's next agent; omit to let the step go on as it is",
+          "type": "string"
+        },
+        "another_round": {
+          "description": "Without `answer`, for a review stopped after its rounds of corrections: one more round, its blocking findings corrected again and that correction reviewed.",
+          "type": "boolean"
+        },
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "step": {
+          "description": "Step number, UUID or exact title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "skip_step",
+    "description": "Give up a step of a launched plan, with every step it holds that is not done, so the steps that wait for it run without it. What a planner added behind it is not skipped with it: it stays and runs (remove_step takes it out first). A step being done has its agent stopped: its commits stay on its branch and what it left uncommitted is set aside. A contract step is not skipped alone: it is answered, or the step that holds it is skipped whole. Decide it yourself when the decision is not the user's, otherwise ask them first; Koe never integrates on its own a plan with a skipped step.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan (UUID or number, see list_plans); needed only when the project has several open plans.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "step": {
+          "description": "Step number, UUID or exact title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "finish_step",
+    "description": "Close your step, once, as your last action. `done`: you did it, and you leave your handoff in four parts (`done`, `deviations`, `doubts`, `next`); when a part has nothing, say so in it. `split`: you added steps inside yours with add_steps, and the step is done when they are; it takes the same handoff, which tells them what you did yourself and what they must know. `question`: a decision that is the plan owner's blocks you. `cannot`: the step cannot be done as asked. The last two take `reason`. The agent of a contract step also gives, with `done`, the `contract` it wrote. The agent of a review step gives, with `done`, its `verdict` in place of the handoff: each criterion of the contract, met or not and what it was checked with, and its findings.",
+    "inputSchema": {
+      "properties": {
+        "contract": {
+          "description": "With done, only from the agent of a contract step: the contract of the step that holds yours",
+          "properties": {
+            "criteria": {
+              "description": "The criteria, a short list (up to 20)",
+              "items": {
+                "properties": {
+                  "check": {
+                    "description": "How it is checked: a command, a test, something to look at",
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "What must hold",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "check"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "criteria"
+          ],
+          "type": "object"
+        },
+        "deviations": {
+          "description": "With done: where you left the brief and why; say so when you did not",
+          "type": "string"
+        },
+        "done": {
+          "description": "With done: what you did, and where it is",
+          "type": "string"
+        },
+        "doubts": {
+          "description": "With done: what you are not sure of; say so when there is nothing",
+          "type": "string"
+        },
+        "next": {
+          "description": "With done: what the next step must know to carry on",
+          "type": "string"
+        },
+        "outcome": {
+          "description": "done, split, question or cannot",
+          "enum": [
+            "done",
+            "split",
+            "question",
+            "cannot"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "description": "With question: what you need to know. With cannot: why the step cannot be done as asked",
+          "type": "string"
+        },
+        "verdict": {
+          "description": "With done, only from the agent of a review step, in place of the handoff: what you found, judged against the contract",
+          "properties": {
+            "criteria": {
+              "description": "One entry per criterion of the contract, and no other",
+              "items": {
+                "properties": {
+                  "criterion": {
+                    "description": "The criterion's number in the contract, from 1",
+                    "type": "integer"
+                  },
+                  "evidence": {
+                    "description": "What you checked it with: the command you ran and what it said, or what you read. Why not, when you could not check it",
+                    "type": "string"
+                  },
+                  "met": {
+                    "description": "The work meets it. One you could not check is not met",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "criterion",
+                  "met",
+                  "evidence"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "findings": {
+              "description": "What you found, those that matter (up to 30); empty when nothing",
+              "items": {
+                "properties": {
+                  "kind": {
+                    "description": "blocking: the contract is not met until it is corrected, and only these are corrected. note: worth knowing, nothing to correct. preexisting: it was there before this work",
+                    "enum": [
+                      "blocking",
+                      "note",
+                      "preexisting"
+                    ],
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "What is wrong, where, and how to tell it is corrected",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "criteria",
+            "findings"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "delete_plan",
+    "description": "Delete a plan for good, its documents included. Ask the user first.",
+    "inputSchema": {
+      "properties": {
+        "plan": {
+          "description": "Plan UUID or number (list_plans)",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_processes",
+    "description": "List the project's processes, its long-running commands (dev servers, watchers…), with state, pid, exit code and URL. Check it before launching any long-running command: it may be defined or running already.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "define_process",
+    "description": "Create a project process, or update one (by `process`, or a `name` that exists; only the fields you pass change). It does not start it. Record how the project runs so no agent has to rediscover it. The command runs in the user's login shell; a changed command applies on restart_process.",
+    "inputSchema": {
+      "properties": {
+        "command": {
+          "description": "Shell command, e.g. \"npm run dev\"; required to create",
+          "type": "string"
+        },
+        "folder": {
+          "description": "Working folder relative to the project root (or absolute); empty for the root",
+          "type": "string"
+        },
+        "name": {
+          "description": "Short unique name shown to the user (\"Web\"); required to create, or with `process` to rename",
+          "type": "string"
+        },
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Where it serves, e.g. \"http://localhost:5173\"; empty clears it",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  {
+    "name": "remove_process",
+    "description": "Delete a project process, stopping it first if it runs.",
+    "inputSchema": {
+      "properties": {
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "start_process",
+    "description": "Start a project process in KoeCode, where the user sees its output. After a few seconds it returns its state and first lines, so an immediate failure shows. Use it instead of a dev server or watcher in background Bash.",
+    "inputSchema": {
+      "properties": {
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "stop_process",
+    "description": "Stop a running project process (Ctrl+C, then forced); returns once it ended.",
+    "inputSchema": {
+      "properties": {
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "restart_process",
+    "description": "Stop (if running) and start a project process; returns like start_process.",
+    "inputSchema": {
+      "properties": {
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_process_output",
+    "description": "The latest output of a project process as plain text, and its state: read compile errors and logs here instead of asking the user.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {
+        "lines": {
+          "description": "How many of the last lines (default 100, max 1000)",
+          "type": "integer"
+        },
+        "process": {
+          "description": "The process: UUID or name (case-insensitive), see list_processes",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name); default: your session's. Koe must pass it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_mcp_servers",
+    "description": "The MCP servers a project's sessions get, whatever their agent: the project's own, the repository's (.mcp.json), the global ones and the built-in koecode; one per name, the one in effect (the project's own wins over a global or repository one of the same name). Each with its group, transport, whether it is on in the project, the agents that skip it, its command or URL host, the names of its env and headers (never their values) and missing_values, the keys still without a value. in_claude_code_local_config marks a server kept in Claude Code's local configuration of the folder (in the project's group), with covers_global_or_repository_server when it hides one of the same name.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {
+        "project": {
+          "description": "Project (UUID or exact name)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "define_mcp_server",
+    "description": "Create one of the project's own MCP servers, or change one (only the fields you pass change). Only that project's sessions get it, with any agent. With the name of a global, repository or Claude Code local server, the project gets its own copy, starting from that definition and its values, which covers that one in this project only (other projects and the global keep theirs); a Claude Code local copy is removed from its configuration. Use it to give a global server other values in one project, e.g. another AWS_PROFILE. Never ask the user for a key or token in the chat: leave its value empty (\"\") and tell the user to fill it in the project's MCP tab, where it stays hidden. A server with an empty value is saved turned off, with missing_values. Changing its transport, its command or its URL host drops the values saved for it: the user fills them again. The name koecode is the built-in server's. The user is asked to confirm. The answer names the project's open sessions to restart.",
+    "permission": {
+      "effect": true,
+      "koe_ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "args": {
+          "description": "Arguments of `command` (stdio)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "description": "Command that starts the server (stdio), e.g. \"npx\"",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "On in the project (default: on for a new server, unchanged otherwise); a server with missing values stays off",
+          "type": "boolean"
+        },
+        "env": {
+          "description": "Environment variables (stdio), name to value; the whole set. \"\" keeps a value already saved, or leaves it for the user to fill",
+          "type": "object"
+        },
+        "headers": {
+          "description": "HTTP headers (http, sse), name to value; the whole set. \"\" keeps a value already saved, or leaves it for the user to fill",
+          "type": "object"
+        },
+        "name": {
+          "description": "The server's name, unique in the project",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name)",
+          "type": "string"
+        },
+        "transport": {
+          "description": "stdio, http or sse; required to create",
+          "type": "string"
+        },
+        "url": {
+          "description": "Address of the server (http, sse)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "remove_mcp_server",
+    "description": "Remove a server of the project's group: one of the project's own, or one kept in Claude Code's local configuration of its folders (in_claude_code_local_config). A global or repository server of the same name then applies again (now_in_effect). A global server is removed with remove_global_mcp_server; a repository one is only turned off, with set_mcp_server_enabled. The user is asked to confirm. The answer names the project's open sessions to restart.",
+    "permission": {
+      "effect": true,
+      "koe_ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "description": "The server's name, see list_mcp_servers",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "set_mcp_server_enabled",
+    "description": "Turn an MCP server on or off in one project only, whatever its group (the project's own, repository or global); other projects keep theirs. Turning on a repository server waiting for approval approves it. The user is asked to confirm. The answer names the project's open sessions to restart.",
+    "permission": {
+      "effect": true,
+      "koe_ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "enabled": {
+          "description": "true to turn it on, false to turn it off",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The server's name, see list_mcp_servers",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project (UUID or exact name)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "name",
+        "enabled"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_global_mcp_servers",
+    "description": "The global MCP servers, the user's (Settings › Agents › MCP servers, kept in Claude Code's ~/.claude.json): every project's sessions get them, whatever their agent, but a project that has its own server of the same name or turned it off. Each with its transport, the agents that skip it, its command or URL host, the names of its env and headers (never their values) and missing_values, the keys still without a value. What one project gets is list_mcp_servers.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "define_global_mcp_server",
+    "description": "Create a global MCP server, which every project's sessions get, or change one (only the fields you pass change). A server for one project alone is define_mcp_server's. Never ask the user for a key or token in the chat: leave its value empty (\"\") and tell the user to fill it in Settings › Agents › MCP servers, where it stays hidden; until then sessions get it empty. Changing its transport, its command or its URL host drops the values saved for it: the user fills them again. The name koecode is the built-in server's. The user is asked to confirm. The answer names the open sessions to restart.",
+    "permission": {
+      "effect": true,
+      "koe_ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "args": {
+          "description": "Arguments of `command` (stdio)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "description": "Command that starts the server (stdio), e.g. \"npx\"",
+          "type": "string"
+        },
+        "env": {
+          "description": "Environment variables (stdio), name to value; the whole set. \"\" keeps a value already saved, or leaves it for the user to fill",
+          "type": "object"
+        },
+        "headers": {
+          "description": "HTTP headers (http, sse), name to value; the whole set. \"\" keeps a value already saved, or leaves it for the user to fill",
+          "type": "object"
+        },
+        "name": {
+          "description": "The server's name, unique among the global ones",
+          "type": "string"
+        },
+        "transport": {
+          "description": "stdio, http or sse; required to create",
+          "type": "string"
+        },
+        "url": {
+          "description": "Address of the server (http, sse)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "remove_global_mcp_server",
+    "description": "Remove a global MCP server, from every project. A project that has its own server of the same name keeps it. The user is asked to confirm. The answer names the open sessions to restart.",
+    "permission": {
+      "effect": true,
+      "koe_ask": true
+    },
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "description": "The server's name, see list_global_mcp_servers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "knowledge",
+    "description": "The user's curated knowledge base, global and per project: procedures (how to do something; also your skills `global:<slug>` / `project:<slug>`) and notes (decisions and why, history, details). Actions:\n- `list`: the entries; filters `kind`, `tag`.\n- `search`: the best matches for `query`, with a snippet. Search before asking the user how something is done.\n- `read`: an `entry` in full, with its attached files' paths.\n- `save`: create an entry (`kind`, `title`, `description`, `body`) or update an `entry` (only the fields you pass; parts of `body` with `edits`). Only when the user agrees, and never temporary things (progress, to-dos, one-off steps). Global entries only from Koe's session.\n- `delete`: an `entry`, to the Trash; confirm with the user first.\nWithout `scope`, list and search cover the global and project entries, and save goes to the project.",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "enum": [
+            "list",
+            "search",
+            "read",
+            "save",
+            "delete"
+          ],
+          "type": "string",
+          "description": "list, search, read, save or delete"
+        },
+        "body": {
+          "description": "save: Markdown. A procedure reads as instructions another agent can follow alone, a note as facts and their reasons. Required to create.",
+          "type": "string"
+        },
+        "description": {
+          "description": "save: one line saying when the entry is useful; it decides when an agent loads it. Required to create.",
+          "type": "string"
+        },
+        "edits": {
+          "description": "Changes to part of the entry's `body` (save with `entry`), instead of resending it whole: each replaces `old_string`, the exact current text, with `new_string`. `old_string` must appear once (add text around it until it does) unless `replace_all`. Applied in order, all or nothing.",
+          "items": {
+            "properties": {
+              "field": {
+                "description": "Which text: body, the only one here, so it may be omitted",
+                "enum": [
+                  "body"
+                ],
+                "type": "string"
+              },
+              "new_string": {
+                "description": "Its replacement (empty deletes `old_string`)",
+                "type": "string"
+              },
+              "old_string": {
+                "description": "The exact text to replace, as it is now",
+                "type": "string"
+              },
+              "replace_all": {
+                "description": "Replace every occurrence (default false)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "old_string",
+              "new_string"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "entry": {
+          "description": "The entry's UUID or slug, optionally with its scope (\"project:deploy\")",
+          "type": "string"
+        },
+        "kind": {
+          "description": "list: filter. save: procedure (served as a skill) or note; required to create.",
+          "enum": [
+            "procedure",
+            "note"
+          ],
+          "type": "string"
+        },
+        "project": {
+          "description": "Project for scope project (UUID or exact name); default: your session's",
+          "type": "string"
+        },
+        "query": {
+          "description": "search: words to look for",
+          "type": "string"
+        },
+        "scope": {
+          "description": "project or global; default: the project when the session has one",
+          "enum": [
+            "project",
+            "global"
+          ],
+          "type": "string"
+        },
+        "slug": {
+          "description": "save: lowercase, digits and hyphens; default: from the title. A procedure's skill name.",
+          "type": "string"
+        },
+        "tag": {
+          "description": "list: only entries with this tag",
+          "type": "string"
+        },
+        "tags": {
+          "description": "save: tags",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "save: short title in the user's language; required to create",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "open_file",
+    "description": "Open a file in the app's Files panel, where the user reads and edits it, to show them the exact file and lines you talk about; it may be outside your project's folder: on the device they last wrote or spoke to you from when its app has the panel, else on this computer; `target` asks for another place. `line` moves the cursor there; with `end_line` (and columns) the range is selected. Lines and columns start at 1.",
+    "inputSchema": {
+      "properties": {
+        "column": {
+          "description": "Column (needs `line`; default 1)",
+          "type": "integer"
+        },
+        "end_column": {
+          "description": "End column of the selection (default: end of line)",
+          "type": "integer"
+        },
+        "end_line": {
+          "description": "End line of the selection (needs `line`)",
+          "type": "integer"
+        },
+        "line": {
+          "description": "Line to reveal and put the cursor on",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Absolute, or relative to your session's folder",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where to open it, only when the user asks for a place: `computer` for this computer, or a connected device by its name or kind (as a result's Target line names it). Omit it to open on the device the user last wrote or spoke to you from",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_editor_state",
+    "description": "What the user sees in your session's Files panel: `path`, `language`, `cursor` and `selection` (with its text), or {\"open\": false}. Use it when they say \"this file\" or \"what I selected\".",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    }
+  },
+  {
+    "name": "end_voice_mode",
+    "description": "Turn voice mode off on the device the user is speaking to you from. Call it when the user asks you to close voice mode. Call it on your own only when what you hear is clearly not meant for you (a conversation with someone else, a video or TV playing, words that make no sense), and only after two voice messages in a row like that: never for a single one, an ambiguous one, or one that names you or the work. The user hears a closing tone, reads your reason in the chat and turns voice on again when they want. After calling it, do not answer what you heard. Refused unless your last message was spoken by the user.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "reason": {
+          "description": "A few words, in the user's language, on why: what you heard, or that they asked (e.g. «parecía una conversación con otra persona»). Shown to the user",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "post_decision",
+    "description": "Escalate to the user a decision that is theirs (product, priorities, money, anything hard to undo) when they are not talking to you; if they are, just ask. It reaches them as an alert on every device. Give 2-5 options, your recommendation and why, in the user's language. Not for technical decisions you can take. Tie it to what it is about (`session`, its `request`, `plan`): it closes by itself when that goes. An open one with the same title and origin is updated. Returns its id.",
+    "permission": {
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "context": {
+          "description": "What the user needs to know to decide, read on a phone (≤ 600 characters)",
+          "type": "string"
+        },
+        "options": {
+          "description": "2-5 options: strings, or {label, detail}",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "detail": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "plan": {
+          "description": "A plan it is about (number or UUID, with the project): it closes once the plan is integrated, aborted, archived or deleted",
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "plan_series": {
+          "description": "To approve a series of plans of one project (numbers or UUIDs, in order) that you may then start one after another; KoeCode words the options, so omit `options`",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "type": "array"
+        },
+        "project": {
+          "description": "Project it is about (UUID or exact name); default: from `session`",
+          "type": "string"
+        },
+        "recommendation": {
+          "description": "Your pick: the option's 0-based index or its label",
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "recommendation_reason": {
+          "description": "Why, in a sentence or two",
+          "type": "string"
+        },
+        "request": {
+          "description": "With `session`: ties it to that session's open permission or question; it closes once that is answered",
+          "enum": [
+            "permission",
+            "question"
+          ],
+          "type": "string"
+        },
+        "session": {
+          "description": "Session it is about (UUID or exact name); the user gets a button to go there, and deleting it closes the escalation, as does the end of the block the session has when you post it",
+          "type": "string"
+        },
+        "title": {
+          "description": "The question, short (≤ 200 characters with its topic), without «Decide» in any language: KoeCode adds it",
+          "type": "string"
+        },
+        "topic": {
+          "description": "What it is about, in 1-4 words (≤ 40 characters): the alert's title. Reuse it for escalations of the same matter",
+          "type": "string"
+        },
+        "urgency": {
+          "description": "blocking when something is stopped until the user answers; it is shown first. Default normal",
+          "enum": [
+            "normal",
+            "blocking"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "context"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "post_user_action",
+    "description": "Escalate to the user something only they can do: sign, pay, send an email, approve a permission. It reaches them as an alert on every device, with a «Done» button. Tie it to what it is about (`session`, its `request`, `plan`): it closes by itself when that goes. When the user marks it done you get a [KoeCode] message. Returns its id.",
+    "permission": {
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "context": {
+          "description": "Why and how, read on a phone (≤ 600 characters)",
+          "type": "string"
+        },
+        "plan": {
+          "description": "A plan it is about (number or UUID, with the project): it closes once the plan is integrated, aborted, archived or deleted",
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "project": {
+          "description": "Project it is about (UUID or exact name); default: from `session`",
+          "type": "string"
+        },
+        "request": {
+          "description": "With `session`: ties it to that session's open permission or question; it closes once that is answered",
+          "enum": [
+            "permission",
+            "question"
+          ],
+          "type": "string"
+        },
+        "session": {
+          "description": "Session it is about (UUID or exact name); the user gets a button to go there, and deleting it closes the escalation, as does the end of the block the session has when you post it",
+          "type": "string"
+        },
+        "title": {
+          "description": "What to do, short (≤ 200 characters with its topic), without «Your turn» in any language: KoeCode adds it",
+          "type": "string"
+        },
+        "topic": {
+          "description": "What it is about, in 1-4 words (≤ 40 characters): the alert's title. Reuse it for escalations of the same matter",
+          "type": "string"
+        },
+        "urgency": {
+          "description": "blocking when something is stopped until the user acts; it is shown first. Default normal",
+          "enum": [
+            "normal",
+            "blocking"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "context"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_decisions",
+    "description": "List your escalations: by default the open ones and the answers not yet delivered to you, each with its status, answer and why it closed.",
+    "permission": {
+      "read_only": true,
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "state": {
+          "description": "Default open",
+          "enum": [
+            "open",
+            "answered",
+            "resolved",
+            "withdrawn",
+            "all"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "withdraw_decision",
+    "description": "Withdraw an open escalation you no longer need: answered elsewhere, or the situation changed. Its alert goes from the user's devices.",
+    "permission": {
+      "koe_allowed": true,
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "id": {
+          "description": "The item's id",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why, for the log",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "record_user_answer",
+    "description": "Record the user's answer to an escalation when they give it to you in conversation, then act on it. Only in a turn the user opened, and only what they said: never answer for them.",
+    "permission": {
+      "koe_allowed": true,
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "answer": {
+          "description": "Their answer, in their words",
+          "type": "string"
+        },
+        "id": {
+          "description": "The item's id (list_decisions)",
+          "type": "string"
+        },
+        "option": {
+          "description": "The option they chose: 0-based index or label",
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "answer_question",
+    "description": "Answer the question dialog a session waits in, on the user's behalf, as a tap on its card would; only when nobody is typing there. A session with a dialog open takes no message: use this, not send_message. From Koe it puts Koe's footprint on the session; a session the user took from Koe is answered only in a turn the user opened. Every call, done or refused, goes to the user's log.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "answers": {
+          "description": "One per question left, in order: the option's label, its number, or a spoken form («the first», «the recommended», «yes»). No free text; anything ambiguous is refused.",
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "type": "array"
+        },
+        "reason": {
+          "description": "Why you answer it on your own; required outside a turn the user opened",
+          "type": "string"
+        },
+        "question_id": {
+          "description": "The open question's id, from its question event or get_sessions_overview; an answer meant for another question is refused",
+          "type": "string"
+        },
+        "session": {
+          "description": "The session (as send_message's `to`)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session",
+        "answers"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "pass_question",
+    "description": "Hand a session's open question to the user with your note (a recommendation or your proposal), shown on the user's card. A question routed to you goes to the user now; on one the user already has, the note is set or replaced with no new notification. Nothing is sent to the session. Every call, done or refused, goes to the user's log.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "note": {
+          "description": "Your note for the user, at most 500 characters",
+          "type": "string"
+        },
+        "question_id": {
+          "description": "The open question's id, from its question event or get_sessions_overview",
+          "type": "string"
+        },
+        "session": {
+          "description": "The session (as send_message's `to`)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session",
+        "note"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "supervise_session",
+    "description": "Put your footprint on a session without sending it anything: from now on its questions, blocks and turn ends come to you, not to the user (its permissions always go to the user). Writing to a session, answering its question, creating or opening it puts your footprint too. Refused for yourself, a stopped session, and a session the user took over from you unless the user opened your current turn. Every call goes to the user's log.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "session": {
+          "description": "The session (as send_message's `to`)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "release_session",
+    "description": "Take your footprint off a session: what it needs from then on goes to the user. With `stop` true it also stops the session (as stop_session, which leaves no footprint either). A session the user took over from you stays theirs. Every call goes to the user's log.",
+    "permission": {
+      "effect": true
+    },
+    "inputSchema": {
+      "properties": {
+        "session": {
+          "description": "The session (as send_message's `to`)",
+          "type": "string"
+        },
+        "stop": {
+          "description": "Also stop the session (default false). Refused while it is working, as stop_session without force",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "session"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "pause_koe",
+    "description": "Pause Koe when the user tells you to stop: paused true stops KoeCode waking you, sends the events of your sessions to the user and drops what you queued for other sessions. Only the user resumes you: paused false is accepted only in a turn they opened.",
+    "permission": {
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "paused": {
+          "type": "boolean",
+          "description": "true pauses, false resumes"
+        }
+      },
+      "required": [
+        "paused"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "inform_user",
+    "description": "Tell the user something that needs nothing from them (a plan finished, a result worth knowing), in one or two short sentences in their language. The text stays in your chat and reaches them as an informational alert that opens it, if they have those alerts on. The only way to alert them outside an escalation: ending your turn in silence alerts no one. For what needs their decision or act, use post_decision or post_user_action.",
+    "permission": {
+      "koe_allowed": true
+    },
+    "inputSchema": {
+      "properties": {
+        "text": {
+          "description": "What to tell the user, short (≤ 300 characters)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "app_guide",
+    "description": "KoeCode's guide: without `page` its index, with `page` that page. Use it when the user asks how to do something in KoeCode or what it can do, and answer in your own words. A part only some apps have starts with a bold line naming them, such as **Windows and Linux**.",
+    "permission": {
+      "read_only": true
+    },
+    "inputSchema": {
+      "properties": {
+        "language": {
+          "description": "The user's language, e.g. \"es\" (Spanish; English otherwise): the engine does not know it",
+          "type": "string"
+        },
+        "page": {
+          "description": "Page id from the index, e.g. \"plans\"",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "ask_user",
+    "description": "Ask the user one or more multiple-choice questions and wait for the answers: whenever they must choose before you go on, instead of asking in your reply. They answer in KoeCode, from any device or by voice; the call waits as long as it takes. Returns the label chosen for each question, or that they did not answer.",
+    "permission": {
+      "allowed": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "questions": {
+          "type": "array",
+          "description": "The questions, asked one after another",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string",
+                "description": "The question, in full"
+              },
+              "header": {
+                "type": "string",
+                "description": "A short label (a few words)"
+              },
+              "options": {
+                "type": "array",
+                "description": "The choices, in order",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "The choice, short"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What the choice means"
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "question",
+              "options"
+            ]
+          }
+        }
+      },
+      "required": [
+        "questions"
+      ]
+    }
+  }
+]

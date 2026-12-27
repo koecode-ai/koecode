@@ -1,0 +1,13 @@
+{
+  "type": "rpc",
+  "id": "r-process.define",
+  "method": "process.define",
+  "params": {
+    "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+    "process_id": "7d3f9a10-2b4c-4e5f-8a6b-1c2d3e4f5a6b",
+    "name": "Web",
+    "command": "npm run dev",
+    "folder": "web",
+    "url": "http://localhost:4200"
+  }
+}

@@ -1,0 +1,11 @@
+[argv]
+$REC/recexe
+one
+two words
+Web
+[env]
+COLORTERM=truecolor
+KOECODE_PROCESS=Web
+KOECODE_PROJECT=Proyecto A
+LANG=en_US.UTF-8
+TERM=xterm-256color

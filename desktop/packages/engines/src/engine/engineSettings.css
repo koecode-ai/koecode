@@ -1,0 +1,64 @@
+/*
+ * Settings › Advanced › «Motor»: what the shared FormGroup, FormRow, Notice, Button and Dialog do not draw, from
+ * tokens only.
+ * - the parts (facts, restart, updates, alerts when not connected) stack as the section's groups do, each with its
+ *   notices;
+ * - a line of a group that is not a label/control row (a message, the buttons), padded as a row;
+ * - the test's results in their colour (sent green, not sent orange).
+ */
+.koe-engine-settings,
+.koe-engine-settings-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-6);
+  min-width: 0;
+}
+
+.koe-engine-settings-part {
+  gap: var(--koe-space-4);
+}
+
+.koe-engine-settings-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--koe-space-4);
+  box-sizing: border-box;
+  min-height: var(--koe-control-h);
+  padding: var(--koe-space-4) var(--koe-space-5);
+  color: var(--koe-text-secondary);
+}
+
+.koe-engine-settings-actions {
+  display: flex;
+  gap: var(--koe-space-4);
+}
+
+.koe-push-delivery[data-sent="true"] .koe-push-delivery-result {
+  color: var(--koe-system-green);
+}
+
+.koe-push-delivery[data-sent="false"] .koe-push-delivery-result {
+  color: var(--koe-system-orange);
+}
+
+.koe-engine-address-editor {
+  display: grid;
+  padding: var(--koe-space-4) var(--koe-space-5);
+  gap: var(--koe-space-3);
+}
+
+.koe-engine-address-editor label {
+  display: grid;
+  gap: var(--koe-space-3);
+}
+
+.koe-engine-address-editor small {
+  color: var(--koe-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.koe-engine-address-editor .koe-engine-actions {
+  justify-content: flex-end;
+  padding: 0;
+}

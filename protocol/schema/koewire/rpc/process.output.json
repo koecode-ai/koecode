@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.output.json",
+  "title": "process.output",
+  "description": "The latest output of a process as plain text: escape sequences dropped, a carriage return overwriting its line, the last 2000 lines of up to 4000 bytes kept, across its runs. Errors: `not_found` for a project or process that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.output`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "process_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Process id. Lower-case UUID string."
+        },
+        "lines": {
+          "type": "integer",
+          "description": "How many lines, from the end: 1 to 1000. Absent: 100. Out of range: the nearest. Fewer when they would not fit in the frame: the newest that fit."
+        }
+      },
+      "required": [
+        "project_id",
+        "process_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.output`.",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The lines, oldest first, the one still being written last."
+        },
+        "process": {
+          "$ref": "../defs/ProjectProcess.json",
+          "description": "The process."
+        }
+      },
+      "required": [
+        "lines",
+        "process"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

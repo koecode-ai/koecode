@@ -1,0 +1,502 @@
+{
+  "@@locale": "en",
+  "annotation_clear": "Clear the drawing",
+  "annotation_not_prepared": "The screenshot couldn't be prepared to send.",
+  "annotation_stroke_width": "Stroke width",
+  "annotation_tools": "Drawing tools",
+  "annotation_undo": "Undo",
+  "@annotation_undo": {
+    "x-same-text-reason": "The button that removes the last stroke of a web page annotation, on iOS."
+  },
+  "chat_answer_in_terminal": "Answer it in the agent's terminal",
+  "chat_approve_plan": "Approve the plan and continue",
+  "chat_bar_offline_hint": "Offline: sent when it's back",
+  "chat_bar_transcribing": "Transcribing…",
+  "@chat_bar_transcribing": {
+    "x-same-text-reason": "The label of the chat's provisional bubble while the recognizer finishes the live transcript."
+  },
+  "chat_composer_offline": "No connection to the engine: what you send waits in the queue and goes when it is back.",
+  "chat_copy_selection": "Copy selection",
+  "chat_empty": "No messages yet",
+  "chat_engine_gone": "The engine of the session «{session}» was removed: its chat was closed",
+  "@chat_engine_gone": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "chat_error": "Error",
+  "chat_history_failed": "The history could not be loaded",
+  "chat_image_attach": "Attach image",
+  "chat_image_busy": "Preparing images",
+  "chat_image_channel_unsupported": "This connection to the agent doesn't support images",
+  "chat_image_expired": "Image expired",
+  "chat_image_files": "Files",
+  "chat_image_limit": "You can attach up to 16 images",
+  "chat_image_load_failed": "Couldn't load the image",
+  "chat_image_not_delivered": "Not delivered",
+  "chat_image_not_saved": "The engine couldn't save the image",
+  "chat_image_open": "Enlarge image",
+  "chat_image_open_at": "Enlarge image {position}",
+  "@chat_image_open_at": {
+    "placeholders": {
+      "position": {"type": "int"}
+    }
+  },
+  "chat_image_photos": "Photos",
+  "chat_image_refused": "Check the image format and size",
+  "chat_image_remove_at": "Remove image {position}",
+  "@chat_image_remove_at": {
+    "placeholders": {
+      "position": {"type": "int"}
+    }
+  },
+  "chat_image_remove_from_message": "Remove from message",
+  "chat_image_too_large": "The message is too large. Shorten the text or remove images.",
+  "chat_image_unavailable": "This session can’t receive images yet",
+  "chat_load_older": "Load earlier messages",
+  "chat_message_hint": "Message the agent",
+  "chat_no_older": "This is the beginning of the conversation",
+  "chat_only": "Chat only",
+  "chat_only_help": "This agent has no terminal: you use it from the chat.",
+  "chat_page_position": "Session {position} of {total}",
+  "@chat_page_position": {
+    "placeholders": {
+      "position": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "chat_peer_background_task": "A background task",
+  "@chat_peer_background_task": {
+    "x-same-text-reason": "The sender of a message between sessions, standing alone at the head of its bubble on Android and the desktop, so it starts with a capital («Una tarea…»)."
+  },
+  "chat_peer_from": "Message from",
+  "chat_peer_subagent": "A subagent",
+  "@chat_peer_subagent": {
+    "x-same-text-reason": "The sender of a message between sessions, standing alone at the head of its bubble on Android and the desktop, so it starts with a capital («Un subagente»)."
+  },
+  "chat_peer_to": "Message to",
+  "chat_plan_mode_detail": "The agent made a plan and waits for you. Approving it lets the agent work on it.",
+  "chat_plan_ready": "Plan ready",
+  "chat_plan_ready_message": "The agent has finished its plan. Approve it and it starts working on it.",
+  "chat_send": "Send",
+  "@chat_send": {
+    "x-same-text-reason": "The button that sends the message written in the chat bar."
+  },
+  "chat_session_gone": "The session «{session}» was deleted: its chat was closed",
+  "@chat_session_gone": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "chat_status_background_turn": "Turn started in the background",
+  "chat_status_cancelled": "Cancelled by the user",
+  "chat_status_compacted": "Context compacted",
+  "chat_status_context_cleared": "Context cleared",
+  "chat_stop_failed": "The turn could not be stopped",
+  "chat_unknown_item": "An item this version of the app cannot show ({kind})",
+  "@chat_unknown_item": {
+    "placeholders": {
+      "kind": {"type": "string"}
+    }
+  },
+  "chat_waiting_message": "The conversation shows here once its engine is connected.",
+  "delivery_delivered": "Delivered",
+  "delivery_queued": "Queued until it reconnects",
+  "delivery_received": "Received",
+  "delivery_sending": "Sending…",
+  "lines_more": "{count, plural, one {... {count} more line} other {... {count} more lines}}",
+  "@lines_more": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "message_cancelled": "Cancelled",
+  "@message_cancelled": {
+    "x-same-text-reason": "The delivery state of a user's message that was discarded before the agent read it."
+  },
+  "message_not_sent": "Not sent",
+  "message_queued": "Queued",
+  "peer_message_background_task": "a background task",
+  "@peer_message_background_task": {
+    "x-same-text-reason": "The sender of a message between sessions inside «Message from {name}» on Apple, so it starts in lowercase («una tarea…»)."
+  },
+  "peer_message_delegated_by_koe": "Koe, on your behalf",
+  "peer_message_from": "Message from {name}",
+  "@peer_message_from": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "peer_message_held": "Message from another session awaiting approval",
+  "peer_message_notify_when_idle": "Let me know when you finish",
+  "peer_message_show_less": "Show less",
+  "@peer_message_show_less": {
+    "x-same-text-reason": "The button that folds back a long message between sessions in the chat."
+  },
+  "peer_message_show_more": "Show more",
+  "@peer_message_show_more": {
+    "x-same-text-reason": "The button that unfolds a long message between sessions in the chat."
+  },
+  "peer_message_subagent": "a subagent",
+  "@peer_message_subagent": {
+    "x-same-text-reason": "The sender of a message between sessions inside «Message from {name}» on Apple, so it starts in lowercase («un subagente»)."
+  },
+  "peer_message_to": "Message to {name}",
+  "@peer_message_to": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "peer_message_unknown_session": "another session",
+  "@peer_message_unknown_session": {
+    "x-same-text-reason": "A session without a name inside a sentence («Message from {name}», Koe's log titles), so it starts in lowercase («otra sesión»)."
+  },
+  "question": "Question",
+  "question_not_arrived": "The agent asked you a question that has not reached this app yet. Answer it in the agent's terminal, or wait here until it arrives.",
+  "question_position": "{position}/{total}",
+  "@question_position": {
+    "placeholders": {
+      "position": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "question_unknown": "The agent asked you a question that has not reached this phone yet. Answer it on {engine}, or wait here until it arrives.",
+  "@question_unknown": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "queue_count": "{count, plural, one {{count} message waiting} other {{count} messages waiting}}",
+  "@queue_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "queue_line": "{count} messages waiting: from {senders}",
+  "@queue_line": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "senders": {"type": "string"}
+    }
+  },
+  "queue_line_one": "1 message waiting: from {senders}",
+  "@queue_line_one": {
+    "placeholders": {
+      "senders": {"type": "string"}
+    }
+  },
+  "queue_list_hide": "Hide the waiting messages",
+  "queue_list_show": "Show the waiting messages",
+  "queue_sender_session": "Another session",
+  "@queue_sender_session": {
+    "x-same-text-reason": "A session without a name standing alone, as the sender of a queued message or at the head of a message bubble, so it starts with a capital («Otra sesión»)."
+  },
+  "queue_sender_user": "You",
+  "@queue_sender_user": {
+    "x-same-text-reason": "Who sent a queued message, when it was the user."
+  },
+  "queue_sheet_title": "Waiting messages",
+  "queue_waits_behind": "Goes after the messages before it",
+  "queue_waits_held": "Held while Koe is paused",
+  "queue_waits_safe_point": "Goes in at the turn's next pause",
+  "queue_waits_starting": "Goes when the session has started",
+  "queue_waits_turn_end": "Goes when the session ends its turn",
+  "queue_waits_user": "Goes when you answer",
+  "queue_waits_user_typing": "Goes when you stop typing or speaking",
+  "show_chat": "Show Chat",
+  "show_earlier_messages": "Show earlier ({count} hidden)",
+  "@show_earlier_messages": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "status_cancelled": "Cancelled",
+  "@status_cancelled": {
+    "x-same-text-reason": "The chat's status line that says the agent's turn was cancelled, on Android."
+  },
+  "streaming_add_service": "Add service",
+  "streaming_connecting": "Connecting…",
+  "@streaming_connecting": {
+    "x-same-text-reason": "The state of the glasses' live video stream, on the iPhone's overlay preview."
+  },
+  "streaming_error_connect_failed": "Could not connect to the service",
+  "streaming_error_connection_lost": "Stream lost: could not reconnect",
+  "streaming_error_invalid_url": "The ingest URL is not valid",
+  "streaming_error_missing_key": "Enter the stream key for this service on this device",
+  "streaming_error_no_service": "No streaming service configured",
+  "streaming_error_not_ready": "The overlay is not active",
+  "streaming_error_unreadable_key": "The stream key can't be read right now. Unlock this device and try again.",
+  "streaming_live": "LIVE",
+  "streaming_reconnecting": "Reconnecting…",
+  "@streaming_reconnecting": {
+    "x-same-text-reason": "The state of the glasses' live video stream, on the iPhone's overlay preview."
+  },
+  "streaming_service_key": "Stream key",
+  "streaming_service_key_not_saved": "The key could not be saved on this device. Try again.",
+  "streaming_service_key_note": "Stored on this device only. On Twitch, append ?bandwidthtest=true to test without going live.",
+  "streaming_service_key_other_server": "The saved key was for another address. Enter the key for this one.",
+  "streaming_service_name": "Name",
+  "@streaming_service_name": {
+    "x-same-text-reason": "The name field of a streaming service in the recording settings."
+  },
+  "streaming_service_unnamed": "Unnamed",
+  "streaming_service_url": "Ingest URL (rtmp://…)",
+  "streaming_services_footer": "The name and ingest URL sync with your settings; the stream key is stored only in this device's keychain.",
+  "streaming_services_header": "Live streaming",
+  "streaming_start": "Go live",
+  "streaming_stop": "Stop streaming",
+  "thread_diff_truncated": "The diff is cut: only its start is shown",
+  "@thread_diff_truncated": {
+    "description": "Notice above an edit's diff in the chat's work thread when the engine cut a diff too large to send."
+  },
+  "thread_exit_code": "Exited with {code}",
+  "@thread_exit_code": {
+    "description": "Header of a command's output in the chat's work thread: the exit code (green with 0, red otherwise).",
+    "placeholders": {
+      "code": {"type": "int", "example": "2"}
+    }
+  },
+  "thread_exit_signal": "Ended by {signal}",
+  "@thread_exit_signal": {
+    "description": "Header of a command's output in the chat's work thread when a signal ended it.",
+    "placeholders": {
+      "signal": {"type": "string", "example": "SIGTERM"}
+    }
+  },
+  "thread_group_and_searched_query": "and searched «{query}»",
+  "@thread_group_and_searched_query": {
+    "description": "Second part of a step of reads and one search in the chat's work thread, after «Read 3 files».",
+    "placeholders": {
+      "query": {"type": "string", "description": "What the agent searched.", "example": "buscarRecetas"}
+    }
+  },
+  "thread_group_and_searched_times": "{count, plural, one {and searched once} other {and searched # times}}",
+  "@thread_group_and_searched_times": {
+    "description": "Second part of a step of reads and several searches in the chat's work thread, after «Read 3 files».",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_group_files": "{count, plural, one {# file} other {# files}}",
+  "@thread_group_files": {
+    "description": "Number of files in a grouped chat step.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_group_read": "{count, plural, one {Read # file} other {Read # files}}",
+  "@thread_group_read": {
+    "description": "A step of consecutive reads in the chat's work thread; a search may follow it («and searched…»).",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_group_searched_query": "Searched «{query}»",
+  "@thread_group_searched_query": {
+    "description": "A step of one search without reads in the chat's work thread.",
+    "placeholders": {
+      "query": {"type": "string", "description": "What the agent searched.", "example": "buscarRecetas"}
+    }
+  },
+  "thread_group_searched_times": "{count, plural, one {Searched once} other {Searched # times}}",
+  "@thread_group_searched_times": {
+    "description": "A step of several searches without reads in the chat's work thread.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_group_searches": "{count, plural, one {# search} other {# searches}}",
+  "@thread_group_searches": {
+    "description": "Number of searches in a grouped chat step.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_line": "line {line}",
+  "@thread_line": {
+    "description": "The line of a file read, in the opened list of a step of reads in the chat's work thread.",
+    "placeholders": {
+      "line": {"type": "int", "example": "12"}
+    }
+  },
+  "thread_open_in_files": "Open in Files",
+  "@thread_open_in_files": {
+    "description": "Button over an edit's diff in the chat's work thread: opens the file in the session's Files."
+  },
+  "thread_output_last_lines": "{count, plural, one {Last line} other {Last # lines}}",
+  "@thread_output_last_lines": {
+    "description": "Header of a command's output in the chat's work thread when the engine kept only its tail.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "thread_permission_create_file": "Create this file?",
+  "@thread_permission_create_file": {
+    "description": "Title of the permission card in the chat's work thread when the agent asks to create a file, over its diff."
+  },
+  "thread_permission_edit_file": "Edit this file?",
+  "@thread_permission_edit_file": {
+    "description": "Title of the permission card in the chat's work thread when the agent asks to edit a file, over its diff."
+  },
+  "thread_permission_run_command": "Run this command?",
+  "@thread_permission_run_command": {
+    "description": "Title of the permission card in the chat's work thread when the agent asks to run a command, over it."
+  },
+  "thread_plan_high_priority": "High priority",
+  "@thread_plan_high_priority": {
+    "description": "Mark of a step of the agent's plan that the agent gave a high priority, in the plan bar above the chat bar."
+  },
+  "thread_plan_progress": "{done} of {total}",
+  "@thread_plan_progress": {
+    "description": "How far the agent's plan is, in the plan bar above the chat bar: steps done of all.",
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    },
+    "x-same-text-reason": "The steps done of the agent's plan, in the plan bar above the chat bar."
+  },
+  "thread_plan_title": "Plan",
+  "@thread_plan_title": {
+    "description": "Title of the bar above the chat bar with the agent's plan for the turn.",
+    "x-same-text-reason": "The title of the bar with the agent's plan, above the chat bar."
+  },
+  "thread_step_created": "Created",
+  "@thread_step_created": {
+    "description": "Verb of a step in the chat's work thread that created a file, before the file's name."
+  },
+  "thread_step_deleted": "Deleted",
+  "@thread_step_deleted": {
+    "description": "Verb of a step in the chat's work thread that deleted a file, before the file's name."
+  },
+  "thread_step_edited": "Edited",
+  "@thread_step_edited": {
+    "description": "Verb of a step in the chat's work thread that edited a file, before the file's name and its +N −M."
+  },
+  "thread_step_editing": "Editing",
+  "@thread_step_editing": {
+    "description": "Verb of a step in the chat's work thread whose edit is in course, before the file's name.",
+    "x-same-text-reason": "The verb of an edit still in course in the chat's work thread, before the file's name."
+  },
+  "thread_step_fetched": "Fetched",
+  "@thread_step_fetched": {
+    "description": "Verb of a step in the chat's work thread that fetched a web page, before its address."
+  },
+  "thread_step_moved": "Moved",
+  "@thread_step_moved": {
+    "description": "Verb of a step in the chat's work thread that moved or renamed a file, before the file's name."
+  },
+  "thread_step_ran": "Ran",
+  "@thread_step_ran": {
+    "description": "Verb of a step in the chat's work thread that ran a command, before the command."
+  },
+  "thread_step_read": "Read",
+  "@thread_step_read": {
+    "description": "Verb of a step in the chat's work thread that read a file on its own (a failed read), before the file's name."
+  },
+  "thread_step_running": "Running",
+  "@thread_step_running": {
+    "description": "Verb of a step in the chat's work thread whose command is running, before the command.",
+    "x-same-text-reason": "The verb of a command still running in the chat's work thread, before the command («Ejecutando»)."
+  },
+  "thread_step_searched": "Searched",
+  "@thread_step_searched": {
+    "description": "Verb of a step in the chat's work thread that searched on its own (a failed search), before what it searched."
+  },
+  "thread_thinking": "Thinking… · {duration}",
+  "@thread_thinking": {
+    "description": "The working clock while the agent is thinking.",
+    "placeholders": {
+      "duration": {"type": "string", "example": "1 min 4 s"}
+    }
+  },
+  "thread_turn_meta": "{range} · {duration} · {count, plural, one {# step} other {# steps}}",
+  "@thread_turn_meta": {
+    "description": "The line at the end of a finished turn in the chat's work thread: its times, how long and how many steps.",
+    "placeholders": {
+      "range": {"type": "string", "example": "9:33–9:37"},
+      "duration": {"type": "string", "example": "4 min"},
+      "count": {"type": "int"}
+    }
+  },
+  "thread_working": "Working · {duration}",
+  "@thread_working": {
+    "description": "The line at the end of the turn in course in the chat's work thread, counting each second.",
+    "placeholders": {
+      "duration": {"type": "string", "example": "1 min 4 s"}
+    }
+  },
+  "tool_approved_always": "Approved automatically (always allowed)",
+  "tool_approved_automatically": "Approved automatically",
+  "tool_blocked_by_auto_mode": "Blocked by the agent's automatic mode",
+  "tool_denied": "Denied",
+  "@tool_denied": {
+    "x-same-text-reason": "The state of a tool call in the chat that did not run because it was denied."
+  },
+  "tool_diff": "Changes",
+  "@tool_diff": {
+    "x-same-text-reason": "The heading of the diff of an edit tool in the chat."
+  },
+  "tool_failed": "Failed",
+  "tool_in_path": "in {path}",
+  "@tool_in_path": {
+    "placeholders": {
+      "path": {"type": "string"}
+    }
+  },
+  "tool_input": "Input",
+  "@tool_input": {
+    "x-same-text-reason": "The input of a tool call in the chat."
+  },
+  "tool_lines_from_of": "{count} lines (from line {start}) of {total}",
+  "@tool_lines_from_of": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "start": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "tool_lines_of": "{count} of {total} lines",
+  "@tool_lines_of": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "tool_n_files": "{count} files",
+  "@tool_n_files": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "tool_n_files_truncated": "{count} files (truncated)",
+  "@tool_n_files_truncated": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "tool_n_lines": "{count} lines",
+  "@tool_n_lines": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "tool_n_results": "{count} results",
+  "@tool_n_results": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "tool_one_file": "1 file",
+  "tool_one_line": "1 line",
+  "tool_one_result": "1 result",
+  "tool_result": "Result",
+  "tool_running": "Running",
+  "@tool_running": {
+    "x-same-text-reason": "The state of a tool call in the chat while it runs."
+  },
+  "tool_succeeded": "Done",
+  "@tool_succeeded": {
+    "x-same-text-reason": "The state of a tool call in the chat that succeeded."
+  },
+  "view_chat": "View chat"
+}

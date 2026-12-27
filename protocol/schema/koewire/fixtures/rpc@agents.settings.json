@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-agents.settings",
+  "method": "agents.settings"
+}

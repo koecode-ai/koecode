@@ -1,0 +1,138 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "74e6cbbd-886a-4ed0-9738-9765193e2edf",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "74e6cbbd-886a-4ed0-9738-9765193e2edf",
+      "prompt": "first"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "74e6cbbd-886a-4ed0-9738-9765193e2edf",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "74e6cbbd-886a-4ed0-9738-9765193e2edf",
+      "reason": "user_exit"
+    },
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "8836f818-3ac0-4032-9d3d-fe6a6dee0587",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "8836f818-3ac0-4032-9d3d-fe6a6dee0587",
+      "prompt": "second"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "8836f818-3ac0-4032-9d3d-fe6a6dee0587",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "8836f818-3ac0-4032-9d3d-fe6a6dee0587",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot",
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "8836f818-3ac0-4032-9d3d-fe6a6dee0587": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "second"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ],
+    "74e6cbbd-886a-4ed0-9738-9765193e2edf": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "first"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

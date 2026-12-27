@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanFindingKind.json",
+  "title": "PlanFindingKind",
+  "description": "What a finding of a review asks for.\n\n- `blocking`: the work does not meet its contract until it is corrected. Only these get a correction.\n- `note`: worth knowing, and nothing to correct.\n- `preexisting`: it was there before the work under review. Kept and shown, and nothing to correct. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "blocking",
+    "note",
+    "preexisting"
+  ]
+}

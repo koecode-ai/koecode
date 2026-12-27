@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanApproval.json",
+  "title": "PlanApproval",
+  "description": "What a step stopped for `approval` waits for the approval of.\n\n- `contract`: it is a `contract` step, and the contract it wrote for the step that holds it: approved, that contract is frozen.\n- `changed_contract`: its own contract, which the plan's owner changed after it was frozen and no agent wrote: approved, it is frozen again.\n- `checkpoint`: it is finished and is a checkpoint, which waits to be accepted. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "contract",
+    "changed_contract",
+    "checkpoint"
+  ]
+}

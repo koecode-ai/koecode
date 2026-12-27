@@ -1,0 +1,14 @@
+# Go
+/koecode
+/koegen
+/dist/
+*.test
+*.out
+coverage.*
+
+# Local state
+/.koecode/
+.DS_Store
+
+# Test helpers built by hand (go build ./internal/testutil/fake...)
+/fake*

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/chat.watch.json",
+  "title": "chat.watch",
+  "description": "Choose the sessions whose `chat.upsert` events this connection receives (session state comes for every session regardless). It replaces the ones watched before. A new connection watches the ones its `hello` names.",
+  "type": "object",
+  "x-area": "chat",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `chat.watch`. With neither field, no session.",
+      "properties": {
+        "session_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Sessions to watch. Ignored when `all` is true."
+        },
+        "all": {
+          "type": "boolean",
+          "description": "Watch every session."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `chat.watch`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

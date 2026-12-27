@@ -1,0 +1,23 @@
+# The Rust workspace of the desktop app: the Tauri crate (src-tauri) and one crate per feature (crates/koe-*).
+# When branches are merged, Cargo.lock is regenerated, never merged by hand.
+[workspace]
+resolver = "2"
+members = [
+    "src-tauri",
+    "crates/koe-connections",
+    "crates/koe-engine-supervisor",
+    "crates/koe-platform",
+    "crates/koe-voice",
+    "crates/koe-organization",
+    "crates/koe-distribution",
+    "crates/koe-engines",
+    "crates/koe-project",
+    "crates/koe-tunnel-proxy",
+    "crates/koe-account",
+    # One line per feature crate: "crates/koe-…".
+]
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0-or-later"
+version = "0.0.0"

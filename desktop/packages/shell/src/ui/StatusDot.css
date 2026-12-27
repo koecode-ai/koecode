@@ -1,0 +1,22 @@
+/*
+ * StatusDot: the session row's dot (apple/Shared/Views/SessionRowView.swift), an 8 × 8 circle in the tint;
+ * stopped, the Mac draws it in grey at 50 % opacity. The caller may change the diameter (--koe-ui-dot-size).
+ */
+@layer koe-ui {
+  .koe-ui-status-dot {
+    --koe-ui-tint: var(--koe-system-gray);
+    --koe-ui-dot-size: var(--koe-dot-size);
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--koe-ui-dot-size);
+    height: var(--koe-ui-dot-size);
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-ui-tint);
+    vertical-align: middle;
+  }
+
+  .koe-ui-status-dot[data-state="stopped"] {
+    background: color-mix(in srgb, var(--koe-ui-tint) 50%, transparent);
+  }
+}

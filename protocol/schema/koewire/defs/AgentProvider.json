@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentProvider.json",
+  "title": "AgentProvider",
+  "description": "The agent a session runs. `acp` is any agent the engine runs through the Agent Client Protocol (Gemini CLI, Copilot CLI…): which one is the session's `agent`, an id of the agent catalogue (`agents.list`). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "claude_code",
+    "opencode",
+    "codex",
+    "acp"
+  ]
+}

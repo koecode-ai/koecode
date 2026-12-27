@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/terminal.unsubscribe.json",
+  "title": "terminal.unsubscribe",
+  "description": "Stop receiving a terminal.",
+  "type": "object",
+  "x-area": "terminal",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `terminal.unsubscribe`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "slot": {
+          "type": "string",
+          "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or a project process. Open text."
+        }
+      },
+      "required": [
+        "session_id",
+        "slot"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `terminal.unsubscribe`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

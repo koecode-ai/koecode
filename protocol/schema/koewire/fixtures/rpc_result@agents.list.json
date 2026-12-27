@@ -1,0 +1,145 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.list",
+  "result": {
+    "agents": [
+      {
+        "id": "claude_code",
+        "name": "Claude Code",
+        "provider": "claude_code",
+        "origin": "included",
+        "installed": true,
+        "login": "unchecked",
+        "login_command": "claude auth login",
+        "version": "2.1.340",
+        "install_url": "https://code.claude.com/docs/en/setup",
+        "permission_modes": [
+          "default",
+          "acceptEdits",
+          "plan",
+          "bypassPermissions",
+          "autoMode"
+        ],
+        "default_permission_mode": "default",
+        "auto_kind": "classifier",
+        "models": [
+          {
+            "value": "opus",
+            "display_name": "Opus 4.6"
+          },
+          {
+            "value": "sonnet",
+            "display_name": "Sonnet 4.6"
+          }
+        ],
+        "default_model": "opus"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "provider": "codex",
+        "origin": "included",
+        "installed": true,
+        "login": "unchecked",
+        "install_url": "https://github.com/openai/codex",
+        "permission_modes": [
+          "plan",
+          "autoMode",
+          "bypassPermissions"
+        ],
+        "default_permission_mode": "autoMode",
+        "auto_kind": "classifier"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini CLI",
+        "provider": "acp",
+        "origin": "included",
+        "installed": false,
+        "login": "unchecked",
+        "install_url": "https://github.com/google-gemini/gemini-cli",
+        "limitations": {
+          "code": "agent_limitations_gemini_cli",
+          "text": "Since June 2026, free accounts and Google AI Pro and Ultra use Antigravity; Gemini CLI is for Code Assist and paid API keys"
+        },
+        "unavailable": {
+          "code": "agent_not_found",
+          "args": {
+            "agent": "Gemini CLI",
+            "command": "gemini"
+          },
+          "text": "Gemini CLI's gemini command was not found"
+        },
+        "command": "gemini",
+        "args": [
+          "--acp"
+        ],
+        "permission_modes": [
+          "default",
+          "acceptEdits",
+          "plan",
+          "bypassPermissions",
+          "autoMode"
+        ],
+        "default_permission_mode": "autoMode",
+        "auto_kind": "rules"
+      },
+      {
+        "id": "copilot",
+        "name": "GitHub Copilot CLI",
+        "provider": "acp",
+        "origin": "included",
+        "installed": true,
+        "login": "required",
+        "preview": true,
+        "limitations": {
+          "code": "agent_limitations_copilot",
+          "text": "Without /undo, /resume and the other interactive commands (/diff, /login)"
+        },
+        "last_error": {
+          "code": "acp_protocol_version",
+          "args": {
+            "agent": "GitHub Copilot CLI",
+            "version": 2,
+            "supported": 1
+          },
+          "text": "GitHub Copilot CLI speaks version 2 of the Agent Client Protocol, and the engine speaks version 1"
+        },
+        "command": "copilot",
+        "args": [
+          "--acp"
+        ],
+        "permission_modes": [
+          "default",
+          "acceptEdits",
+          "plan",
+          "bypassPermissions",
+          "autoMode"
+        ],
+        "default_permission_mode": "autoMode",
+        "auto_kind": "rules"
+      },
+      {
+        "id": "user-qwen-code",
+        "name": "Qwen Code",
+        "provider": "acp",
+        "origin": "user",
+        "installed": true,
+        "login": "ok",
+        "command": "qwen",
+        "args": [
+          "--acp"
+        ],
+        "permission_modes": [
+          "default",
+          "acceptEdits",
+          "plan",
+          "bypassPermissions",
+          "autoMode"
+        ],
+        "default_permission_mode": "autoMode",
+        "auto_kind": "classifier"
+      }
+    ]
+  }
+}

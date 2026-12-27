@@ -1,0 +1,40 @@
+{
+  "type": "alert.upsert",
+  "seq": 302,
+  "alert": {
+    "id": "q2v7Yk1xR0mJcGd8aB3n_w",
+    "family": "needs_you",
+    "reason": "plan_needs_you",
+    "title": {
+      "code": "push_title",
+      "args": {
+        "title": "Weather API v3"
+      },
+      "text": "Weather API v3"
+    },
+    "body": {
+      "code": "alert_plan_step_stopped",
+      "args": {
+        "number": 2,
+        "title": "Motor",
+        "why": {
+          "args": {
+            "reason": {
+              "args": {
+                "error": "exec: \"codex\": executable file not found in $PATH"
+              },
+              "code": "plan_step_agent_launch_failed",
+              "text": "its agent could not be launched: exec: \"codex\": executable file not found in $PATH"
+            }
+          },
+          "code": "plan_stop_cut_off",
+          "text": "Its agent was interrupted twice without finishing the step. The last time: its agent could not be launched: exec: \"codex\": executable file not found in $PATH"
+        }
+      },
+      "text": "Step #2 “Motor” is stopped. Its agent was interrupted twice without finishing the step. The last time: its agent could not be launched: exec: \"codex\": executable file not found in $PATH"
+    },
+    "since": 1762694400000,
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "plan_id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b"
+  }
+}

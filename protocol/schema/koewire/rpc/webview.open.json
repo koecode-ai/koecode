@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/webview.open.json",
+  "title": "webview.open",
+  "description": "Device rpc: open a web page next to the session's chat, on the client's device (an embedded web view). A loopback URL (`localhost`, `127.0.0.1`, `[::1]`, `0.0.0.0`) is a server on the engine's computer: the client loads it as it is and reaches it through the engine's loopback tunnel (capability `localhost_tunnel`, README §Transport). The engine never sends a loopback URL to a device that did not announce `localhost_tunnel`. Device capability: `webview`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "webview",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `webview.open`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "url": {
+          "type": "string",
+          "description": "The page."
+        },
+        "title": {
+          "type": "string",
+          "description": "A title to show for it."
+        },
+        "presentation": {
+          "type": "string",
+          "description": "How to present it (`fullscreen`, `split`); the client picks when absent or unknown."
+        }
+      },
+      "required": [
+        "session_id",
+        "url"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `webview.open`.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL the client loaded."
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

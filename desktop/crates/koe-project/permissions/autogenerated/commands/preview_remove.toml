@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-preview-remove"
+description = "Enables the preview_remove command without any pre-configured scope."
+commands.allow = ["preview_remove"]
+
+[[permission]]
+identifier = "deny-preview-remove"
+description = "Denies the preview_remove command without any pre-configured scope."
+commands.deny = ["preview_remove"]

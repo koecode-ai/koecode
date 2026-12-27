@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/pairing.pin_exchange.json",
+  "title": "pairing.pin_exchange",
+  "description": "First message of pairing by PIN: CPace (CPACE-X25519-SHA512, draft-irtf-cfrg-cpace-21) with the client as initiator A and the engine as responder B, its channel identifier bound to the SHA-256 of the server and client certificates each side sees in its TLS (`koecode-p4-pin/1`, docs/protocol.md «Pairing»). The PIN never travels. Allowed before authentication; once the checks that do not depend on the PIN pass, the attempt counts against the window's limits, and only `pairing.pin_confirm` on this same connection settles it. At most one pending exchange per connection; it dies with the connection. Errors: `invalid_params` (wrong lengths, a low-order `share`, an exchange already pending on this connection), `pairing_closed`, `rate_limited`, `invalid_credentials` (no client certificate).",
+  "type": "object",
+  "x-area": "pairing",
+  "x-auth": [
+    "unauthenticated",
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `pairing.pin_exchange`.",
+      "properties": {
+        "sid": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "Session id: 16 random bytes chosen by the client. MessagePack bin; base64 in JSON."
+        },
+        "share": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The client's CPace share `Ya` (32 bytes, X25519). MessagePack bin; base64 in JSON."
+        },
+        "device_name": {
+          "type": "string",
+          "description": "Device name to show in the engine's device list."
+        },
+        "client": {
+          "$ref": "../defs/ClientInfo.json",
+          "description": "What the client is."
+        }
+      },
+      "required": [
+        "sid",
+        "share",
+        "device_name",
+        "client"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `pairing.pin_exchange`.",
+      "properties": {
+        "share": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The engine's CPace share `Yb` (32 bytes, X25519). MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "share"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

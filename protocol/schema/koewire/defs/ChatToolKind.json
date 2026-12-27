@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatToolKind.json",
+  "title": "ChatToolKind",
+  "description": "What a tool call does, as the engine classifies it from the agent's structured data (an ACP agent's own `kind`, or the engine's table of each agent's tools by name), for a client to choose its icon and how it shows the call. `think`: the agent's own thinking tool. `switch_mode`: the agent changes its mode. `other`: anything else, or a tool the table does not know. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "read",
+    "edit",
+    "delete",
+    "move",
+    "search",
+    "execute",
+    "think",
+    "fetch",
+    "switch_mode",
+    "other"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionStatus.json",
+  "title": "SessionStatus",
+  "description": "Lifecycle of a session's process.\n\n- `stopped`: no process (closed, ended, or never started).\n- `starting`: the process is starting; the agent is not ready yet.\n- `running`: the agent is ready for prompts. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "stopped",
+    "starting",
+    "running"
+  ]
+}

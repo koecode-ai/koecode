@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-web-forget-engine"
+description = "Enables the web_forget_engine command without any pre-configured scope."
+commands.allow = ["web_forget_engine"]
+
+[[permission]]
+identifier = "deny-web-forget-engine"
+description = "Denies the web_forget_engine command without any pre-configured scope."
+commands.deny = ["web_forget_engine"]

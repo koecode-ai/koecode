@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanSpend.json",
+  "title": "PlanSpend",
+  "description": "What the agents of a plan made of steps spent so far, added up over its steps.",
+  "type": "object",
+  "properties": {
+    "agents": {
+      "type": "integer",
+      "description": "Agents launched for its steps (`PlanStepMetrics.agents`)."
+    },
+    "usage": {
+      "$ref": "../defs/AgentUsage.json",
+      "description": "What they spent (`PlanStep.usage`). Absent: none ended yet."
+    },
+    "tokens": {
+      "$ref": "../defs/PlanTokens.json",
+      "description": "Their tokens, as they split them. Absent: none of them told any."
+    }
+  },
+  "required": [
+    "agents"
+  ]
+}

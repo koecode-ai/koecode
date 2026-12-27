@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AutonomyLogKind.json",
+  "title": "AutonomyLogKind",
+  "description": "What an autonomy log item records.\n\n- `wake`: Koe was woken.\n- `decision`: an escalation was posted, answered, withdrawn or closed by its cause.\n- `delegation`: a delegation Koe asked for, and what became of it.\n- `action`: a plan Koe integrated or started on its own, under a rule.\n- `pause`: «Pause Koe» turned on or off.\n- `project_context`: a project's main session changed its project's context (`context_before`, `context_after`).\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "wake",
+    "decision",
+    "delegation",
+    "action",
+    "pause",
+    "project_context"
+  ]
+}

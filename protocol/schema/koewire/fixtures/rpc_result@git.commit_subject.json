@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-git.commit_subject",
+  "result": {
+    "subject": "Describe KoeCode in the README"
+  }
+}

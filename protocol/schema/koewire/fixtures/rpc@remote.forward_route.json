@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-remote.forward_route",
+  "method": "remote.forward_route",
+  "params": {
+    "forward_id": "f-3c9a1e"
+  }
+}

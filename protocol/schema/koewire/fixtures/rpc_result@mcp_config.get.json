@@ -1,0 +1,55 @@
+{
+  "type": "rpc_result",
+  "id": "r-mcp_config.get",
+  "result": {
+    "folders": [
+      "/home/koe/code/app",
+      "/home/koe/code/app/web"
+    ],
+    "servers": [
+      {
+        "name": "docs",
+        "origin": "project",
+        "definition": {
+          "type": "http",
+          "url": "https://docs.example.com/mcp",
+          "headers": {
+            "Authorization": "••••"
+          }
+        },
+        "enabled": false,
+        "disabled": false,
+        "approval": "pending",
+        "overrides": false,
+        "project_file": "/home/koe/code/.mcp.json"
+      },
+      {
+        "name": "weather",
+        "origin": "local",
+        "definition": {
+          "type": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@weather/mcp"
+          ],
+          "env": {
+            "WEATHER_PROFILE": "client"
+          },
+          "extra": {
+            "timeout": 30000
+          }
+        },
+        "enabled": true,
+        "disabled": false,
+        "overrides": true,
+        "denied_tools": [
+          "delete_device"
+        ],
+        "differing_folders": [
+          "/home/koe/code/app/web"
+        ]
+      }
+    ]
+  }
+}

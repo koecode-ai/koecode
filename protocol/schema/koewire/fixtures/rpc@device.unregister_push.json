@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-device.unregister_push",
+  "method": "device.unregister_push",
+  "params": {
+    "provider": "fcm"
+  }
+}

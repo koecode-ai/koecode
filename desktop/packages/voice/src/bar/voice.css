@@ -1,0 +1,69 @@
+/*
+ * Voice's parts of the chat bar (the bar's frame, buttons and notes are the sessions', chat.css) and the status bar's
+ * voice tag.
+ */
+
+/* Voice's parts at both ends of the bar (chat.css lays them out): mic and speaker at the left, «Finalizar» at the right. */
+.koe-slot[data-slot="session.barVoice"] { flex: none; display: flex; align-items: center; gap: var(--koe-space-2); }
+/* Mic and speaker: glyphs alone, red when muted or deaf; a hover only shows under the pointer. */
+.koe-chat-bar-button.koe-voice-control { background: none; }
+.koe-chat-bar-button.koe-voice-control:hover:not(:disabled) { background: var(--koe-hover); }
+.koe-voice-control[data-alert="true"] { color: var(--koe-system-red); }
+.koe-voice-badge { position: absolute; top: calc(-1 * var(--koe-space-1)); right: calc(-1 * var(--koe-space-1)); color: var(--koe-system-red); }
+/* «Finalizar»: a pill as high as the buttons in the state's system colour (apple/Shared/Models/AppState.swift),
+   white meter and text. */
+.koe-voice-finish { --koe-voice-tone: var(--koe-system-gray); flex: none; display: inline-flex; align-items: center; gap: var(--koe-space-3); box-sizing: border-box; height: var(--koe-voice-finish-h); padding: 0 var(--koe-space-6); border: none; border-radius: var(--koe-radius-pill); background-color: var(--koe-voice-tone); color: var(--koe-text-on-accent); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); line-height: 1; cursor: pointer; }
+.koe-voice-finish:hover { filter: brightness(1.08); }
+.koe-voice-finish:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: 1px; }
+.koe-voice-finish[data-tone="ready"] { --koe-voice-tone: var(--koe-system-blue); }
+.koe-voice-finish[data-tone="hearing"] { --koe-voice-tone: var(--koe-system-green); }
+.koe-voice-finish[data-tone="busy"] { --koe-voice-tone: var(--koe-system-orange); }
+
+/* The compact VUMeterView (apple/Shared/Views/VUMeterView.swift): four bars, 3 wide and 2 apart. */
+.koe-voice-meter { display: inline-flex; align-items: center; gap: var(--koe-voice-meter-gap); height: var(--koe-voice-meter-h); }
+.koe-voice-meter-bar { width: var(--koe-voice-meter-bar-w); border-radius: calc(var(--koe-voice-meter-bar-w) / 2); background: currentColor; transition: height 100ms linear; }
+
+/* The wave out of voice mode, the Mac's (apple/Shared/Views/ChatBar.swift, voiceCircle): a circle of 32 in the control
+   background, the glyph in the text colour, a thin border of the secondary colour at 30 %; 4 higher than the field, it
+   takes 2 of the bar's padding above and below, so the bar keeps its 48. While voice starts, a spinner on the same
+   circle (not the disabled look). */
+.koe-chat-bar-button.koe-voice-wave { width: var(--koe-voice-wave); height: var(--koe-voice-wave); margin-block: calc((var(--koe-chat-bar-field-h) - var(--koe-voice-wave)) / 2); border: 1px solid var(--koe-voice-wave-border); background: var(--koe-control-bg-solid); color: var(--koe-text); }
+.koe-chat-bar-button.koe-voice-wave:hover:not(:disabled) { background: color-mix(in srgb, var(--koe-text) 6%, var(--koe-control-bg-solid)); }
+.koe-chat-bar-button.koe-voice-wave[data-initializing="true"]:disabled { opacity: 1; }
+
+/* The notes over the bar (their place and fill are the bar's). */
+.koe-voice-note-line { display: flex; align-items: flex-start; gap: var(--koe-space-4); }
+.koe-voice-note-text { flex: 1; min-width: 0; }
+.koe-voice-note-close { flex: none; }
+.koe-voice-models { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-2); }
+.koe-voice-model { display: flex; flex-direction: column; gap: var(--koe-space-2); }
+.koe-voice-model[data-state="failed"] { color: var(--koe-system-red); }
+.koe-voice-progress { width: 100%; }
+
+/* What the user is saying: their bubble, pale, with a thin border, and «Transcribiendo…» where the time goes while it
+   is finished (the Mac's ProvisionalUserBubble). More specific than the user's own bubble rule, which it overrides. */
+.koe-chat-message.koe-voice-provisional[data-kind="user"] .koe-chat-bubble { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--koe-accent) 35%, transparent); background: color-mix(in srgb, var(--koe-accent) 12%, var(--koe-content-bg)); color: var(--koe-text); }
+.koe-voice-provisional { transition: opacity 200ms ease-out; }
+/* Brought into view, it keeps the chat's bottom padding under it, as the last message has. */
+.koe-chat-list .koe-voice-provisional { scroll-margin-bottom: calc(var(--koe-space-6) + var(--koe-chat-bar-notes-h)); }
+.koe-voice-provisional[data-provisional="leaving"] { opacity: 0; }
+/* The label under the bubble, at its trailing edge: upright, after a small waveform. */
+.koe-voice-provisional-label { display: inline-flex; align-items: center; gap: var(--koe-space-2); }
+
+/* Away from the chat, the provisional message floats just above the bar, at its right, over the tab. */
+.koe-voice-floating { display: flex; justify-content: flex-end; width: min(var(--koe-chat-bar-bubble-w), 100%); }
+.koe-voice-floating > .koe-voice-provisional { flex: 1; min-width: 0; padding-left: 0; }
+.koe-voice-floating .koe-chat-bubble { box-shadow: var(--koe-shadow-card); }
+/* Over a tab's content (a terminal, a diff) the footer gets the bubble's own background, so it reads on any of them. */
+.koe-voice-floating .koe-chat-footer { align-self: flex-end; padding: 0 var(--koe-space-3); border-radius: var(--koe-radius-pill); background: var(--koe-content-bg); box-shadow: var(--koe-shadow-card); }
+
+/* Reduced motion: the meter rests, as the shared spinner stands still. The level is an inline
+   height, hence !important. */
+@media (prefers-reduced-motion: reduce) {
+  .koe-voice-meter-bar { height: 28% !important; transition: none; }
+  .koe-voice-provisional { transition: none; }
+}
+
+/* «Modo voz» in the Agent tab's status bar (SharedStatusBarView.swift): 10 pt medium green on green at 10 %,
+   6 × 2 padding, 4 px corners. */
+.koe-voice-indicator { flex: none; display: inline-flex; align-items: center; gap: var(--koe-space-2); padding: 2px 6px; border-radius: var(--koe-chip-radius); background: color-mix(in srgb, var(--koe-system-green) 10%, transparent); color: var(--koe-system-green); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-medium); line-height: var(--koe-line-height); white-space: nowrap; }

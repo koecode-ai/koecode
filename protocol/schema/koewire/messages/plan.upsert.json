@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/plan.upsert.json",
+  "title": "plan.upsert",
+  "description": "A plan that changed. Replace its fields, apply the steps received and drop those missing from step_ids, which gives their order. After a gap reload with plan.list and plan.get.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "plans",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The plan's project. Lower-case UUID string."
+    },
+    "plan": {
+      "$ref": "../defs/Plan.json",
+      "description": "The plan, with only its changed steps."
+    },
+    "step_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Every step of the plan, in order. Lower-case UUID strings."
+    }
+  },
+  "required": [
+    "project_id",
+    "plan"
+  ]
+}

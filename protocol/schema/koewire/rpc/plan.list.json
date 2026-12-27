@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.list.json",
+  "title": "plan.list",
+  "description": "The plans of a project, newest first, without their steps. Errors: `not_found` for an unknown project.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.list`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.list`.",
+      "properties": {
+        "plans": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PlanSummary.json",
+            "description": "A plan."
+          },
+          "description": "The plans."
+        }
+      },
+      "required": [
+        "plans"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

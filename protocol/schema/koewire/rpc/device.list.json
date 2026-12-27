@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/device.list.json",
+  "title": "device.list",
+  "description": "The devices the engine trusts.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `device.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `device.list`.",
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PairedDevice.json"
+          },
+          "description": "The devices."
+        }
+      },
+      "required": [
+        "devices"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

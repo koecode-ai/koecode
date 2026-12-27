@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/GitRepo.json",
+  "title": "GitRepo",
+  "description": "A git repository of a session's or a project's folder.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Last component of `root`."
+    },
+    "root": {
+      "type": "string",
+      "description": "Absolute path of the repository's working tree, as it derives from the folder the client knows (symbolic links not resolved). The only valid `repo_root` of the `git.*` methods."
+    }
+  },
+  "required": [
+    "name",
+    "root"
+  ]
+}

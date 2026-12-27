@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "languages": ["en", "es"],
+  "platforms": [
+    { "id": "mac", "label": { "en": "Mac", "es": "Mac" } },
+    { "id": "ios", "label": { "en": "iPhone and iPad", "es": "iPhone y iPad" } },
+    { "id": "watch", "label": { "en": "Apple Watch", "es": "Apple Watch" } },
+    { "id": "android", "label": { "en": "Android", "es": "Android" } },
+    { "id": "desktop", "label": { "en": "Windows and Linux", "es": "Windows y Linux" } }
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "title": { "en": "Getting started", "es": "Empezar" },
+      "pages": [
+        { "id": "quickstart", "title": { "en": "First steps", "es": "Primeros pasos" }, "symbol": "sparkles" },
+        { "id": "overview", "title": { "en": "What KoeCode is", "es": "Qué es KoeCode" }, "symbol": "info.circle" },
+        { "id": "voice", "title": { "en": "Talking to the agent", "es": "Hablar con el agente" }, "symbol": "waveform" },
+        { "id": "agents", "title": { "en": "Agents", "es": "Agentes" }, "symbol": "cpu" }
+      ]
+    },
+    {
+      "id": "project",
+      "title": { "en": "Working on a project", "es": "Trabajar en un proyecto" },
+      "pages": [
+        { "id": "projects", "title": { "en": "Projects and sessions", "es": "Proyectos y sesiones" }, "symbol": "folder" },
+        { "id": "session", "title": { "en": "Inside a session", "es": "Dentro de una sesión" }, "symbol": "rectangle.split.2x1" },
+        { "id": "files-git", "title": { "en": "Files and Git", "es": "Archivos y Git" }, "symbol": "arrow.triangle.branch" },
+        { "id": "tasks", "title": { "en": "Tasks", "es": "Tareas" }, "symbol": "checklist" },
+        { "id": "processes", "title": { "en": "Project processes", "es": "Procesos del proyecto" }, "symbol": "play.rectangle" },
+        { "id": "knowledge", "title": { "en": "Knowledge base", "es": "Base de conocimiento" }, "symbol": "books.vertical" },
+        { "id": "mcp", "title": { "en": "MCP servers", "es": "Servidores MCP" }, "symbol": "puzzlepiece.extension" }
+      ]
+    },
+    {
+      "id": "coordination",
+      "title": { "en": "Several sessions at once", "es": "Varias sesiones a la vez" },
+      "pages": [
+        { "id": "plans", "title": { "en": "Plans and Koe", "es": "Planes y Koe" }, "symbol": "point.3.connected.trianglepath.dotted" },
+        { "id": "plan-builds", "title": { "en": "How a plan builds your project", "es": "Cómo compila un plan tu proyecto" }, "symbol": "internaldrive" },
+        { "id": "messaging", "title": { "en": "Messages between sessions", "es": "Mensajes entre sesiones" }, "symbol": "bubble.left.and.bubble.right" },
+        { "id": "koe", "title": { "en": "Koe on its own", "es": "Koe por su cuenta" }, "symbol": "pawprint" }
+      ]
+    },
+    {
+      "id": "devices",
+      "title": { "en": "Devices", "es": "Dispositivos" },
+      "pages": [
+        { "id": "engines", "title": { "en": "Engines", "es": "Motores" }, "symbol": "desktopcomputer" },
+        { "id": "install-engine", "title": { "en": "Install the engine on Linux or a server", "es": "Instalar el motor en Linux o en un servidor" }, "symbol": "desktopcomputer" },
+        { "id": "devices", "title": { "en": "Phones and other devices", "es": "Móviles y otros dispositivos" }, "symbol": "ipad.and.iphone" }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": { "en": "Settings", "es": "Ajustes" },
+      "pages": [
+        { "id": "general", "title": { "en": "General", "es": "General" }, "symbol": "gearshape" },
+        { "id": "account", "title": { "en": "Account and KoeCode Pro", "es": "Cuenta y KoeCode Pro" }, "symbol": "person.crop.circle" },
+        { "id": "conversation", "title": { "en": "Conversation", "es": "Conversación" }, "symbol": "bubble.left.and.bubble.right" },
+        { "id": "notifications", "title": { "en": "Notifications", "es": "Notificaciones" }, "symbol": "bell.badge" },
+        { "id": "recording", "title": { "en": "Recording", "es": "Grabación" }, "symbol": "record.circle", "platforms": ["ios"] },
+        { "id": "help", "title": { "en": "Help and About", "es": "Ayuda y acerca de" }, "symbol": "questionmark.circle" }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": { "en": "Reference", "es": "Referencia" },
+      "pages": [
+        { "id": "shortcuts", "title": { "en": "Shortcuts and handy phrases", "es": "Atajos y frases útiles" }, "symbol": "keyboard" },
+        { "id": "troubleshooting", "title": { "en": "When something's off", "es": "Si algo no va" }, "symbol": "wrench.and.screwdriver" }
+      ]
+    },
+    {
+      "id": "news",
+      "title": { "en": "What's new", "es": "Novedades" },
+      "pages": [
+        { "id": "whats-new", "title": { "en": "Version history", "es": "Historial de versiones" }, "symbol": "gift", "body": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.branch.json",
+  "title": "git.branch",
+  "description": "The current branch (`git rev-parse --abbrev-ref HEAD`). The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.branch`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        }
+      },
+      "required": [
+        "repo_root"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.branch`.",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "description": "Branch name (`HEAD` when detached). Absent when git fails (no commit yet)."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

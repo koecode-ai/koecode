@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpServerOrigin.json",
+  "title": "McpServerOrigin",
+  "description": "The scope an MCP server comes from.\n\n- `engine`: the project's own servers, kept by the engine for that project alone, outside every folder and `~/.claude.json`; the sessions of every agent of the project get them.\n- `user`: `mcpServers` of `~/.claude.json`, loaded in every folder.\n- `project`: a `.mcp.json` of the folder or of a parent folder, shared in the repository; it needs approval in each folder.\n- `local`: `projects[<folder>].mcpServers` of `~/.claude.json`, private to the folder (or to its git repository). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "user",
+    "project",
+    "local",
+    "engine"
+  ]
+}

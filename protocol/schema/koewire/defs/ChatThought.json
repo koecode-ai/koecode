@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatThought.json",
+  "title": "ChatThought",
+  "description": "A stretch of the main agent's thinking, shown folded. One item per stretch of thinking with nothing else between.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "What the agent thought, as it gave it. Empty when the agent hides it."
+    },
+    "duration_ms": {
+      "type": "integer",
+      "description": "How long the agent thought, in milliseconds. Set once the stretch closes: with the next update that is not thinking, or with the end of the turn."
+    }
+  },
+  "required": [
+    "text"
+  ]
+}

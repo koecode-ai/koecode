@@ -1,0 +1,337 @@
+{
+  "@@locale": "en",
+  "account_code_placeholder": "Code",
+  "account_device_active": "Active {date}",
+  "@account_device_active": {
+    "placeholders": {
+      "date": {"type": "string"}
+    }
+  },
+  "account_device_this": "This device",
+  "account_email_placeholder": "Email address",
+  "account_error_address": "Enter a full email address.",
+  "account_error_clock": "This device's date and time are wrong. Correct them and try again.",
+  "account_error_no_store": "This system has no keyring to keep the account in, so you cannot sign in. Pro needs one: on Linux, a secret service such as GNOME Keyring or KWallet.",
+  "@account_error_no_store": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "The system keyring of Windows and Linux (a secret service such as GNOME Keyring), which only the desktop app needs."
+  },
+  "account_error_other": "Something went wrong. Try again.",
+  "account_error_rate_limited": "Too many tries. Wait a few minutes and try again.",
+  "account_error_unreachable": "Can't reach the KoeCode account service. Try again later.",
+  "account_error_wrong_code": "That code is wrong or has expired.",
+  "account_failure_limit": "Device limit reached. Sign out on another device and request a new code.",
+  "account_failure_rate_limited": "Too many tries. Wait a little and try again.",
+  "account_failure_unreachable": "Can't reach the account service. Try again in a moment.",
+  "account_platform_android": "Android",
+  "account_platform_ios": "iPhone",
+  "@account_platform_ios": {
+    "x-same-text-reason": "The operating system of an app signed in to the account, in the account's list of apps and the desktop's paired devices; one of the account_platform_* names with Android, Windows and Linux."
+  },
+  "account_platform_ipados": "iPad",
+  "@account_platform_ipados": {
+    "x-same-text-reason": "The operating system of an app signed in to the account, in the account's list of apps and the desktop's paired devices; one of the account_platform_* names with Android, Windows and Linux."
+  },
+  "account_platform_linux": "Linux",
+  "account_platform_macos": "Mac",
+  "@account_platform_macos": {
+    "x-same-text-reason": "The operating system of an app signed in to the account, in the account's list of apps; one of the account_platform_* names with Android, Windows and Linux."
+  },
+  "account_platform_windows": "Windows",
+  "account_pro": "Pro",
+  "account_pro_title": "KoeCode Pro",
+  "account_send_code": "Send code",
+  "account_send_code_again": "Send another code",
+  "account_sign_in": "Sign in",
+  "@account_sign_in": {
+    "x-same-text-reason": "The button of Settings › Account that sends the sign-in form."
+  },
+  "account_sign_out": "Sign Out",
+  "@account_sign_out": {"x-same-text-reason":"Confirms sign-out immediately inside the sheet."},
+  "account_sign_out_everywhere_note": "Signs out every app you signed in, and the web.",
+  "account_state_clock_wrong": "This device's date is wrong, so Pro can't be checked. Correct the date and time.",
+  "account_state_marked": "● {state}",
+  "@account_state_marked": {
+    "placeholders": {
+      "state": {"type": "string"}
+    },
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android shows a colored dot beside the plan status."
+  },
+  "account_state_pro": "Active",
+  "@account_state_pro": {
+    "x-same-text-reason": "The state of the Pro subscription in the account settings («Activo», masculine: el plan)."
+  },
+  "account_state_pro_ends": "Active until {date}",
+  "@account_state_pro_ends": {
+    "placeholders": {
+      "date": {"type": "string"}
+    }
+  },
+  "account_unreachable": "Can't reach the account service. Pro comes back when it answers.",
+  "buying_error_already_entitled": "This account already has Pro.",
+  "@buying_error_already_entitled": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "buying_error_no_payment": "No payment arrived before the payment page expired. If you paid, Pro arrives in this account within a few minutes.",
+  "@buying_error_no_payment": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "buying_error_not_offered": "Pro cannot be bought from this device. Buy it from the Mac, the desktop app or the web.",
+  "@buying_error_not_offered": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps (the phone apps sell nothing: App Store 3.1.3(f), Google Play), and only the Mac app tells this refusal apart: the desktop app says it as any other failure (account_error_other)."
+  },
+  "buying_error_stripe_unavailable": "The payment service is not available right now. Try again in a few minutes.",
+  "@buying_error_stripe_unavailable": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "buying_error_unknown_plan": "That plan is not offered. Choose the other one, or update KoeCode.",
+  "@buying_error_unknown_plan": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "buying_error_untrusted_page": "The payment page's address was not Stripe's, so it was not opened.",
+  "@buying_error_untrusted_page": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "buying_get_pro": "Get Pro",
+  "@buying_get_pro": {
+    "x-platforms": ["mac", "desktop"],
+    "x-platforms-reason": "Buying happens only in the Mac and desktop apps: the phone apps sell nothing (App Store 3.1.3(f), Google Play)."
+  },
+  "pro_desktop_activate": "Activate Pro on this computer",
+  "@pro_desktop_activate": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_address": "Your email",
+  "pro_desktop_again": "Sign in with your email to use Pro.",
+  "pro_desktop_alerts": "Notifications when the app is closed",
+  "@pro_desktop_alerts": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_alerts_info": "Your phone lets you know when an agent needs you or finishes.",
+  "@pro_desktop_alerts_info": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_all": "Sign out on all devices…",
+  "pro_desktop_ask": "Sign out on {device}?",
+  "@pro_desktop_ask": {"placeholders": {"device": {"type": "string"}}},
+  "pro_desktop_ask_all": "Sign out everywhere, including the web?",
+  "pro_desktop_ask_here": "Sign out on this computer?",
+  "@pro_desktop_ask_here": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_browser": "Finish in your browser",
+  "@pro_desktop_browser": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_buy": "Subscribe",
+  "@pro_desktop_buy": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_cancel": "Canceled",
+  "pro_desktop_cancelled": "You’ve canceled. You won’t be charged again.",
+  "@pro_desktop_cancelled": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_change": "Change email",
+  "pro_desktop_charge": "You’ll be charged {amount} on {date} unless you cancel first.",
+  "@pro_desktop_charge": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps.", "placeholders": {"date": {"type": "string"}, "amount": {"type": "string"}}},
+  "pro_desktop_choose": "That’s the limit. To sign in here, choose where to sign out.",
+  "@pro_desktop_choose": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_continue": "Keep Pro…",
+  "@pro_desktop_continue": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_day": "One day left",
+  "pro_desktop_days": "{count} days left",
+  "@pro_desktop_days": {"placeholders": {"count": {"type": "string"}}},
+  "pro_desktop_email": "Email",
+  "pro_desktop_ended": "Your Pro ended on {date}.",
+  "@pro_desktop_ended": {"placeholders": {"date": {"type": "string"}}},
+  "pro_desktop_existing": "Enter the email you used for Pro. We’ll send you a code.",
+  "@pro_desktop_existing": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_free": "KoeCode Free",
+  "@pro_desktop_free": {"x-platforms":["mac","desktop","android"],"x-platforms-reason":"The iOS account screen uses a separate label for the plan."},
+  "pro_desktop_free_apps": "These apps are on Free. They’ll get Pro back automatically when you return.",
+  "@pro_desktop_free_apps": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_hidden": "You won’t see {names}. They stay linked and return when you sign in with Pro.",
+  "@pro_desktop_hidden": {"placeholders": {"names": {"type": "string"}}},
+  "pro_desktop_intro": "Use KoeCode on this computer with no time limit or account.",
+  "@pro_desktop_intro": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_keep": "Your Pro continues. To cancel, use Manage subscription.",
+  "@pro_desktop_keep": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_leave": "Sign out…",
+  "@pro_desktop_leave": {"x-same-text-reason":"Opens the device confirmation sheet, indicated by the ellipsis."},
+  "pro_desktop_legacy": "If you can’t sign in, sign out on another computer and request a new code.",
+  "@pro_desktop_legacy": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_limit": "You’re using this account on {count} devices",
+  "@pro_desktop_limit": {"placeholders": {"count": {"type": "string"}}},
+  "pro_desktop_manage": "Manage your subscription…",
+  "@pro_desktop_manage": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_many": "Multiple engines at once",
+  "@pro_desktop_many": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_many_info": "Use this computer, a server and others from the same app.",
+  "@pro_desktop_many_info": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_missing": "Couldn’t load prices.",
+  "@pro_desktop_missing": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_month": "{amount} a month",
+  "@pro_desktop_month": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps.", "placeholders": {"amount": {"type": "string"}}},
+  "pro_desktop_new": "Use this email for Pro on all your devices. We’ll send you a code. No password needed.",
+  "@pro_desktop_new": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_offline": "Can’t reach the accounts service. You can use this computer’s engine for now. The others will return automatically.",
+  "@pro_desktop_offline": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_own": "I already have Pro",
+  "@pro_desktop_own": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_period": "Free trial",
+  "@pro_desktop_period": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_plan": "My plan",
+  "@pro_desktop_plan": {"x-platforms":["mac","desktop","android"],"x-platforms-reason":"The iOS account screen uses a separate label for the plan."},
+  "pro_desktop_price": "Price",
+  "@pro_desktop_price": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_push": "Your phone stops sending notifications when the app is closed.",
+  "@pro_desktop_push": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_remote": "The app will switch to Free. Nothing will be deleted.",
+  "pro_desktop_remote_free": "Sign in there again to use Pro. Nothing will be deleted.",
+  "pro_desktop_renew": "Next renewal",
+  "@pro_desktop_renew": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_reopen": "Reopen page",
+  "@pro_desktop_reopen": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_replace": "Sign out there and sign in here",
+  "pro_desktop_return": "Get Pro again",
+  "@pro_desktop_return": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_sent": "Check your email. It may take a minute.",
+  "pro_desktop_sessions": "Where you’re signed in",
+  "pro_desktop_tax": "Taxes excluded.",
+  "@pro_desktop_tax": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_terms": "14 days free with a card. Cancel anytime.",
+  "@pro_desktop_terms": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_today": "Ends today",
+  "pro_desktop_trial": "On trial",
+  "pro_desktop_try": "Try free for 14 days",
+  "@pro_desktop_try": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_unknown": "Unverified",
+  "pro_desktop_until": "Signing out won’t change when Pro ends.",
+  "pro_desktop_upgrade": "Upgrade to Pro",
+  "@pro_desktop_upgrade": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_used": "KoeCode apps using Pro with this email.",
+  "@pro_desktop_used": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_wait": "We opened the checkout page. Pro activates here automatically when you finish.",
+  "@pro_desktop_wait": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps."},
+  "pro_desktop_year": "{amount} a year",
+  "@pro_desktop_year": {"x-platforms":["mac","desktop"],"x-platforms-reason":"Computer-specific subscription, billing or local engine information excluded from phone apps.", "placeholders": {"amount": {"type": "string"}}},
+  "pro_mobile_ask": "Sign out on this device?",
+  "pro_mobile_choose": "That’s the limit. Choose where to sign out to use this device.",
+  "pro_mobile_free": "Free",
+  "pro_mobile_info": "KoeCode works without an account. If you have KoeCode Pro, sign in with the same email to activate it on this device.",
+  "pro_mobile_keep": "Signing out keeps your Pro active.",
+  "pro_mobile_never": "This email doesn’t have Pro.",
+  "pro_mobile_offline": "No connection. For now you can use the first engine you linked.",
+  "pro_mobile_push": "This device stops sending notifications when the app is closed.",
+  "pro_mobile_push_all": "You stop receiving notifications when the app is closed on all your devices.",
+  "pro_mobile_replace": "That device will continue on Free. Nothing will be deleted.",
+  "pro_mobile_send": "We’ll send you a code. No password needed.",
+  "pro_mobile_title": "My account",
+  "subscription_account": "Account",
+  "subscription_checked": "Checked {when}",
+  "@subscription_checked": {
+    "placeholders": {
+      "when": {"type": "string"}
+    }
+  },
+  "subscription_checked_hours": "Checked {hours} h ago",
+  "@subscription_checked_hours": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "subscription_checked_minutes": "Checked {minutes} min ago",
+  "@subscription_checked_minutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "subscription_checked_now": "Checked just now",
+  "subscription_compact": "{percent} {left}",
+  "@subscription_compact": {
+    "placeholders": {
+      "percent": {"type": "string"},
+      "left": {"type": "string"}
+    }
+  },
+  "subscription_compact_accessibility": "Subscription usage: {compact}",
+  "@subscription_compact_accessibility": {
+    "placeholders": {
+      "compact": {"type": "string"}
+    }
+  },
+  "subscription_left_days": "{days}d",
+  "@subscription_left_days": {
+    "placeholders": {
+      "days": {"type": "int"}
+    },
+    "x-same-text-reason": "The days left of a usage window in the compact usage line, written without a space in English («3d 20h»)."
+  },
+  "subscription_left_hours": "{hours}h",
+  "@subscription_left_hours": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    },
+    "x-same-text-reason": "The hours left of a usage window in the compact usage line, written without a space in English («3d 20h»)."
+  },
+  "subscription_left_minutes": "{minutes}m",
+  "@subscription_left_minutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    },
+    "x-same-text-reason": "The minutes left of the agent's subscription window («min»)."
+  },
+  "subscription_limit_reached": "{window} limit reached",
+  "@subscription_limit_reached": {
+    "placeholders": {
+      "window": {"type": "string"}
+    }
+  },
+  "subscription_percent": "{percent}%",
+  "@subscription_percent": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "subscription_percent_resets_in": "{percent} {resets}",
+  "@subscription_percent_resets_in": {
+    "placeholders": {
+      "percent": {"type": "string"},
+      "resets": {"type": "string"}
+    }
+  },
+  "subscription_resets": "Resets {when}",
+  "@subscription_resets": {
+    "placeholders": {
+      "when": {"type": "string"}
+    }
+  },
+  "subscription_resets_on": "resets {day} at {time}",
+  "@subscription_resets_on": {
+    "placeholders": {
+      "day": {"type": "string"},
+      "time": {"type": "string"}
+    }
+  },
+  "subscription_resets_today": "resets at {time}",
+  "@subscription_resets_today": {
+    "placeholders": {
+      "time": {"type": "string"}
+    }
+  },
+  "subscription_usage_title": "Subscription usage",
+  "subscription_warning_near": "Close to the {window} limit: {percent} used",
+  "@subscription_warning_near": {
+    "placeholders": {
+      "window": {"type": "string"},
+      "percent": {"type": "string"}
+    }
+  },
+  "subscription_window": "{window} limit",
+  "@subscription_window": {
+    "placeholders": {
+      "window": {"type": "string"}
+    }
+  },
+  "subscription_window_percent": "{label} {percent}%",
+  "@subscription_window_percent": {
+    "placeholders": {
+      "label": {"type": "string"},
+      "percent": {"type": "int"}
+    }
+  }
+}

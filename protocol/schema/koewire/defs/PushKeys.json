@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PushKeys.json",
+  "title": "PushKeys",
+  "description": "Web Push subscription keys (RFC 8291): what the engine encrypts a push payload to (`apns`, `fcm`). The engine checks them: `p256dh` an uncompressed point on P-256 (65 bytes) and `auth` 16 bytes, both unpadded base64url.",
+  "type": "object",
+  "properties": {
+    "p256dh": {
+      "type": "string",
+      "description": "The subscription's P-256 public key, base64url."
+    },
+    "auth": {
+      "type": "string",
+      "description": "The subscription's authentication secret, base64url."
+    }
+  },
+  "required": [
+    "p256dh",
+    "auth"
+  ]
+}

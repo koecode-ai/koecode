@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QuestionItem.json",
+  "title": "QuestionItem",
+  "description": "One question of an `AskUserQuestion`.",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "Question text."
+    },
+    "header": {
+      "type": "string",
+      "description": "Short header."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/QuestionOption.json"
+      },
+      "description": "Options, in order."
+    }
+  },
+  "required": [
+    "question",
+    "options"
+  ]
+}

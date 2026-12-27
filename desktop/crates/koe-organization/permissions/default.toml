@@ -1,0 +1,7 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "The window's frame following the app's theme."
+permissions = [
+    "allow-set-theme",
+]

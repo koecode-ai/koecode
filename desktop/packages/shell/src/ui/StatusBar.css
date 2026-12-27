@@ -1,0 +1,50 @@
+/*
+ * StatusBar. Regular: the session status bar (apple/Shared/Views/SharedStatusBarView.swift), 28 px high with
+ * 12 × 6 padding on NSColor.controlBackgroundColor at 50 %, in .footnote text. Compact: the project bar
+ * (apple/Shared/Processes/ProjectBarView.swift), 26 px with 12 px sides and 11 pt secondary text. The separator
+ * on the top edge is an inset shadow, inside the height.
+ */
+@layer koe-ui {
+  .koe-ui-status-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--koe-space-4);
+    box-sizing: border-box;
+    height: var(--koe-status-bar-h);
+    min-width: 0;
+    padding: var(--koe-space-3) var(--koe-space-6);
+    overflow: hidden;
+    background: var(--koe-header-bg);
+    box-shadow: var(--koe-shadow-hairline-top);
+    color: var(--koe-text-secondary);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-caption);
+    line-height: var(--koe-line-height);
+    white-space: nowrap;
+  }
+
+  .koe-ui-status-bar[data-size="compact"] {
+    height: var(--koe-project-bar-h);
+    padding-block: 0;
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-status-bar-start,
+  .koe-ui-status-bar-middle,
+  .koe-ui-status-bar-end {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-4);
+    min-width: 0;
+  }
+
+  .koe-ui-status-bar-start,
+  .koe-ui-status-bar-end {
+    flex: none;
+  }
+
+  .koe-ui-status-bar-middle {
+    flex: 1;
+  }
+}

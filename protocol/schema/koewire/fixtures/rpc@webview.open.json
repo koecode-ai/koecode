@@ -1,0 +1,11 @@
+{
+  "type": "rpc",
+  "id": "e-webview.open",
+  "method": "webview.open",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "url": "http://localhost:5173/",
+    "title": "Vite App",
+    "presentation": "split"
+  }
+}

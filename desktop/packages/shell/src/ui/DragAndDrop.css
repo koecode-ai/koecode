@@ -1,0 +1,18 @@
+/*
+ * The drag and drop piece draws nothing of its own: the item shows it can be grabbed, and while a drag is on the
+ * whole document shows the grabbing cursor and selects no text. The marks of the drag (`data-drop-over`,
+ * `data-drop-before`, `data-dragging`) are for the caller's CSS.
+ */
+@layer koe-ui {
+  .koe-ui-drag-item:not([data-drag-disabled]) {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  :root[data-koe-dragging],
+  :root[data-koe-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}

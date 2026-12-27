@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/project.upsert.json",
+  "title": "project.upsert",
+  "description": "A project, whole: new or changed.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "projects",
+  "properties": {
+    "project": {
+      "$ref": "../defs/Project.json",
+      "description": "The project."
+    }
+  },
+  "required": [
+    "project"
+  ]
+}

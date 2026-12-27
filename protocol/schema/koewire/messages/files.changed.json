@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/files.changed.json",
+  "title": "files.changed",
+  "description": "A watched file changed, or was removed or created: read it again. It carries no content and says nothing of what changed. Sent only to the connections with a `files.watch` on it, and not replayed: after a reconnection a client watches again and reads. Bursts are grouped: at most about one per second. When the file can no longer be watched from its scope (a link that leads outside took its place) it is sent one last time, with `ended`.",
+  "type": "object",
+  "x-kind": "stream",
+  "x-direction": "s2c",
+  "x-area": "files",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The watched session, when the watch named one. Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The watched project, when the watch named one. Lower-case UUID string."
+    },
+    "path": {
+      "type": "string",
+      "description": "The file, as the watch named it."
+    },
+    "ended": {
+      "type": "boolean",
+      "description": "True on the last one: the engine has dropped this connection's watches on the file, which need no `files.unwatch`. A client with the file still open watches again, now and, if that fails, when it can read the file again."
+    }
+  },
+  "required": [
+    "path"
+  ]
+}

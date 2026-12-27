@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatImage.json",
+  "title": "ChatImage",
+  "description": "A session-scoped chat image in prompt order.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Opaque image identifier."
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "image/jpeg or image/png."
+    },
+    "size": {
+      "type": "integer",
+      "description": "Byte count."
+    }
+  },
+  "required": [
+    "id",
+    "mime_type",
+    "size"
+  ]
+}

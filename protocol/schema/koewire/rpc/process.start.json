@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.start.json",
+  "title": "process.start",
+  "description": "Start a process. A running process is not started again (`already_running`). Nothing starts by itself: not on defining it, nor when the engine starts. A run after another continues its terminal after a separator line with the time. The engine also sends `process.upsert`. Errors: `not_found` for a project or process that does not exist; `invalid_params` when the project has no root folder and the folder is relative or absent; `unavailable` when the folder does not exist or the shell could not be launched (the process is then `failed` with `exit_code` -1); `conflict` when another process, renamed while running, still runs under its name.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.start`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "process_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Process id. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id",
+        "process_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.start`.",
+      "properties": {
+        "process": {
+          "$ref": "../defs/ProjectProcess.json",
+          "description": "The process."
+        },
+        "already_running": {
+          "type": "boolean",
+          "description": "It was running already: nothing was started."
+        }
+      },
+      "required": [
+        "process"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

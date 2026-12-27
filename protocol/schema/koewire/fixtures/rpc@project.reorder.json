@@ -1,0 +1,11 @@
+{
+  "type": "rpc",
+  "id": "r-project.reorder",
+  "method": "project.reorder",
+  "params": {
+    "project_ids": [
+      "9b2e6d1a-4f3c-4e8a-9d7b-1c2f3a4b5c6d",
+      "c56a4180-65aa-42ec-a945-5fd21dec0538"
+    ]
+  }
+}

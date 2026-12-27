@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/agents/icons/generic.svg: do not edit. Regenerate with `go -C assets/agents run ./cmd/generate`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"
+        android:fillColor="#FFE9E9EE"/>
+    <path
+        android:pathData="M18 23.5L21.5 20L33.5 32L21.5 44L18 40.5L26.5 32Z"
+        android:fillColor="#FF3A3A40"/>
+    <path
+        android:pathData="M34 40L46 40L46 44.5L34 44.5Z"
+        android:fillColor="#FF3A3A40"/>
+</vector>

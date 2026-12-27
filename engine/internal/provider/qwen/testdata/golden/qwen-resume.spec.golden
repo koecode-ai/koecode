@@ -1,0 +1,10 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+export QWEN_CODE_SYSTEM_DEFAULTS_PATH='$SESSION/system-defaults.json'; exec '$REC/recexe' '--json-file' '$SESSION/events.jsonl' '--input-file' '$SESSION/input.jsonl' '--resume' '0b6c7a3e-1111-4222-8333-944445555666' '--approval-mode' 'plan' '--append-system-prompt' 'resumed' '--exclude-tools' 'ask_user_question'
+[dir]
+$CWD
+[env]
+QWEN_CODE_SYSTEM_DEFAULTS_PATH=$SESSION/system-defaults.json

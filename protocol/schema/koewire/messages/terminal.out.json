@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/terminal.out.json",
+  "title": "terminal.out",
+  "description": "Output of a terminal, to its subscribers only. Never replayed: after a reconnection the client subscribes again and gets the buffer.",
+  "type": "object",
+  "x-kind": "stream",
+  "x-direction": "s2c",
+  "x-area": "terminal",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "slot": {
+      "type": "string",
+      "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or a project process. Open text."
+    },
+    "data": {
+      "type": "string",
+      "x-encoding": "bin",
+      "description": "Raw bytes written by the PTY. MessagePack bin; base64 in JSON."
+    }
+  },
+  "required": [
+    "session_id",
+    "slot",
+    "data"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/agents.changed.json",
+  "title": "agents.changed",
+  "description": "The agent catalogue changed (`agents.list`): an agent was added or removed, one's sign-in state or last error changed, or a reading found one installed or uninstalled.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "agents": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/CatalogAgent.json"
+      },
+      "description": "The whole new list, in the catalogue's order."
+    }
+  },
+  "required": [
+    "agents"
+  ]
+}

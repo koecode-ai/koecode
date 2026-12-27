@@ -1,0 +1,8 @@
+{
+  "type": "rpc_result",
+  "id": "r-chat.image",
+  "result": {
+    "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+    "expired": false
+  }
+}

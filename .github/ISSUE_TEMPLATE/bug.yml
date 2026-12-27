@@ -1,0 +1,43 @@
+name: Bug
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is it a security problem?** Do not open an issue: [report it privately](https://github.com/koecode-ai/koecode/security/policy).
+
+        **Issues are public.** Remove tokens, pairing links, QR codes and private project content from text, logs and screenshots.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Mac
+        - iPhone, iPad or Apple Watch
+        - Android
+        - Windows
+        - Linux
+        - Engine
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: KoeCode (`koecode version` for the engine), the system and, if it matters, the agent.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happens, and how can we reproduce it?
+      description: The steps, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Check them for tokens, pairing links and QR codes first.

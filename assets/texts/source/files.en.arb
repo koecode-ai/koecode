@@ -1,0 +1,206 @@
+{
+  "@@locale": "en",
+  "editor_discard": "Discard changes",
+  "@editor_discard": {
+    "x-same-text-reason": "Android's file editor button that throws away the unsaved edits of the open file."
+  },
+  "editor_discard_title": "Discard the changes?",
+  "file_change_lines": "+{additions} −{deletions}",
+  "@file_change_lines": {
+    "placeholders": {
+      "additions": {"type": "int"},
+      "deletions": {"type": "int"}
+    }
+  },
+  "files_back_to_tree": "Back to the file tree",
+  "files_binary_file": "Binary file ({size}). It is not shown in the viewer.",
+  "@files_binary_file": {
+    "placeholders": {
+      "size": {"type": "string"}
+    }
+  },
+  "files_cancel_download": "Cancel the download",
+  "files_changed": "Files changed",
+  "files_copy_failed": "Could not copy to the clipboard",
+  "files_copy_full_path": "Copy full path",
+  "files_copy_name": "Copy name",
+  "files_discard": "Discard",
+  "@files_discard": {
+    "x-same-text-reason": "The button that drops unsaved changes in the Files editor."
+  },
+  "files_download_cancelled": "Download cancelled. {file}, not downloaded.",
+  "@files_download_cancelled": {
+    "placeholders": {
+      "file": {"type": "string"}
+    }
+  },
+  "files_download_changed": "The file changed on the engine while it was downloading.",
+  "files_download_no_space": "There is not enough space on this device.",
+  "files_empty_folder": "Empty folder",
+  "files_error_gone": "The file or its folder no longer exists on the engine.",
+  "files_error_outside": "This file is outside the project folder, so it cannot be saved. Ask the agent to open it again.",
+  "files_folder_selected_hint": "This is a folder. Select a file to see its contents.",
+  "files_image_size": "{width} × {height} px",
+  "@files_image_size": {
+    "placeholders": {
+      "width": {"type": "int"},
+      "height": {"type": "int"}
+    }
+  },
+  "files_image_unavailable": "Could not display the image",
+  "files_image_zoom": "Zoom {percent}%",
+  "@files_image_zoom": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "files_media_pause": "Pause",
+  "@files_media_pause": {
+    "x-same-text-reason": "The button that pauses audio or video in Android's media viewer."
+  },
+  "files_media_play": "Play",
+  "files_media_position": "Position",
+  "files_media_time": "{position} of {duration}",
+  "@files_media_time": {
+    "placeholders": {
+      "position": {"type": "string"},
+      "duration": {"type": "string"}
+    },
+    "x-same-text-reason": "The position of Android's media player against the length of the media."
+  },
+  "files_media_unavailable": "Could not play the file. This device may not support its format.",
+  "files_modified": "Unsaved changes",
+  "files_open_failed": "Could not open it on this computer",
+  "files_open_tabs": "Open files",
+  "files_open_with": "Open with…",
+  "files_open_with_default_app": "Open with default app",
+  "files_open_with_none": "No app on this device opens this type of file.",
+  "files_overwrite": "Overwrite",
+  "files_overwrite_message": "It was modified since you opened it. Overwrite it with your version?",
+  "files_overwrite_title": "The file has changed",
+  "files_pdf_fit_page": "Fit page",
+  "files_pdf_match": "{index} of {count}",
+  "@files_pdf_match": {
+    "placeholders": {
+      "index": {"type": "int"},
+      "count": {"type": "int"}
+    },
+    "x-same-text-reason": "The current match of a search in a PDF against the number of matches."
+  },
+  "files_pdf_next_match": "Next result",
+  "files_pdf_no_matches": "No results",
+  "files_pdf_page": "Page",
+  "files_pdf_page_count": "of {count}",
+  "@files_pdf_page_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "files_pdf_previous_match": "Previous result",
+  "files_pdf_search": "Search in PDF",
+  "files_pdf_unavailable": "Could not display the PDF. It may be protected, damaged or empty.",
+  "files_preview_cannot_show": "This file can't be shown here.",
+  "files_preview_download_failed": "Could not download the file.",
+  "files_preview_downloading": "Downloading {name}",
+  "@files_preview_downloading": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "files_preview_of": "Preview of {name}",
+  "@files_preview_of": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "files_preview_progress": "{received} of {total}",
+  "@files_preview_progress": {
+    "placeholders": {
+      "received": {"type": "string"},
+      "total": {"type": "string"}
+    },
+    "x-same-text-reason": "The bytes of a file copy downloaded for its preview against its size."
+  },
+  "files_rescan": "Rescan",
+  "files_select_file_hint": "Select a file in the tree to view it.",
+  "files_show_in_file_manager": "Show in the file manager",
+  "files_show_markdown": "Show formatted Markdown",
+  "files_show_open_file": "Show the open file",
+  "files_show_preview": "Show preview",
+  "files_show_source": "Show source text",
+  "files_toggle_tree": "Show or hide the file tree",
+  "files_too_large": "File too large ({size}) to display.",
+  "@files_too_large": {
+    "placeholders": {
+      "size": {"type": "string"}
+    }
+  },
+  "files_tree": "File tree",
+  "files_unavailable": "The explorer needs the project path.",
+  "files_unreadable": "Could not read the file.",
+  "files_unsaved_message": "If you don't save them, they will be lost.",
+  "files_unsaved_title": "Save the changes to “{file}”?",
+  "@files_unsaved_title": {
+    "placeholders": {
+      "file": {"type": "string"}
+    }
+  },
+  "files_video": "Video {file}",
+  "@files_video": {
+    "placeholders": {
+      "file": {"type": "string"}
+    }
+  },
+  "files_zoom_actual_size": "Actual size (100%)",
+  "files_zoom_fit": "Fit",
+  "files_zoom_fit_help": "Fit to window",
+  "files_zoom_in": "Zoom in",
+  "files_zoom_out": "Zoom out",
+  "folder": "Folder:",
+  "@folder": {
+    "x-same-text-reason": "The visible label of the folder row in the Mac's New project and New session forms, written with the colon of a Mac form label."
+  },
+  "folder_browser_note": "Open a folder and choose “Use”: it will be the project's root folder, on the engine's computer. Folders that already belong to a project can't be chosen.",
+  "folder_go_up": "Parent folder",
+  "folder_name_invalid": "A folder can't have that name.",
+  "@folder_name_invalid": {
+    "description": "Under the name of a new folder in the folder browser of «New project»."
+  },
+  "folder_no_subfolders": "There are no folders inside.",
+  "folder_picker_failed": "The folder picker could not be opened",
+  "folder_taken_by": "Already “{project}”",
+  "@folder_taken_by": {
+    "placeholders": {
+      "project": {"type": "string"}
+    }
+  },
+  "folder_trust_decline": "Don't Trust",
+  "folder_trust_message": "{folder}\n\nAgents may run what this folder brings (settings, hooks, MCP servers). If you trust it, the engine passes it on to the agents that support it; others may still ask you. Trust it only if you know where it comes from.",
+  "@folder_trust_message": {
+    "placeholders": {
+      "folder": {"type": "string"}
+    }
+  },
+  "folder_trust_pending": "Waiting for you to trust the folder",
+  "folder_trust_title": "Do you trust this folder?",
+  "folder_trust_trust": "Trust",
+  "folder_use": "Use",
+  "folders_truncated": "There are more folders here than the ones shown.",
+  "new_folder": "New folder",
+  "@new_folder": {
+    "x-same-text-reason": "The title of the dialog that names a new folder in the engine's folder browser."
+  },
+  "new_folder_ellipsis": "New folder…",
+  "@new_folder_ellipsis": {
+    "x-same-text-reason": "The button of the engine's folder browser that opens that dialog; its ellipsis says it asks for a name."
+  },
+  "new_folder_note": "It is created in the open folder, along with the project.",
+  "no_project_root_folder": "No root folder",
+  "select_folder": "Select a folder...",
+  "select_new_project_folder": "Choose the project folder: its main session will live there or in a folder inside it",
+  "select_project_folder": "Select project folder",
+  "select_project_root_folder": "Choose the project root folder: its main session lives there and new sessions start there",
+  "show_in_finder": "Show in Finder",
+  "workspace_repos_open_changes": "Open changes view",
+  "workspace_repos_title": "Repositories"
+}

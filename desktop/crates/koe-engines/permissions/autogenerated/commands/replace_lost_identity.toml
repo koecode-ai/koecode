@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-replace-lost-identity"
+description = "Enables the replace_lost_identity command without any pre-configured scope."
+commands.allow = ["replace_lost_identity"]
+
+[[permission]]
+identifier = "deny-replace-lost-identity"
+description = "Denies the replace_lost_identity command without any pre-configured scope."
+commands.deny = ["replace_lost_identity"]

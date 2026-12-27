@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/RemoteStatus.json",
+  "title": "RemoteStatus",
+  "description": "The engine's remote access through Tailcat: the user's setting and where it stands (`remote.status`, `remote.set`, `remote.rotate`).",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "description": "On by default. The default waits for a paired device or pairing window. With no relay selected the tunnel stays off regardless of this setting."
+    },
+    "state": {
+      "$ref": "../defs/RemoteState.json",
+      "description": "Where it stands now."
+    },
+    "reason": {
+      "$ref": "../defs/Text.json",
+      "description": "Why the tunnel failed, is starting or is off while enabled (waiting for a device or no relay selected)."
+    },
+    "address": {
+      "type": "string",
+      "description": "The engine's Tailcat address, the `tc` of the pairing link. While `running`, or the replacement address in a `remote.set` answer during handover. It is a bearer secret: whoever has it may knock on the engine (who gets in is still decided by the device's node key and certificate), so a client keeps it as it keeps the link."
+    },
+    "relay_region": {
+      "type": "string",
+      "description": "The code of the relay region the address uses when no direct path is possible (a DERP region, `ams`, `nyc`…). Absent while the engine has not chosen one."
+    },
+    "forward_node_key": {
+      "type": "string",
+      "description": "The engine's legacy Tailcat client key, which its local forwards opened without an `identity` present to remote engines: the public node key as `nodekey:` and 64 lower-case hexadecimal digits. A desktop app that paired with a remote engine over the LAN registers it there with `remote.tailcat`. An app registers its own key from `remote.forward_key` instead. Removal condition: it is removed when no in-repo client sends `remote.forward` without `identity` or reads `forward_node_key`, that is, when the Mac app's `EngineForwardTunnel.open` and `EngineRemoteForward.forwardNodeKey` and the desktop app's `RemoteForwards.params` always send `identity`. Then the engine answers `invalid_params` to a forward without `identity`, and `forward_node_key` leaves the schema."
+    },
+    "relay": {
+      "$ref": "../defs/Relay.json",
+      "description": "Selected relay, independent of enabled."
+    },
+    "relay_fixed": {
+      "type": "boolean",
+      "description": "A startup override prevents changing the relay."
+    }
+  },
+  "required": [
+    "enabled",
+    "state",
+    "forward_node_key"
+  ]
+}

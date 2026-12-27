@@ -1,0 +1,49 @@
+[package]
+name = "koe-engine-supervisor"
+description = "KoeCode desktop: the app's own engine (the sidecar), adopted when one already answers on its socket or started as a separate process"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-engine-supervisor"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain supervisor, which its tests use.
+tauri = ["dep:tauri", "dep:tauri-plugin"]
+
+# The engine's double of this crate's tests (tests/supervisor_test.rs); nothing ships it.
+[[bin]]
+name = "koe-fake-engine"
+path = "tests/support/fake_engine.rs"
+test = false
+doc = false
+
+[dependencies]
+# Files and folders for the user only (0600 and 0700), one implementation for the whole app.
+koe-platform = { path = "../koe-platform" }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", optional = true }
+thiserror = "2"
+
+# Only the engine's double (koe-fake-engine) and its tests use it: the double's named pipe, the process that started
+# it and its console window; the tests' processes (whether they run, ending them, finding them by their command line).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/session.turn_ended.json",
+  "title": "session.turn_ended",
+  "description": "A session's turn ended. Sent once per turn, after every `chat.upsert` of the turn's items and after the `session.patch` that leaves the turn, to every connection, whatever its `chat.watch`. When the engine's own event feed fell behind and it sends the whole state again, the turns that ended in that gap come after the state, each once.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "message_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The prompts the turn carried, by the `message_id` they were sent with: first the one that opened it, then any other the agent took within it (a turn that took a prompt sent while it ran). Absent for a turn the engine typed no prompt for: one the agent opened itself, or input typed in the agent's terminal."
+    },
+    "origin": {
+      "$ref": "../defs/TurnOrigin.json",
+      "description": "What opened the turn."
+    },
+    "outcome": {
+      "$ref": "../defs/TurnOutcome.json",
+      "description": "How it ended."
+    },
+    "error": {
+      "type": "string",
+      "description": "For `outcome` `failed`: the agent's own value for the error, as it reported it (Claude Code: `rate_limit`, `authentication_failed`, `billing_error`, `server_error`, `max_output_tokens`, `unknown`…). Absent otherwise. Readers keep values they do not know."
+    }
+  },
+  "required": [
+    "session_id",
+    "origin",
+    "outcome"
+  ]
+}

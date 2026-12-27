@@ -1,0 +1,117 @@
+/* The layout of the harness's galleries (the `controls` screen). Development only, with the app's tokens. */
+
+/* Taller than the window when it must: it flows in the page, and the runner captures the whole page. */
+.koe-screens-gallery {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--koe-space-10) var(--koe-space-12);
+  background: var(--koe-window-bg);
+}
+
+.koe-screens-section + .koe-screens-section {
+  margin-top: var(--koe-space-10);
+}
+
+.koe-screens-section h2 {
+  margin: 0 0 var(--koe-space-4);
+  font-size: var(--koe-text-title3);
+  font-weight: var(--koe-weight-semibold);
+}
+
+.koe-screens-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--koe-space-8);
+  padding: var(--koe-space-3) 0;
+}
+
+.koe-screens-label {
+  flex: 0 0 160px;
+  padding-top: var(--koe-space-3);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-screens-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--koe-space-6);
+}
+
+.koe-screens-cells label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--koe-space-3);
+}
+
+.koe-screens-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--koe-space-3) var(--koe-space-8);
+  margin-bottom: var(--koe-space-6);
+}
+
+.koe-screens-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-screens-icon > span {
+  color: var(--koe-text-secondary);
+}
+
+/*
+ * The stand-in of the Mac's traffic lights (main.tsx, `macos` only), where the Mac draws them: measured on a capture
+ * of the Mac's window at 1×, the close button's top-left 19 px from the window's left and top edges, 14 px buttons,
+ * 23 px from one to the next. Over everything, and it lets the pointer through.
+ */
+.koe-screens-traffic-lights {
+  position: fixed;
+  top: 19px;
+  left: 19px;
+  z-index: 2147483647;
+  display: flex;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.koe-screens-traffic-lights > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--koe-system-red);
+}
+
+.koe-screens-traffic-lights > span:nth-child(2) {
+  background: var(--koe-system-yellow);
+}
+
+.koe-screens-traffic-lights > span:nth-child(3) {
+  background: var(--koe-system-green);
+}
+
+/*
+ * The stand-in of the system's tooltip (main.tsx, a screen's `tooltip`): the element's title, line by line, in the
+ * small panel macOS draws (11 pt text, the window's background, a hairline and the popover shadow), over everything
+ * and inert. The script places it under the element once it knows its size.
+ */
+.koe-screens-tooltip {
+  position: fixed;
+  z-index: 2147483646;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: var(--koe-space-2) var(--koe-space-3);
+  border: 1px solid var(--koe-border);
+  border-radius: var(--koe-radius-xs);
+  background: var(--koe-window-bg);
+  box-shadow: var(--koe-shadow-popover);
+  color: var(--koe-text);
+  font-family: var(--koe-font-ui);
+  font-size: var(--koe-text-subheadline);
+  line-height: var(--koe-line-height);
+  white-space: pre-line;
+  pointer-events: none;
+}

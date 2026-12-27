@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.revert.json",
+  "title": "mcp_config.revert",
+  "description": "Go back to the global server: remove a project's local copy of a server (`claude mcp remove -s local` in each folder that has it), so the user or project server of that name applies again. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.revert`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        }
+      },
+      "required": [
+        "project_id",
+        "name"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.revert`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

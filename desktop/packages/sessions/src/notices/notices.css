@@ -1,0 +1,9 @@
+/* The window's passing notices (@koe/sessions), stacked over the bottom right corner: each the shell's Notice in its
+   tone, on the window's background so the content under it does not show through, with the popover's shadow and a
+   close button at its top trailing corner. */
+.koe-notices { position: fixed; right: var(--koe-space-8); bottom: var(--koe-space-8); z-index: var(--koe-z-overlay); display: flex; flex-direction: column; gap: var(--koe-space-4); width: var(--koe-notice-w); max-width: calc(100vw - var(--koe-space-8) * 2); }
+.koe-notice { position: relative; border-radius: var(--koe-radius-md); background: var(--koe-content-bg); box-shadow: var(--koe-shadow-outline), var(--koe-shadow-popover); }
+.koe-notice-panel { padding-inline-end: calc(var(--koe-space-5) + var(--koe-control-h-sm)); }
+.koe-notice-source { color: var(--koe-text-secondary); font-size: var(--koe-text-subheadline); }
+.koe-notice-text { min-width: 0; overflow-wrap: anywhere; }
+.koe-notice-close { position: absolute; top: var(--koe-space-3); right: var(--koe-space-3); }

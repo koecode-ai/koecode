@@ -1,0 +1,14 @@
+/* The terminal surfaces, the Mac's and dark in both themes, their texts the terminal's foreground. The terminal view: the notices above, the emulator filling the rest edge to edge with no margin, as the Mac's SwiftTerm (scrolling when another device's size does not fit). The tabs with a terminal (Agent's terminal, Shell): the terminal filling the tab (closing it is the title's island's); a shell that closed, what happened and «Abrir una shell nueva». A terminal open on another device: in its place, on the terminal's own surface, the device's symbol, «Abierta en ‹dispositivo›», why, and «Abrir aquí». */
+.koe-terminal { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; background: var(--koe-terminal-bg); color: var(--koe-terminal-fg); }
+.koe-terminal-viewport { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+.koe-terminal-screen { width: 100%; height: 100%; }
+.koe-terminal[data-phase="waiting"] .koe-terminal-screen, .koe-terminal[data-phase="loading"] .koe-terminal-screen { visibility: hidden; }
+.koe-terminal-overlay { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font-size: var(--koe-text-body); color: color-mix(in srgb, var(--koe-terminal-fg) 60%, transparent); pointer-events: none; }
+.koe-terminal-pasting { position: absolute; inset-inline: 0; bottom: var(--koe-space-3); z-index: 1; width: fit-content; margin: 0 auto; padding: var(--koe-space-1) var(--koe-space-3); border-radius: var(--koe-radius-pill); font-size: var(--koe-text-callout); color: var(--koe-terminal-bg); background: var(--koe-terminal-fg); pointer-events: none; }
+.koe-terminal-tab { position: relative; display: flex; flex-direction: column; flex: 1; height: 100%; min-width: 0; min-height: 0; background: var(--koe-terminal-bg); color: var(--koe-terminal-fg); }
+.koe-terminal-ended { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--koe-space-5); color: color-mix(in srgb, var(--koe-terminal-fg) 60%, transparent); font-size: var(--koe-text-body); }
+.koe-terminal-elsewhere { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--koe-space-2); padding: var(--koe-space-5); text-align: center; background: var(--koe-terminal-bg); color: var(--koe-terminal-fg); }
+.koe-terminal-elsewhere-icon { display: flex; margin-bottom: var(--koe-space-2); color: color-mix(in srgb, var(--koe-terminal-fg) 55%, transparent); }
+.koe-terminal-elsewhere-title { margin: 0; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-semibold); }
+.koe-terminal-elsewhere-detail { margin: 0 0 var(--koe-space-3); font-size: var(--koe-text-callout); color: color-mix(in srgb, var(--koe-terminal-fg) 60%, transparent); }
+.koe-terminal-viewport[data-open-elsewhere="true"] { overflow: hidden; }

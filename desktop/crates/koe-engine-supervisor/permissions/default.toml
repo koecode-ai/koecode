@@ -1,0 +1,8 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "The state of the app's own engine and asking for it to be adopted or started."
+permissions = [
+    "allow-status",
+    "allow-ensure",
+]

@@ -1,0 +1,15 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Every command of the voice: the engine's events and commands, and the models' catalog and voices, voice mode's lines of the voice log, and opening the microphone's privacy settings (macOS)."
+permissions = [
+    "allow-subscribe",
+    "allow-command",
+    "allow-models",
+    "allow-voices",
+    "allow-model-download",
+    "allow-model-cancel",
+    "allow-model-delete",
+    "allow-log",
+    "allow-open-microphone-privacy",
+]

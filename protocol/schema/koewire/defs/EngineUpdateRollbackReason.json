@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateRollbackReason.json",
+  "title": "EngineUpdateRollbackReason",
+  "description": "Why a new version of the engine was rolled back.\n\n- `deadline`: it did not confirm within 60 s of its start.\n- `crash_loop`: it started more than 3 times without confirming. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "deadline",
+    "crash_loop"
+  ]
+}

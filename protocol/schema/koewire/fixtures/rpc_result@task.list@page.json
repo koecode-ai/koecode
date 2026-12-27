@@ -1,0 +1,42 @@
+{
+  "type": "rpc_result",
+  "id": "r-task.list",
+  "as_of_seq": 210,
+  "result": {
+    "tasks": [
+      {
+        "id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+        "title": "Desplegar",
+        "status": "pending",
+        "priority": "none",
+        "created_at": 1762780800250,
+        "has_notes": true,
+        "area": "Web"
+      },
+      {
+        "id": "d4c3b2a1-0f9e-4d8c-b7a6-958473625140",
+        "title": "Escribir la guía",
+        "status": "done",
+        "priority": "medium",
+        "created_at": 1762608000000,
+        "completed_at": 1762780800250,
+        "has_notes": true,
+        "resolution_excerpt": "Hecha. Ábrela con `npm run docs`."
+      }
+    ],
+    "areas": [
+      "app",
+      "Web"
+    ],
+    "cursor": "finished:1762780800250:d4c3b2a1-0f9e-4d8c-b7a6-958473625140",
+    "finished": [
+      {
+        "count": 12
+      },
+      {
+        "area": "Web",
+        "count": 3
+      }
+    ]
+  }
+}

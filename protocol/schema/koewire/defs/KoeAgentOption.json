@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KoeAgentOption.json",
+  "title": "KoeAgentOption",
+  "description": "An agent of the catalogue that could run Koe, with its state on this engine.",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "string",
+      "description": "The agent's catalogue id (`CatalogAgent.id`): what `koe.update_agent.agent` takes."
+    },
+    "name": {
+      "type": "string",
+      "description": "The product's name (`Codex`), never translated."
+    },
+    "provider": {
+      "$ref": "../defs/AgentProvider.json",
+      "description": "Its type: a native provider, or `acp`."
+    },
+    "state": {
+      "$ref": "../defs/KoeAgentState.json",
+      "description": "Whether it can run Koe now; only `available` ones may be chosen."
+    }
+  },
+  "required": [
+    "agent",
+    "name",
+    "provider",
+    "state"
+  ]
+}

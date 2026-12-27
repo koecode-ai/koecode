@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionKoeFootprint.json",
+  "title": "SessionKoeFootprint",
+  "description": "Who looks after a session (`Session.koe_footprint`). The engine sets it by fixed rules, never a client directly: it keeps it across restarts and it never expires.\n\n- `koe`: Koe looks after the session (its footprint). Koe put it there by writing to the session, answering its question, creating, opening or supervising it, or the user gave the session to Koe. Its questions, blocks and turn ends go to Koe while Koe is available.\n- `taken_by_user`: the user took the session from Koe by writing to it from a device (a prompt, not a permission, Esc or a dialog), or chose to look after it. Koe may write to it again only in a turn the user opened.\n\nAbsent: no footprint, the user looks after the session. Stopping or deleting the session, Koe releasing it and its agent ending or failing all leave it absent. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "koe",
+    "taken_by_user"
+  ]
+}

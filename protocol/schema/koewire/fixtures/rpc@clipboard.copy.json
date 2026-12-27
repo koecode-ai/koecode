@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "e-clipboard.copy",
+  "method": "clipboard.copy",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "text": "go test -race ./..."
+  }
+}

@@ -1,0 +1,30 @@
+/* A row that slides sideways in its place (slidingRow.ts): no scrollbar, and the end with more behind it fades out. */
+@layer koe-ui {
+  .koe-ui-sliding-row {
+    --koe-ui-fade-start: 0px;
+    --koe-ui-fade-end: 0px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--koe-ui-fade-start),
+      black calc(100% - var(--koe-ui-fade-end)),
+      transparent
+    );
+  }
+
+  .koe-ui-sliding-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .koe-ui-sliding-row[data-more~="start"] {
+    --koe-ui-fade-start: var(--koe-row-fade-w);
+  }
+
+  .koe-ui-sliding-row[data-more~="end"] {
+    --koe-ui-fade-end: var(--koe-row-fade-w);
+  }
+}

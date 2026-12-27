@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/engine.power_changed.json",
+  "title": "engine.power_changed",
+  "description": "The engine's machine went on battery or back on mains power (`engine.power`).",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "engine",
+  "properties": {
+    "on_battery": {
+      "type": "boolean",
+      "description": "The machine runs on battery."
+    }
+  },
+  "required": [
+    "on_battery"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "type": "chat.upsert",
+  "seq": 191,
+  "item": {
+    "id": "call_7",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780807250,
+    "kind": "tool",
+    "tool": {
+      "tool_use_id": "call_7",
+      "name": "Edit main.go",
+      "input": {},
+      "state": "running",
+      "kind": "edit",
+      "locations": [
+        {
+          "path": "cmd/main.go",
+          "line": 12
+        }
+      ],
+      "diff": {
+        "file_path": "cmd/main.go",
+        "is_new_file": false,
+        "hunks": [
+          {
+            "old_start": 10,
+            "old_lines": 5,
+            "new_start": 10,
+            "new_lines": 5,
+            "lines": [
+              " import \"fmt\"",
+              " ",
+              " func main() {",
+              "-\tfmt.Println(\"hi\")",
+              "+\tfmt.Println(\"hello\")",
+              " }"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}

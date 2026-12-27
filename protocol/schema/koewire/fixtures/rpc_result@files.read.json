@@ -1,0 +1,9 @@
+{
+  "type": "rpc_result",
+  "id": "r-files.read",
+  "result": {
+    "kind": "image",
+    "data": "iVBORw0KGgo=",
+    "bytes": 8
+  }
+}

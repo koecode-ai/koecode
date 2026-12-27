@@ -1,0 +1,11 @@
+{
+  "type": "rpc",
+  "id": "r-remote.set",
+  "method": "remote.set",
+  "params": {
+    "relay": {
+      "kind": "own",
+      "url": "https://relay.example.com"
+    }
+  }
+}

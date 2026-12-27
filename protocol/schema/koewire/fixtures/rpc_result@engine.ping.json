@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.ping",
+  "result": {
+    "ts": 1762780800250
+  }
+}

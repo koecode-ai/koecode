@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/UsageCost.json",
+  "title": "UsageCost",
+  "description": "A cost an agent reports, as the Agent Client Protocol gives it (`Cost`).",
+  "type": "object",
+  "properties": {
+    "amount_micros": {
+      "type": "integer",
+      "description": "The cost in millionths of `unit` (0.42 USD is 420000): KoeWire has no floating-point fields."
+    },
+    "unit": {
+      "type": "string",
+      "description": "An ISO 4217 currency code (`USD`), or `credits`."
+    }
+  },
+  "required": [
+    "amount_micros",
+    "unit"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/browser.open_url.json",
+  "title": "browser.open_url",
+  "description": "Device rpc: open a link in the device's external browser (unlike `webview.open`, the page is not embedded nor inspectable). Device capability: `open_url`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "open_url",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `browser.open_url`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "url": {
+          "type": "string",
+          "description": "The page."
+        }
+      },
+      "required": [
+        "session_id",
+        "url"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `browser.open_url`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

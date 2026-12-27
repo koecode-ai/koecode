@@ -1,0 +1,11 @@
+{
+  "actual_size": "Actual size (100%)",
+  "apostrophe": "Don't \"quote\" me",
+  "at_start": "@mention someone",
+  "escapes": "A < B & C\nNext line",
+  "files_count": {"one": "{1} file in {0}", "other": "{1} files in {0}"},
+  "percent_used": "{0}% used",
+  "question_start": "?Unknown",
+  "spaces": "  two  spaces ",
+  "two_args": "{0} moved to {1}"
+}

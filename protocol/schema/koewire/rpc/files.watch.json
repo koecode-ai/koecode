@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/files.watch.json",
+  "title": "files.watch",
+  "description": "Receive `files.changed` for one file on this connection, until `files.unwatch` or the connection closes: whoever writes it, in a repository or not, in place or by replacing it, and also when it is removed or created. The answer comes once the file is being watched, so a client that reads it afterwards misses no change. A change is told when the system reports it: on macOS, what a program writes in place is reported when it closes the file, so a log that stays open may not be told while it grows. It reaches what `files.read` reaches at that moment, with the same errors: a file of the scope's folder, or one that the session's agent opened for the user (`editor.open_file`). A folder, or a file whose folder does not exist, fails with `not_found`. Watches count: each `files.watch` needs its `files.unwatch`, sent after its answer. A connection may have 64; one more fails with `unavailable`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.\n\nOnly an engine that announces `files_watch` serves it.",
+  "type": "object",
+  "x-area": "files",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `files.watch`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "path": {
+          "type": "string",
+          "description": "Absolute path of the file, as in `files.read`. `files.changed` names it with this same text."
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `files.watch`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/alert.list.json",
+  "title": "alert.list",
+  "description": "The alerts in force: what the engine is alerting the user about right now, the same on every client and device. A client calls it after `welcome` and after a `resync` with a gap; then it applies `alert.upsert` and `alert.removed`.",
+  "type": "object",
+  "x-area": "alerts",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `alert.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `alert.list`.",
+      "properties": {
+        "alerts": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Alert.json",
+            "description": "An alert."
+          },
+          "description": "The alerts in force, newest first."
+        }
+      },
+      "required": [
+        "alerts"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

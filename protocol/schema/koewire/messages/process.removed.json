@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/process.removed.json",
+  "title": "process.removed",
+  "description": "A project process was deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "projects",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project id. Lower-case UUID string."
+    },
+    "process_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Process id. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "project_id",
+    "process_id"
+  ]
+}

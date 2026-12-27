@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/decision.list.json",
+  "title": "decision.list",
+  "description": "Koe's open escalations, with the plans' open items: blocking first and then oldest, and whether Koe is paused.",
+  "type": "object",
+  "x-area": "decisions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `decision.list`.",
+      "properties": {
+        "include_closed": {
+          "type": "boolean",
+          "description": "Also the items closed in the last 30 days, newest first after the open ones."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `decision.list`.",
+      "properties": {
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Decision.json",
+            "description": "An item."
+          },
+          "description": "The items."
+        },
+        "koe_paused": {
+          "type": "boolean",
+          "description": "«Pause Koe» is on: no wake and no delegation until the user resumes it."
+        }
+      },
+      "required": [
+        "decisions",
+        "koe_paused"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

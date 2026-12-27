@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/decision.answer.json",
+  "title": "decision.answer",
+  "description": "Answers an open escalation (or plan item) on the user's behalf, from the app or from an alert's notification, recorded with the caller's device id and name and the time; it closes it, withdraws its alert on every device, and Koe gets the answer once, also after a restart. An action is marked done with no option. Errors: `not_found` for an unknown item, `conflict` for one already closed, `invalid_params` for an option out of range or an empty answer.",
+  "type": "object",
+  "x-area": "decisions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `decision.answer`.",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The item. Lower-case UUID string."
+        },
+        "option_index": {
+          "type": "integer",
+          "description": "The chosen option (0-based)."
+        },
+        "text": {
+          "type": "string",
+          "description": "The user's words; with no option, the whole answer."
+        }
+      },
+      "required": [
+        "decision_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `decision.answer`.",
+      "properties": {
+        "decision": {
+          "$ref": "../defs/Decision.json",
+          "description": "The item, answered."
+        }
+      },
+      "required": [
+        "decision"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

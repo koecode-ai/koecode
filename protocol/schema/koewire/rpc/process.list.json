@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.list.json",
+  "title": "process.list",
+  "description": "The processes of a project, or of every project, with their live state. Errors: `not_found` for a project that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.list`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string. Absent: every project."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.list`.",
+      "properties": {
+        "processes": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/ProjectProcess.json"
+          },
+          "description": "The processes, by project and then by creation."
+        }
+      },
+      "required": [
+        "processes"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KnowledgeAuthor.json",
+  "title": "KnowledgeAuthor",
+  "description": "Who wrote a knowledge entry last: the `user`, the `orchestrator`, or a `session` (named in `author_session`). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "user",
+    "orchestrator",
+    "session"
+  ]
+}

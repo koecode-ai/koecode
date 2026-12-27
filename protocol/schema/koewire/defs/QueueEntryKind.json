@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QueueEntryKind.json",
+  "title": "QueueEntryKind",
+  "description": "What kind of message a queue entry is (`QueueEntry.kind`).\n\n- `session`: a message of another session (`send_message`).\n- `koe`: a message of Koe.\n- `notice`: a message of the engine: a plan's notice, Koe's digest, the user's answer to an escalation.\n- `user`: the user's own words waiting for the session, such as the first prompt of a session that is starting. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "session",
+    "koe",
+    "notice",
+    "user"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepLaunch.json",
+  "title": "PlanStepLaunch",
+  "description": "The agent a step is launched on, and its model, as the engine chooses them when it launches the step's agent: the step's own, else the project's when plans may run it, else the default agent of plans.",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "string",
+      "description": "The agent, by its catalogue id."
+    },
+    "model": {
+      "type": "string",
+      "description": "The model it is asked to run. Absent: none is, and the agent runs its own default, which the engine does not know."
+    }
+  },
+  "required": [
+    "agent"
+  ]
+}

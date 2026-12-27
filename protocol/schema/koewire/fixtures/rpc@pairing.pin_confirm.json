@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-pairing.pin_confirm",
+  "method": "pairing.pin_confirm",
+  "params": {
+    "confirmation": "/t0N3JJe8ihfJtbKTeweOJaKentxUnK0wgbUYCs8J9vDIkepnfgpHjgDsdMY8XB0thHwdWxEqv7b7ujwzd2rCw=="
+  }
+}

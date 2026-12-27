@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineColor.json",
+  "title": "EngineColor",
+  "description": "An engine's colour, which tints its tag wherever the apps tell engines apart (the sidebar's engine headers, the strip of engines above the session list). A short palette of the system colours the apps already have, light and dark as Apple publishes them. A reader that does not know a value shows the engine without colour.",
+  "type": "string",
+  "enum": [
+    "blue",
+    "purple",
+    "teal",
+    "orange",
+    "pink",
+    "indigo",
+    "mint",
+    "brown"
+  ]
+}

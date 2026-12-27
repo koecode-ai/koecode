@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KoeCode
+Comment=Coding agent sessions, with voice
+Comment[es]=Sesiones de agentes de programación, con voz
+Exec={{exec}}
+Icon={{icon}}
+Terminal=false
+Categories={{categories}}
+StartupWMClass={{exec}}

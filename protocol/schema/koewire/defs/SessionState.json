@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/SessionState.json",
+  "title": "SessionState",
+  "description": "What a session is doing, as every reader of the engine sees it (`Session.state`). One classifier of the engine gives it from the session's live state and what holds its input; no client works it out from `activity`.\n\n- `stopped`: the session's process is not running (a stopped session with a dialog of its agent open, the folder's trust before it starts, is `waiting_for_user`).\n- `waiting_for_user`: the agent waits for the user: `Session.waiting_for` says for what.\n- `compacting`: the agent is compacting its context.\n- `working`: the agent works on a turn.\n- `starting`: the session's process is starting.\n- `waiting_for_background`: the agent's turn is over, and work it started in the background (a command, a monitor, a subagent) goes on and will wake it when it ends; the end of its turn reaches no one until then. Only for an agent that says what it still runs.\n- `idle`: the agent is running and its turn is over, with nothing of its own left running. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "idle",
+    "working",
+    "compacting",
+    "waiting_for_background",
+    "waiting_for_user",
+    "starting",
+    "stopped"
+  ]
+}

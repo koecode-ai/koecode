@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.forward_route.json",
+  "title": "remote.forward_route",
+  "description": "Read the current path of a forward opened by this connection on the local socket. Returns `not_found` for closed or foreign forwards.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.forward_route`.",
+      "properties": {
+        "forward_id": {
+          "type": "string",
+          "description": "The forward, from `remote.forward`."
+        }
+      },
+      "required": [
+        "forward_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.forward_route`.",
+      "properties": {
+        "route": {
+          "$ref": "../defs/ForwardRoute.json",
+          "description": "The current path."
+        }
+      },
+      "required": [
+        "route"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

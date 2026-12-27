@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QueueWaiting.json",
+  "title": "QueueWaiting",
+  "description": "What a queue entry waits for (`QueueEntry.waiting`).\n\n- `turn_end`: the session works, and the message goes when its turn ends.\n- `safe_point`: the session works, and the message goes into its turn at the turn's next safe point (Claude Code: after a tool), or when the turn ends if it reaches none.\n- `user`: the session waits for the user (`Session.waiting_for`): nothing goes in until that is answered.\n- `user_typing`: the user is typing into the session's terminal, or speaking with it.\n- `starting`: the session is starting.\n- `behind`: entries before it go first.\n- `held`: the engine holds the session's messages (Koe is paused). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "turn_end",
+    "safe_point",
+    "user",
+    "user_typing",
+    "starting",
+    "behind",
+    "held"
+  ]
+}

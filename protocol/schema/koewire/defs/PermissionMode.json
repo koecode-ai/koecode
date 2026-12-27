@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PermissionMode.json",
+  "title": "PermissionMode",
+  "description": "Permission mode of a session: what its agent may do without asking. Each agent offers only its own modes (`CatalogAgent.permission_modes`), passed through to the agent: the engine never approves a permission by the mode, and every request the agent still makes is a card.\n\n- `default`: the agent's mode that asks (Codex: its Auto preset, which asks before leaving its sandbox).\n- `acceptEdits`: edits run without asking.\n- `plan`: read only.\n- `bypassPermissions`: nothing asks.\n- `autoMode`: the agent's own automatic mode (Claude Code's auto mode, Codex's Auto with «Approve for me», an ACP agent's auto mode), offered only by the agents that have one.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "default",
+    "acceptEdits",
+    "plan",
+    "bypassPermissions",
+    "autoMode"
+  ]
+}

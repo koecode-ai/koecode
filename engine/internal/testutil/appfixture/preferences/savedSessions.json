@@ -1,0 +1,61 @@
+[
+  {
+    "id" : "C1A2B3C4-D5E6-4F70-8192-A3B4C5D6E7F8",
+    "name" : "Web",
+    "workingDirectory" : "file://__ROOT__/web/",
+    "type" : "agent",
+    "createdAt" : 784000000,
+    "lastActivityAt" : 784100000,
+    "sortOrder" : 0,
+    "agentProvider" : "claude_code",
+    "providerSessionId" : "3f6c1a2e-9b4d-4e7f-8a1c-2d3e4f5a6b7c",
+    "projectId" : "5E0B7C2A-1D3F-4A6B-8C9D-0E1F2A3B4C5D",
+    "primaryTab" : "agent",
+    "secondaryTab" : "files",
+    "horizontalSplitRatio" : 0.6
+  },
+  {
+    "id" : "E3C4D5E6-F708-4192-A3B4-C5D6E7F8091A",
+    "name" : "Frontend",
+    "workingDirectory" : "file://__ROOT__/web/frontend/",
+    "type" : "agent",
+    "createdAt" : 784000300,
+    "sortOrder" : 1,
+    "agentProvider" : "claude_code",
+    "providerSessionId" : "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+    "projectId" : "5E0B7C2A-1D3F-4A6B-8C9D-0E1F2A3B4C5D",
+    "role" : "standard"
+  },
+  {
+    "id" : "F4D5E6F7-0819-42A3-B4C5-D6E7F8091A2B",
+    "name" : "Revisión",
+    "workingDirectory" : "file://__ROOT__/web/",
+    "type" : "agent",
+    "createdAt" : 784000400,
+    "sortOrder" : 2,
+    "agentProvider" : "open_code",
+    "providerSessionId" : "ses_7f2a9c1e4b3d5a6f",
+    "projectId" : "5E0B7C2A-1D3F-4A6B-8C9D-0E1F2A3B4C5D"
+  },
+  {
+    "id" : "D2B3C4D5-E6F7-4081-92A3-B4C5D6E7F809",
+    "name" : "API",
+    "workingDirectory" : "file://__ROOT__/api/",
+    "type" : "agent",
+    "createdAt" : 784000500,
+    "sortOrder" : 3,
+    "agentProvider" : "claude_code",
+    "providerSessionId" : "9c0d1e2f-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+    "projectId" : "9A8B7C6D-5E4F-4321-8765-0FEDCBA98765"
+  },
+  {
+    "id" : "A0B1C2D3-E4F5-4607-8819-2A3B4C5D6E7F",
+    "name" : "Koe",
+    "workingDirectory" : "file://__ROOT__/koe/",
+    "type" : "agent",
+    "createdAt" : 784000600,
+    "agentProvider" : "claude_code",
+    "providerSessionId" : "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+    "role" : "orchestrator"
+  }
+]

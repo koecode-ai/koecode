@@ -1,0 +1,11 @@
+{
+  "type": "rpc",
+  "id": "r-question.answer",
+  "method": "question.answer",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "request_id": "7b8c9d0e-1f2a-4b3c-9d4e-5f6a7b8c9d0e",
+    "question_index": 0,
+    "option_index": 1
+  }
+}

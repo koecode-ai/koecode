@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-remote.forward_route",
+  "result": {
+    "route": "direct"
+  }
+}

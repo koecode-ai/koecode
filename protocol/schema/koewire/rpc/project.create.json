@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.create.json",
+  "title": "project.create",
+  "description": "Create a project for a folder of the engine's machine, with its main session (`main_session`): the engine makes both, never a client. Nothing is saved, nor the folder made, until all of it is valid; then the project and its main session are saved in one write, and the engine sends `session.upsert` for the main session and then `project.upsert` with its `main_session_id`. The folder is created if missing, once the rest is valid. No agent installed does not stop it: the main session is saved on the agent `session.create` would give it, and starting it says what is missing. Errors: `invalid_params` for a folder it cannot use, a name that cannot be a project's (its main session carries it) or a main session's `cwd` or `name` it cannot take, an `agent` the catalogue does not have, a `model` that agent does not offer or one without `agent`; `unavailable` or `invalid_params` for a `main_session.agent` or `provider` it cannot run, as `session.create`.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.create`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the new project, made by the client so that the call can be repeated: with the id of one it already made, the engine changes nothing and returns that one. Absent: the engine makes it. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name."
+        },
+        "root_directory": {
+          "type": "string",
+          "description": "Absolute folder, or relative to the user's home."
+        },
+        "color": {
+          "type": "string",
+          "description": "Colour. Absent: the one `project.list` gives in `next_color`."
+        },
+        "icon": {
+          "type": "string",
+          "description": "SF Symbol name. Absent: a default."
+        },
+        "agent": {
+          "type": "string",
+          "description": "The project's agent, as `Project.agent`: an id of the agent catalogue, installed or not. Absent or empty: none of its own. Its main session runs it too, unless `main_session` names one."
+        },
+        "model": {
+          "type": "string",
+          "description": "The project's model, as `Project.model`: one `agent` offers. Absent or empty: none."
+        },
+        "main_session": {
+          "$ref": "../defs/ProjectMainSession.json",
+          "description": "Its main session. Absent: an agent session at the root, named after the project, on the project's `agent` (without one, the default agent of new sessions), not started."
+        }
+      },
+      "required": [
+        "name",
+        "root_directory"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.create`.",
+      "properties": {
+        "project": {
+          "$ref": "../defs/Project.json",
+          "description": "The new project, with its `main_session_id`."
+        },
+        "session": {
+          "$ref": "../defs/Session.json",
+          "description": "The project's main session, as `session.create` answers a session, for the client to open it at once."
+        }
+      },
+      "required": [
+        "project",
+        "session"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

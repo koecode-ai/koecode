@@ -1,0 +1,132 @@
+== knowledge/no-action: knowledge {}
+error:
+knowledge: `action` must be one of list, search, read, save, delete
+
+== knowledge/bad-action: knowledge {"action":"burn"}
+error:
+knowledge: `action` must be one of list, search, read, save, delete
+
+== knowledge/valid: knowledge {"action":"save","body":"Run it","description":"How","kind":"procedure","tags":"ops,web","title":"Deploy"}
+ok:
+{
+  "created": true,
+  "entry": {
+    "description": "How",
+    "id": "<id1>",
+    "kind": "procedure",
+    "reviewed": false,
+    "scope": "project",
+    "skill": "project:deploy",
+    "slug": "deploy",
+    "tags": [
+      "ops",
+      "web"
+    ],
+    "title": "Deploy",
+    "updated_at": "<time>"
+  },
+  "note": "available as the skill `project:deploy` to sessions launched from now on; this session may only see it after a restart",
+  "success": true
+}
+
+== knowledge/bad-kind: knowledge {"action":"save","kind":"poem","title":"x"}
+error:
+knowledge save failed: invalid `kind` 'poem': use "procedure" or "note"
+
+== knowledge/global: knowledge {"action":"save","scope":"global","title":"x"}
+error:
+knowledge save failed: global entries can only be written from the Koe session; save it in the project (scope "project") or suggest the user saves it from Koe
+
+== knowledge/valid: knowledge {"action":"list","tag":"OPS"}
+ok:
+{
+  "entries": [
+    {
+      "description": "How",
+      "id": "<id1>",
+      "kind": "procedure",
+      "reviewed": false,
+      "scope": "project",
+      "skill": "project:deploy",
+      "slug": "deploy",
+      "tags": [
+        "ops",
+        "web"
+      ],
+      "title": "Deploy",
+      "updated_at": "<time>"
+    }
+  ],
+  "project": "Shop"
+}
+
+== knowledge/valid: knowledge {"action":"read","entry":"project:deploy"}
+ok:
+{
+  "description": "How",
+  "folder": "$TMP/001/projects/0a4f9a8e-0000-4000-8000-000000000001/skills/deploy",
+  "id": "<id1>",
+  "kind": "procedure",
+  "reviewed": false,
+  "scope": "project",
+  "skill": "project:deploy",
+  "slug": "deploy",
+  "tags": [
+    "ops",
+    "web"
+  ],
+  "title": "Deploy",
+  "updated_at": "<time>"
+}
+
+Run it
+
+== knowledge/not-found-name: knowledge {"action":"read","entry":"nope"}
+error:
+knowledge read failed: knowledge entry 'nope' not found
+
+== knowledge/not-found-uuid: knowledge {"action":"delete","entry":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+knowledge delete failed: knowledge entry '0c000000-0000-4000-8000-0000000000cc' not found
+
+== knowledge/missing: knowledge {"action":"search"}
+error:
+knowledge search failed: missing `query`
+
+== knowledge/valid: knowledge {"action":"search","query":"deploy"}
+ok:
+{
+  "results": [
+    {
+      "description": "How",
+      "id": "<id1>",
+      "kind": "procedure",
+      "reviewed": false,
+      "scope": "project",
+      "skill": "project:deploy",
+      "slug": "deploy",
+      "tags": [
+        "ops",
+        "web"
+      ],
+      "title": "Deploy",
+      "updated_at": "<time>"
+    }
+  ]
+}
+
+== knowledge/bad-scope: knowledge {"action":"list","scope":"team"}
+error:
+knowledge list failed: invalid `scope` 'team': use "project" or "global"
+
+== knowledge/project-not-found: knowledge {"action":"list","project":"Nope"}
+error:
+knowledge list failed: project 'Nope' not found (use UUID or exact name)
+
+== knowledge/valid: knowledge {"action":"delete","entry":"deploy"}
+ok:
+{
+  "deleted": "deploy",
+  "success": true
+}
+

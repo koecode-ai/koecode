@@ -1,0 +1,50 @@
+{
+  "type": "session.upsert",
+  "seq": 161,
+  "session": {
+    "id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 42,
+    "name": "koecode",
+    "kind": "agent",
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "path": "~/code/sample-app",
+    "full_path": "/home/dev/code/sample-app",
+    "sort_order": 0,
+    "task_area": "app",
+    "is_orchestrator": true,
+    "provider": "claude_code",
+    "provider_capabilities": [
+      "pty_terminal",
+      "hooks",
+      "tool_deny",
+      "cross_session_messaging",
+      "background_turns",
+      "ask_user_question",
+      "resume"
+    ],
+    "model": "claude-opus-5-5",
+    "agent_session_id": "f3b0c442-98fc-4c1c-8d4b-2e6d1a7c9e10",
+    "status": "running",
+    "activity": "waiting_permission",
+    "turn_origin": "user",
+    "current_tool": "Bash",
+    "active_subagent_ids": [
+      "agent-1"
+    ],
+    "pending_permission": {
+      "request_id": "4f1c2d3e-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+      "tool": "Bash",
+      "message": {
+        "code": "permission_run",
+        "args": {
+          "command": "rm -rf build/"
+        },
+        "text": "Run: rm -rf build/"
+      },
+      "tool_use_id": "toolu_01ABC",
+      "allow_always": true
+    },
+    "awaiting_reply_since": 1762780800250,
+    "holding_peer_message": false
+  }
+}

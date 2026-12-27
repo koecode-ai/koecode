@@ -1,0 +1,35 @@
+/*
+ * Pill: the Mac's status chips (apple/Shared/Views/Plans/PlanTabView.swift): .caption medium text in the
+ * tint, 2 × 8 padding, on a capsule of the same colour at 12 %.
+ */
+@layer koe-ui {
+  .koe-ui-pill {
+    --koe-ui-tint: var(--koe-system-gray);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--koe-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--koe-pill-padding);
+    border-radius: var(--koe-radius-pill);
+    background: color-mix(in srgb, var(--koe-ui-tint) 12%, transparent);
+    color: var(--koe-ui-tint);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-caption);
+    font-weight: var(--koe-weight-medium);
+    line-height: var(--koe-line-height);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .koe-ui-pill-icon {
+    flex: none;
+  }
+
+  .koe-ui-pill-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

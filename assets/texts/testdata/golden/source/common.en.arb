@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "actual_size": "Actual size (100%)",
+  "apostrophe": "Don't \"quote\" me",
+  "at_start": "@mention someone",
+  "click_to_open": "Click to open it.",
+  "@click_to_open": {
+    "x-platforms": ["mac"],
+    "x-platforms-reason": "Only the Mac says click here; the fixture checks the filter."
+  },
+  "escapes": "A < B & C\nNext line",
+  "files_count": "{count, plural, one {{count} file in {folder}} other {{count} files in {folder}}}",
+  "@files_count": {
+    "description": "How many files a folder has.",
+    "placeholders": {
+      "folder": {"type": "string"},
+      "count": {"type": "int"}
+    }
+  },
+  "percent_used": "{value}% used",
+  "@percent_used": {
+    "placeholders": {
+      "value": {"type": "int"}
+    }
+  },
+  "question_start": "?Unknown",
+  "spaces": "  two  spaces ",
+  "two_args": "{name} moved to {place}",
+  "@two_args": {
+    "placeholders": {
+      "name": {"type": "string"},
+      "place": {"type": "string"}
+    }
+  }
+}

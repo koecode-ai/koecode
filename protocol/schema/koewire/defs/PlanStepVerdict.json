@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepVerdict.json",
+  "title": "PlanStepVerdict",
+  "description": "The verdict of a review step: what its agent found of the work, judged against the contract of the step that holds it.",
+  "type": "object",
+  "properties": {
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanCriterionVerdict.json",
+        "description": "What was found of a criterion."
+      },
+      "description": "One per criterion of the contract, in the contract's order."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanFinding.json",
+        "description": "A finding."
+      },
+      "description": "What the reviewer found. Empty: nothing."
+    },
+    "outdated": {
+      "type": "boolean",
+      "description": "The contract it judged was changed since by the plan's owner: what it found is kept, and it covers nothing. Derived when sent, never stored. Absent: no."
+    }
+  },
+  "required": [
+    "criteria",
+    "findings"
+  ]
+}

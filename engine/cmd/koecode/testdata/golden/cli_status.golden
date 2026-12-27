@@ -1,0 +1,53 @@
+### usage: koecode status extra
+--- stdout
+--- stderr
+unexpected arguments: extra
+--- exit 2
+
+### -h: koecode status -h
+--- stdout
+--- stderr
+Usage of status:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode status --nope
+--- stdout
+--- stderr
+flag provided but not defined: -nope
+Usage of status:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### absent: koecode status
+--- stdout
+--- stderr
+error: no engine is running at <ABSENT> (start it with «koecode serve»): failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode status
+--- stdout
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### works: koecode status
+--- stdout
+Engine: golden (engine_id engine-0001)
+Version: 1.2.3 · linux/amd64 · KoeWire
+
+Sessions (1):
+  6B1C9A57-0F43-4E5C-9C11-2E6F3D2A7B01  demo  waiting for an answer  /work/demo
+
+Connected devices: 0
+Paired devices (1):
+  <DEVICE>  Phone  paired <DATE>  seen never
+--- stderr
+--- exit 0
+

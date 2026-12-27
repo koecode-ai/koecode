@@ -1,0 +1,16 @@
+{
+  "type": "rpc_result",
+  "id": "r-terminal.subscribe",
+  "result": {
+    "buffer": "G1syShtbSCQgbHMNClJFQURNRS5tZCAgZ28ubW9kDQobWzMybSQbWzBtIP/+",
+    "cols": 120,
+    "rows": 40,
+    "driver_client_id": "c7",
+    "open_on": {
+      "kind": "mac_app",
+      "device_name": "MacBook Pro",
+      "app_version": "3.1.0"
+    },
+    "open_on_client_id": "c7"
+  }
+}

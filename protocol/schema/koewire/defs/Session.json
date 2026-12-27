@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Session.json",
+  "title": "Session",
+  "description": "A session: its identity and its whole live state. `session.upsert` carries it whole, `session.patch` carries changes to it.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "rev": {
+      "type": "integer",
+      "description": "Revision of this session: grows with every change (`session.upsert` and `session.patch`). A reader keeps the highest one and ignores older ones."
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name."
+    },
+    "kind": {
+      "$ref": "../defs/SessionKind.json",
+      "description": "What the session runs."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project of the session. Absent for a session outside any project. Lower-case UUID string."
+    },
+    "path": {
+      "type": "string",
+      "description": "Working directory, as shown (relative to the project root, or with `~`)."
+    },
+    "full_path": {
+      "type": "string",
+      "description": "Absolute working directory on the engine's machine."
+    },
+    "sort_order": {
+      "type": "integer",
+      "description": "Position in its project's list."
+    },
+    "task_area": {
+      "type": "string",
+      "description": "Task area of the session (`web`, `app`…). Absent when it has none."
+    },
+    "is_orchestrator": {
+      "type": "boolean",
+      "description": "The session is its project's orchestrator."
+    },
+    "role": {
+      "$ref": "../defs/SessionRole.json",
+      "description": "The session's role: `orchestrator` for Koe, the engine's orchestrator (at most one per engine), `standard` for the rest. Absent is `standard`."
+    },
+    "provider": {
+      "$ref": "../defs/AgentProvider.json",
+      "description": "The agent the session runs. Absent for `shell` sessions."
+    },
+    "agent": {
+      "type": "string",
+      "description": "The agent of a session of provider `acp`: its id in the agent catalogue (`agents.list`). Kept when the engine restarts and when the session resumes, also after the agent leaves the catalogue. Absent for the other providers."
+    },
+    "provider_capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/ProviderCapability.json"
+      },
+      "description": "What the session's agent supports. Absent for `shell` sessions."
+    },
+    "model": {
+      "type": "string",
+      "description": "Model the agent uses, when known."
+    },
+    "agent_session_id": {
+      "type": "string",
+      "description": "The agent's own session id (Claude Code's session id), when it has started."
+    },
+    "status": {
+      "$ref": "../defs/SessionStatus.json",
+      "description": "Lifecycle of the session's process."
+    },
+    "activity": {
+      "$ref": "../defs/SessionActivity.json",
+      "description": "What the agent is doing. `idle` unless `status` is `running`."
+    },
+    "turn_origin": {
+      "$ref": "../defs/TurnOrigin.json",
+      "description": "What started the current turn. Only while `activity` is `working` or `compacting` (a turn compacts inside it; a compaction outside any turn is `user`)."
+    },
+    "current_tool": {
+      "type": "string",
+      "description": "Tool the agent is running now. Absent when none."
+    },
+    "active_subagent_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Subagents running now (`ChatSubagent.agent_id`). Empty when none."
+    },
+    "pending_permission": {
+      "$ref": "../defs/PendingPermission.json",
+      "description": "The permission prompt or question the agent waits on. Absent when none."
+    },
+    "awaiting_reply_since": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "The session waits for the user's reply («Needs you») since then. Absent when it does not. Milliseconds since 1970-01-01 UTC."
+    },
+    "holding_peer_message": {
+      "type": "boolean",
+      "description": "A message from another session waits for the user's approval in the session's terminal."
+    },
+    "web_view": {
+      "$ref": "../defs/WebView.json",
+      "description": "Web page the session shows next to its chat. Absent when none."
+    },
+    "permission_mode": {
+      "$ref": "../defs/PermissionMode.json",
+      "description": "The permission mode in force, one of its agent's `permission_modes`: the session's own (`permission_mode_saved`) or its agent's default. With `permission_mode_switch` in `provider_capabilities`, `session.set_permission_mode` changes it while the session is open. Absent for `shell` sessions and for agents without modes."
+    },
+    "permission_mode_saved": {
+      "type": "boolean",
+      "description": "`permission_mode` is the session's own, kept when it reopens. Absent: false, the session takes its agent's default mode."
+    },
+    "usage": {
+      "$ref": "../defs/SessionUsage.json",
+      "description": "The tokens of its current conversation, as its agent reports them. Absent until the agent reports any, and again after `/clear` or `session.clear` (a new conversation); `/compact` keeps it. At most one change per message of the agent. Kept in memory: it counts from when the session started in this run of the engine."
+    },
+    "voice_vocabulary": {
+      "$ref": "../defs/VoiceVocabulary.json",
+      "description": "The words the session's voice should recognise, worked out by the engine. The engine sets it on every session: it is absent only between the `session.upsert` of a new session and the `session.patch` that brings it. A `session.patch` carries it whole each time it changes."
+    },
+    "state": {
+      "$ref": "../defs/SessionState.json",
+      "description": "What the session is doing, from the engine's one classifier: every reader (the tools of the sessions, Koe, the clients) gets the same. `waiting_for_user` also covers a blocked session (`SessionWait` kind `blocked`), stopped or not."
+    },
+    "waiting_for": {
+      "$ref": "../defs/SessionWait.json",
+      "description": "What the session waits for the user for, and where the engine learned it. Present only while `state` is `waiting_for_user`."
+    },
+    "waiting_since": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Since when the session waits for the user: the moment it began to wait, kept while the wait goes on whatever it waits for, absent when it does not wait. A wait open when the engine started is dated from when the engine saw it. Milliseconds since 1970-01-01 UTC."
+    },
+    "dormant": {
+      "type": "boolean",
+      "description": "An open session waiting for use before its agent starts."
+    },
+    "queued_messages": {
+      "type": "integer",
+      "description": "How many messages wait to reach the session: the entries `session.queue` lists. Absent: none."
+    },
+    "koe_footprint": {
+      "$ref": "../defs/SessionKoeFootprint.json",
+      "description": "Who looks after the session (`SessionKoeFootprint`): `koe` when Koe does, `taken_by_user` when the user took it from Koe. Absent: no footprint, the user looks after it. Saved by the engine across restarts; it never expires."
+    },
+    "koe_footprint_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When `koe_footprint` last changed. Absent with it. Milliseconds since 1970-01-01 UTC."
+    },
+    "agent_terminal_open_on": {
+      "type": "string",
+      "description": "The device the agent's terminal is open on (compare with `welcome.terminal_device`): the one whose user took it last (the Terminal button), until another device takes it or its user chooses the chat (`terminal.release`). That device shows the agent's terminal and every other its chat (protocol.md, «Terminals: open on one device»). Absent when it is open on no device: every device shows the chat. Saved by the engine across restarts; a terminal that ends and starts again (the agent restarted, an engine restart) is open on the same device."
+    },
+    "attention_route": {
+      "$ref": "../defs/QuestionRoute.json",
+      "description": "Who has the session's current reason for attention (`QuestionRoute`): its permission, question or block (`waiting_for`), or else a turn that ended and awaits a reply (`awaiting_reply_since`). Present exactly while there is one, in the same patch that brings it. `koe` only for a question, a block or an ended turn of a session with Koe's footprint while Koe is available; a permission is always `user`. It only moves from `koe` to `user`, unless the user gives the session to Koe."
+    },
+    "attention_routed_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When `attention_route` was last set: when the reason for attention began, or when it moved to `user`. Absent with it. Milliseconds since 1970-01-01 UTC."
+    },
+    "image_input": {
+      "type": "boolean",
+      "description": "True when the active agent channel accepts images. Absent disables attachments."
+    }
+  },
+  "required": [
+    "id",
+    "rev",
+    "name",
+    "kind",
+    "path",
+    "full_path",
+    "sort_order",
+    "is_orchestrator",
+    "status",
+    "activity",
+    "active_subagent_ids",
+    "holding_peer_message"
+  ]
+}

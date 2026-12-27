@@ -1,0 +1,8 @@
+{
+  "catalogue" : [ "answer_technical_question", "continue_work", "integrate_green_plan", "relay_user_answer", "start_next_in_series", "user_instruction" ],
+  "paused" : false,
+  "projects" : {
+    "5E0B7C2A-1D3F-4A6B-8C9D-0E1F2A3B4C5D" : [ "continue_work" ]
+  },
+  "rules" : [ "continue_work", "relay_user_answer", "user_instruction" ]
+}

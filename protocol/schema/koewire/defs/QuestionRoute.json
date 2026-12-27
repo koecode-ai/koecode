@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/QuestionRoute.json",
+  "title": "QuestionRoute",
+  "description": "Who has a session's reason for attention first (`Session.attention_route`, `PendingPermission.route`). The engine decides it, never a client.\n\n- `koe`: a question, a block or an ended turn of a session with Koe's footprint while Koe is available: Koe has it and resolves it, hands it to the user or lets go of the session. The user is not notified while it is `koe`.\n- `user`: the user has it, to be notified. Every permission, everything of a session without Koe's footprint, and what Koe handed on, could not take (paused, stopped, waiting for the user, its input held) or let its turn end on.\n\nA route only goes from `koe` to `user`, never back. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "koe",
+    "user"
+  ]
+}

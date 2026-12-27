@@ -1,0 +1,1158 @@
+# SPDX-FileCopyrightText: 2026 Think Big Labs S.L.
+# SPDX-License-Identifier: MIT
+
+# KoeWire, the KoeCode protocol, AsyncAPI 3.0. Payloads are the JSON Schemas of messages/.
+# Edited by hand, except the sections between `# koegen:begin` and `# koegen:end`:
+# `go run ./cmd/koegen` writes them from messages/ (every message on both
+# channels, in the operations of its direction and in components.messages), and
+# `koegen -check` fails when they are out of date. Do not edit them.
+asyncapi: 3.0.0
+id: urn:koecode:protocol:p5
+info:
+  title: KoeWire
+  version: '4'
+  description: |
+    KoeWire, the protocol between a KoeCode engine and its clients.
+    This document describes the engine side: `send` operations are engine → client
+    frames, `receive` operations are client → engine frames.
+
+    Every WebSocket message holds one frame: a flat MessagePack map (binary
+    message) or JSON object (text message) with `type`, the engine's `seq` on
+    events, and the frame's fields next to them (`components.schemas.Frame`).
+    Frames are of three kinds (`x-kind`): `control` (handshake, resync and the
+    `rpc`/`rpc_result` envelope), `event` (engine facts with `seq`, replayable)
+    and `stream` (terminal and voice, never replayed). Requests are rpc methods,
+    described in rpc/. Encoding rules, capabilities and evolution: README.md.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  x-protocol-version: 5
+  x-min-protocol-version: 5
+defaultContentType: application/msgpack
+servers:
+  tcp:
+    host: '{host}:8765'
+    protocol: wss
+    description: WebSocket over TCP with mutual TLS. Both sides present a P-256 certificate and pin the other's after pairing; an unknown client certificate may only pair (pairing.claim).
+    variables:
+      host:
+        description: Engine host name or address (LAN, Tailscale…).
+        default: localhost
+    security:
+      - $ref: '#/components/securitySchemes/mtls'
+  unix:
+    host: localhost
+    pathname: '{socketPath}'
+    protocol: ws
+    description: WebSocket over the engine's Unix socket, without TLS, for clients on the engine's machine (checked by peer credentials).
+    variables:
+      socketPath:
+        description: Path of the engine's Unix socket.
+        default: engine.sock
+channels:
+  websocketTcp:
+    address: /
+    description: The WebSocket over TCP with mutual TLS.
+    servers:
+      - $ref: '#/servers/tcp'
+    messages:
+      # koegen:begin channel-messages
+      agents.changed:
+        $ref: '#/components/messages/agents.changed'
+      agents.settings_changed:
+        $ref: '#/components/messages/agents.settings_changed'
+      agents.subscription_usage_changed:
+        $ref: '#/components/messages/agents.subscription_usage_changed'
+      agents.subscription_warning:
+        $ref: '#/components/messages/agents.subscription_warning'
+      alert.removed:
+        $ref: '#/components/messages/alert.removed'
+      alert.settings_changed:
+        $ref: '#/components/messages/alert.settings_changed'
+      alert.upsert:
+        $ref: '#/components/messages/alert.upsert'
+      auth_status:
+        $ref: '#/components/messages/auth_status'
+      chat.upsert:
+        $ref: '#/components/messages/chat.upsert'
+      close:
+        $ref: '#/components/messages/close'
+      decision.paused:
+        $ref: '#/components/messages/decision.paused'
+      decision.removed:
+        $ref: '#/components/messages/decision.removed'
+      decision.upsert:
+        $ref: '#/components/messages/decision.upsert'
+      engine.changed:
+        $ref: '#/components/messages/engine.changed'
+      engine.notice:
+        $ref: '#/components/messages/engine.notice'
+      engine.power_changed:
+        $ref: '#/components/messages/engine.power_changed'
+      files.changed:
+        $ref: '#/components/messages/files.changed'
+      git.changed:
+        $ref: '#/components/messages/git.changed'
+      hello:
+        $ref: '#/components/messages/hello'
+      knowledge.removed:
+        $ref: '#/components/messages/knowledge.removed'
+      knowledge.upsert:
+        $ref: '#/components/messages/knowledge.upsert'
+      local_network.changed:
+        $ref: '#/components/messages/local_network.changed'
+      loopback.ports_changed:
+        $ref: '#/components/messages/loopback.ports_changed'
+      plan.removed:
+        $ref: '#/components/messages/plan.removed'
+      plan.upsert:
+        $ref: '#/components/messages/plan.upsert'
+      process.removed:
+        $ref: '#/components/messages/process.removed'
+      process.upsert:
+        $ref: '#/components/messages/process.upsert'
+      project.removed:
+        $ref: '#/components/messages/project.removed'
+      project.upsert:
+        $ref: '#/components/messages/project.upsert'
+      remote.changed:
+        $ref: '#/components/messages/remote.changed'
+      resync:
+        $ref: '#/components/messages/resync'
+      resync_complete:
+        $ref: '#/components/messages/resync_complete'
+      rpc:
+        $ref: '#/components/messages/rpc'
+      rpc_result:
+        $ref: '#/components/messages/rpc_result'
+      session.patch:
+        $ref: '#/components/messages/session.patch'
+      session.queue_changed:
+        $ref: '#/components/messages/session.queue_changed'
+      session.removed:
+        $ref: '#/components/messages/session.removed'
+      session.turn_ended:
+        $ref: '#/components/messages/session.turn_ended'
+      session.upsert:
+        $ref: '#/components/messages/session.upsert'
+      task.removed:
+        $ref: '#/components/messages/task.removed'
+      task.reordered:
+        $ref: '#/components/messages/task.reordered'
+      task.upsert:
+        $ref: '#/components/messages/task.upsert'
+      terminal.closed:
+        $ref: '#/components/messages/terminal.closed'
+      terminal.driver:
+        $ref: '#/components/messages/terminal.driver'
+      terminal.in:
+        $ref: '#/components/messages/terminal.in'
+      terminal.out:
+        $ref: '#/components/messages/terminal.out'
+      voice.handoff:
+        $ref: '#/components/messages/voice.handoff'
+      waiting.changed:
+        $ref: '#/components/messages/waiting.changed'
+      welcome:
+        $ref: '#/components/messages/welcome'
+      # koegen:end
+  websocketUnix:
+    address: /
+    description: The WebSocket over the engine's Unix socket.
+    servers:
+      - $ref: '#/servers/unix'
+    messages:
+      # koegen:begin channel-messages
+      agents.changed:
+        $ref: '#/components/messages/agents.changed'
+      agents.settings_changed:
+        $ref: '#/components/messages/agents.settings_changed'
+      agents.subscription_usage_changed:
+        $ref: '#/components/messages/agents.subscription_usage_changed'
+      agents.subscription_warning:
+        $ref: '#/components/messages/agents.subscription_warning'
+      alert.removed:
+        $ref: '#/components/messages/alert.removed'
+      alert.settings_changed:
+        $ref: '#/components/messages/alert.settings_changed'
+      alert.upsert:
+        $ref: '#/components/messages/alert.upsert'
+      auth_status:
+        $ref: '#/components/messages/auth_status'
+      chat.upsert:
+        $ref: '#/components/messages/chat.upsert'
+      close:
+        $ref: '#/components/messages/close'
+      decision.paused:
+        $ref: '#/components/messages/decision.paused'
+      decision.removed:
+        $ref: '#/components/messages/decision.removed'
+      decision.upsert:
+        $ref: '#/components/messages/decision.upsert'
+      engine.changed:
+        $ref: '#/components/messages/engine.changed'
+      engine.notice:
+        $ref: '#/components/messages/engine.notice'
+      engine.power_changed:
+        $ref: '#/components/messages/engine.power_changed'
+      files.changed:
+        $ref: '#/components/messages/files.changed'
+      git.changed:
+        $ref: '#/components/messages/git.changed'
+      hello:
+        $ref: '#/components/messages/hello'
+      knowledge.removed:
+        $ref: '#/components/messages/knowledge.removed'
+      knowledge.upsert:
+        $ref: '#/components/messages/knowledge.upsert'
+      local_network.changed:
+        $ref: '#/components/messages/local_network.changed'
+      loopback.ports_changed:
+        $ref: '#/components/messages/loopback.ports_changed'
+      plan.removed:
+        $ref: '#/components/messages/plan.removed'
+      plan.upsert:
+        $ref: '#/components/messages/plan.upsert'
+      process.removed:
+        $ref: '#/components/messages/process.removed'
+      process.upsert:
+        $ref: '#/components/messages/process.upsert'
+      project.removed:
+        $ref: '#/components/messages/project.removed'
+      project.upsert:
+        $ref: '#/components/messages/project.upsert'
+      remote.changed:
+        $ref: '#/components/messages/remote.changed'
+      resync:
+        $ref: '#/components/messages/resync'
+      resync_complete:
+        $ref: '#/components/messages/resync_complete'
+      rpc:
+        $ref: '#/components/messages/rpc'
+      rpc_result:
+        $ref: '#/components/messages/rpc_result'
+      session.patch:
+        $ref: '#/components/messages/session.patch'
+      session.queue_changed:
+        $ref: '#/components/messages/session.queue_changed'
+      session.removed:
+        $ref: '#/components/messages/session.removed'
+      session.turn_ended:
+        $ref: '#/components/messages/session.turn_ended'
+      session.upsert:
+        $ref: '#/components/messages/session.upsert'
+      task.removed:
+        $ref: '#/components/messages/task.removed'
+      task.reordered:
+        $ref: '#/components/messages/task.reordered'
+      task.upsert:
+        $ref: '#/components/messages/task.upsert'
+      terminal.closed:
+        $ref: '#/components/messages/terminal.closed'
+      terminal.driver:
+        $ref: '#/components/messages/terminal.driver'
+      terminal.in:
+        $ref: '#/components/messages/terminal.in'
+      terminal.out:
+        $ref: '#/components/messages/terminal.out'
+      voice.handoff:
+        $ref: '#/components/messages/voice.handoff'
+      waiting.changed:
+        $ref: '#/components/messages/waiting.changed'
+      welcome:
+        $ref: '#/components/messages/welcome'
+      # koegen:end
+operations:
+  sendTcp:
+    action: send
+    description: Frames the engine sends to a client.
+    channel:
+      $ref: '#/channels/websocketTcp'
+    messages:
+      # koegen:begin send-messages websocketTcp
+      - $ref: '#/channels/websocketTcp/messages/agents.changed'
+      - $ref: '#/channels/websocketTcp/messages/agents.settings_changed'
+      - $ref: '#/channels/websocketTcp/messages/agents.subscription_usage_changed'
+      - $ref: '#/channels/websocketTcp/messages/agents.subscription_warning'
+      - $ref: '#/channels/websocketTcp/messages/alert.removed'
+      - $ref: '#/channels/websocketTcp/messages/alert.settings_changed'
+      - $ref: '#/channels/websocketTcp/messages/alert.upsert'
+      - $ref: '#/channels/websocketTcp/messages/auth_status'
+      - $ref: '#/channels/websocketTcp/messages/chat.upsert'
+      - $ref: '#/channels/websocketTcp/messages/close'
+      - $ref: '#/channels/websocketTcp/messages/decision.paused'
+      - $ref: '#/channels/websocketTcp/messages/decision.removed'
+      - $ref: '#/channels/websocketTcp/messages/decision.upsert'
+      - $ref: '#/channels/websocketTcp/messages/engine.changed'
+      - $ref: '#/channels/websocketTcp/messages/engine.notice'
+      - $ref: '#/channels/websocketTcp/messages/engine.power_changed'
+      - $ref: '#/channels/websocketTcp/messages/files.changed'
+      - $ref: '#/channels/websocketTcp/messages/git.changed'
+      - $ref: '#/channels/websocketTcp/messages/knowledge.removed'
+      - $ref: '#/channels/websocketTcp/messages/knowledge.upsert'
+      - $ref: '#/channels/websocketTcp/messages/local_network.changed'
+      - $ref: '#/channels/websocketTcp/messages/loopback.ports_changed'
+      - $ref: '#/channels/websocketTcp/messages/plan.removed'
+      - $ref: '#/channels/websocketTcp/messages/plan.upsert'
+      - $ref: '#/channels/websocketTcp/messages/process.removed'
+      - $ref: '#/channels/websocketTcp/messages/process.upsert'
+      - $ref: '#/channels/websocketTcp/messages/project.removed'
+      - $ref: '#/channels/websocketTcp/messages/project.upsert'
+      - $ref: '#/channels/websocketTcp/messages/remote.changed'
+      - $ref: '#/channels/websocketTcp/messages/resync_complete'
+      - $ref: '#/channels/websocketTcp/messages/session.patch'
+      - $ref: '#/channels/websocketTcp/messages/session.queue_changed'
+      - $ref: '#/channels/websocketTcp/messages/session.removed'
+      - $ref: '#/channels/websocketTcp/messages/session.turn_ended'
+      - $ref: '#/channels/websocketTcp/messages/session.upsert'
+      - $ref: '#/channels/websocketTcp/messages/task.removed'
+      - $ref: '#/channels/websocketTcp/messages/task.reordered'
+      - $ref: '#/channels/websocketTcp/messages/task.upsert'
+      - $ref: '#/channels/websocketTcp/messages/terminal.closed'
+      - $ref: '#/channels/websocketTcp/messages/terminal.driver'
+      - $ref: '#/channels/websocketTcp/messages/terminal.out'
+      - $ref: '#/channels/websocketTcp/messages/voice.handoff'
+      - $ref: '#/channels/websocketTcp/messages/waiting.changed'
+      - $ref: '#/channels/websocketTcp/messages/welcome'
+      # koegen:end
+  receiveTcp:
+    action: receive
+    description: Frames a client sends to the engine.
+    channel:
+      $ref: '#/channels/websocketTcp'
+    messages:
+      # koegen:begin receive-messages websocketTcp
+      - $ref: '#/channels/websocketTcp/messages/hello'
+      - $ref: '#/channels/websocketTcp/messages/resync'
+      - $ref: '#/channels/websocketTcp/messages/terminal.in'
+      - $ref: '#/channels/websocketTcp/messages/voice.handoff'
+      # koegen:end
+  rpcTcp:
+    action: receive
+    description: Requests. The engine answers each rpc with one rpc_result to the calling connection. Methods, params and results are in rpc/.
+    channel:
+      $ref: '#/channels/websocketTcp'
+    messages:
+      - $ref: '#/channels/websocketTcp/messages/rpc'
+    reply:
+      channel:
+        $ref: '#/channels/websocketTcp'
+      messages:
+        - $ref: '#/channels/websocketTcp/messages/rpc_result'
+  deviceRpcTcp:
+    action: send
+    description: Device RPC (capability device_rpc). The engine calls a client, which answers with one rpc_result.
+    channel:
+      $ref: '#/channels/websocketTcp'
+    messages:
+      - $ref: '#/channels/websocketTcp/messages/rpc'
+    reply:
+      channel:
+        $ref: '#/channels/websocketTcp'
+      messages:
+        - $ref: '#/channels/websocketTcp/messages/rpc_result'
+  sendUnix:
+    action: send
+    description: Frames the engine sends to a client.
+    channel:
+      $ref: '#/channels/websocketUnix'
+    messages:
+      # koegen:begin send-messages websocketUnix
+      - $ref: '#/channels/websocketUnix/messages/agents.changed'
+      - $ref: '#/channels/websocketUnix/messages/agents.settings_changed'
+      - $ref: '#/channels/websocketUnix/messages/agents.subscription_usage_changed'
+      - $ref: '#/channels/websocketUnix/messages/agents.subscription_warning'
+      - $ref: '#/channels/websocketUnix/messages/alert.removed'
+      - $ref: '#/channels/websocketUnix/messages/alert.settings_changed'
+      - $ref: '#/channels/websocketUnix/messages/alert.upsert'
+      - $ref: '#/channels/websocketUnix/messages/auth_status'
+      - $ref: '#/channels/websocketUnix/messages/chat.upsert'
+      - $ref: '#/channels/websocketUnix/messages/close'
+      - $ref: '#/channels/websocketUnix/messages/decision.paused'
+      - $ref: '#/channels/websocketUnix/messages/decision.removed'
+      - $ref: '#/channels/websocketUnix/messages/decision.upsert'
+      - $ref: '#/channels/websocketUnix/messages/engine.changed'
+      - $ref: '#/channels/websocketUnix/messages/engine.notice'
+      - $ref: '#/channels/websocketUnix/messages/engine.power_changed'
+      - $ref: '#/channels/websocketUnix/messages/files.changed'
+      - $ref: '#/channels/websocketUnix/messages/git.changed'
+      - $ref: '#/channels/websocketUnix/messages/knowledge.removed'
+      - $ref: '#/channels/websocketUnix/messages/knowledge.upsert'
+      - $ref: '#/channels/websocketUnix/messages/local_network.changed'
+      - $ref: '#/channels/websocketUnix/messages/loopback.ports_changed'
+      - $ref: '#/channels/websocketUnix/messages/plan.removed'
+      - $ref: '#/channels/websocketUnix/messages/plan.upsert'
+      - $ref: '#/channels/websocketUnix/messages/process.removed'
+      - $ref: '#/channels/websocketUnix/messages/process.upsert'
+      - $ref: '#/channels/websocketUnix/messages/project.removed'
+      - $ref: '#/channels/websocketUnix/messages/project.upsert'
+      - $ref: '#/channels/websocketUnix/messages/remote.changed'
+      - $ref: '#/channels/websocketUnix/messages/resync_complete'
+      - $ref: '#/channels/websocketUnix/messages/session.patch'
+      - $ref: '#/channels/websocketUnix/messages/session.queue_changed'
+      - $ref: '#/channels/websocketUnix/messages/session.removed'
+      - $ref: '#/channels/websocketUnix/messages/session.turn_ended'
+      - $ref: '#/channels/websocketUnix/messages/session.upsert'
+      - $ref: '#/channels/websocketUnix/messages/task.removed'
+      - $ref: '#/channels/websocketUnix/messages/task.reordered'
+      - $ref: '#/channels/websocketUnix/messages/task.upsert'
+      - $ref: '#/channels/websocketUnix/messages/terminal.closed'
+      - $ref: '#/channels/websocketUnix/messages/terminal.driver'
+      - $ref: '#/channels/websocketUnix/messages/terminal.out'
+      - $ref: '#/channels/websocketUnix/messages/voice.handoff'
+      - $ref: '#/channels/websocketUnix/messages/waiting.changed'
+      - $ref: '#/channels/websocketUnix/messages/welcome'
+      # koegen:end
+  receiveUnix:
+    action: receive
+    description: Frames a client sends to the engine.
+    channel:
+      $ref: '#/channels/websocketUnix'
+    messages:
+      # koegen:begin receive-messages websocketUnix
+      - $ref: '#/channels/websocketUnix/messages/hello'
+      - $ref: '#/channels/websocketUnix/messages/resync'
+      - $ref: '#/channels/websocketUnix/messages/terminal.in'
+      - $ref: '#/channels/websocketUnix/messages/voice.handoff'
+      # koegen:end
+  rpcUnix:
+    action: receive
+    description: Requests. The engine answers each rpc with one rpc_result to the calling connection. Methods, params and results are in rpc/.
+    channel:
+      $ref: '#/channels/websocketUnix'
+    messages:
+      - $ref: '#/channels/websocketUnix/messages/rpc'
+    reply:
+      channel:
+        $ref: '#/channels/websocketUnix'
+      messages:
+        - $ref: '#/channels/websocketUnix/messages/rpc_result'
+  deviceRpcUnix:
+    action: send
+    description: Device RPC (capability device_rpc). The engine calls a client, which answers with one rpc_result.
+    channel:
+      $ref: '#/channels/websocketUnix'
+    messages:
+      - $ref: '#/channels/websocketUnix/messages/rpc'
+    reply:
+      channel:
+        $ref: '#/channels/websocketUnix'
+      messages:
+        - $ref: '#/channels/websocketUnix/messages/rpc_result'
+components:
+  securitySchemes:
+    mtls:
+      type: X509
+      description: Mutual TLS with pinned P-256 certificates, trusted at pairing (pairing.claim).
+  schemas:
+    Frame:
+      type: object
+      description: The envelope of every frame. The frame's fields sit next to type and seq.
+      properties:
+        type:
+          type: string
+          description: Frame type, the name of a file of messages/. Unknown types are ignored.
+        seq:
+          type: integer
+          minimum: 1
+          description: Engine sequence number. Present on events (x-kind event) and only on them.
+      required:
+        - type
+  correlationIds:
+    rpcId:
+      description: The id that pairs an rpc with its rpc_result.
+      location: $message.payload#/id
+  messages:
+    # koegen:begin component-messages
+    agents.changed:
+      name: agents.changed
+      title: agents.changed
+      summary: "The agent catalogue changed (`agents.list`): an agent was added or removed, one's sign-in state or last error changed, or a reading found one installed or uninstalled."
+      description: "The agent catalogue changed (`agents.list`): an agent was added or removed, one's sign-in state or last error changed, or a reading found one installed or uninstalled."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/agents.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    agents.settings_changed:
+      name: agents.settings_changed
+      title: agents.settings_changed
+      summary: "The agent settings changed (`agents.settings`): a client changed or imported them, or the user removed an agent that had settings."
+      description: "The agent settings changed (`agents.settings`): a client changed or imported them, or the user removed an agent that had settings."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/agents.settings_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    agents.subscription_usage_changed:
+      name: agents.subscription_usage_changed
+      title: agents.subscription_usage_changed
+      summary: "The use of an agent's subscription changed (`agents.subscription_usage`): the agent reported it again, or one of its windows reset and is no longer published."
+      description: "The use of an agent's subscription changed (`agents.subscription_usage`): the agent reported it again, or one of its windows reset and is no longer published. One per agent and change."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/agents.subscription_usage_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    agents.subscription_warning:
+      name: agents.subscription_warning
+      title: agents.subscription_warning
+      summary: "A window of an agent's subscription is close to its limit."
+      description: "A window of an agent's subscription is close to its limit. Sent once per agent, window and period of the window, when it goes past 90 % or the agent itself says it is close. Each client turns it into a localized notification; Koe hears it too."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/agents.subscription_warning.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    alert.removed:
+      name: alert.removed
+      title: alert.removed
+      summary: "An alert was withdrawn: its event was settled, its session closed or deleted, it went to Koe, or its family's switch was turned off."
+      description: "An alert was withdrawn: its event was settled, its session closed or deleted, it went to Koe, or its family's switch was turned off. A client removes it from wherever it shows it. Its `id` is never published again."
+      tags:
+        - name: alerts
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/alert.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: alerts
+    alert.settings_changed:
+      name: alert.settings_changed
+      title: alert.settings_changed
+      summary: "The user's switches of alerts changed (`alert.settings`)."
+      description: "The user's switches of alerts changed (`alert.settings`)."
+      tags:
+        - name: alerts
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/alert.settings_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: alerts
+    alert.upsert:
+      name: alert.upsert
+      title: alert.upsert
+      summary: "An alert came into force, or changed with the same `id`."
+      description: "An alert came into force, or changed with the same `id`. Sent to every client at once with the push to every registered device."
+      tags:
+        - name: alerts
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/alert.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: alerts
+    auth_status:
+      name: auth_status
+      title: auth_status
+      summary: "First frame of every connection, sent by the engine right after the TLS handshake (or the Unix socket accept)."
+      description: "First frame of every connection, sent by the engine right after the TLS handshake (or the Unix socket accept). The client answers `hello` when its versions overlap `protocol_version` and `min_protocol_version`; otherwise it closes and asks the user to update. A first frame that is not a `hello` gets `close` with `protocol_incompatible`."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/auth_status.json'
+      x-kind: control
+      x-direction: s2c
+      x-area: connection
+    chat.upsert:
+      name: chat.upsert
+      title: chat.upsert
+      summary: "A chat item, new or changed (same `id`, higher `rev`)."
+      description: "A chat item, new or changed (same `id`, higher `rev`). Sent only to connections that watch the session (`hello.watch`, `chat.watch`)."
+      tags:
+        - name: chat
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/chat.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: chat
+    close:
+      name: close
+      title: close
+      summary: "The engine is about to close this connection, and why."
+      description: "The engine is about to close this connection, and why. The WebSocket close follows."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/close.json'
+      x-kind: control
+      x-direction: s2c
+      x-area: connection
+    decision.paused:
+      name: decision.paused
+      title: decision.paused
+      summary: "«Pause Koe» was turned on or off."
+      description: "«Pause Koe» was turned on or off."
+      tags:
+        - name: decisions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/decision.paused.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: decisions
+    decision.removed:
+      name: decision.removed
+      title: decision.removed
+      summary: "A closed escalation (or plan item) was dropped, 30 days after it closed."
+      description: "A closed escalation (or plan item) was dropped, 30 days after it closed."
+      tags:
+        - name: decisions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/decision.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: decisions
+    decision.upsert:
+      name: decision.upsert
+      title: decision.upsert
+      summary: "An escalation (or plan item) was posted or changed (answered, closed)."
+      description: "An escalation (or plan item) was posted or changed (answered, closed). A reader replaces the item."
+      tags:
+        - name: decisions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/decision.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: decisions
+    engine.changed:
+      name: engine.changed
+      title: engine.changed
+      summary: "The engine's display name or colour changed (`engine.rename`, `engine.set_color`)."
+      description: "The engine's display name or colour changed (`engine.rename`, `engine.set_color`)."
+      tags:
+        - name: engine
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/engine.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: engine
+    engine.notice:
+      name: engine.notice
+      title: engine.notice
+      summary: "Something to tell the user that is not a chat item: an error of the engine, a status line not tied to a session."
+      description: "Something to tell the user that is not a chat item: an error of the engine, a status line not tied to a session."
+      tags:
+        - name: engine
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/engine.notice.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: engine
+    engine.power_changed:
+      name: engine.power_changed
+      title: engine.power_changed
+      summary: "The engine's machine went on battery or back on mains power (`engine.power`)."
+      description: "The engine's machine went on battery or back on mains power (`engine.power`)."
+      tags:
+        - name: engine
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/engine.power_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: engine
+    files.changed:
+      name: files.changed
+      title: files.changed
+      summary: "A watched file changed, or was removed or created: read it again."
+      description: "A watched file changed, or was removed or created: read it again. It carries no content and says nothing of what changed. Sent only to the connections with a `files.watch` on it, and not replayed: after a reconnection a client watches again and reads. Bursts are grouped: at most about one per second. When the file can no longer be watched from its scope (a link that leads outside took its place) it is sent one last time, with `ended`."
+      tags:
+        - name: files
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/files.changed.json'
+      x-kind: stream
+      x-direction: s2c
+      x-area: files
+    git.changed:
+      name: git.changed
+      title: git.changed
+      summary: "A watched repository changed (its working tree, or git's state: a commit, a stage, a checkout): refresh it."
+      description: "A watched repository changed (its working tree, or git's state: a commit, a stage, a checkout): refresh it. Sent, once per watched scope, to the connections with a `git.watch` on it. Bursts are grouped: at most about one per second."
+      tags:
+        - name: git
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/git.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: git
+    hello:
+      name: hello
+      title: hello
+      summary: "The client's first frame after `auth_status`, also when it is not authenticated: its protocol line and what it is."
+      description: "The client's first frame after `auth_status`, also when it is not authenticated: its protocol line and what it is. The engine answers `welcome`, or `close` with `protocol_incompatible` when the versions do not overlap."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/hello.json'
+      x-kind: control
+      x-direction: c2s
+      x-area: connection
+    knowledge.removed:
+      name: knowledge.removed
+      title: knowledge.removed
+      summary: "A knowledge entry was deleted."
+      description: "A knowledge entry was deleted."
+      tags:
+        - name: knowledge
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/knowledge.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: knowledge
+    knowledge.upsert:
+      name: knowledge.upsert
+      title: knowledge.upsert
+      summary: "A knowledge entry, whole: new or changed."
+      description: "A knowledge entry, whole: new or changed."
+      tags:
+        - name: knowledge
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/knowledge.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: knowledge
+    local_network.changed:
+      name: local_network.changed
+      title: local_network.changed
+      summary: "Complete snapshot after a change to the direct setting, TCP listener, addresses or announcement."
+      description: "Complete snapshot after a change to the direct setting, TCP listener, addresses or announcement."
+      tags:
+        - name: remote
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/local_network.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: remote
+    loopback.ports_changed:
+      name: loopback.ports_changed
+      title: loopback.ports_changed
+      summary: "The list of `loopback.ports` changed: a server of the user started or stopped listening on loopback."
+      description: "The list of `loopback.ports` changed: a server of the user started or stopped listening on loopback. It carries the whole list, so a replay by `resync` is harmless. The engine reads its listening sockets every 2 seconds while a device that announced `localhost_tunnel` is connected, and not otherwise: no system tells when a socket starts listening."
+      tags:
+        - name: remote
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/loopback.ports_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: remote
+      x-capability: localhost_tunnel
+    plan.removed:
+      name: plan.removed
+      title: plan.removed
+      summary: "A plan was deleted."
+      description: "A plan was deleted."
+      tags:
+        - name: plans
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/plan.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: plans
+    plan.upsert:
+      name: plan.upsert
+      title: plan.upsert
+      summary: "A plan that changed."
+      description: "A plan that changed. Replace its fields, apply the steps received and drop those missing from step_ids, which gives their order. After a gap reload with plan.list and plan.get."
+      tags:
+        - name: plans
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/plan.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: plans
+    process.removed:
+      name: process.removed
+      title: process.removed
+      summary: "A project process was deleted."
+      description: "A project process was deleted."
+      tags:
+        - name: projects
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/process.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: projects
+    process.upsert:
+      name: process.upsert
+      title: process.upsert
+      summary: "A project process, whole: new, or its definition or its state changed."
+      description: "A project process, whole: new, or its definition or its state changed."
+      tags:
+        - name: projects
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/process.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: projects
+    project.removed:
+      name: project.removed
+      title: project.removed
+      summary: "A project was deleted."
+      description: "A project was deleted."
+      tags:
+        - name: projects
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/project.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: projects
+    project.upsert:
+      name: project.upsert
+      title: project.upsert
+      summary: "A project, whole: new or changed."
+      description: "A project, whole: new or changed."
+      tags:
+        - name: projects
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/project.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: projects
+    remote.changed:
+      name: remote.changed
+      title: remote.changed
+      summary: "The engine's remote access changed: its setting (`remote.set`) or where it stands, a rotation (`remote.rotate`) included, which goes through `starting` and back to `running`."
+      description: "The engine's remote access changed: its setting (`remote.set`) or where it stands, a rotation (`remote.rotate`) included, which goes through `starting` and back to `running`. It never carries the address: a client that keeps the engine's `tc` gets the current one with `remote.tailcat` once it is `running`, and a local client with `remote.status`."
+      tags:
+        - name: remote
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/remote.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: remote
+    resync:
+      name: resync
+      title: resync
+      summary: "After reconnecting, the client asks for the events it missed."
+      description: "After reconnecting, the client asks for the events it missed. The engine replays every buffered event with `seq > last_seq` that this connection would have received (each with its original `seq`), then sends `resync_complete`. When `boot_id` is not the engine's current one (it restarted), nothing is replayed and `resync_complete` reports a gap."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/resync.json'
+      x-kind: control
+      x-direction: c2s
+      x-area: connection
+    resync_complete:
+      name: resync_complete
+      title: resync_complete
+      summary: "End of a resync, to the requesting connection only."
+      description: "End of a resync, to the requesting connection only."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/resync_complete.json'
+      x-kind: control
+      x-direction: s2c
+      x-area: connection
+    rpc:
+      name: rpc
+      title: rpc
+      summary: "A call."
+      description: "A call. Client → engine: every request of the protocol (the methods of `rpc/`). Engine → client: device RPC, only with the `device_rpc` capability. The callee answers with exactly one `rpc_result` with the same `id`, to the calling connection only. A method the callee does not know, or does not implement, answers `error.code = unknown_method`: that is also how a client answers a device RPC it cannot do."
+      tags:
+        - name: engine
+      correlationId:
+        $ref: '#/components/correlationIds/rpcId'
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/rpc.json'
+      x-kind: control
+      x-direction: both
+      x-area: engine
+    rpc_result:
+      name: rpc_result
+      title: rpc_result
+      summary: "Answer to one `rpc`."
+      description: "Answer to one `rpc`. Exactly one of `result` and `error` is present."
+      tags:
+        - name: engine
+      correlationId:
+        $ref: '#/components/correlationIds/rpcId'
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/rpc_result.json'
+      x-kind: control
+      x-direction: both
+      x-area: engine
+    session.patch:
+      name: session.patch
+      title: session.patch
+      summary: "A change to a session."
+      description: "A change to a session. The reader applies it only when `rev` is higher than its copy's, and asks for the session (`session.list`) if it does not know it."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/session.patch.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    session.queue_changed:
+      name: session.queue_changed
+      title: session.queue_changed
+      summary: "A session's queue changed: a message was queued, delivered, dropped or withdrawn."
+      description: "A session's queue changed: a message was queued, delivered, dropped or withdrawn. It carries the whole queue (at most 50 entries), in delivery order, so a reader replaces its copy. `Session.queued_messages` changes with it."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/session.queue_changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    session.removed:
+      name: session.removed
+      title: session.removed
+      summary: "A session was deleted."
+      description: "A session was deleted."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/session.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    session.turn_ended:
+      name: session.turn_ended
+      title: session.turn_ended
+      summary: "A session's turn ended."
+      description: "A session's turn ended. Sent once per turn, after every `chat.upsert` of the turn's items and after the `session.patch` that leaves the turn, to every connection, whatever its `chat.watch`. When the engine's own event feed fell behind and it sends the whole state again, the turns that ended in that gap come after the state, each once."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/session.turn_ended.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    session.upsert:
+      name: session.upsert
+      title: session.upsert
+      summary: "A session, whole: a new one, or one whose change is easier to send whole."
+      description: "A session, whole: a new one, or one whose change is easier to send whole. Broadcast to every authenticated connection."
+      tags:
+        - name: sessions
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/session.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: sessions
+    task.removed:
+      name: task.removed
+      title: task.removed
+      summary: "Tasks were deleted."
+      description: "Tasks were deleted."
+      tags:
+        - name: tasks
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/task.removed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: tasks
+    task.reordered:
+      name: task.reordered
+      title: task.reordered
+      summary: "The order of a scope's open tasks changed, or a finished one is open again and takes its place among them."
+      description: "The order of a scope's open tasks changed, or a finished one is open again and takes its place among them. The finished ones have no order of their own: a reader sorts them by when they finished."
+      tags:
+        - name: tasks
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/task.reordered.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: tasks
+    task.upsert:
+      name: task.upsert
+      title: task.upsert
+      summary: "A task, whole: new or changed (one too long for a frame comes without its long texts, as in `task.list`)."
+      description: "A task, whole: new or changed (one too long for a frame comes without its long texts, as in `task.list`). A reader appends a task it does not have to the end of the scope's list and replaces one it has in place."
+      tags:
+        - name: tasks
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/task.upsert.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: tasks
+    terminal.closed:
+      name: terminal.closed
+      title: terminal.closed
+      summary: "A terminal's PTY is gone, to its subscribers."
+      description: "A terminal's PTY is gone, to its subscribers. They leave the terminal view."
+      tags:
+        - name: terminal
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/terminal.closed.json'
+      x-kind: stream
+      x-direction: s2c
+      x-area: terminal
+    terminal.driver:
+      name: terminal.driver
+      title: terminal.driver
+      summary: "Who drives a terminal's size and what it is, and where the terminal is open, to every subscriber, on subscription and whenever any of it changes."
+      description: "Who drives a terminal's size and what it is, and where the terminal is open, to every subscriber, on subscription and whenever any of it changes. The driver is the subscriber where the terminal is open or, when it is open on no connected device, the one that set the size last. The others render at `cols`×`rows`."
+      tags:
+        - name: terminal
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/terminal.driver.json'
+      x-kind: stream
+      x-direction: s2c
+      x-area: terminal
+    terminal.in:
+      name: terminal.in
+      title: terminal.in
+      summary: "Keystrokes for a terminal the client is subscribed to."
+      description: "Keystrokes for a terminal the client is subscribed to. Typing makes the client the terminal's driver; what the client's terminal emulator answers by itself (focus reports, answers to the program's queries) reaches the program and does not."
+      tags:
+        - name: terminal
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/terminal.in.json'
+      x-kind: stream
+      x-direction: c2s
+      x-area: terminal
+    terminal.out:
+      name: terminal.out
+      title: terminal.out
+      summary: "Output of a terminal, to its subscribers only."
+      description: "Output of a terminal, to its subscribers only. Never replayed: after a reconnection the client subscribes again and gets the buffer."
+      tags:
+        - name: terminal
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/terminal.out.json'
+      x-kind: stream
+      x-direction: s2c
+      x-area: terminal
+    voice.handoff:
+      name: voice.handoff
+      title: voice.handoff
+      summary: "Voice-mode coordination between devices, so only one holds the audio."
+      description: "Voice-mode coordination between devices, so only one holds the audio. The engine relays it to every other authenticated connection. Carries `handoff` or `active`. Never replayed."
+      tags:
+        - name: voice
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/voice.handoff.json'
+      x-kind: stream
+      x-direction: both
+      x-area: voice
+    waiting.changed:
+      name: waiting.changed
+      title: waiting.changed
+      summary: "«What's waiting for you» changed (`waiting.list`): the whole new list."
+      description: "«What's waiting for you» changed (`waiting.list`): the whole new list."
+      tags:
+        - name: alerts
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/waiting.changed.json'
+      x-kind: event
+      x-direction: s2c
+      x-area: alerts
+    welcome:
+      name: welcome
+      title: welcome
+      summary: "The engine's answer to `hello`."
+      description: "The engine's answer to `hello`. When `authenticated` is false the client may only call `pairing.claim` and `engine.ping`."
+      tags:
+        - name: connection
+      payload:
+        schemaFormat: "application/schema+json;version=draft-2020-12"
+        schema:
+          $ref: 'messages/welcome.json'
+      x-kind: control
+      x-direction: s2c
+      x-area: connection
+    # koegen:end

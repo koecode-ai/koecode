@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatPeer.json",
+  "title": "ChatPeer",
+  "description": "A message from or to another session (cross-session messaging).",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "description": "Message id."
+    },
+    "text": {
+      "type": "string",
+      "description": "Message text."
+    },
+    "outgoing": {
+      "type": "boolean",
+      "description": "This session sent it."
+    },
+    "peer_kind": {
+      "$ref": "../defs/ChatPeerKind.json",
+      "description": "Who the other side is."
+    },
+    "session_name": {
+      "type": "string",
+      "description": "The other session's name, when `peer_kind` is `session` and the agent gave it."
+    }
+  },
+  "required": [
+    "message_id",
+    "text",
+    "outgoing",
+    "peer_kind"
+  ]
+}

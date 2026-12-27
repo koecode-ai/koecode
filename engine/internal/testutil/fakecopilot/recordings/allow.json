@@ -1,0 +1,168 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "prompt": "[run]"
+    },
+    {
+      "hook_event_name": "PreToolUse",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "tool_name": "Bash",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "command": "touch marker",
+        "description": "test"
+      }
+    },
+    {
+      "hook_event_name": "Notification",
+      "notification_type": "permission_prompt"
+    },
+    {
+      "hook_event_name": "PostToolUse",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "tool_name": "Bash",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "command": "touch marker",
+        "description": "test"
+      }
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "3caa4eac-c703-4cf8-af5b-f5d91a96b35d",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=blocked:app=copilot:kind=permission",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "3caa4eac-c703-4cf8-af5b-f5d91a96b35d": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[run]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": ""
+        }
+      },
+      {
+        "type": "tool.execution_start",
+        "data": {
+          "toolCallId": "call_1",
+          "toolName": "bash",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "permission.requested",
+        "data": {
+          "requestId": "e9288e51-5c1a-4c7a-9b5f-33a9fb8b88e3",
+          "permissionRequest": {
+            "kind": "shell",
+            "toolCallId": "call_1",
+            "fullCommandText": "touch marker"
+          }
+        }
+      },
+      {
+        "type": "permission.completed",
+        "data": {
+          "toolCallId": "call_1",
+          "requestId": "e9288e51-5c1a-4c7a-9b5f-33a9fb8b88e3",
+          "decisionSource": "human_response",
+          "result": {
+            "kind": "approved"
+          }
+        }
+      },
+      {
+        "type": "tool.execution_complete",
+        "data": {
+          "toolCallId": "call_1",
+          "success": true,
+          "model": "scripted",
+          "shellExecution": {
+            "exitCode": 0
+          },
+          "result": {}
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

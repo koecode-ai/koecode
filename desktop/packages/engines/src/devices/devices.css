@@ -1,0 +1,232 @@
+.koe-link-device-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: var(--koe-space-5);
+  text-align: start;
+}
+
+.koe-link-device-body p {
+  margin: 0;
+}
+
+.koe-link-device-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--koe-space-2);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-link-device-line {
+  flex-direction: row;
+  gap: var(--koe-space-3);
+}
+
+.koe-link-device-hint,
+.koe-link-device-caption,
+.koe-link-device-countdown {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-link-device[data-phase="paired"] .koe-link-device-body {
+  padding-block: var(--koe-space-10) var(--koe-space-5);
+  text-align: center;
+}
+
+.koe-link-device[data-phase="paired"] .koe-ui-dialog-actions {
+  margin-inline: auto;
+}
+
+.koe-link-device-paired {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--koe-text-title);
+  align-items: center;
+  gap: var(--koe-space-3);
+  color: var(--koe-text);
+  font-weight: var(--koe-weight-semibold);
+}
+
+.koe-link-device-paired svg { color: var(--koe-system-green); }
+
+.koe-link-device-qr {
+  flex: none;
+  box-sizing: content-box;
+  width: var(--koe-qr-size);
+  height: var(--koe-qr-size);
+  padding: var(--koe-qr-padding);
+  border-radius: var(--koe-radius-qr);
+  background: var(--koe-qr-bg);
+  color: var(--koe-qr-fg);
+}
+
+.koe-link-device-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.koe-link-device-body > .koe-ui-form-group { align-self: stretch; }
+
+.koe-link-device-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--koe-space-2) var(--koe-space-6);
+
+}
+
+.koe-link-device-pin {
+  display: flex;
+  font: bold var(--koe-pin-digit-size) var(--koe-font-mono);
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.koe-link-device-pin span:nth-child(4) { margin-inline-start: .5em; }
+
+.koe-link-device-countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+.koe-link-device-failure {
+  align-self: stretch;
+  margin-top: var(--koe-space-8);
+  text-align: start;
+}
+
+/*
+ * «Dispositivos vinculados» in Settings › Devices (apple/macOS/Views/Settings/DevicesSettingsView.swift), what
+ * the shared FormGroup, FormRow, StatusDot, Notice and Button do not draw, from tokens only: the status value (dot
+ * and caption text 4 px apart), a device row padded as a form row (dot, blue `iphone`, name in callout with its state
+ * in caption, kind and «paired on» in caption secondary, the button at the trailing edge), the line of buttons and
+ * the message in place of the list.
+ */
+.koe-devices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-6);
+  min-width: 0;
+}
+
+.koe-devices-actions [data-action="unpair-all"] { margin-inline-start: auto; }
+
+.koe-device-row,
+.koe-devices-actions,
+.koe-devices-message {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-4);
+  box-sizing: border-box;
+  min-height: var(--koe-control-h);
+  padding: var(--koe-space-4) var(--koe-space-5);
+}
+
+.koe-devices-message {
+  color: var(--koe-text-secondary);
+}
+
+.koe-devices-actions {
+  flex-wrap: wrap;
+}
+
+.koe-device-icon {
+  flex: none;
+  color: var(--koe-system-blue);
+}
+
+.koe-device-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--koe-space-1);
+}
+
+.koe-device-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--koe-space-2);
+  min-width: 0;
+}
+
+.koe-device-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--koe-text-callout);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.koe-device-state {
+  flex: none;
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+}
+
+.koe-device-state[data-state="connected"] {
+  color: var(--koe-system-green);
+}
+
+.koe-device-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--koe-space-4);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+}
+
+/* A connected device's «Detalles», folded under its caption line: a small plain button, and the way it connects. */
+.koe-device-route {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--koe-space-1);
+}
+
+.koe-device-route-button {
+  font-size: var(--koe-text-caption);
+}
+
+.koe-device-route-content {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-caption);
+}
+
+.koe-device-route-content[hidden] {
+  display: none;
+}
+
+/* The sidebar's devices indicator. */
+/* The sidebar's devices indicator, the Mac's `DeviceConnectionIndicator`: a full-width row, 12 × 8 padding, radius 6;
+   the phone, the text and the trailing mark in the state's colour on its background. */
+.koe-device-indicator { width: 100%; min-width: 0; display: flex; align-items: center; gap: var(--koe-space-4); padding: var(--koe-space-4) var(--koe-space-6); border: none; border-radius: var(--koe-radius-sidebar-footer); background: transparent; color: var(--koe-text-secondary); font: inherit; font-size: var(--koe-text-body); line-height: var(--koe-line-body); cursor: default; text-align: start; }
+.koe-device-indicator:hover { filter: brightness(1.1); }
+.koe-device-indicator[data-state="disconnected"]:hover { background: var(--koe-hover); filter: none; }
+.koe-device-indicator:focus-visible { outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color); outline-offset: calc(var(--koe-focus-ring-width) * -1); }
+.koe-device-indicator[data-state="connected"], .koe-device-indicator[data-state="connected_multiple"] { color: var(--koe-system-green); background: color-mix(in srgb, var(--koe-system-green) 10%, transparent); }
+.koe-device-indicator[data-state="connecting"] { color: var(--koe-system-orange); background: color-mix(in srgb, var(--koe-system-orange) 10%, transparent); }
+.koe-device-indicator[data-state="not_paired"] { color: var(--koe-system-blue); background: color-mix(in srgb, var(--koe-system-blue) 5%, transparent); }
+.koe-device-indicator-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 6 px dot: green when connected, the secondary colour at 50 % when none is. */
+.koe-device-indicator-dot { flex: none; width: var(--koe-dot-dirty); height: var(--koe-dot-dirty); border-radius: 50%; background: currentColor; opacity: 0.5; }
+.koe-device-indicator[data-state="connected"] .koe-device-indicator-dot, .koe-device-indicator[data-state="connected_multiple"] .koe-device-indicator-dot { opacity: 1; }
+.koe-device-indicator > .koe-icon, .koe-device-indicator-spinner { flex: none; }
+
+/* A short window (the app's minimum is 500 high): a smaller QR and smaller PIN boxes, so the QR and the PIN are in
+   sight without scrolling. */
+@media (max-height: 640px) {
+  .koe-link-device-qr {
+    width: var(--koe-qr-size-compact);
+    height: var(--koe-qr-size-compact);
+  }
+
+  .koe-link-device-pin {
+    font-size: var(--koe-pin-digit-size-compact);
+  }
+}

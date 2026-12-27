@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/waiting.changed.json",
+  "title": "waiting.changed",
+  "description": "«What's waiting for you» changed (`waiting.list`): the whole new list.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "alerts",
+  "properties": {
+    "alerts": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/Alert.json",
+        "description": "An alert."
+      },
+      "description": "Everything that waits for the user, newest first (`since` descending)."
+    }
+  },
+  "required": [
+    "alerts"
+  ]
+}

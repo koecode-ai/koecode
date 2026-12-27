@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.set_color.json",
+  "title": "engine.set_color",
+  "description": "Set the engine's colour (`EngineInfo.engine_color`), the one that tints its tag in every client. An absent colour goes back to the engine's own one (taken from its `engine_id`); a value outside `EngineColor` is `invalid_params` and nothing changes. The colour is kept with the engine's name, across restarts. It reaches `welcome` and `engine.info`; every client gets `engine.changed`.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.set_color`.",
+      "properties": {
+        "color": {
+          "$ref": "../defs/EngineColor.json",
+          "description": "The new colour. Absent: back to the engine's own one."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.set_color`.",
+      "properties": {
+        "engine": {
+          "$ref": "../defs/EngineInfo.json",
+          "description": "The engine's identity with its new colour."
+        }
+      },
+      "required": [
+        "engine"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

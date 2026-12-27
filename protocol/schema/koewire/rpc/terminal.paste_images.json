@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/terminal.paste_images.json",
+  "title": "terminal.paste_images",
+  "description": "Paste images in a session's terminal, for a client on another machine: the program reads files of the engine's machine, not the client's clipboard. The engine saves them as it saves the images of `session.send` and pastes the path of each file as a terminal does with a dropped file: quoted for the system's shell, and bracketed when the program asks for it. It never presses Enter. Like `terminal.in`, it makes a subscribed client the terminal's driver. Errors: `invalid_params` for images the engine does not take, `conflict` when the terminal is not running, `not_found` for an unknown session or a terminal that is not a session's (`agent` or `shell`). Nothing is pasted when it fails.",
+  "type": "object",
+  "x-area": "terminal",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `terminal.paste_images`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "slot": {
+          "type": "string",
+          "description": "Terminal of the session: `agent` (the agent's PTY) or `shell`."
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PromptImage.json"
+          },
+          "description": "In the order they are pasted. 1 to 16 PNG or JPEG files, 768000 bytes total, at most 16 megapixels each."
+        }
+      },
+      "required": [
+        "session_id",
+        "slot",
+        "images"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `terminal.paste_images`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "type": "plan.upsert",
+  "seq": 312,
+  "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+  "plan": {
+    "id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "number": 1,
+    "title": "Weather API v2",
+    "goal": "La orquestación funciona sin el Mac.",
+    "status": "running",
+    "created_at": 1762694400000,
+    "started_at": 1762704400000,
+    "run": {
+      "branch": "plan/1-motor-m3",
+      "worktrees": [
+        {
+          "repo_root": "/home/ana/koecode",
+          "path": "/home/ana/.koecode/worktrees/plan-1/koecode",
+          "base_branch": "main"
+        }
+      ],
+      "lanes": [
+        {
+          "component_id": "1c2d3e4f-5a6b-4c7d-9e8f-9a0b1c2d3e4f",
+          "repo_root": "/home/ana/koecode",
+          "path": "/home/ana/.koecode/worktrees/plan-1/sample-app",
+          "branch": "plan/1-motor-m3-app",
+          "integration_path": "/home/ana/.koecode/worktrees/plan-1/koecode"
+        }
+      ],
+      "component_directories": {
+        "0b1c2d3e-4f5a-4b6c-8d7e-8f9a0b1c2d3e": "/home/ana/.koecode/worktrees/plan-1/koecode/daemon"
+      },
+      "component_worktrees": {
+        "0b1c2d3e-4f5a-4b6c-8d7e-8f9a0b1c2d3e": "/home/ana/.koecode/worktrees/plan-1/koecode"
+      },
+      "build_output_root": "/home/ana/.koecode/worktrees/plan-1/build",
+      "started_by": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+      "disk": {
+        "used_bytes": 23500000000,
+        "free_bytes": 41000000000,
+        "min_free_bytes": 20000000000,
+        "waiting": true,
+        "need_bytes": 9000000000,
+        "measured_at": 1762707100000
+      },
+      "holds": [
+        {
+          "agent": "claude_code",
+          "cause": "network",
+          "retry_at": 1762707260000,
+          "text": {
+            "code": "plan_hold_other",
+            "args": {
+              "agent": "Claude Code",
+              "reason": {
+                "code": "plan_agent_failure",
+                "args": {
+                  "failure": "No connection"
+                },
+                "text": "No connection"
+              },
+              "retry_at": 1762707260000
+            },
+            "text": "Claude Code could not work (No connection): the plan tries it again at 16:54"
+          }
+        }
+      ]
+    },
+    "agent_timeout_minutes": 120,
+    "sleep_ms": 1800000,
+    "last_sleep_started_at": 1762705400000,
+    "last_sleep_ended_at": 1762707200000,
+    "steps": [
+      {
+        "id": "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+        "number": 1,
+        "title": "Motor",
+        "kind": "work",
+        "mode": "parallel",
+        "depends_on": [],
+        "checkpoint": false,
+        "planner": false,
+        "workspace": true,
+        "auto": false,
+        "has_contract": true,
+        "status": "ready"
+      },
+      {
+        "id": "8b2c3d4e-5f6a-4b7c-9d8e-1f2a3b4c5d6e",
+        "number": 2,
+        "title": "Contrato del motor",
+        "kind": "contract",
+        "mode": "serial",
+        "depends_on": [],
+        "checkpoint": true,
+        "planner": false,
+        "workspace": false,
+        "auto": true,
+        "parent_id": "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+        "launch": {
+          "agent": "claude_code"
+        },
+        "has_contract": false,
+        "status": "ready"
+      },
+      {
+        "id": "9c3d4e5f-6a7b-4c8d-8e9f-2a3b4c5d6e7f",
+        "number": 3,
+        "title": "Apps",
+        "kind": "work",
+        "mode": "serial",
+        "depends_on": [
+          "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d"
+        ],
+        "checkpoint": false,
+        "planner": true,
+        "workspace": false,
+        "auto": false,
+        "agent": "codex",
+        "model": "gpt-5.2",
+        "launch": {
+          "agent": "codex",
+          "model": "gpt-5.2"
+        },
+        "template": "software-light",
+        "has_contract": false,
+        "status": "pending"
+      }
+    ]
+  },
+  "step_ids": [
+    "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+    "8b2c3d4e-5f6a-4b7c-9d8e-1f2a3b4c5d6e",
+    "9c3d4e5f-6a7b-4c8d-8e9f-2a3b4c5d6e7f"
+  ]
+}

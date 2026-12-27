@@ -1,0 +1,34 @@
+.koe-add-engine-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--koe-space-8);
+}
+
+.koe-add-engine-message,
+.koe-add-engine-hint,
+.koe-add-engine-status {
+  margin: 0;
+}
+
+.koe-add-engine-hint {
+  padding-inline: var(--koe-space-5);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-subheadline);
+}
+
+.koe-add-engine-status {
+  display: flex;
+  align-items: center;
+  gap: var(--koe-space-3);
+  color: var(--koe-text-secondary);
+}
+
+.koe-add-engine-address,
+.koe-add-engine-fingerprint {
+  -webkit-user-select: text; user-select: text;
+}
+
+.koe-add-engine-fingerprint {
+  font-family: var(--koe-font-mono);
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ProviderCapability.json",
+  "title": "ProviderCapability",
+  "description": "Something a session's agent supports, in `Session.provider_capabilities`. Clients hide what a session does not support. Readers keep values they do not know. `cross_session_messaging`: the session sends messages to the other sessions of its engine and receives theirs (the KoeCode tools send_message and list_recipients; Claude Code also its own SendMessage). `internal_messages`: the engine hands the session its messages (another session's, the app's notices) as a new turn of its agent, never typed into the input box. `agent_terminal`: the session has its agent's terminal (`terminal.subscribe` slot `agent`): Claude Code always; OpenCode and Codex on demand (Codex not on Windows). A session without it runs its agent in chat only: a client opens it in chat regardless of the device preference, and its agent's terminal answers `unavailable`. `permission_mode_switch`: `session.set_permission_mode` changes its mode while it is open, keeping its conversation (Codex, OpenCode, and the ACP agents that announce their modes). `ask_user_question`: the agent asks questions with options that `question.answer` answers: Claude Code's AskUserQuestion, OpenCode's question, and in the other agents the KoeCode tool `ask_user`.",
+  "type": "string",
+  "enum": [
+    "pty_terminal",
+    "hooks",
+    "tool_deny",
+    "cross_session_messaging",
+    "background_turns",
+    "ask_user_question",
+    "resume",
+    "internal_messages",
+    "agent_terminal",
+    "permission_mode_switch"
+  ]
+}

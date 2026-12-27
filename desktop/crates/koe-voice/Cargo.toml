@@ -1,0 +1,113 @@
+[package]
+name = "koe-voice"
+description = "KoeCode desktop: local voice (capture and playback, Silero VAD, Parakeet, the TTS and the models), all through sherpa-onnx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-voice"
+
+[features]
+# The development commands (src/dev/, the binary koe-voice-dev), the feasibility check (src/feasibility.rs) and
+# the test bridge. The app never enables it, so its release binary does not carry them: the check's step
+# `release` (scripts/check-voice-release.sh) makes sure.
+dev = []
+# The test doubles of src/testing.rs for other crates' tests.
+testing = []
+# The Tauri plugin (src/plugin.rs): the engine's commands and events, and the models. Without it the crate builds
+# without Tauri (its tests, the test bridge).
+tauri = ["dep:tauri", "dep:tauri-plugin"]
+
+# The feasibility check: Silero, Parakeet and the TTS over the test WAVs, without a microphone or a speaker
+# (scripts/voice-feasibility.sh runs it on macOS and in a Linux container).
+[[bin]]
+name = "koe-voice-feasibility"
+path = "src/bin/koe-voice-feasibility.rs"
+required-features = ["dev"]
+test = false
+doc = false
+
+# The test bridge of the voice engine: the real engine over stdin/stdout for the contract test of `@koe/voice`.
+[[bin]]
+name = "koe-voice-bridge"
+path = "src/bin/koe-voice-bridge.rs"
+required-features = ["dev"]
+test = false
+doc = false
+
+# The development commands: listen, speak, tone, stop, routes, voices and recognizer, without an interface.
+[[bin]]
+name = "koe-voice-study"
+path = "src/bin/koe-voice-study.rs"
+required-features = ["dev"]
+test = false
+doc = false
+
+[[bin]]
+name = "koe-voice-dev"
+path = "src/bin/koe-voice-dev.rs"
+required-features = ["dev"]
+test = false
+doc = false
+
+[dependencies]
+# Capture and playback. On Linux it links ALSA (libasound2-dev to build, libasound2 to run).
+cpal = "0.18"
+# The phonemes of espeak-ng for the TTS: sherpa-onnx 2.x no longer carries espeak-ng.
+# GPL-3.0-or-later, prebuilt static libraries. The -sys crate, not `piper-phonemize` (src/phonemes.rs says why).
+piper-phonemize-sys = "=1.5.9"
+# The facts of the voice log and of the sources and recognizers.
+serde_json = "1"
+# The engine's commands from the adapter (src/engine/protocol.rs), and the utterances' audio as base64.
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+# Silero, Parakeet and the TTS. Static linking of the prebuilt libraries of the release (onnxruntime inside).
+sherpa-onnx = "=2.0.2"
+# Echo cancellation (src/audio/echo.rs): WebRTC's AEC3 in pure Rust. BSD-3-Clause.
+sonora = "0.3"
+# The model store: the download over HTTPS with `Range`, cancelled at once (tokio), and the `.tar.bz2`
+# archives of sherpa-onnx's releases (bzip2 0.6 is pure Rust). TLS is rustls with ring, as koe-connections, and the
+# system's trust store (rustls-platform-verifier), not a bundled one.
+bzip2 = "0.6"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-platform-verifier = "0.7"
+tar = { version = "0.4", default-features = false }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync", "time"] }
+tokio-util = "0.7"
+libc = "0.2"
+tauri = { version = "2", optional = true }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+# Reads the voice's table that build.rs generates from the common catalog (assets/texts, area spoken).
+serde_json = "1"
+
+# The microphone's permission (`AVCaptureDevice`): CoreAudio gives zeros, not an error, without it.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+# The system's sleep from logind (`PrepareForSleep`) on the system bus; pure Rust, no libdbus.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = "5"
+
+# The microphone's permission from the privacy settings, the suspend and resume broadcasts, and opening the privacy
+# settings (`platform::windows`).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Devices_Enumeration", "Foundation"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Power",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# The logind watcher is also built in the tests on macOS, so its code is checked there.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+zbus = "5"
+
+[dev-dependencies]
+# The model store's tests: a runtime with timers for their bounds, and a temporary folder each.
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

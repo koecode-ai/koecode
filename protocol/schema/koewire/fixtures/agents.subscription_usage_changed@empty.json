@@ -1,0 +1,8 @@
+{
+  "type": "agents.subscription_usage_changed",
+  "seq": 513,
+  "usage": {
+    "agent_id": "codex",
+    "windows": []
+  }
+}

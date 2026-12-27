@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpToolsStatus.json",
+  "title": "McpToolsStatus",
+  "description": "What came of listing a server's tools (`mcp_config.list_tools`).\n\n- `listed`: the server answered `tools/list`; `tools` has them.\n- `needs_auth`: the server answered 401 or 403: it needs an authentication only Claude Code holds.\n- `not_listable`: a legacy SSE server, which the engine does not list.\n- `failed`: it could not be listed; `message` says why. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "listed",
+    "needs_auth",
+    "not_listable",
+    "failed"
+  ]
+}

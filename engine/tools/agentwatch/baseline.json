@@ -1,0 +1,1405 @@
+{
+  "claudeAgentSDK": {
+    "version": "0.3.335",
+    "claudeCodeVersion": "2.1.335",
+    "hookEvents": [
+      "PreToolUse",
+      "PostToolUse",
+      "PostToolUseFailure",
+      "PostToolBatch",
+      "Notification",
+      "UserPromptSubmit",
+      "UserPromptExpansion",
+      "SessionStart",
+      "SessionEnd",
+      "Stop",
+      "StopFailure",
+      "Interrupt",
+      "SubagentStart",
+      "SubagentStop",
+      "PreCompact",
+      "PostCompact",
+      "PreModelSwitch",
+      "PostModelSwitch",
+      "PermissionRequest",
+      "PermissionDenied",
+      "Setup",
+      "TeammateIdle",
+      "TaskCreated",
+      "TaskCompleted",
+      "Elicitation",
+      "ElicitationResult",
+      "ConfigChange",
+      "WorktreeCreate",
+      "WorktreeRemove",
+      "InstructionsLoaded",
+      "CwdChanged",
+      "FileChanged",
+      "DirectoryAdded",
+      "MessageDisplay",
+      "PreSkillShellCommand"
+    ],
+    "hookInputs": {
+      "ConfigChangeHookInput": {
+        "hook_event_name": "ConfigChange",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "file_path?: string | undefined",
+          "hook_event_name: \"ConfigChange\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "source: \"user_settings\" | \"project_settings\" | \"local_settings\" | \"policy_settings\" | \"skills\"",
+          "transcript_path: string"
+        ]
+      },
+      "CwdChangedHookInput": {
+        "hook_event_name": "CwdChanged",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"CwdChanged\"",
+          "new_cwd: string",
+          "old_cwd: string",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "DirectoryAddedHookInput": {
+        "hook_event_name": "DirectoryAdded",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "directory: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"DirectoryAdded\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "source: \"slash_command\" | \"register_repo_root\"",
+          "transcript_path: string"
+        ]
+      },
+      "ElicitationHookInput": {
+        "hook_event_name": "Elicitation",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "elicitation_id?: string | undefined",
+          "hook_event_name: \"Elicitation\"",
+          "mcp_server_name: string",
+          "message: string",
+          "mode?: \"form\" | \"url\" | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "requested_schema?: Record\u003cstring, unknown\u003e | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "url?: string | undefined"
+        ]
+      },
+      "ElicitationResultHookInput": {
+        "hook_event_name": "ElicitationResult",
+        "fields": [
+          "action: \"accept\" | \"decline\" | \"cancel\"",
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "content?: Record\u003cstring, unknown\u003e | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "elicitation_id?: string | undefined",
+          "hook_event_name: \"ElicitationResult\"",
+          "mcp_server_name: string",
+          "mode?: \"form\" | \"url\" | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "FileChangedHookInput": {
+        "hook_event_name": "FileChanged",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "event: \"change\" | \"add\" | \"unlink\"",
+          "file_path: string",
+          "hook_event_name: \"FileChanged\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "InstructionsLoadedHookInput": {
+        "hook_event_name": "InstructionsLoaded",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "file_path: string",
+          "globs?: string[] | undefined",
+          "hook_event_name: \"InstructionsLoaded\"",
+          "load_reason: \"compact\" | \"session_start\" | \"nested_traversal\" | \"path_glob_match\" | \"include\"",
+          "memory_type: \"User\" | \"Project\" | \"Local\" | \"Managed\"",
+          "parent_file_path?: string | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "trigger_file_path?: string | undefined"
+        ]
+      },
+      "InterruptHookInput": {
+        "hook_event_name": "Interrupt",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"Interrupt\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "reason: \"other\" | \"stop\" | \"permission_denied\" | \"rewind\"",
+          "session_id: string",
+          "source: \"user\" | \"system\" | \"session\"",
+          "transcript_path: string",
+          "via?: \"terminal\" | \"client\" | undefined"
+        ]
+      },
+      "MessageDisplayHookInput": {
+        "hook_event_name": "MessageDisplay",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "delta: string",
+          "effort?: { level: string; } | undefined",
+          "final: boolean",
+          "hook_event_name: \"MessageDisplay\"",
+          "index: number",
+          "message_id: string",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "turn_id: string"
+        ]
+      },
+      "NotificationHookInput": {
+        "hook_event_name": "Notification",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"Notification\"",
+          "message: string",
+          "notification_type: string",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "title?: string | undefined",
+          "transcript_path: string"
+        ]
+      },
+      "PermissionDeniedHookInput": {
+        "hook_event_name": "PermissionDenied",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PermissionDenied\"",
+          "mcp_server?: McpServerProvenance | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "reason: string",
+          "session_id: string",
+          "tool_input: unknown",
+          "tool_name: string",
+          "tool_use_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "PermissionRequestHookInput": {
+        "hook_event_name": "PermissionRequest",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PermissionRequest\"",
+          "mcp_server?: McpServerProvenance | undefined",
+          "permission_mode?: string | undefined",
+          "permission_suggestions?: PermissionUpdate[] | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_input: unknown",
+          "tool_name: string",
+          "transcript_path: string"
+        ]
+      },
+      "PostCompactHookInput": {
+        "hook_event_name": "PostCompact",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "compact_summary: string",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PostCompact\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "trigger: \"manual\" | \"auto\""
+        ]
+      },
+      "PostModelSwitchHookInput": {
+        "hook_event_name": "PostModelSwitch",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cache_ttl: \"5m\" | \"1h\"",
+          "context_tokens: number",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "estimated_cache_write_usd: number",
+          "from_model: string",
+          "hook_event_name: \"PostModelSwitch\"",
+          "permission_mode?: string | undefined",
+          "pricing: \"configured\" | \"catalog\" | \"default\"",
+          "prompt_cache_warm: boolean",
+          "prompt_id?: string | undefined",
+          "requested_model: string | null",
+          "session_id: string",
+          "source: \"sdk\" | \"resume\" | \"auto\" | \"command\" | \"picker\"",
+          "to_model: string",
+          "transcript_path: string"
+        ]
+      },
+      "PostToolBatchHookInput": {
+        "hook_event_name": "PostToolBatch",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PostToolBatch\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_calls: PostToolBatchToolCall[]",
+          "transcript_path: string"
+        ]
+      },
+      "PostToolUseFailureHookInput": {
+        "hook_event_name": "PostToolUseFailure",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "duration_ms?: number | undefined",
+          "effort?: { level: string; } | undefined",
+          "error: string",
+          "hook_event_name: \"PostToolUseFailure\"",
+          "is_interrupt?: boolean | undefined",
+          "mcp_server?: McpServerProvenance | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_input: unknown",
+          "tool_name: string",
+          "tool_use_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "PostToolUseHookInput": {
+        "hook_event_name": "PostToolUse",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "duration_ms?: number | undefined",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PostToolUse\"",
+          "mcp_server?: McpServerProvenance | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_input: unknown",
+          "tool_name: string",
+          "tool_response: unknown",
+          "tool_use_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "PreCompactHookInput": {
+        "hook_event_name": "PreCompact",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "custom_instructions: string | null",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PreCompact\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "trigger: \"manual\" | \"auto\""
+        ]
+      },
+      "PreModelSwitchHookInput": {
+        "hook_event_name": "PreModelSwitch",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cache_ttl: \"5m\" | \"1h\"",
+          "context_tokens: number",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "estimated_cache_write_usd: number",
+          "from_model: string",
+          "hook_event_name: \"PreModelSwitch\"",
+          "permission_mode?: string | undefined",
+          "pricing: \"configured\" | \"catalog\" | \"default\"",
+          "prompt_cache_warm: boolean",
+          "prompt_id?: string | undefined",
+          "requested_model: string | null",
+          "session_id: string",
+          "source: \"sdk\" | \"command\" | \"picker\"",
+          "to_model: string",
+          "transcript_path: string"
+        ]
+      },
+      "PreSkillShellCommandHookInput": {
+        "hook_event_name": "PreSkillShellCommand",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "command_name: string",
+          "command_source?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PreSkillShellCommand\"",
+          "invoked_by: \"user\" | \"other\" | \"claude\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_input: { command: string; }",
+          "tool_name: string",
+          "tool_use_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "PreToolUseHookInput": {
+        "hook_event_name": "PreToolUse",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"PreToolUse\"",
+          "mcp_server?: McpServerProvenance | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "tool_input: unknown",
+          "tool_name: string",
+          "tool_use_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "SessionEndHookInput": {
+        "hook_event_name": "SessionEnd",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"SessionEnd\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "reason: ExitReason",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "SessionStartHookInput": {
+        "hook_event_name": "SessionStart",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "context_tokens?: number | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "estimated_cache_write_usd?: number | undefined",
+          "hook_event_name: \"SessionStart\"",
+          "model?: string | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_cache_likely_expired?: boolean | undefined",
+          "prompt_id?: string | undefined",
+          "seconds_since_last_response?: number | undefined",
+          "session_id: string",
+          "session_title?: string | undefined",
+          "source: \"startup\" | \"resume\" | \"clear\" | \"compact\" | \"fork\"",
+          "transcript_path: string"
+        ]
+      },
+      "SetupHookInput": {
+        "hook_event_name": "Setup",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"Setup\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "trigger: \"init\" | \"maintenance\""
+        ]
+      },
+      "StopFailureHookInput": {
+        "hook_event_name": "StopFailure",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "error: SDKAssistantMessageError",
+          "error_details?: string | undefined",
+          "hook_event_name: \"StopFailure\"",
+          "last_assistant_message?: string | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "StopHookInput": {
+        "hook_event_name": "Stop",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "background_tasks?: BackgroundTaskSummary[] | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"Stop\"",
+          "last_assistant_message?: string | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_crons?: SessionCronSummary[] | undefined",
+          "session_id: string",
+          "stop_hook_active: boolean",
+          "transcript_path: string"
+        ]
+      },
+      "SubagentStartHookInput": {
+        "hook_event_name": "SubagentStart",
+        "fields": [
+          "agent_id: string",
+          "agent_type: string",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"SubagentStart\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "SubagentStopHookInput": {
+        "hook_event_name": "SubagentStop",
+        "fields": [
+          "agent_id: string",
+          "agent_transcript_path: string",
+          "agent_type: string",
+          "background_tasks?: BackgroundTaskSummary[] | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"SubagentStop\"",
+          "last_assistant_message?: string | undefined",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_crons?: SessionCronSummary[] | undefined",
+          "session_id: string",
+          "stop_hook_active: boolean",
+          "transcript_path: string"
+        ]
+      },
+      "TaskCompletedHookInput": {
+        "hook_event_name": "TaskCompleted",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"TaskCompleted\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "task_description?: string | undefined",
+          "task_id: string",
+          "task_subject: string",
+          "team_name?: string | undefined",
+          "teammate_name?: string | undefined",
+          "transcript_path: string"
+        ]
+      },
+      "TaskCreatedHookInput": {
+        "hook_event_name": "TaskCreated",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"TaskCreated\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "task_description?: string | undefined",
+          "task_id: string",
+          "task_subject: string",
+          "team_name?: string | undefined",
+          "teammate_name?: string | undefined",
+          "transcript_path: string"
+        ]
+      },
+      "TeammateIdleHookInput": {
+        "hook_event_name": "TeammateIdle",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"TeammateIdle\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "team_name: string",
+          "teammate_name: string",
+          "transcript_path: string"
+        ]
+      },
+      "UserPromptExpansionHookInput": {
+        "hook_event_name": "UserPromptExpansion",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "command_args: string",
+          "command_name: string",
+          "command_source?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "expansion_type: \"slash_command\" | \"mcp_prompt\"",
+          "hook_event_name: \"UserPromptExpansion\"",
+          "permission_mode?: string | undefined",
+          "prompt: string",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "UserPromptSubmitHookInput": {
+        "hook_event_name": "UserPromptSubmit",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"UserPromptSubmit\"",
+          "permission_mode?: string | undefined",
+          "prompt: string",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "session_title?: string | undefined",
+          "source?: \"user\" | \"sdk\" | \"system\" | \"loop_wakeup\" | \"schedule_wakeup\" | \"poll_event\" | undefined",
+          "transcript_path: string"
+        ]
+      },
+      "WorktreeCreateHookInput": {
+        "hook_event_name": "WorktreeCreate",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"WorktreeCreate\"",
+          "name: string",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string"
+        ]
+      },
+      "WorktreeRemoveHookInput": {
+        "hook_event_name": "WorktreeRemove",
+        "fields": [
+          "agent_id?: string | undefined",
+          "agent_type?: string | undefined",
+          "cwd: string",
+          "effort?: { level: string; } | undefined",
+          "hook_event_name: \"WorktreeRemove\"",
+          "permission_mode?: string | undefined",
+          "prompt_id?: string | undefined",
+          "session_id: string",
+          "transcript_path: string",
+          "worktree_path: string"
+        ]
+      }
+    },
+    "messages": {
+      "SDKAPIRetryMessage": {
+        "type": "system",
+        "subtype": "api_retry",
+        "fields": [
+          "attempt: number",
+          "error: SDKAssistantMessageError",
+          "error_status: number | null",
+          "max_retries: number",
+          "no_response?: { waited_ms: number; retry_wait_ms: number; } | undefined",
+          "retry_delay_ms: number",
+          "session_id: string",
+          "subtype: \"api_retry\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKAssistantMessage": {
+        "type": "assistant",
+        "fields": [
+          "aborted?: true | undefined",
+          "agent_id?: string | undefined",
+          "context_usage?: SDKContextUsage | undefined",
+          "error?: SDKAssistantMessageError | undefined",
+          "message: BetaMessage",
+          "parent_tool_use_id: string | null",
+          "request_id?: string | undefined",
+          "resume_reason?: string | undefined",
+          "resumed_from_incomplete_thinking?: true | undefined",
+          "session_id: string",
+          "subagent_type?: string | undefined",
+          "supersedes?: UUID[] | undefined",
+          "task_description?: string | undefined",
+          "timestamp?: string | undefined",
+          "type: \"assistant\"",
+          "usage_report?: SDKUsageReport | undefined",
+          "user_message_uuid?: string | undefined",
+          "user_message_uuids?: string[] | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKAuthStatusMessage": {
+        "type": "auth_status",
+        "fields": [
+          "error?: string | undefined",
+          "isAuthenticating: boolean",
+          "output: string[]",
+          "session_id: string",
+          "type: \"auth_status\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKBackgroundTasksChangedMessage": {
+        "type": "system",
+        "subtype": "background_tasks_changed",
+        "fields": [
+          "session_id: string",
+          "subtype: \"background_tasks_changed\"",
+          "tasks: { task_id: string; run_id?: string | undefined; task_type: string; subagent_type?: string | undefined; description: string; parent_task_id?: string | undefined; ambient?: boolean | undefined; }[]",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKCommandsChangedMessage": {
+        "type": "system",
+        "subtype": "commands_changed",
+        "fields": [
+          "commands: SlashCommand[]",
+          "session_id: string",
+          "subtype: \"commands_changed\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKCompactBoundaryMessage": {
+        "type": "system",
+        "subtype": "compact_boundary",
+        "fields": [
+          "compact_metadata: { trigger: \"manual\" | \"auto\"; pre_tokens: number; post_tokens?: number | undefined; duration_ms?: number | undefined; preserved_segment?: { head_uuid: UUID; anchor_uuid: UUID; tail_uuid: UUID; } | undefined; preserved_messages?: { anchor_uuid: UUID; uuids: UUID[]; } | undefined; }",
+          "session_id: string",
+          "subtype: \"compact_boundary\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKControlRequestProgressMessage": {
+        "type": "system",
+        "subtype": "control_request_progress",
+        "fields": [
+          "attempt?: number | undefined",
+          "error_status?: number | null | undefined",
+          "max_retries?: number | undefined",
+          "request_id: string",
+          "retry_delay_ms?: number | undefined",
+          "session_id: string",
+          "status: \"api_retry\" | \"started\"",
+          "subtype: \"control_request_progress\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKConversationResetMessage": {
+        "type": "conversation_reset",
+        "fields": [
+          "new_conversation_id: UUID",
+          "session_id: string",
+          "timestamp?: string | undefined",
+          "trigger?: \"clear\" | \"plan_mode_exit\" | \"fresh_session\" | \"onboarding\" | undefined",
+          "type: \"conversation_reset\"",
+          "user_message_uuid?: string | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKElicitationCompleteMessage": {
+        "type": "system",
+        "subtype": "elicitation_complete",
+        "fields": [
+          "elicitation_id: string",
+          "mcp_server_name: string",
+          "session_id: string",
+          "subtype: \"elicitation_complete\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKFilesPersistedEvent": {
+        "type": "system",
+        "subtype": "files_persisted",
+        "fields": [
+          "failed: { filename: string; error: string; }[]",
+          "files: { filename: string; file_id: string; }[]",
+          "processed_at: string",
+          "session_id: string",
+          "subtype: \"files_persisted\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKHookProgressMessage": {
+        "type": "system",
+        "subtype": "hook_progress",
+        "fields": [
+          "hook_event: string",
+          "hook_id: string",
+          "hook_name: string",
+          "output: string",
+          "session_id: string",
+          "stderr: string",
+          "stdout: string",
+          "subtype: \"hook_progress\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKHookResponseMessage": {
+        "type": "system",
+        "subtype": "hook_response",
+        "fields": [
+          "exit_code?: number | undefined",
+          "hook_event: string",
+          "hook_id: string",
+          "hook_name: string",
+          "outcome: \"success\" | \"error\" | \"cancelled\"",
+          "output: string",
+          "session_id: string",
+          "stderr: string",
+          "stdout: string",
+          "subtype: \"hook_response\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKHookStartedMessage": {
+        "type": "system",
+        "subtype": "hook_started",
+        "fields": [
+          "hook_event: string",
+          "hook_id: string",
+          "hook_name: string",
+          "session_id: string",
+          "subtype: \"hook_started\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKInformationalMessage": {
+        "type": "system",
+        "subtype": "informational",
+        "fields": [
+          "content: string",
+          "level: \"info\" | \"notice\" | \"suggestion\" | \"warning\"",
+          "prevent_continuation?: boolean | undefined",
+          "session_id: string",
+          "subtype: \"informational\"",
+          "tag?: string | undefined",
+          "tool_use_id?: string | undefined",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKLocalCommandOutputMessage": {
+        "type": "system",
+        "subtype": "local_command_output",
+        "fields": [
+          "content: string",
+          "session_id: string",
+          "subtype: \"local_command_output\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKMemoryRecallMessage": {
+        "type": "system",
+        "subtype": "memory_recall",
+        "fields": [
+          "memories: { path: string; scope: \"personal\" | \"team\" | \"organization\"; content?: string | undefined; }[]",
+          "mode: \"select\" | \"synthesize\"",
+          "session_id: string",
+          "subtype: \"memory_recall\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKMirrorErrorMessage": {
+        "type": "system",
+        "subtype": "mirror_error",
+        "fields": [
+          "error: string",
+          "key: { projectKey: string; sessionId: string; subpath?: string | undefined; }",
+          "session_id: string",
+          "subtype: \"mirror_error\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKModelRefusalFallbackMessage": {
+        "type": "system",
+        "subtype": "model_refusal_fallback",
+        "fields": [
+          "api_refusal_category?: string | null | undefined",
+          "api_refusal_explanation?: string | null | undefined",
+          "content: string",
+          "direction: \"retry\" | \"revert\" | \"sticky\"",
+          "fallback_model: string",
+          "original_model: string",
+          "refused_user_message_uuid?: string | null | undefined",
+          "request_id: string | null",
+          "retracted_message_uuids?: string[] | undefined",
+          "scope?: \"session\" | \"local\" | undefined",
+          "session_id: string",
+          "subtype: \"model_refusal_fallback\"",
+          "trigger: \"refusal\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKModelRefusalNoFallbackMessage": {
+        "type": "system",
+        "subtype": "model_refusal_no_fallback",
+        "fields": [
+          "api_refusal_category?: string | null | undefined",
+          "api_refusal_explanation?: string | null | undefined",
+          "content: string",
+          "original_model: string",
+          "refused_user_message_uuid?: string | null | undefined",
+          "request_id: string | null",
+          "session_id: string",
+          "subtype: \"model_refusal_no_fallback\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKNotificationMessage": {
+        "type": "system",
+        "subtype": "notification",
+        "fields": [
+          "color?: string | undefined",
+          "key: string",
+          "priority: \"low\" | \"medium\" | \"high\" | \"immediate\"",
+          "session_id: string",
+          "subtype: \"notification\"",
+          "text: string",
+          "timeout_ms?: number | undefined",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKPartialAssistantMessage": {
+        "type": "stream_event",
+        "fields": [
+          "event: BetaRawMessageStreamEvent",
+          "parent_tool_use_id: string | null",
+          "resume_reason?: string | undefined",
+          "session_id: string",
+          "ttft_ms?: number | undefined",
+          "type: \"stream_event\"",
+          "user_message_uuid?: string | undefined",
+          "user_message_uuids?: string[] | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKPermissionDeniedMessage": {
+        "type": "system",
+        "subtype": "permission_denied",
+        "fields": [
+          "agent_id?: string | undefined",
+          "decision_reason?: string | undefined",
+          "decision_reason_type?: string | undefined",
+          "message: string",
+          "session_id: string",
+          "subtype: \"permission_denied\"",
+          "tool_name: string",
+          "tool_use_id: string",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKPluginInstallMessage": {
+        "type": "system",
+        "subtype": "plugin_install",
+        "fields": [
+          "error?: string | undefined",
+          "name?: string | undefined",
+          "session_id: string",
+          "status: \"completed\" | \"failed\" | \"started\" | \"installed\"",
+          "subtype: \"plugin_install\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKPromptSuggestionMessage": {
+        "type": "prompt_suggestion",
+        "fields": [
+          "session_id: string",
+          "suggestion: string",
+          "type: \"prompt_suggestion\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKRateLimitEvent": {
+        "type": "rate_limit_event",
+        "fields": [
+          "rate_limit_info: SDKRateLimitInfo",
+          "session_id: string",
+          "type: \"rate_limit_event\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKResultError": {
+        "type": "result",
+        "subtype": "error_during_execution|error_max_budget_usd|error_max_structured_output_retries|error_max_turns",
+        "fields": [
+          "credential_expires_at?: string | undefined",
+          "duration_api_ms: number",
+          "duration_ms: number",
+          "errors: string[]",
+          "fast_mode_disabled_reason?: FastModeDisabledReason | undefined",
+          "fast_mode_state?: FastModeState | undefined",
+          "invalid_config_file?: { path: string; is_global: boolean; backup_searched: boolean; backup_path?: string | undefined; } | undefined",
+          "is_error: boolean",
+          "modelUsage: Record\u003cstring, ModelUsage\u003e",
+          "num_turns: number",
+          "origin?: SDKMessageOrigin | undefined",
+          "permission_denials: SDKPermissionDenial[]",
+          "queued_turn_count?: number | undefined",
+          "result_index?: number | undefined",
+          "resume_reason?: string | undefined",
+          "session_id: string",
+          "startup_failure_reason?: SDKStartupFailureReason | undefined",
+          "stop_reason: string | null",
+          "subtype: \"error_during_execution\" | \"error_max_turns\" | \"error_max_budget_usd\" | \"error_max_structured_output_retries\"",
+          "terminal_reason?: TerminalReason | undefined",
+          "total_cost_usd: number",
+          "type: \"result\"",
+          "usage: NonNullableUsage",
+          "user_message_uuid?: string | undefined",
+          "user_message_uuids?: string[] | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKResultSuccess": {
+        "type": "result",
+        "subtype": "success",
+        "fields": [
+          "api_error_status?: number | null | undefined",
+          "credential_expires_at?: string | undefined",
+          "deferred_tool_use?: SDKDeferredToolUse | undefined",
+          "duration_api_ms: number",
+          "duration_ms: number",
+          "fast_mode_disabled_reason?: FastModeDisabledReason | undefined",
+          "fast_mode_state?: FastModeState | undefined",
+          "first_content_frame_ms?: number | undefined",
+          "first_stream_post_ack_ms?: number | undefined",
+          "first_stream_post_ms?: number | undefined",
+          "first_stream_post_queue_wait_ms?: number | undefined",
+          "first_stream_post_queued_behind?: \"durable_post\" | \"ephemeral_post\" | \"retry_backoff\" | \"hold\" | \"none\" | undefined",
+          "first_stream_post_wall_ms?: number | undefined",
+          "first_text_post_ms?: number | undefined",
+          "first_text_post_queue_wait_ms?: number | undefined",
+          "first_text_post_queued_behind?: \"durable_post\" | \"ephemeral_post\" | \"retry_backoff\" | \"hold\" | \"none\" | undefined",
+          "first_text_post_wall_ms?: number | undefined",
+          "is_error: boolean",
+          "local_command?: string | undefined",
+          "modelUsage: Record\u003cstring, ModelUsage\u003e",
+          "num_turns: number",
+          "origin?: SDKMessageOrigin | undefined",
+          "permission_denials: SDKPermissionDenial[]",
+          "queued_turn_count?: number | undefined",
+          "request_sent_wall_ms?: number | undefined",
+          "result: string",
+          "result_index?: number | undefined",
+          "resume_reason?: string | undefined",
+          "session_id: string",
+          "stop_reason: string | null",
+          "structured_output?: unknown",
+          "subtype: \"success\"",
+          "terminal_reason?: TerminalReason | undefined",
+          "time_origin_ms?: number | undefined",
+          "time_to_request_from_spawn_ms?: number | undefined",
+          "time_to_request_ms?: number | undefined",
+          "total_cost_usd: number",
+          "ttft_ms?: number | undefined",
+          "ttft_stream_ms?: number | undefined",
+          "type: \"result\"",
+          "usage: NonNullableUsage",
+          "user_message_uuid?: string | undefined",
+          "user_message_uuids?: string[] | undefined",
+          "uuid: UUID",
+          "warm_spare_claimed?: boolean | undefined"
+        ]
+      },
+      "SDKSessionStateChangedMessage": {
+        "type": "system",
+        "subtype": "session_state_changed",
+        "fields": [
+          "session_id: string",
+          "state: \"running\" | \"idle\" | \"requires_action\"",
+          "subtype: \"session_state_changed\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKSessionWritesLostMessage": {
+        "type": "system",
+        "subtype": "session_writes_lost",
+        "fields": [
+          "error_code: \"ENOSPC\" | \"EDQUOT\"",
+          "lost: (\"transcript\" | \"global_config\")[]",
+          "session_id: string",
+          "subtype: \"session_writes_lost\"",
+          "transcript_session_ids?: string[] | undefined",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKStatusMessage": {
+        "type": "system",
+        "subtype": "status",
+        "fields": [
+          "compact_error?: string | undefined",
+          "compact_result?: \"success\" | \"failed\" | undefined",
+          "permissionMode?: PermissionMode | undefined",
+          "session_id: string",
+          "status: SDKStatus",
+          "subtype: \"status\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKSystemMessage": {
+        "type": "system",
+        "subtype": "init",
+        "fields": [
+          "agents?: string[] | undefined",
+          "apiKeySource: ApiKeySource",
+          "betas?: string[] | undefined",
+          "capabilities?: string[] | undefined",
+          "claude_code_version: string",
+          "cwd: string",
+          "effort?: \"low\" | \"medium\" | \"high\" | \"xhigh\" | \"max\" | null | undefined",
+          "fast_mode_disabled_reason?: FastModeDisabledReason | undefined",
+          "fast_mode_state?: FastModeState | undefined",
+          "mcp_servers: { name: string; status: string; source?: string | undefined; }[]",
+          "model: string",
+          "output_style: string",
+          "permissionMode: PermissionMode",
+          "plugin_errors?: { plugin: string; type: string; message: string; path?: string | undefined; managed_lock?: { plugin_enabled: boolean; name: string; marketplace?: string | undefined; } | undefined; }[] | undefined",
+          "plugins: { name: string; path: string; version?: string | undefined; }[]",
+          "session_id: string",
+          "skills: string[]",
+          "slash_commands: string[]",
+          "subtype: \"init\"",
+          "terminal_slash_commands?: string[] | undefined",
+          "tools: string[]",
+          "type: \"system\"",
+          "uuid: UUID",
+          "view_mode?: \"default\" | \"focus\" | undefined"
+        ]
+      },
+      "SDKTaskNotificationMessage": {
+        "type": "system",
+        "subtype": "task_notification",
+        "fields": [
+          "ambient?: boolean | undefined",
+          "duration_ms?: number | undefined",
+          "output_file: string",
+          "reason?: \"worker_restart\" | undefined",
+          "resource_links?: SDKMcpResourceLink[] | undefined",
+          "run_id?: string | undefined",
+          "session_id: string",
+          "skip_transcript?: boolean | undefined",
+          "status: \"completed\" | \"failed\" | \"stopped\"",
+          "subtype: \"task_notification\"",
+          "summary: string",
+          "task_id: string",
+          "tool_use_id?: string | undefined",
+          "type: \"system\"",
+          "usage?: { total_tokens: number; tool_uses: number; duration_ms: number; } | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKTaskProgressMessage": {
+        "type": "system",
+        "subtype": "task_progress",
+        "fields": [
+          "description: string",
+          "last_tool_name?: string | undefined",
+          "run_id?: string | undefined",
+          "session_id: string",
+          "subagent_type?: string | undefined",
+          "subtype: \"task_progress\"",
+          "summary?: string | undefined",
+          "task_id: string",
+          "tool_use_id?: string | undefined",
+          "type: \"system\"",
+          "usage: { total_tokens: number; tool_uses: number; duration_ms: number; }",
+          "uuid: UUID"
+        ]
+      },
+      "SDKTaskStartedMessage": {
+        "type": "system",
+        "subtype": "task_started",
+        "fields": [
+          "ambient?: boolean | undefined",
+          "description: string",
+          "is_backgrounded?: boolean | undefined",
+          "parent_task_id?: string | undefined",
+          "prompt?: string | undefined",
+          "run_id?: string | undefined",
+          "session_id: string",
+          "skip_transcript?: boolean | undefined",
+          "spawn_depth?: number | undefined",
+          "subagent_type?: string | undefined",
+          "subtype: \"task_started\"",
+          "task_id: string",
+          "task_type?: string | undefined",
+          "tool_use_id?: string | undefined",
+          "type: \"system\"",
+          "uuid: UUID",
+          "workflow_name?: string | undefined"
+        ]
+      },
+      "SDKTaskUpdatedMessage": {
+        "type": "system",
+        "subtype": "task_updated",
+        "fields": [
+          "patch: { status?: \"completed\" | \"pending\" | \"failed\" | \"running\" | \"killed\" | \"paused\" | undefined; description?: string | undefined; end_time?: number | undefined; total_paused_ms?: number | undefined; error?: string | undefined; is_backgrounded?: boolean | undefined; }",
+          "run_id?: string | undefined",
+          "session_id: string",
+          "subtype: \"task_updated\"",
+          "task_id: string",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKThinkingTokensMessage": {
+        "type": "system",
+        "subtype": "thinking_tokens",
+        "fields": [
+          "estimated_tokens: number",
+          "estimated_tokens_delta: number",
+          "session_id: string",
+          "subtype: \"thinking_tokens\"",
+          "type: \"system\"",
+          "user_message_uuid?: string | undefined",
+          "uuid: UUID"
+        ]
+      },
+      "SDKToolProgressMessage": {
+        "type": "tool_progress",
+        "fields": [
+          "description?: string | undefined",
+          "elapsed_time_seconds: number",
+          "heartbeat?: boolean | undefined",
+          "parent_tool_use_id: string | null",
+          "session_id: string",
+          "subagent_retry?: { agent_id: string; attempt: number; max_retries: number; retry_delay_ms: number; error_status: number | null; error_category: string; } | undefined",
+          "subagent_type?: string | undefined",
+          "task_id?: string | undefined",
+          "tool_name: string",
+          "tool_use_id: string",
+          "type: \"tool_progress\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKToolUseSummaryMessage": {
+        "type": "tool_use_summary",
+        "fields": [
+          "preceding_tool_use_ids: string[]",
+          "session_id: string",
+          "summary: string",
+          "type: \"tool_use_summary\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKUserMessage": {
+        "type": "user",
+        "fields": [
+          "agent_id?: string | undefined",
+          "client_composed?: true | undefined",
+          "inline_pastes?: string[] | undefined",
+          "isSynthetic?: boolean | undefined",
+          "message: MessageParam",
+          "origin?: SDKMessageOrigin | undefined",
+          "parent_tool_use_id: string | null",
+          "pasted_content?: MessageParam[] | undefined",
+          "priority?: \"now\" | \"next\" | \"later\" | undefined",
+          "session_id?: string | undefined",
+          "shouldQuery?: boolean | undefined",
+          "subagent_type?: string | undefined",
+          "task_description?: string | undefined",
+          "timestamp?: string | undefined",
+          "tool_use_result?: unknown",
+          "type: \"user\"",
+          "uuid?: any"
+        ]
+      },
+      "SDKUserMessageReplay": {
+        "type": "user",
+        "fields": [
+          "client_composed?: true | undefined",
+          "file_attachments?: unknown[] | undefined",
+          "isReplay: true",
+          "isSynthetic?: boolean | undefined",
+          "message: MessageParam",
+          "origin?: SDKMessageOrigin | undefined",
+          "parent_tool_use_id: string | null",
+          "priority?: \"now\" | \"next\" | \"later\" | undefined",
+          "session_id: string",
+          "shouldQuery?: boolean | undefined",
+          "timestamp?: string | undefined",
+          "tool_use_result?: unknown",
+          "type: \"user\"",
+          "uuid: UUID"
+        ]
+      },
+      "SDKWorkerShuttingDownMessage": {
+        "type": "system",
+        "subtype": "worker_shutting_down",
+        "fields": [
+          "reason: string",
+          "session_id: string",
+          "subtype: \"worker_shutting_down\"",
+          "type: \"system\"",
+          "uuid: UUID"
+        ]
+      }
+    }
+  },
+  "acpRegistry": {
+    "copilot": {
+      "registry": "github-copilot-cli",
+      "version": "1.0.123",
+      "protocolVersion": null,
+      "initialize": "no_response",
+      "sessionNew": "not_probed",
+      "capabilities": {
+        "loadSession": false,
+        "sessionFork": false,
+        "sessionList": false,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "probes": {
+        "session/fork": "not_probed",
+        "session/list": "not_probed",
+        "session/resume": "not_probed",
+        "session/set_model": "not_probed",
+        "session/stop": "not_probed"
+      }
+    },
+    "gemini": {
+      "registry": "gemini",
+      "version": "0.73.0",
+      "protocolVersion": 1,
+      "initialize": "success",
+      "sessionNew": "auth_required",
+      "capabilities": {
+        "loadSession": true,
+        "sessionFork": false,
+        "sessionList": false,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "probes": {
+        "session/fork": "method_not_found",
+        "session/list": "method_not_found",
+        "session/resume": "method_not_found",
+        "session/set_model": "invalid_params",
+        "session/stop": "method_not_found"
+      }
+    },
+    "grok": {
+      "registry": "grok-build",
+      "version": "1.0.108",
+      "protocolVersion": 1,
+      "initialize": "success",
+      "sessionNew": "auth_required",
+      "capabilities": {
+        "loadSession": true,
+        "sessionFork": false,
+        "sessionList": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "probes": {
+        "session/fork": "method_not_found",
+        "session/list": "success",
+        "session/resume": "error",
+        "session/set_model": "invalid_params",
+        "session/stop": "method_not_found"
+      }
+    }
+  }
+}

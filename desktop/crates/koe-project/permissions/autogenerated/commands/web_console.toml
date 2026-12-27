@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-web-console"
+description = "Enables the web_console command without any pre-configured scope."
+commands.allow = ["web_console"]
+
+[[permission]]
+identifier = "deny-web-console"
+description = "Denies the web_console command without any pre-configured scope."
+commands.deny = ["web_console"]

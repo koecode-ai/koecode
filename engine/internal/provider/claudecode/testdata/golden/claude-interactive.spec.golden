@@ -1,0 +1,13 @@
+[shell]
+$REC/recshell
+-l
+-i
+-c
+exec '$REC/recexe' '--session-id' '0b6c7a3e-1111-4222-8333-944445555666' '--name' 'Sesión it'\''s "quoted" $HOME `date` \ -x\nsecond line' '--settings' '/state/settings one.json' '--mcp-config' '{"mcpServers":{"koecode":{"command":"k","args":["mcp"]}}}' '--append-system-prompt' 'it'\''s "quoted" $HOME `date` \ -x\nsecond line' '--plugin-dir' '/plugins/a b' '--plugin-dir' '/plugins/it'\''s' '--permission-mode' 'auto' '--' '-starts with a dash it'\''s "quoted" $HOME `date` \ -x\nsecond line'
+[dir]
+$CWD
+[env]
+EXTRA=1
+KEPT=overridden
+-CLAUDECODE
+-CLAUDE_PID

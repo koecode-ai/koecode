@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.commit.json",
+  "title": "git.commit",
+  "description": "Commit what is staged: `git commit -m <message>`. A git that fails (nothing staged) is an error (`conflict`, with git's message). The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.commit`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        },
+        "message": {
+          "type": "string",
+          "description": "The commit message."
+        }
+      },
+      "required": [
+        "repo_root",
+        "message"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.commit`.",
+      "properties": {
+        "sha": {
+          "type": "string",
+          "description": "The new commit (`HEAD`), full hexadecimal."
+        }
+      },
+      "required": [
+        "sha"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

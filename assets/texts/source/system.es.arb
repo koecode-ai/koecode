@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "bluetooth_always_usage_description_ios": "Necesario para conectar con tus gafas Meta Ray-Ban y transmitir su cámara durante una toma.",
+  "bluetooth_always_usage_description_mac": "KoeCode permite que las herramientas y agentes que lanzas usen Bluetooth, por ejemplo para probar dispositivos BLE.",
+  "camera_usage_description_ios": "Para escanear el código QR de tu ordenador y, si quieres, grabar tus sesiones de programación.",
+  "local_network_usage_description_ios": "Para encontrar tu ordenador en la red local y conectarte a él.",
+  "local_network_usage_description_mac": "Se usa para encontrar otros motores de KoeCode en la red local, y para que el iPhone y el iPad encuentren el motor de este Mac y se conecten a él.",
+  "microphone_usage_description_ios": "Se usa para capturar tu voz y enviar comandos al agente de código en el motor de KoeCode.",
+  "microphone_usage_description_mac": "Se usa para capturar tu voz y enviar comandos al agente de código.",
+  "speech_recognition_usage_description_ios": "Se usa para convertir tu voz en comandos de texto para el agente de código.",
+  "speech_recognition_usage_description_mac": "Se usa para convertir tu voz en comandos de texto para el agente de código."
+}

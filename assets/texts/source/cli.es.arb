@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "cli_cancelled": "Vinculación cancelada",
+  "cli_copy": "Pulsa c para copiar el enlace.",
+  "cli_expired": "El plazo terminó sin que se vinculara ningún dispositivo.",
+  "cli_link": "Enlace",
+  "cli_network": "Para vincular con un PIN, abre el motor a la red local con koecode local-network on",
+  "cli_paired": "Dispositivo «{device}» vinculado ({id})",
+  "cli_relayfailed": "No se ha podido iniciar el relé. Puedes vincular el dispositivo en tu red.",
+  "cli_relaystarting": "Iniciando el relé…",
+  "cli_scan": "Escanea este código con la app de KoeCode o abre el enlace en el dispositivo.",
+  "cli_sent": "Copia solicitada. Si no puedes pegar el enlace, cópialo a mano.",
+  "cli_waiting": "Esperando a que se vincule un dispositivo (hasta las {time})…"
+}

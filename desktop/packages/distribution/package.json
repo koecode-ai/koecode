@@ -1,0 +1,44 @@
+{
+  "name": "@koe/distribution",
+  "version": "0.0.0",
+  "private": true,
+  "description": "How the installed desktop app lives on Linux: its engine as a systemd user unit (and why not, when it cannot be), restarting an older engine into the one the app carries, the app's updates, linger and starting with the system in Settings, and «Acerca de» and «Licencias» in the Help menu. Its packaging files are in linux/; the third-party license list, written by scripts/licenses.ts, in licenses/.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./telemetry": "./src/telemetry.ts",
+    "./vite": "./vite/guide.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/organization": "*",
+    "@koe/koewire-client": "*",
+    "@koe/shell": "*",
+    "@koe/state": "*",
+    "@koe/texts": "*",
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire",
+    "@tauri-apps/api": "2.12.4",
+    "@telemetrydeck/sdk": "2.0.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@koe/testing": "*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

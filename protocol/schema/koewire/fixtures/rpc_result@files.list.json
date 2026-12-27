@@ -1,0 +1,20 @@
+{
+  "type": "rpc_result",
+  "id": "r-files.list",
+  "result": {
+    "entries": [
+      {
+        "name": "server",
+        "is_dir": true
+      },
+      {
+        "name": "file2.go",
+        "is_dir": false
+      },
+      {
+        "name": "file10.go",
+        "is_dir": false
+      }
+    ]
+  }
+}

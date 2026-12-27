@@ -1,0 +1,103 @@
+{
+  "about": "The one table of an agent's URLs for a page of a remote engine: whether each names the engine computer's loopback, the CONNECT the device sends the engine for it, and the URL each family of clients loads. The tests of the Apple apps, Android and the desktop read this file where it is, never a copy. See README.md.",
+  "cases": [
+    {
+      "kind": "loopback", "url": "http://localhost:5173/app?x=1#y", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://localhost:5173/app?x=1#y", "proxy": "http://localhost:5173/app?x=1#y", "alias": "http://{alias}:5173/app?x=1#y" }
+    },
+    {
+      "kind": "loopback", "url": "http://LOCALHOST:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://LOCALHOST:5173/", "proxy": "http://LOCALHOST:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://localhost.:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://localhost:5173/", "proxy": "http://localhost.:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://app.localhost:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://app.localhost:5173/", "proxy": "http://app.localhost:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://e-00000000-0000-0000-0000-000000000000.localhost:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://e-00000000-0000-0000-0000-000000000000.localhost:5173/", "proxy": "http://e-00000000-0000-0000-0000-000000000000.localhost:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://127.0.0.1:5173/a/b?c=d#e", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://127.0.0.1:5173/a/b?c=d#e", "proxy": "http://127.0.0.1:5173/a/b?c=d#e", "alias": "http://{alias}:5173/a/b?c=d#e" }
+    },
+    {
+      "kind": "loopback", "url": "http://127.0.0.2:8080/", "loopback": true, "connect": "localhost:8080",
+      "loads": { "mirror": "http://localhost:8080/", "proxy": "http://127.0.0.2:8080/", "alias": "http://{alias}:8080/" }
+    },
+    {
+      "kind": "loopback", "url": "http://127.1:8080/", "loopback": true, "connect": "localhost:8080",
+      "loads": { "mirror": "http://localhost:8080/", "proxy": "http://127.1:8080/", "alias": "http://{alias}:8080/" }
+    },
+    {
+      "kind": "loopback", "url": "http://0x7f.1:8080/", "loopback": true, "connect": "localhost:8080",
+      "loads": { "mirror": "http://localhost:8080/", "proxy": "http://0x7f.1:8080/", "alias": "http://{alias}:8080/" }
+    },
+    {
+      "kind": "loopback", "url": "http://2130706433:8080/", "loopback": true, "connect": "localhost:8080",
+      "loads": { "mirror": "http://localhost:8080/", "proxy": "http://2130706433:8080/", "alias": "http://{alias}:8080/" }
+    },
+    {
+      "kind": "loopback", "url": "http://0177.0.0.1:8080/", "loopback": true, "connect": "localhost:8080",
+      "loads": { "mirror": "http://localhost:8080/", "proxy": "http://0177.0.0.1:8080/", "alias": "http://{alias}:8080/" }
+    },
+    {
+      "kind": "loopback", "url": "http://[::1]:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://[::1]:5173/", "proxy": "http://[::1]:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://[0:0:0:0:0:0:0:1]:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://localhost:5173/", "proxy": "http://[0:0:0:0:0:0:0:1]:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://[::ffff:127.0.0.1]:5173/", "loopback": true, "connect": "localhost:5173",
+      "loads": { "mirror": "http://localhost:5173/", "proxy": "http://[::ffff:127.0.0.1]:5173/", "alias": "http://{alias}:5173/" }
+    },
+    {
+      "kind": "loopback", "url": "http://0.0.0.0:3000/x?y=1#z", "loopback": true, "connect": "localhost:3000",
+      "loads": { "mirror": "http://localhost:3000/x?y=1#z", "proxy": "http://localhost:3000/x?y=1#z", "alias": "http://{alias}:3000/x?y=1#z" }
+    },
+    {
+      "kind": "loopback", "url": "http://[::]:3000/", "loopback": true, "connect": "localhost:3000",
+      "loads": { "mirror": "http://localhost:3000/", "proxy": "http://localhost:3000/", "alias": "http://{alias}:3000/" }
+    },
+    {
+      "kind": "loopback", "url": "http://0:3000/", "loopback": true, "connect": "localhost:3000",
+      "loads": { "mirror": "http://localhost:3000/", "proxy": "http://localhost:3000/", "alias": "http://{alias}:3000/" }
+    },
+    {
+      "kind": "loopback", "url": "http://localhost/", "loopback": true, "connect": "localhost:80",
+      "loads": { "mirror": "http://localhost/", "proxy": "http://localhost/", "alias": "http://{alias}:80/" }
+    },
+    {
+      "kind": "loopback", "url": "https://localhost:8443/login", "loopback": true, "connect": "localhost:8443",
+      "loads": { "mirror": "https://localhost:8443/login", "proxy": "https://localhost:8443/login", "alias": null }
+    },
+
+    { "kind": "rebinding", "url": "http://localhost.evil.com:3000/", "loopback": false, "connect": null },
+    { "kind": "rebinding", "url": "http://127.0.0.1.nip.io:3000/", "loopback": false, "connect": null },
+    { "kind": "rebinding", "url": "http://{alias}.evil.com:3000/", "loopback": false, "connect": null },
+    { "kind": "rebinding", "url": "http://evil.example:3000/", "loopback": false, "connect": null },
+    { "kind": "rebinding", "url": "http://localhost-evil.com:3000/", "loopback": false, "connect": null },
+    { "kind": "rebinding", "url": "http://mylocalhost:3000/", "loopback": false, "connect": null },
+
+    { "kind": "port", "url": "http://localhost:0/", "loopback": true, "connect": null, "loads": null },
+    { "kind": "port", "url": "http://localhost:65536/", "loopback": true, "connect": null, "loads": null },
+    { "kind": "port", "url": "http://127.0.0.1:99999/", "loopback": true, "connect": null, "loads": null },
+
+    { "kind": "outside", "url": "https://example.com/a?b#c", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://192.168.1.10:5173/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://10.0.0.1:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://128.0.0.1:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://126.255.255.255:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://0.0.0.1:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://[::2]:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://[fe80::1]:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://[::ffff:192.168.1.10]:3000/", "loopback": false, "connect": null },
+    { "kind": "outside", "url": "http://[2001:db8::1]:3000/", "loopback": false, "connect": null }
+  ]
+}

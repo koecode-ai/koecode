@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FileReadKind.json",
+  "title": "FileReadKind",
+  "description": "What `files.read` found at a path.\n\n- `text`: a UTF-8 file; `content` holds it.\n- `image`: an image (by extension); `data` holds its bytes.\n- `binary`: a file that is not UTF-8; only `bytes`.\n- `too_large`: over the size limit, or a result that would not fit in a frame; only `bytes`.\n- `directory`: a folder.\n- `unreadable`: it does not exist or cannot be read.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "text",
+    "image",
+    "binary",
+    "too_large",
+    "directory",
+    "unreadable"
+  ]
+}

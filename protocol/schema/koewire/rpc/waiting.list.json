@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/waiting.list.json",
+  "title": "waiting.list",
+  "description": "«What's waiting for you»: what waits for the user right now, worked out from the state (the sessions and plans stopped by the user's permission, question or block, and the escalations of Koe's open), newest first (`since` descending), in the order a client shows it. Lists them whatever the switches say: the switches decide what sounds, not what waits. A question that Koe has is not in it. A change reaches the clients as `waiting.changed`.",
+  "type": "object",
+  "x-area": "alerts",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `waiting.list`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `waiting.list`.",
+      "properties": {
+        "alerts": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Alert.json",
+            "description": "An alert."
+          },
+          "description": "Everything that waits for the user, newest first. An item that is also an alert in force has the same `id`."
+        }
+      },
+      "required": [
+        "alerts"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

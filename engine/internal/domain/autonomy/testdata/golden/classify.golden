@@ -1,0 +1,866 @@
+# classified: session.StateName | waiting_for | waitOf (reason, detail, waiting)
+stopped/idle/perm=none/dialog=none/held=false/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=none/dialog=none/held=false/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=none/dialog=none/held=true/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=none/dialog=none/held=true/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=none/held=false/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=question/hook/dialog=none/held=false/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=question/hook/dialog=none/held=true/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=question/hook/dialog=none/held=true/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: stopped | - | , "", false
+stopped/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: stopped | - | , "", false
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=none/held=false/elicitation=false: starting | - | , "", false
+starting/idle/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+starting/idle/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+starting/idle/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+starting/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+starting/idle/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+starting/idle/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+starting/idle/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+starting/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+starting/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+starting/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+starting/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=none/dialog=none/held=false/elicitation=false: idle | - | , "", false
+running/idle/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/idle/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "agent dialog", true
+running/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "agent dialog", true
+running/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/idle/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=none/dialog=none/held=false/elicitation=false: working | - | , "", false
+running/working/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/working/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "agent dialog", true
+running/working/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/working/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "agent dialog", true
+running/working/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/working/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/working/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/working/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/working/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/working/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/working/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=none/dialog=none/held=false/elicitation=false: compacting | - | , "", false
+running/compacting/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/compacting/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "agent dialog", true
+running/compacting/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/compacting/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "agent dialog", true
+running/compacting/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/compacting/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/compacting/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/compacting/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/compacting/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/compacting/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=none/dialog=none/held=false/elicitation=false: working | - | , "", false
+running/waiting_permission/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/waiting_permission/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "agent dialog", true
+running/waiting_permission/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/waiting_permission/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "agent dialog", true
+running/waiting_permission/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook | blocked, "agent dialog", true
+running/waiting_permission/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "", true
+running/waiting_permission/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal | blocked, "startup dialog", true
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | question, "Which one?", true
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | question, "Which one?", true
+stopped/idle/perm=none/retry=usage_limit: stopped | - | , "", false
+stopped/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+stopped/idle/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+stopped/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+stopped/idle/perm=tool/hook/retry=usage_limit: stopped | - | , "", false
+stopped/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+stopped/idle/perm=tool/hook/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+stopped/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+starting/idle/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol | blocked, "usage limit", true
+starting/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+starting/idle/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+starting/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+starting/idle/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol | blocked, "usage limit", true
+running/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/idle/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+running/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/idle/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol | blocked, "usage limit", true
+running/working/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/working/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+running/working/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/working/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/working/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol | blocked, "usage limit", true
+running/compacting/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/compacting/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+running/compacting/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/compacting/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol | blocked, "usage limit", true
+running/waiting_permission/perm=none/saved=agent_exited: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/waiting_permission/perm=none/plans=p1: waiting_for_user | blocked/engine | blocked, "plan needs attention", true
+running/waiting_permission/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine | blocked, "agent exited", true
+running/waiting_permission/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | permission, "Bash rm -rf build", true
+# case: session.StateName | waitOf (reason, detail, waiting)
+stopped/idle/perm=none/holding=false/awaiting=false: stopped | , "", false
+stopped/idle/perm=none/holding=false/awaiting=true: stopped | , "", false
+stopped/idle/perm=none/holding=true/awaiting=false: stopped | , "", false
+stopped/idle/perm=none/holding=true/awaiting=true: stopped | , "", false
+stopped/idle/perm=tool/holding=false/awaiting=false: stopped | , "", false
+stopped/idle/perm=tool/holding=false/awaiting=true: stopped | , "", false
+stopped/idle/perm=tool/holding=true/awaiting=false: stopped | , "", false
+stopped/idle/perm=tool/holding=true/awaiting=true: stopped | , "", false
+stopped/idle/perm=question/holding=false/awaiting=false: stopped | , "", false
+stopped/idle/perm=question/holding=false/awaiting=true: stopped | , "", false
+stopped/idle/perm=question/holding=true/awaiting=false: stopped | , "", false
+stopped/idle/perm=question/holding=true/awaiting=true: stopped | , "", false
+stopped/working/perm=none/holding=false/awaiting=false: stopped | , "", false
+stopped/working/perm=none/holding=false/awaiting=true: stopped | , "", false
+stopped/working/perm=none/holding=true/awaiting=false: stopped | , "", false
+stopped/working/perm=none/holding=true/awaiting=true: stopped | , "", false
+stopped/working/perm=tool/holding=false/awaiting=false: stopped | , "", false
+stopped/working/perm=tool/holding=false/awaiting=true: stopped | , "", false
+stopped/working/perm=tool/holding=true/awaiting=false: stopped | , "", false
+stopped/working/perm=tool/holding=true/awaiting=true: stopped | , "", false
+stopped/working/perm=question/holding=false/awaiting=false: stopped | , "", false
+stopped/working/perm=question/holding=false/awaiting=true: stopped | , "", false
+stopped/working/perm=question/holding=true/awaiting=false: stopped | , "", false
+stopped/working/perm=question/holding=true/awaiting=true: stopped | , "", false
+stopped/compacting/perm=none/holding=false/awaiting=false: stopped | , "", false
+stopped/compacting/perm=none/holding=false/awaiting=true: stopped | , "", false
+stopped/compacting/perm=none/holding=true/awaiting=false: stopped | , "", false
+stopped/compacting/perm=none/holding=true/awaiting=true: stopped | , "", false
+stopped/compacting/perm=tool/holding=false/awaiting=false: stopped | , "", false
+stopped/compacting/perm=tool/holding=false/awaiting=true: stopped | , "", false
+stopped/compacting/perm=tool/holding=true/awaiting=false: stopped | , "", false
+stopped/compacting/perm=tool/holding=true/awaiting=true: stopped | , "", false
+stopped/compacting/perm=question/holding=false/awaiting=false: stopped | , "", false
+stopped/compacting/perm=question/holding=false/awaiting=true: stopped | , "", false
+stopped/compacting/perm=question/holding=true/awaiting=false: stopped | , "", false
+stopped/compacting/perm=question/holding=true/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=none/holding=false/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=none/holding=false/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=none/holding=true/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=none/holding=true/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=tool/holding=false/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=tool/holding=false/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=tool/holding=true/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=tool/holding=true/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=question/holding=false/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=question/holding=false/awaiting=true: stopped | , "", false
+stopped/waiting_permission/perm=question/holding=true/awaiting=false: stopped | , "", false
+stopped/waiting_permission/perm=question/holding=true/awaiting=true: stopped | , "", false
+stopped/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+stopped/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/idle/perm=none/holding=false/awaiting=false: starting | , "", false
+starting/idle/perm=none/holding=false/awaiting=true: starting | , "", false
+starting/idle/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+starting/idle/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+starting/idle/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/idle/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/idle/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/idle/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/idle/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/idle/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/working/perm=none/holding=false/awaiting=false: working | , "", false
+starting/working/perm=none/holding=false/awaiting=true: working | , "", false
+starting/working/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+starting/working/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+starting/working/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/working/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/working/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/working/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/working/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/working/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/working/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/working/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/compacting/perm=none/holding=false/awaiting=false: compacting | , "", false
+starting/compacting/perm=none/holding=false/awaiting=true: compacting | , "", false
+starting/compacting/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+starting/compacting/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+starting/compacting/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/compacting/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/compacting/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/compacting/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/compacting/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/compacting/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/compacting/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/compacting/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/waiting_permission/perm=none/holding=false/awaiting=false: working | , "", false
+starting/waiting_permission/perm=none/holding=false/awaiting=true: working | , "", false
+starting/waiting_permission/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+starting/waiting_permission/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+starting/waiting_permission/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/waiting_permission/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/waiting_permission/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+starting/waiting_permission/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+starting/waiting_permission/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/waiting_permission/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/waiting_permission/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+starting/waiting_permission/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+starting/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+starting/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/idle/perm=none/holding=false/awaiting=false: idle | , "", false
+running/idle/perm=none/holding=false/awaiting=true: idle | , "", false
+running/idle/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+running/idle/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+running/idle/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/idle/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/idle/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/idle/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/idle/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+running/idle/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+running/idle/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+running/idle/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+running/working/perm=none/holding=false/awaiting=false: working | , "", false
+running/working/perm=none/holding=false/awaiting=true: working | , "", false
+running/working/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+running/working/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+running/working/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/working/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/working/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/working/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/working/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+running/working/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+running/working/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+running/working/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+running/compacting/perm=none/holding=false/awaiting=false: compacting | , "", false
+running/compacting/perm=none/holding=false/awaiting=true: compacting | , "", false
+running/compacting/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+running/compacting/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+running/compacting/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/compacting/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/compacting/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+running/compacting/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+running/compacting/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+running/compacting/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+running/waiting_permission/perm=none/holding=false/awaiting=false: working | , "", false
+running/waiting_permission/perm=none/holding=false/awaiting=true: working | , "", false
+running/waiting_permission/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+running/waiting_permission/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+running/waiting_permission/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_permission/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+running/waiting_permission/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+running/waiting_permission/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+running/waiting_permission/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true
+running/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked, "startup dialog", true
+running/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked, "startup dialog", true
+running/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked, "agent dialog", true
+running/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked, "agent dialog", true
+running/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | permission, "", true
+running/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | permission, "", true
+running/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | permission, "Bash rm -rf build", true
+running/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | question, "Which one?", true
+running/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | question, "Which one?", true
+running/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | question, "Which one?", true
+running/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | question, "Which one?", true

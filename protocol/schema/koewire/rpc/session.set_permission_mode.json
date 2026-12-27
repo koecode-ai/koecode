@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.set_permission_mode.json",
+  "title": "session.set_permission_mode",
+  "description": "Change the permission mode of a session while it is open, keeping its conversation (the same `agent_session_id`): «Approve the plan and go on» takes a session out of `plan`. The mode becomes the session's own (`Session.permission_mode_saved`) and is kept when it reopens; the next turn runs with it. Only for a session with `permission_mode_switch` in `provider_capabilities` (Codex, OpenCode, the ACP agents that announce their modes); Claude Code keeps its own way out of plan mode. A session that is not running, or is reopening, keeps the new mode for its next start.\n\nWith `continue`, once the mode changed, the engine sends the session a fixed prompt of its own, in English: the user approved the plan, implement it. The chat shows it as a `peer` item of kind `app`, not as the user's. Nothing is sent when the mode did not change or the session is not running.\n\nAsking for the mode the session has changes nothing (`changed` false). Errors, with nothing changed: `not_found` when the session does not exist; `invalid_params` for a mode its agent does not offer (`session_mode_not_offered`) or Koe's session (`session_mode_koe`); `unavailable` when the session cannot change its mode while open (`session_mode_unsupported`); `conflict` while it is in a turn or waits for the user: a permission, a question, a dialog (`session_mode_busy`).",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.set_permission_mode`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "permission_mode": {
+          "$ref": "../defs/PermissionMode.json",
+          "description": "The new mode, one of its agent's `permission_modes`."
+        },
+        "continue": {
+          "type": "boolean",
+          "description": "Once the mode changed, the engine tells the session the plan is approved and to implement it. Absent: false."
+        }
+      },
+      "required": [
+        "session_id",
+        "permission_mode"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.set_permission_mode`.",
+      "properties": {
+        "changed": {
+          "type": "boolean",
+          "description": "The mode changed. False when the session already had it."
+        }
+      },
+      "required": [
+        "changed"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ToolDetail.json",
+  "title": "ToolDetail",
+  "description": "Summary of a finished tool call for display.",
+  "type": "object",
+  "properties": {
+    "primary_info": {
+      "type": "string",
+      "description": "Main line (a file, a command…)."
+    },
+    "secondary_info": {
+      "type": "string",
+      "description": "Second line."
+    },
+    "result_info": {
+      "type": "string",
+      "description": "Result line."
+    }
+  },
+  "required": [
+    "primary_info"
+  ]
+}

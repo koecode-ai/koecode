@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatStatusCode.json",
+  "title": "ChatStatusCode",
+  "description": "A status line in the chat. Clients show their own localized text for each code (`text` is a fallback).\n\n- `cancelled`: the user interrupted the turn (from any device).\n- `compacted`: the agent compacted its context.\n- `session_started`: the agent started (Claude Code `SessionStart`).\n- `session_ended`: the agent ended (Claude Code `SessionEnd`).\n- `context_cleared`: the context was cleared (`session.clear`).\n- `background_turn`: the agent started a turn on its own.\n- `command_unsupported`: the user sent a slash command the session's agent does not understand; it was not sent (its prompt is `discarded`) and no turn opened. `message` says which.\n- `voice_ended`: the session's agent turned voice mode off on the device that was speaking with it (the tool `end_voice_mode`, `voice.end`). `message` says so with the agent's reason.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "cancelled",
+    "compacted",
+    "session_started",
+    "session_ended",
+    "context_cleared",
+    "background_turn",
+    "command_unsupported",
+    "voice_ended"
+  ]
+}

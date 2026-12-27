@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertReplyOption.json",
+  "title": "AlertReplyOption",
+  "description": "An option an alert may be answered with from the notification.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "The option's text, as the agent or Koe wrote it (never translated). Clipped in a push alert that would not fit."
+    },
+    "id": {
+      "type": "string",
+      "description": "The id of an option the engine writes itself (`approve_series`, `not_yet`), for the client to translate; absent for an option written by the agent or Koe."
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

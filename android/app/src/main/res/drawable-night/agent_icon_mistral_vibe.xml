@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from assets/agents/icons/mistral-vibe.svg: do not edit. Regenerate with `go -C assets/agents run ./cmd/generate`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"
+        android:fillColor="#FF000000"/>
+    <path
+        android:pathData="M22.571 16.6L16.285 16.6L16.285 22.257L22.571 22.257L22.571 16.6Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M47.714 16.6L41.428 16.6L41.428 22.257L47.714 22.257L47.714 16.6Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M35.142 35.457L28.857 35.457L28.857 41.114L35.142 41.114L35.142 35.457Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M22.571 35.457L16.285 35.457L16.285 41.114L22.571 41.114L22.571 35.457Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M47.714 35.457L41.428 35.457L41.428 41.114L47.714 41.114L47.714 35.457Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M28.857 22.886L16.285 22.886L16.285 28.543L28.857 28.543L28.857 22.886Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M28.857 41.743L10 41.743L10 47.4L28.857 47.4L28.857 41.743Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M54 41.743L35.143 41.743L35.143 47.4L54 47.4L54 41.743Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M47.714 29.171L16.285 29.171L16.285 34.829L47.714 34.829L47.714 29.171Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M47.714 22.886L35.143 22.886L35.143 28.543L47.714 28.543L47.714 22.886Z"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

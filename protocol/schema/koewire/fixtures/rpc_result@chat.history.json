@@ -1,0 +1,101 @@
+{
+  "type": "rpc_result",
+  "id": "r-chat.history",
+  "result": {
+    "reset": true,
+    "items": [
+      {
+        "id": "st-0001",
+        "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "rev": 1,
+        "ts": 1762780799250,
+        "kind": "status",
+        "status": {
+          "code": "session_started"
+        }
+      },
+      {
+        "id": "toolu_01SUB",
+        "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "rev": 5,
+        "ts": 1762780801250,
+        "kind": "subagent",
+        "subagent": {
+          "agent_id": "agent-1",
+          "tool_use_id": "toolu_01SUB",
+          "subagent_type": "Explore",
+          "description": "Find tests",
+          "current_tool": "Grep",
+          "tool_count": 5,
+          "running": true
+        }
+      },
+      {
+        "id": "toolu_01EDIT",
+        "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "rev": 2,
+        "ts": 1762780802250,
+        "kind": "tool",
+        "tool": {
+          "tool_use_id": "toolu_01EDIT",
+          "name": "Edit",
+          "agent_id": "agent-1",
+          "input": {
+            "file_path": "/tmp/a.go"
+          },
+          "state": "succeeded",
+          "detail": {
+            "primary_info": "a.go",
+            "secondary_info": "+2 -1",
+            "result_info": "Updated"
+          },
+          "diff": {
+            "file_path": "/tmp/a.go",
+            "is_new_file": false,
+            "hunks": [
+              {
+                "old_start": 10,
+                "old_lines": 3,
+                "new_start": 10,
+                "new_lines": 4,
+                "lines": [
+                  " func a() {",
+                  "-    return 1",
+                  "+    // twice",
+                  "+    return 2",
+                  " }"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a-0001",
+        "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "rev": 1,
+        "ts": 1762780803750,
+        "kind": "assistant",
+        "assistant": {
+          "text": "Hecho."
+        }
+      },
+      {
+        "id": "pm-1",
+        "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "rev": 1,
+        "ts": 1762780809250,
+        "kind": "peer",
+        "peer": {
+          "message_id": "pm-1",
+          "text": "¿Puedes revisar el esquema?",
+          "outgoing": false,
+          "peer_kind": "session",
+          "session_name": "android"
+        }
+      }
+    ],
+    "has_more": true,
+    "cursor": "c:0037"
+  }
+}

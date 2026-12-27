@@ -1,0 +1,10 @@
+/* Generated from assets/texts by its generator. Do not edit: edit the catalog. */
+
+"actual_size" = "Actual size (100%)";
+"apostrophe" = "Don't \"quote\" me";
+"at_start" = "@mention someone";
+"escapes" = "A < B & C\nNext line";
+"percent_used" = "%1$lld%% used";
+"question_start" = "?Unknown";
+"spaces" = "  two  spaces ";
+"two_args" = "%1$@ moved to %2$@";

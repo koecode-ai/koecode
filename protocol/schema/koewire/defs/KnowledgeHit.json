@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KnowledgeHit.json",
+  "title": "KnowledgeHit",
+  "description": "A knowledge search result.",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/KnowledgeScope.json",
+      "description": "Scope of the entry."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project of the entry, when `scope` is `project`. Lower-case UUID string."
+    },
+    "entry": {
+      "$ref": "../defs/KnowledgeEntry.json",
+      "description": "The entry."
+    },
+    "score": {
+      "type": "integer",
+      "description": "How well it matched: per word, title 6, slug 5, tags 4, description 3, body 1."
+    },
+    "snippet": {
+      "type": "string",
+      "description": "First line of the body that contains one of the words, at most 160 characters."
+    }
+  },
+  "required": [
+    "scope",
+    "entry",
+    "score"
+  ]
+}

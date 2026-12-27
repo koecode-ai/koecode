@@ -1,0 +1,38 @@
+voice-bench 2026-12-10T07:21:57Z
+macOS Version 27.2.1 (Build 26B131); context: 58 strings from terms-koecode.json (58 terms)
+mode: fast (audio fed at once); runs: 2
+SpeechTranscriber preset app: transcription [], reporting [Speech.SpeechTranscriber.ReportingOption.volatileResults, Speech.SpeechTranscriber.ReportingOption.fastResults], attributes []
+
+## es-ES, voice «Mónica (Enhanced)», 12 phrases with names, 6 control
+run 1 | SpeechTranscriber no terms | names 8/24 (33.3 %) | control WER 1.9 % (1/52) | punctuated 7/18 | final result 18/18
+run 1 | SpeechTranscriber with terms | names 8/24 (33.3 %) | control WER 1.9 % (1/52) | punctuated 7/18 | final result 18/18
+run 2 | SpeechTranscriber no terms | names 8/24 (33.3 %) | control WER 1.9 % (1/52) | punctuated 7/18 | final result 18/18
+run 2 | SpeechTranscriber with terms | names 8/24 (33.3 %) | control WER 1.9 % (1/52) | punctuated 7/18 | final result 18/18
+
+## en-US, voice «Samantha», 12 phrases with names, 6 control
+run 1 | SpeechTranscriber no terms | names 10/25 (40.0 %) | control WER 0.0 % (0/57) | punctuated 18/18 | final result 18/18
+run 1 | SpeechTranscriber with terms | names 10/25 (40.0 %) | control WER 0.0 % (0/57) | punctuated 18/18 | final result 18/18
+run 2 | SpeechTranscriber no terms | names 10/25 (40.0 %) | control WER 0.0 % (0/57) | punctuated 18/18 | final result 18/18
+run 2 | SpeechTranscriber with terms | names 10/25 (40.0 %) | control WER 0.0 % (0/57) | punctuated 18/18 | final result 18/18
+
+## Summary (mean over runs, [min–max])
+en-US | SpeechTranscriber no terms | names 40.0 % [40.0–40.0] | control WER 0.0 % [0.0–0.0]
+en-US | SpeechTranscriber with terms | names 40.0 % [40.0–40.0] | control WER 0.0 % [0.0–0.0]
+es-ES | SpeechTranscriber no terms | names 33.3 % [33.3–33.3] | control WER 1.9 % [1.9–1.9]
+es-ES | SpeechTranscriber with terms | names 33.3 % [33.3–33.3] | control WER 1.9 % [1.9–1.9]
+voice-bench 2026-12-10T07:23:31Z
+macOS Version 27.2.1 (Build 26B131); context: 58 strings from terms-koecode.json (58 terms)
+mode: real time (audio fed at its own pace), long dictation; runs: 2
+SpeechTranscriber preset app: transcription [], reporting [Speech.SpeechTranscriber.ReportingOption.volatileResults, Speech.SpeechTranscriber.ReportingOption.fastResults], attributes []
+
+## es-ES, voice «Mónica (Enhanced)», long dictation: 156 words, 49.7 s of audio
+run 1 | no terms | names 5/24 | WER 20.5 % (32/156) | first partial 1.07 s | text changes 246 | word lag median 0.22 s, p90 0.74 s, max 1.06 s | longest still text 1.07 s | drain 0.07 s
+run 1 | with terms | names 5/24 | WER 20.5 % (32/156) | first partial 1.07 s | text changes 246 | word lag median 0.23 s, p90 0.74 s, max 1.07 s | longest still text 1.07 s | drain 0.07 s
+run 2 | no terms | names 5/24 | WER 20.5 % (32/156) | first partial 1.07 s | text changes 246 | word lag median 0.22 s, p90 0.75 s, max 1.06 s | longest still text 1.07 s | drain 0.07 s
+run 2 | with terms | names 5/24 | WER 20.5 % (32/156) | first partial 1.05 s | text changes 246 | word lag median 0.23 s, p90 0.74 s, max 1.05 s | longest still text 1.07 s | drain 0.07 s
+
+## en-US, voice «Samantha», long dictation: 158 words, 52.0 s of audio
+run 1 | no terms | names 10/25 | WER 15.2 % (24/158) | first partial 1.07 s | text changes 238 | word lag median 1.08 s, p90 1.72 s, max 2.43 s | longest still text 1.08 s | drain 0.08 s
+run 1 | with terms | names 10/25 | WER 15.2 % (24/158) | first partial 1.05 s | text changes 238 | word lag median 1.08 s, p90 1.72 s, max 2.45 s | longest still text 1.08 s | drain 0.10 s
+run 2 | no terms | names 10/25 | WER 15.2 % (24/158) | first partial 1.08 s | text changes 238 | word lag median 1.07 s, p90 1.70 s, max 2.42 s | longest still text 1.08 s | drain 0.09 s
+run 2 | with terms | names 10/25 | WER 15.2 % (24/158) | first partial 1.07 s | text changes 238 | word lag median 1.07 s, p90 1.70 s, max 2.43 s | longest still text 1.07 s | drain 0.07 s

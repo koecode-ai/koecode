@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanModelOption.json",
+  "title": "PlanModelOption",
+  "description": "A model an agent accepts, for its plans' agents (`PlanStep.model`) and its sessions (`CatalogAgent.models`), or an effort level (`CatalogAgent.efforts`).",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "What `PlanStep.model` takes: an alias (`opus`) or a full `claude-…` name."
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Its name as the agent shows it (`Opus 4.6`). Not translated: a product name."
+    }
+  },
+  "required": [
+    "value",
+    "display_name"
+  ]
+}

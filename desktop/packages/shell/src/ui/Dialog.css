@@ -1,0 +1,120 @@
+/*
+ * Dialog, a Mac sheet (apple/macOS/Views/NewSessionView.swift): the title in title3 semibold with 24 px above and 20 px below, a separator, the
+ * body (20 × 24), a separator, and the buttons with 20 px around them. 440 px wide unless the caller says
+ * (--koe-ui-dialog-w), on the window background with the sheet's shadow and a hairline edge.
+ *
+ * Taller than the window, the body scrolls and the title and buttons stay in view. There is no open or close
+ * animation, so reduced motion needs no rule.
+ *
+ * Base UI portals each dialog to the end of the body. Its container is the dialog's stacking context at the
+ * overlay level, so dialogs (and the menus opened after them) paint in their opening order. The viewport fills
+ * the window and centres the panel, letting presses through to the backdrop under it.
+ */
+@layer koe-ui {
+  .koe-ui-dialog-portal {
+    position: relative;
+    z-index: var(--koe-z-overlay);
+  }
+
+  .koe-ui-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--koe-backdrop);
+  }
+
+  .koe-ui-dialog-viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: var(--koe-space-10);
+    pointer-events: none;
+  }
+
+  .koe-ui-dialog-viewport > * {
+    pointer-events: auto;
+  }
+
+  .koe-ui-dialog {
+    --koe-ui-dialog-w: var(--koe-dialog-w);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--koe-ui-dialog-w);
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: var(--koe-radius-lg);
+    background: var(--koe-window-bg);
+    box-shadow:
+      var(--koe-shadow-outline),
+      var(--koe-shadow-sheet);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    outline: none;
+  }
+
+  .koe-ui-dialog-title {
+    flex: none;
+    margin: 0;
+    padding: var(--koe-space-12) var(--koe-space-12) var(--koe-space-10);
+    font-size: var(--koe-text-title3);
+    font-weight: var(--koe-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  /* A title that names the dialog without being drawn (`titleHidden`): out of the layout, still read aloud; the
+     body loses its separator and its padding, so the caller's content sets its own. */
+  .koe-ui-dialog-title[data-hidden] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .koe-ui-dialog-title[data-hidden] + .koe-ui-dialog-body {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .koe-ui-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--koe-space-10) var(--koe-space-12);
+    border-top: 1px solid var(--koe-separator);
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-dialog-footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--koe-space-4);
+    padding: var(--koe-space-10);
+    border-top: 1px solid var(--koe-separator);
+  }
+
+  /* Without a body (an alert: the title and the buttons), the buttons follow the title with no separator, as a Mac
+     alert's do. */
+  .koe-ui-dialog-title + .koe-ui-dialog-footer {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .koe-ui-dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-4);
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+}

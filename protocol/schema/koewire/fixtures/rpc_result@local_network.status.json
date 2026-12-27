@@ -1,0 +1,40 @@
+{
+  "type": "rpc_result",
+  "id": "r-local_network.status",
+  "result": {
+    "status": {
+      "enabled": true,
+      "tcp": {
+        "state": "listening",
+        "address": "[::]:8765"
+      },
+      "addresses": [
+        {
+          "kind": "local_name",
+          "host": "box.local",
+          "port": 8765
+        },
+        {
+          "kind": "short_name",
+          "host": "box",
+          "port": 8765
+        },
+        {
+          "kind": "additional",
+          "host": "box.example",
+          "port": 443
+        },
+        {
+          "kind": "ip",
+          "host": "192.0.2.1",
+          "port": 8765
+        }
+      ],
+      "additional_address": "box.example:443",
+      "announcement": {
+        "state": "announced",
+        "name": "Box"
+      }
+    }
+  }
+}

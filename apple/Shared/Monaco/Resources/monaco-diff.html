@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+        #container {
+            width: 100%;
+            height: 100%;
+        }
+        /* Monaco's keyboard button on iOS brings up the on-screen keyboard:
+           with a hardware keyboard connected, and on the iPhone, the app marks
+           the root and the button goes (MonacoWebView.swift). */
+        .no-keyboard-button .monaco-editor .iPadShowKeyboard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <script src="vs/loader.js"></script>
+    <script>
+        let diffEditor = null;
+        let originalModel = null;
+        let modifiedModel = null;
+        let currentLanguage = 'plaintext';
+        let currentTheme = 'vs-dark';
+        // Which texts the editor has, as told by whoever called setDiffContent. It goes back with
+        // each edit, to know which text was edited.
+        let contentRevision = 0;
+
+        require.config({
+            paths: {
+                'vs': 'vs'
+            }
+        });
+
+        function initEditor(config) {
+            currentLanguage = config.language || 'plaintext';
+            currentTheme = config.theme || 'vs-dark';
+
+            require(['vs/editor/editor.main'], function() {
+                originalModel = monaco.editor.createModel('', currentLanguage);
+                modifiedModel = monaco.editor.createModel('', currentLanguage);
+
+                diffEditor = monaco.editor.createDiffEditor(document.getElementById('container'), {
+                    automaticLayout: true,
+                    readOnly: config.readOnly !== false,
+                    renderSideBySide: true,
+                    // Two columns do not fit in a narrow panel (iPad, splits): below the breakpoint
+                    // Monaco changes to the inline view by itself.
+                    useInlineViewWhenSpaceIsLimited: true,
+                    renderSideBySideInlineBreakpoint: 900,
+                    lineNumbers: config.lineNumbers !== false ? 'on' : 'off',
+                    minimap: { enabled: config.minimap === true },
+                    fontSize: config.fontSize || 13,
+                    scrollBeyondLastLine: false,
+                    wordWrap: 'off',
+                    renderWhitespace: 'selection',
+                    padding: { top: 8, bottom: 8 },
+                    originalEditable: false,
+                    enableSplitViewResizing: true,
+                    renderOverviewRuler: true,
+                    diffWordWrap: 'off'
+                });
+
+                monaco.editor.setTheme(currentTheme);
+
+                diffEditor.setModel({
+                    original: originalModel,
+                    modified: modifiedModel
+                });
+
+                // Cmd+S to save modified content
+                diffEditor.getModifiedEditor().addCommand(
+                    monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
+                    save
+                );
+
+                // Every edit by the user, with the whole text; setValue's are the flushes.
+                modifiedModel.onDidChangeContent(function(e) {
+                    if (e.isFlush) return;
+                    window.webkit.messageHandlers.monacoModified.postMessage({
+                        text: modifiedModel.getValue(), revision: contentRevision
+                    });
+                });
+
+                window.webkit.messageHandlers.monacoReady.postMessage({});
+            });
+        }
+
+        // Asks Swift to write the whole text, and says which one it was made on.
+        function save() {
+            window.webkit.messageHandlers.monacoSave.postMessage({
+                text: modifiedModel.getValue(), revision: contentRevision
+            });
+        }
+
+        function setDiffContent(original, modified, revision) {
+            if (originalModel && modifiedModel) {
+                contentRevision = revision;
+                originalModel.setValue(original);
+                modifiedModel.setValue(modified);
+            }
+        }
+
+        function setOriginal(original) {
+            if (originalModel) originalModel.setValue(original);
+        }
+
+        function setLanguage(language) {
+            currentLanguage = language;
+            if (originalModel && modifiedModel) {
+                monaco.editor.setModelLanguage(originalModel, language);
+                monaco.editor.setModelLanguage(modifiedModel, language);
+            }
+        }
+
+        function setReadOnly(readOnly) {
+            if (diffEditor) diffEditor.updateOptions({ readOnly: readOnly });
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            monaco.editor.setTheme(theme);
+        }
+
+        function setSideBySide(enabled) {
+            if (diffEditor) {
+                diffEditor.updateOptions({ renderSideBySide: enabled });
+            }
+        }
+
+        // Diff navigation
+        let currentDiffIndex = -1;
+
+        function navigateNextDiff() {
+            if (!diffEditor) return JSON.stringify({index: -1, total: 0});
+            const changes = diffEditor.getLineChanges();
+            if (!changes || changes.length === 0) return JSON.stringify({index: -1, total: 0});
+
+            currentDiffIndex = (currentDiffIndex + 1) % changes.length;
+            const change = changes[currentDiffIndex];
+            const line = change.modifiedStartLineNumber || change.originalStartLineNumber;
+            diffEditor.getModifiedEditor().revealLineInCenter(line);
+
+            return JSON.stringify({index: currentDiffIndex, total: changes.length});
+        }
+
+        function navigatePrevDiff() {
+            if (!diffEditor) return JSON.stringify({index: -1, total: 0});
+            const changes = diffEditor.getLineChanges();
+            if (!changes || changes.length === 0) return JSON.stringify({index: -1, total: 0});
+
+            currentDiffIndex = currentDiffIndex <= 0 ? changes.length - 1 : currentDiffIndex - 1;
+            const change = changes[currentDiffIndex];
+            const line = change.modifiedStartLineNumber || change.originalStartLineNumber;
+            diffEditor.getModifiedEditor().revealLineInCenter(line);
+
+            return JSON.stringify({index: currentDiffIndex, total: changes.length});
+        }
+
+        function resetDiffNavigation() {
+            currentDiffIndex = -1;
+        }
+    </script>
+</body>
+</html>

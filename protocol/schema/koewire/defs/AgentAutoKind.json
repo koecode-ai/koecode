@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentAutoKind.json",
+  "title": "AgentAutoKind",
+  "description": "How an agent's Auto mode (`autoMode`) decides what runs without asking.\n\n- `classifier`: a model judges each action its rules do not settle (Claude Code's auto mode, Codex's Auto with its reviewer).\n- `sandbox`: actions run in a sandbox without asking; leaving it is judged or asked (no agent the engine knows has it today).\n- `rules`: the agent's own fixed allow and ask rules (no agent the engine knows has it today). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "classifier",
+    "sandbox",
+    "rules"
+  ]
+}

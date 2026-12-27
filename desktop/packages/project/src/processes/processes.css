@@ -1,0 +1,35 @@
+/* A process's state: the shared StatusDot at the tab's 7 px (the Mac's ProjectProcessStateStyle) and its words. */
+.koe-process-dot { --koe-ui-dot-size: var(--koe-dot-tab); }
+.koe-process-state, .koe-process-chip-label { display: inline-flex; align-items: center; gap: var(--koe-space-3); min-width: 0; }
+.koe-processes { flex: 1 1 0; display: flex; align-items: center; min-width: min-content; font-size: var(--koe-text-subheadline); color: var(--koe-text-secondary); } /* The processes in the room the project and its plans leave in the bar, at its right end (the Mac's ProjectBarView), 8 apart: the dot and the 11 px name, whole, with 5/2 padding and radius 4, then the 16 × 16 toggle 4 after it. */
+.koe-processes:has(.koe-process-chip) { min-width: var(--koe-processes-min-w); }
+.koe-process-chips { --koe-process-ring-room: calc(var(--koe-focus-ring-width) + var(--koe-focus-ring-offset)); display: flex; align-items: center; gap: var(--koe-space-4); max-width: 100%; padding: var(--koe-process-ring-room); margin: calc(-1 * var(--koe-process-ring-room)); margin-left: auto; } /* A sliding row (the shell's slidingRow.ts), with room for the focus ring that its overflow would clip. */
+.koe-process-chip { display: inline-flex; align-items: center; gap: var(--koe-space-2); flex: none; }
+.koe-process-chip-open, .koe-process-add { padding: var(--koe-space-1) var(--koe-space-3); border-radius: var(--koe-chip-radius); font-size: inherit; }
+.koe-process-chip:is([data-phase="running"], [data-phase="stopping"], [data-shown="true"]) .koe-process-chip-name { color: var(--koe-text); }
+.koe-process-state[data-phase="failed"] .koe-process-state-text, .koe-process-chip[data-phase="failed"] .koe-process-chip-name { color: var(--koe-system-red); }
+.koe-process-chip[data-shown="true"] .koe-process-chip-open { background: var(--koe-process-chip-shown-bg); font-weight: var(--koe-weight-semibold); }
+.koe-process-chip-toggle { width: var(--koe-process-chip-toggle); height: var(--koe-process-chip-toggle); padding: 0; }
+.koe-process-chip-toggle > .koe-ui-button-label { display: inline-flex; } /* The symbol in the middle of its 16 × 16 frame, not on the label's text baseline. */
+.koe-slot[data-slot="session.dock"]:has(> .koe-process-dock) { flex-shrink: 1; } /* The dock (the Mac's ProjectProcessesPanel) between the session's content and the project bar: no shadow, a line on top whose 8 px strip resizes it. A short window takes from it before the content goes under its minimum. */
+.koe-session:has(> .koe-slot > .koe-process-dock) > .koe-panels { min-height: var(--koe-dock-content-min-h); }
+.koe-process-dock { position: relative; flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; border-top: 1px solid var(--koe-separator); background: var(--koe-window-bg); color: var(--koe-text); }
+.koe-process-dock-edge { position: absolute; inset: 0 0 auto; z-index: 1; height: var(--koe-dock-edge-h); margin-top: calc(var(--koe-dock-edge-h) / -2); cursor: row-resize; }
+.koe-process-dock-edge:focus-visible { outline-offset: calc(-1 * var(--koe-focus-ring-width)); }
+.koe-process-dock-bar { flex: none; display: flex; align-items: center; gap: var(--koe-space-3); height: var(--koe-dock-bar-h); padding-inline: var(--koe-space-4); border-bottom: 1px solid var(--koe-separator); }
+.koe-process-dock-title { flex: none; display: inline-flex; align-items: center; gap: var(--koe-space-2); font-size: var(--koe-text-subheadline); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-process-dock-spacer { flex: 1; }
+.koe-process-dock-main { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+.koe-process-tools { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--koe-space-2); width: var(--koe-dock-tools-w); padding-block: var(--koe-space-3); border-right: 1px solid var(--koe-separator); }
+.koe-process-tools-separator { flex: none; width: var(--koe-dock-tools-separator-w); height: 1px; background: var(--koe-separator); }
+.koe-process-placeholder { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; padding: var(--koe-space-8); } /* The Mac's empty texts, centred; the output on the terminal's surface, whose view sets the text 6 px in. */
+.koe-processes-empty, .koe-processes-hint { margin: 0; max-width: var(--koe-empty-text-max); text-align: center; font-size: var(--koe-text-body); color: var(--koe-text-secondary); }
+.koe-process-output { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--koe-terminal-bg); }
+.koe-process-fields { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: var(--koe-space-5); } /* The editor (the Mac's ProjectProcessEditorSheet): the fields in `.formStyle(.columns)`, labels at the end of their column, the command monospaced, an error in callout red. The delete question is all in its title, as the Mac's confirmationDialog: the dialog's empty body is not drawn. */
+.koe-process-field { display: contents; }
+.koe-process-field > label { justify-self: end; }
+.koe-process-field > [data-code="true"] { font-family: var(--koe-font-mono); }
+.koe-process-editor-error { margin-top: var(--koe-space-8); color: var(--koe-system-red); font-size: var(--koe-text-callout); }
+.koe-process-delete > .koe-ui-dialog-body:empty { display: none; }
+/* A project's row in the sidebar: its running processes, a green capsule with ▶ and the count in mono semibold (the Mac's `ProjectProcessesBadge`). */
+.koe-project-processes { display: inline-flex; align-items: center; gap: var(--koe-space-1); padding: var(--koe-space-1) var(--koe-space-2); border-radius: var(--koe-radius-pill); color: var(--koe-system-green); background: color-mix(in srgb, var(--koe-system-green) 15%, transparent); font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); }

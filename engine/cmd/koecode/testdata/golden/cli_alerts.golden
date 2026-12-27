@@ -1,0 +1,50 @@
+### usage: koecode alerts
+--- stdout
+--- stderr
+usage: koecode alerts status | koecode alerts test
+--- exit 2
+
+### -h: koecode alerts -h
+--- stdout
+--- stderr
+usage: koecode alerts status | koecode alerts test
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode alerts api-token
+--- stdout
+--- stderr
+usage: koecode alerts status | koecode alerts test
+--- exit 2
+
+### absent: koecode alerts status
+--- stdout
+--- stderr
+error: no engine is running at <ABSENT> (start it with «koecode serve»): failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode alerts status
+--- stdout
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### works: koecode alerts status
+--- stdout
+This engine was built without KoeCode's push relay: devices get its alerts only while they are connected.
+
+Devices (1):
+  <DEVICE>  Phone  not registered
+--- stderr
+--- exit 0
+
+### works: koecode alerts test
+--- stdout
+Not sent. This engine was built without KoeCode's push relay: devices get its alerts only while they are connected.
+--- stderr
+Sending a test alert…
+--- exit 1
+

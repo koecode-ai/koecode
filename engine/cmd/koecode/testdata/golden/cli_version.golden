@@ -1,0 +1,27 @@
+### usage: koecode version extra
+--- stdout
+--- stderr
+unexpected arguments: extra
+--- exit 2
+
+### -h: koecode version -h
+--- stdout
+--- stderr
+Usage of version:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode version --nope
+--- stdout
+--- stderr
+flag provided but not defined: -nope
+Usage of version:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+

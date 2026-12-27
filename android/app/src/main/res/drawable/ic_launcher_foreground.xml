@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The adaptive icon's foreground: core and letter K in a 1024 px coordinate system.
+  Same viewport as ic_launcher_background.xml (150 units = 108 dp, the icon's 1024 px at 25..125), shrunk by 0.92
+  about the centre so the core's tail stays inside the 66 dp safe zone of every launcher mask.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="150"
+    android:viewportHeight="150">
+    <group
+        android:pivotX="75"
+        android:pivotY="75"
+        android:scaleX="0.92"
+        android:scaleY="0.92">
+        <group
+            android:translateX="25"
+            android:translateY="25"
+            android:scaleX="0.09765625"
+            android:scaleY="0.09765625">
+            <!-- Core -->
+            <path
+                android:fillColor="#05070C"
+                android:pathData="M204.8,204.8 L819.2,204.8 L819.2,778.24 L368.64,778.24 L204.8,921.6 Z" />
+            <!-- K -->
+            <path
+                android:fillColor="#F4F8FF"
+                android:pathData="M348.16,327.68 L420.978,327.68 L420.978,655.36 L348.16,655.36 Z" />
+            <path
+                android:fillColor="#F4F8FF"
+                android:pathData="M584.818,327.68 L675.84,327.68 L566.613,491.52 L675.84,655.36 L584.818,655.36 L466.489,491.52 Z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,954 @@
+{
+  "@@locale": "en",
+  "agent": "Agent",
+  "@agent": {
+    "x-same-text-reason": "The name of the agent field and picker of New session, without a colon (VoiceOver, iOS, Android and desktop)."
+  },
+  "agent_cannot_run_plans": "This agent can’t run unattended in plans.",
+  "agent_choice_with_state": "{agent} ({state})",
+  "@agent_choice_with_state": {
+    "placeholders": {
+      "agent": {"type": "string"},
+      "state": {"type": "string"}
+    }
+  },
+  "agent_gone": "That agent is no longer on this engine.",
+  "agent_is_default_reason": "It is the default agent; choose another one first.",
+  "agent_last_error": "Last error",
+  "agent_limitations": "Known limitations",
+  "agent_lock_no_plans": "This agent cannot run plans.",
+  "agent_mark_added_by_you": "Added by you",
+  "agent_mark_preview": "Preview",
+  "agent_mode_accept_edits_detail": "Edits run without asking; commands ask.",
+  "agent_mode_auto": "Auto",
+  "agent_mode_auto_detail": "The agent decides what runs without asking, with its own safety checks.",
+  "agent_mode_bypass": "Full access",
+  "agent_mode_bypass_detail": "Nothing asks. Use with care.",
+  "agent_mode_default": "Ask",
+  "agent_mode_default_detail": "Asks before edits and commands.",
+  "agent_mode_plan": "Read only",
+  "agent_mode_plan_detail": "Reads and plans, but changes nothing.",
+  "agent_model_agents_default": "Default",
+  "agent_none_available": "No agent can run on this engine.",
+  "agent_not_installed_hint": "Install {agent} on the engine's computer to use it.",
+  "@agent_not_installed_hint": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_not_installed_note": "{agent} is not installed on the engine's computer. Install it there to create sessions with it.",
+  "@agent_not_installed_note": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_remove_confirm": "Remove {agent}?",
+  "@agent_remove_confirm": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_settings_write_failed": "The change was not saved: {reason}",
+  "@agent_settings_write_failed": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "agent_show_in_new_session": "Show in New session",
+  "agent_sign_in_hint": "Sign in to {agent} with its own command on the engine's computer.",
+  "@agent_sign_in_hint": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_signed_out_note": "{agent} is not signed in. Sign in with its own command on the engine's computer, then choose it again.",
+  "@agent_signed_out_note": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_state_not_installed": "Not installed",
+  "agent_state_signed_out": "Not signed in",
+  "agent_state_unavailable": "Unavailable",
+  "@agent_state_unavailable": {
+    "x-same-text-reason": "The state of an agent that cannot run on the engine, in the agent pickers."
+  },
+  "agent_terminal": "Agent Terminal",
+  "agent_terminal_closed": "The agent's terminal closed",
+  "agent_terminal_unavailable": "This agent has no terminal",
+  "agent_unavailable_note": "{agent} cannot run on the engine now.",
+  "@agent_unavailable_note": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agent_use_in_plans": "Use in plans",
+  "agent_user_command": "Command",
+  "@agent_user_command": {
+    "x-same-text-reason": "The command line of an agent the user added, shown on its settings page."
+  },
+  "agent_with_status": "{agent} — {status}",
+  "@agent_with_status": {
+    "placeholders": {
+      "agent": {"type": "string"},
+      "status": {"type": "string"}
+    }
+  },
+  "agents_add_agent": "Add agent",
+  "agents_add_agent_command": "Command",
+  "@agents_add_agent_command": {
+    "x-same-text-reason": "The field where the command is written in the Add agent form."
+  },
+  "agents_add_agent_confirm": "Add",
+  "@agents_add_agent_confirm": {
+    "x-same-text-reason": "The button that adds the agent in the Add agent sheet of the agents settings."
+  },
+  "agents_add_agent_name": "Name",
+  "@agents_add_agent_name": {
+    "x-same-text-reason": "The name field of the Add agent form."
+  },
+  "agents_add_command_hint": "The command that starts it in ACP mode, such as “qwen --acp”.",
+  "agents_add_command_placeholder": "qwen --acp",
+  "agents_add_in_engine": "Add agent on {engine}",
+  "@agents_add_in_engine": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "agents_add_intro": "For an agent missing from the list. It must be installed and support ACP.",
+  "agents_add_name_placeholder": "Qwen Code",
+  "agents_add_unavailable": "This connection cannot add agents to this engine.",
+  "agents_added_hint": "It’s on the list and ready for new sessions.",
+  "agents_check_again": "Find agents",
+  "agents_check_failed": "Couldn’t add agent",
+  "agents_check_success": "Added {agent}",
+  "@agents_check_success": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agents_checking_command": "Checking that it works…",
+  "agents_co_authorship": "Co-authorship",
+  "agents_co_authorship_footer": "On commits and pull requests. Applies to all agents.",
+  "agents_co_authorship_toggle": "Credit the agent as co-author",
+  "agents_default_plan_agent": "Agent for plans",
+  "agents_default_session_agent": "Agent for new sessions",
+  "agents_default_summary": "Default model",
+  "agents_defaults_section": "Defaults",
+  "agents_detected_none": "No other agent is installed on this engine.",
+  "agents_effort": "Effort",
+  "agents_effort_summary": "{level} effort",
+  "@agents_effort_summary": {
+    "placeholders": {
+      "level": {"type": "string"}
+    }
+  },
+  "agents_engine": "Engine",
+  "@agents_engine": {
+    "x-same-text-reason": "The picker of the engine whose agents (or whose Koe) the settings show."
+  },
+  "agents_hidden_summary": "Hidden in New Session",
+  "agents_in_engine": "Agents on {engine}",
+  "@agents_in_engine": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "agents_koe_hint": "The agent Koe uses. Only compatible agents appear.",
+  "agents_load_failed": "The engine's agents could not be read.",
+  "agents_loading": "Loading the agents…",
+  "agents_local_context": "this computer",
+  "agents_model_label": "Model",
+  "agents_no_engine": "Pair an engine to see its agents.",
+  "agents_none_available": "No agent is available on this engine. Install one on the engine's computer, then press «Verify again».",
+  "agents_none_new": "No new agents",
+  "agents_not_offered": "{agent} (not available)",
+  "@agents_not_offered": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "agents_offline": "The engine is not connected: this is what it said last, and nothing can be changed until it comes back.",
+  "agents_other_agents": "Other agents",
+  "agents_permissions_label": "Permissions",
+  "agents_plan_agent": "Agent of plans",
+  "agents_plan_hint": "For steps without an agent of their own.",
+  "agents_plans_summary": "Excluded from plans",
+  "agents_read_only": "This connection cannot change the agents' settings of this engine.",
+  "agents_remove_action": "Remove agent…",
+  "agents_remove_button": "Remove",
+  "agents_remove_detail": "Saved sessions using this agent will no longer start. The program stays installed.",
+  "agents_remove_unavailable": "This connection cannot remove agents from this engine right now.",
+  "agents_searching_now": "Searching…",
+  "agents_session_agent": "Agent of new sessions",
+  "agents_session_hint": "Selected when you create a session.",
+  "agents_settings_title": "Agents",
+  "@agents_settings_title": {
+    "x-same-text-reason": "The title of the settings of the agents."
+  },
+  "attention_permission": "Asks for permission",
+  "attention_question": "Has a question",
+  "attention_replied": "Replied",
+  "attention_waiting": "Waiting for you",
+  "@attention_waiting": {
+    "x-same-text-reason": "The reason of an item in the waiting list when it waits for something other than a permission, a question, a block or a plan."
+  },
+  "block_reason_agent_dialog": "agent dialog",
+  "block_reason_agent_exited": "the agent exited",
+  "block_reason_auto_mode_denied": "auto mode denied an action",
+  "block_reason_credentials": "sign-in required",
+  "block_reason_message_not_delivered": "message not delivered",
+  "block_reason_network": "No connection to the agent’s service",
+  "block_reason_plan_needs_attention": "its plan needs something",
+  "block_reason_service": "service down",
+  "block_reason_startup_dialog": "startup dialog",
+  "block_reason_usage_limit": "out of credits or usage limit",
+  "claude_code": "Claude Code",
+  "close": "Close",
+  "close_session": "Close session",
+  "close_session_processing_confirm": "The agent is currently working. Are you sure you want to close this session?",
+  "close_terminal": "Close terminal",
+  "close_terminal_confirm": "This will close the terminal and terminate any running processes.",
+  "compacting_context": "Compacting context...",
+  "compacting_session": "Compacting session.",
+  "@compacting_session": {
+    "x-same-text-reason": "The status and the chat's note while the agent compacts, shown in the interface's language; spoken_compacting_session is what the voice says, in the voice's language."
+  },
+  "create_session_agent_none": "This engine has no agent ready to run.",
+  "create_session_agents_loading": "Loading the engine's agents…",
+  "create_session_folder_note": "The folder's absolute path on the engine's machine.",
+  "create_session_name_hint": "Optional: the folder's name by default",
+  "delete_session": "Delete session",
+  "delete_session_confirm_named": "Remove ''{name}' from KoeCode? Its folder and its conversations are kept: you can pick them up with /resume from another session of the same folder.",
+  "@delete_session_confirm_named": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "dot_joined": "{first} · {second}",
+  "@dot_joined": {
+    "placeholders": {
+      "first": {"type": "string"},
+      "second": {"type": "string"}
+    }
+  },
+  "duplicate_session": "Duplicate session",
+  "effort_high": "High",
+  "effort_low": "Low",
+  "effort_max": "Max",
+  "effort_medium": "Medium",
+  "effort_xhigh": "Extra high",
+  "hide_details": "Hide details",
+  "inactive": "Inactive",
+  "inbox_answer_question_progress": "Question {number} of {count}",
+  "@inbox_answer_question_progress": {
+    "placeholders": {
+      "number": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
+  "inbox_answer_recommended": "Recommended",
+  "@inbox_answer_recommended": {
+    "x-same-text-reason": "The mark on the option the agent recommends in a question («Recomendada»: la opción)."
+  },
+  "initializing_voice_recognition": "Initializing voice recognition...",
+  "model_default": "Default",
+  "@model_default": {
+    "description": "The first model of «New session» and «New project», and the model of a plan's step nobody chose one for: none is chosen, and the agent runs its own.",
+    "x-same-text-reason": "The agent's default model, not the system's sound."
+  },
+  "model_default_named": "Default ({model})",
+  "@model_default_named": {
+    "description": "«Default» in the model menu of «New session», with the model the session would run.",
+    "placeholders": {
+      "model": {"type": "string"}
+    }
+  },
+  "model_load_error": "Error loading voice models",
+  "model_other_versions": "Other versions…",
+  "new_project": "New project",
+  "@new_project": {
+    "x-same-text-reason": "The title of the New project sheet and dialog, and its menu entry where nothing more is asked."
+  },
+  "new_project_continue": "Continue",
+  "@new_project_continue": {
+    "x-same-text-reason": "The button that goes to the next step of the New project sheet."
+  },
+  "new_project_ellipsis": "New project…",
+  "@new_project_ellipsis": {
+    "x-same-text-reason": "The command that opens the New project sheet from a list or picker; its ellipsis says a sheet follows."
+  },
+  "new_project_folder": "Root folder",
+  "@new_project_folder": {
+    "x-same-text-reason": "The root folder field of the New project dialog."
+  },
+  "new_project_folder_taken": "This folder is already the root of “{project}”.",
+  "@new_project_folder_taken": {
+    "placeholders": {
+      "project": {"type": "string"}
+    }
+  },
+  "new_project_for_session_note": "You'll come back here to set up its session: the project is created with it.",
+  "new_project_picture": "Picture",
+  "new_project_use_image": "Use {file}",
+  "@new_project_use_image": {
+    "placeholders": {
+      "file": {"type": "string"}
+    }
+  },
+  "new_session": "New session",
+  "new_session_creating": "Creating…",
+  "new_session_engine_offline": "Without a connection to the engine there is no project or agent to choose.",
+  "new_session_engine_offline_other": "Without a connection to the engine there is no project or agent to choose. Try again or choose another engine.",
+  "new_session_field_agent": "Agent:",
+  "@new_session_field_agent": {
+    "x-same-text-reason": "The visible label of the agent row in the Mac's New session form, written with the colon of a Mac form label."
+  },
+  "new_session_field_engine": "Engine:",
+  "@new_session_field_engine": {
+    "x-same-text-reason": "The visible label of the engine row in the Mac's New session form, written with the colon of a Mac form label."
+  },
+  "new_session_field_model": "Model:",
+  "@new_session_field_model": {
+    "x-same-text-reason": "The visible label of the model row in the Mac's New session form, written with the colon of a Mac form label."
+  },
+  "new_session_field_project": "Project:",
+  "@new_session_field_project": {
+    "x-same-text-reason": "The visible label of the project row in the Mac's New session form, written with the colon of a Mac form label."
+  },
+  "new_session_folder": "Folder",
+  "@new_session_folder": {
+    "x-same-text-reason": "The folder field of the New session dialog on the desktop and Android."
+  },
+  "new_session_folder_hint": "/home/you/project",
+  "new_session_folder_no_project": "This folder isn't in any project. Create one with it, and this session will be its main session.",
+  "new_session_folder_outside": "Choose a folder inside “{folder}”.",
+  "@new_session_folder_outside": {
+    "placeholders": {
+      "folder": {"type": "string"}
+    }
+  },
+  "new_session_in_new_project": "In the new project “{project}”, created with this session",
+  "@new_session_in_new_project": {
+    "placeholders": {
+      "project": {"type": "string"}
+    }
+  },
+  "new_session_in_project": "In the project “{project}”",
+  "@new_session_in_project": {
+    "placeholders": {
+      "project": {"type": "string"}
+    }
+  },
+  "new_session_invalid_folder": "The engine does not accept that folder. Write the absolute path of a folder on its machine.",
+  "new_session_more_agents": "More agents…",
+  "new_session_name": "Name",
+  "@new_session_name": {
+    "x-same-text-reason": "The name field of the New session dialog on the desktop."
+  },
+  "new_session_name_optional": "Optional",
+  "new_session_no_engine": "No connected engine can create sessions.",
+  "new_session_no_folder": "No folder chosen",
+  "new_session_no_project": "This folder isn't in any project of this engine.",
+  "new_session_no_projects": "This engine has no projects yet. Create one to start.",
+  "new_session_note": "The name is optional. The session will work in the project's root folder.",
+  "new_session_other_folder": "Other folder…",
+  "new_session_remote_folder_note": "The session works in the project's folder on that engine's machine.",
+  "next": "Next",
+  "next_session": "Next Session",
+  "next_session_needing_you": "Next Thing Waiting for You",
+  "no_active_sessions": "No active sessions",
+  "no_projects": "No projects",
+  "no_session": "No session",
+  "no_session_selected": "No session selected",
+  "no_session_selected_footer": "Choose a session in the sidebar, or create a new one.",
+  "no_sessions": "No sessions",
+  "open_inactive_session": "Open inactive session",
+  "open_sessions_in": "Open sessions in",
+  "open_sessions_in_chat": "Chat",
+  "open_sessions_in_computer_description": "Only on this computer. You can switch views at any time in each session.",
+  "open_sessions_in_device_description": "Only on this device. You can switch views at any time in each session.",
+  "open_sessions_in_terminal": "Terminal",
+  "@open_sessions_in_terminal": {
+    "x-same-text-reason": "The option of the General settings that opens sessions in the terminal view."
+  },
+  "pane_no_session": "Choose a session",
+  "pane_no_session_detail": "It opens here, next to the list.",
+  "panel_announce_closed": "Panel closed: {tab}",
+  "@panel_announce_closed": {
+    "description": "Said by the screen reader (a live region) when a panel of a session's window closes, from its menu, a shortcut or the title's island.",
+    "placeholders": {
+      "tab": {"type": "string", "description": "The name of the tab of that panel", "example": "Files"}
+    }
+  },
+  "panel_announce_moved": "Moved to another panel: {tab}",
+  "@panel_announce_moved": {
+    "description": "Said by the screen reader (a live region) when a tab dropped on the center of another panel of a session's window takes its place.",
+    "placeholders": {
+      "tab": {"type": "string", "description": "The name of the tab of that panel", "example": "Files"}
+    }
+  },
+  "panel_announce_split": "New panel: {tab}",
+  "@panel_announce_split": {
+    "description": "Said by the screen reader (a live region) when a tab opens in a new panel of a session's window: split from the menu, a shortcut, Ctrl+click or a drop on a panel's edge.",
+    "placeholders": {
+      "tab": {"type": "string", "description": "The name of the tab of that panel", "example": "Files"}
+    }
+  },
+  "panel_divider_label": "Divider between {before} and {after}",
+  "@panel_divider_label": {
+    "description": "VoiceOver label of the line between two panels of a session's window, which can be dragged or adjusted to resize them.",
+    "placeholders": {
+      "before": {"type": "string", "description": "The panels on its left or above it, by their tabs' names", "example": "Files"},
+      "after": {"type": "string", "description": "The panels on its right or below it, by their tabs' names", "example": "Agent"}
+    }
+  },
+  "panel_divider_value": "{percent}%",
+  "@panel_divider_value": {
+    "description": "VoiceOver value of the line between two panels: the share of the split the panel on its left or above it takes.",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "panel_drop_target": "the session's panels",
+  "@panel_drop_target": {
+    "description": "What the screen reader's announcements of a session tab being dragged call the place over the panels it can be dropped on, as in «Git is over the session's panels.» (drag_announce_over_zone)."
+  },
+  "panel_focus_down": "Panel below",
+  "@panel_focus_down": {
+    "description": "Window menu command (⌥⌘↓): the focus to the panel below the focused one."
+  },
+  "panel_focus_left": "Panel on the left",
+  "@panel_focus_left": {
+    "description": "Window menu command (⌥⌘←): the focus to the panel on the left of the focused one."
+  },
+  "panel_focus_right": "Panel on the right",
+  "@panel_focus_right": {
+    "description": "Window menu command (⌥⌘→): the focus to the panel on the right of the focused one."
+  },
+  "panel_focus_up": "Panel above",
+  "@panel_focus_up": {
+    "description": "Window menu command (⌥⌘↑): the focus to the panel above the focused one."
+  },
+  "panel_split_down": "Split down",
+  "@panel_split_down": {
+    "description": "Entry of a session tab's menu and of the Window menu: the tab in a new panel below the focused one."
+  },
+  "panel_split_left": "Split left",
+  "@panel_split_left": {
+    "description": "Entry of a session tab's menu: the tab in a new panel on the left of the focused one."
+  },
+  "panel_split_right": "Split right",
+  "@panel_split_right": {
+    "description": "Entry of a session tab's menu and of the Window menu: the tab in a new panel on the right of the focused one."
+  },
+  "panel_split_up": "Split up",
+  "@panel_split_up": {
+    "description": "Entry of a session tab's menu: the tab in a new panel above the focused one."
+  },
+  "panel_whole_window": "Whole window",
+  "@panel_whole_window": {
+    "description": "Submenu of a session tab's menu, with two panels or more: its «Split left», «Split right», «Split up» and «Split down» put the tab in a new panel on that whole side of the window, beside all the others."
+  },
+  "permission_allowed": "Allowed",
+  "@permission_allowed": {
+    "x-same-text-reason": "The outcome of a permission card in the chat when it was allowed («Permitido»: el permiso)."
+  },
+  "permission_allowed_always": "Always allowed",
+  "permission_closed": "Closed",
+  "permission_denied": "Denied",
+  "@permission_denied": {
+    "x-same-text-reason": "The outcome of a permission card in the chat when the user rejected it («Rechazado»: el permiso)."
+  },
+  "permission_mode_accept_edits": "Accept Edits",
+  "permission_mode_accept_edits_desc": "Auto-accept file edits, still prompt for shell commands",
+  "permission_mode_auto": "Auto Mode",
+  "permission_mode_auto_desc": "Claude decides permissions automatically with safety checks",
+  "permission_mode_bypass": "Bypass Permissions",
+  "permission_mode_bypass_desc": "Skip all permission prompts (use with caution)",
+  "permission_mode_default": "Default",
+  "@permission_mode_default": {
+    "x-same-text-reason": "The name of the agent's default permission mode."
+  },
+  "permission_mode_default_desc": "Standard permission prompts for all operations",
+  "permission_pending": "Waiting for an answer",
+  "permission_required": "Permission required",
+  "permission_tool": "Permission: {tool}",
+  "@permission_tool": {
+    "placeholders": {
+      "tool": {"type": "string"}
+    }
+  },
+  "picture_from_files": "Files",
+  "@picture_from_files": {
+    "x-same-text-reason": "The place to choose a project's picture from: the system's Files."
+  },
+  "picture_from_photos": "Photos",
+  "previous": "Previous",
+  "previous_session": "Previous Session",
+  "processing": "Processing...",
+  "@processing": {
+    "x-same-text-reason": "The status of the voice line and of a session while the agent works on a turn."
+  },
+  "project": "Project",
+  "@project": {
+    "x-same-text-reason": "The name of the project field and picker of New session, and of a session's details, without a colon."
+  },
+  "project_actions": "Project actions",
+  "project_agent": "Project agent",
+  "project_agent_note": "The one its new sessions will use. You can choose another in each of them.",
+  "project_color": "Color",
+  "@project_color": {
+    "x-same-text-reason": "The color that marks a project in the lists."
+  },
+  "project_color_gray": "Gray",
+  "project_color_green": "Green",
+  "project_color_red": "Red",
+  "project_color_yellow": "Yellow",
+  "project_context": "Project context",
+  "project_context_changed": "Changed {when}",
+  "@project_context_changed": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When the project's context was changed («Cambiado»: el contexto)."
+  },
+  "project_context_changed_by_koe": "Changed {when} by Koe",
+  "@project_context_changed_by_koe": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When Koe changed the project's context («Cambiado»: el contexto)."
+  },
+  "project_context_changed_by_orchestrator": "Changed {when} by the orchestrator",
+  "@project_context_changed_by_orchestrator": {
+    "placeholders": {
+      "when": {"type": "string"}
+    }
+  },
+  "project_context_changed_by_session": "Changed {when} by the session “{session}”",
+  "@project_context_changed_by_session": {
+    "placeholders": {
+      "when": {"type": "string"},
+      "session": {"type": "string"}
+    },
+    "x-same-text-reason": "When a session changed the project's context («Cambiado»: el contexto)."
+  },
+  "project_context_changed_by_user": "Changed {when} by you",
+  "@project_context_changed_by_user": {
+    "placeholders": {
+      "when": {"type": "string"}
+    },
+    "x-same-text-reason": "When the user changed the project's context («Cambiado»: el contexto)."
+  },
+  "project_context_changed_while_editing": "The context changed while you were editing it. Saving replaces it with your version.",
+  "project_context_discard": "Discard",
+  "@project_context_discard": {
+    "x-same-text-reason": "The button that drops the edits of the project's context or a knowledge entry."
+  },
+  "project_context_discard_title": "Discard your changes?",
+  "project_context_empty_message": "Say what the project is about, who it's for and how its parts fit together: every session reads it when it starts. Markdown works.",
+  "project_context_empty_title": "This project has no context yet",
+  "project_context_explanation": "It's added to the instructions of every session of this project and of its plan agents when they start. Sessions already running get it once they're closed and opened again.",
+  "project_context_keep_editing": "Keep editing",
+  "project_context_length": "{count} / {limit} characters",
+  "@project_context_length": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "limit": {"type": "int"}
+    }
+  },
+  "project_context_saved": "Saved.",
+  "project_context_saved_one_running": "Saved. One running session keeps the previous context until it's closed and opened again.",
+  "project_context_saved_running": "Saved. {count} running sessions keep the previous context until they're closed and opened again.",
+  "@project_context_saved_running": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "project_context_too_long": "Only the first {limit} characters will be saved",
+  "@project_context_too_long": {
+    "placeholders": {
+      "limit": {"type": "int"}
+    }
+  },
+  "project_context_use_new": "Use the new one",
+  "@project_context_use_new": {
+    "x-same-text-reason": "The button that takes the newer version of the project's context («Usar el nuevo»: el contexto)."
+  },
+  "project_context_write": "Write the context",
+  "project_create_failed_title": "Could not create the project “{name}”",
+  "@project_create_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "project_customize": "Customize",
+  "project_delete_failed": "{error}. {problem}",
+  "@project_delete_failed": {
+    "placeholders": {
+      "error": {"type": "string"},
+      "problem": {"type": "string"}
+    }
+  },
+  "project_delete_failed_title": "Could not delete the project “{name}”",
+  "@project_delete_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "project_icon": "Icon",
+  "@project_icon": {
+    "x-same-text-reason": "The title of the project's icon picker and of its field."
+  },
+  "project_icon_choose": "Icon…",
+  "@project_icon_choose": {
+    "x-same-text-reason": "The context-menu item that opens the icon picker; its ellipsis says a picker follows."
+  },
+  "project_image_rejected": "The engine did not accept the picture: it must be a PNG, JPEG or GIF of at most 8192 pixels.",
+  "project_main_session_failed_title": "Could not set the main session of “{name}”",
+  "@project_main_session_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "project_more": "More",
+  "project_name": "Project name",
+  "project_open_folder_failed": "The folder could not be opened.",
+  "project_open_in_explorer": "Open in File Explorer",
+  "project_open_in_file_manager": "Open in File Manager",
+  "project_open_in_finder": "Open in Finder",
+  "project_overview": "View project",
+  "project_picture_change": "Change…",
+  "@project_picture_change": {
+    "x-same-text-reason": "The button that changes the picture chosen in the New project dialog."
+  },
+  "project_picture_note": "Shown instead of the icon. PNG, JPEG or GIF.",
+  "project_picture_remove": "Remove",
+  "@project_picture_remove": {
+    "x-same-text-reason": "The button that removes the picture chosen in the New project dialog."
+  },
+  "project_picture_select": "Choose picture…",
+  "project_plans_placeholder": "This project has no plan yet. Ask Koe for one, e.g. “let's plan the migration”, and its steps and how they go will show up here.",
+  "project_processes": "Project processes",
+  "project_reorder_failed_title": "Could not change the order of the projects",
+  "project_root_change_failed": "Couldn't change the root folder",
+  "project_root_folder": "Root folder...",
+  "@project_root_folder": {
+    "x-same-text-reason": "The context-menu item of a project that changes its root folder; its ellipsis says a folder picker follows."
+  },
+  "project_root_kept_by_engine": "The root folder of “{project}” cannot be changed: the engine keeps it as the project was created.",
+  "@project_root_kept_by_engine": {
+    "placeholders": {
+      "project": {"type": "string"}
+    }
+  },
+  "project_root_main_session_running": "The project's main session moves with its folder. Close it before changing it.",
+  "project_sessions_running": "{count} running",
+  "@project_sessions_running": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "project_tab_context": "Context",
+  "@project_tab_context": {
+    "x-same-text-reason": "The Context tab of a project."
+  },
+  "project_tab_mcp": "MCP",
+  "project_tab_plan": "Plan",
+  "@project_tab_plan": {
+    "x-same-text-reason": "The Plan tab of a project."
+  },
+  "project_tab_processes": "Processes",
+  "project_update_failed_title": "Could not save the changes to “{name}”",
+  "@project_update_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "projects": "Projects",
+  "provider_codex": "Codex",
+  "provider_opencode": "OpenCode",
+  "rename": "Rename",
+  "rename_project": "Rename project",
+  "rename_session": "Rename session",
+  "restore_sessions": "Restore sessions on launch",
+  "restore_sessions_description": "Reopen the sessions that were active when you closed the app.",
+  "select_session": "Select a session",
+  "session": "Session",
+  "@session": {
+    "x-same-text-reason": "The session itself as a heading: the desktop's session details and an Android chat's title before a session is chosen."
+  },
+  "session_action_failed": "The engine did not do it. Try again.",
+  "session_actions": "Session actions",
+  "session_agent": "Agent: {agent}",
+  "@session_agent": {
+    "placeholders": {
+      "agent": {"type": "string"}
+    }
+  },
+  "session_attached": "Attached to the background session",
+  "session_blocked": "Blocked",
+  "session_blocked_retry": "{blocked} · available again: {time}",
+  "@session_blocked_retry": {
+    "placeholders": {
+      "blocked": {"type": "string"},
+      "time": {"type": "string"}
+    }
+  },
+  "session_blocked_with_reason": "Blocked: {reason}",
+  "@session_blocked_with_reason": {
+    "placeholders": {
+      "reason": {"type": "string"}
+    }
+  },
+  "session_clear_failed_title": "Could not clear the session “{name}”",
+  "@session_clear_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "session_close_failed_title": "Could not close the session “{name}”",
+  "@session_close_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "session_copy_name": "{session} (copy)",
+  "@session_copy_name": {
+    "placeholders": {
+      "session": {"type": "string"}
+    }
+  },
+  "session_count": "{count, plural, one {{count} session} other {{count} sessions}}",
+  "@session_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "session_create_failed_title": "Could not create the session “{name}”",
+  "@session_create_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "session_delete_failed_title": "Could not delete the session “{name}”",
+  "@session_delete_failed_title": {
+    "placeholders": {
+      "name": {"type": "string"}
+    }
+  },
+  "session_dismiss": "Mark as seen",
+  "session_ended": "Session ended",
+  "session_finished_while_away": "Agent finished while you were away",
+  "session_list_view_picker": "List view",
+  "session_mark_read": "Mark as read",
+  "session_name": "Session name",
+  "session_no_project_reason": "The session has no project, and the engine keeps sessions per project.",
+  "session_phase_closing": "Closing…",
+  "session_phase_stopped": "Stopped",
+  "@session_phase_stopped": {
+    "x-same-text-reason": "The phase of a session that is stopped («Detenida»: la sesión)."
+  },
+  "session_resumed": "Session resumed",
+  "session_sign_in": "{agent} needs you to sign in",
+  "@session_sign_in": {"placeholders": {"agent": {"type": "string"}}},
+  "session_sign_in_command": "Open a terminal on {computer}, run this command, then select Retry.",
+  "@session_sign_in_command": {"placeholders": {"computer": {"type": "string"}}},
+  "session_sign_in_command_local": "Open a terminal on this computer, run this command, then select Retry.",
+  "session_sign_in_host": "Sign in to {agent} on {computer}, then select Retry.",
+  "@session_sign_in_host": {"placeholders": {"agent": {"type": "string"}, "computer": {"type": "string"}}},
+  "session_sign_in_local": "Sign in to {agent} on this computer, then select Retry.",
+  "@session_sign_in_local": {"placeholders": {"agent": {"type": "string"}}},
+  "session_start": "Start",
+  "@session_start": {
+    "x-same-text-reason": "The action that starts a stopped session («Iniciar»)."
+  },
+  "session_started": "Session started",
+  "session_tab_files": "Files",
+  "@session_tab_files": {
+    "x-same-text-reason": "The tab of a session with its project's files."
+  },
+  "session_tab_git": "Git",
+  "session_tab_shell": "Shell",
+  "session_tab_web": "Web",
+  "@session_tab_web": {
+    "x-same-text-reason": "The Web tab of a session, with its browser preview."
+  },
+  "session_tabs": "Session tabs",
+  "session_unavailable": "Unavailable",
+  "@session_unavailable": {
+    "x-same-text-reason": "The note in the chat of a session that the engine cannot reach now."
+  },
+  "session_view_terminal": "Terminal",
+  "@session_view_terminal": {
+    "x-same-text-reason": "The spoken name of the terminal button of a session's title bar on the Mac."
+  },
+  "sessions": "Sessions",
+  "@sessions": {
+    "x-same-text-reason": "The title of the list of sessions."
+  },
+  "sessions_empty_message": "Pair an engine to get started",
+  "sessions_section": "Sessions",
+  "@sessions_section": {
+    "x-same-text-reason": "The Sessions section of the General settings."
+  },
+  "show_details": "Show details",
+  "start_on_use": "Start each session when you use it",
+  "start_on_use_description": "Sessions stay open, and their agents start when you enter a session or send it a message. This helps KoeCode open faster and use less memory.",
+  "starting": "Starting...",
+  "@starting": {
+    "x-same-text-reason": "The state of pairing and of a session while it starts («Iniciando...»)."
+  },
+  "starting_session": "Starting session...",
+  "status_note": "Note",
+  "@status_note": {
+    "x-same-text-reason": "The label of a note the engine adds to the chat when it brings no text of its own."
+  },
+  "subagent_current_tool": "Running {tool}",
+  "@subagent_current_tool": {
+    "placeholders": {
+      "tool": {"type": "string"}
+    }
+  },
+  "subagent_finished": "Done",
+  "@subagent_finished": {
+    "x-same-text-reason": "The state of a subagent in the chat once it has finished («Terminado»)."
+  },
+  "subagent_report_title": "Subagent report",
+  "subagent_tool_count": "{count, plural, one {{count} tool} other {{count} tools}}",
+  "@subagent_tool_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "subagent_type_claude_code_guide": "Claude Code guide",
+  "subagent_type_explore": "Exploration",
+  "subagent_type_general_purpose": "General subagent",
+  "subagent_type_plan": "Planning",
+  "subagent_type_statusline_setup": "Status line setup",
+  "subagent_working": "Working",
+  "@subagent_working": {
+    "x-same-text-reason": "A subagent's state, on its card in the chat."
+  },
+  "subagents_working": "Subagents working...",
+  "tab_context_close_panel": "Close panel",
+  "tab_tooltip_split": "{label} — drag, ⌘+click or right-click to split",
+  "@tab_tooltip_split": {
+    "placeholders": {
+      "label": {"type": "string"}
+    }
+  },
+  "tab_tooltip_split_ctrl": "{label} — drag, Ctrl+click or right-click to split",
+  "@tab_tooltip_split_ctrl": {
+    "placeholders": {
+      "label": {"type": "string"}
+    },
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Ctrl+click is the gesture of Windows and Linux; the Mac uses ⌘ and the phones touch."
+  },
+  "usage_cache_read": "Cache read",
+  "usage_cache_write": "Cache write",
+  "usage_compaction_window": "Auto-compact window",
+  "usage_compaction_window_help": "{percent} of the auto-compact window",
+  "@usage_compaction_window_help": {
+    "placeholders": {
+      "percent": {"type": "string"}
+    }
+  },
+  "usage_compaction_window_note": "The agent compacts before 100%, and also when the session has been idle for a while.",
+  "usage_compaction_window_used": "{percent} used",
+  "@usage_compaction_window_used": {
+    "placeholders": {
+      "percent": {"type": "string"}
+    }
+  },
+  "usage_context": "Context",
+  "@usage_context": {
+    "x-same-text-reason": "The row of the session's usage with the tokens of its context window."
+  },
+  "usage_cost": "Cost",
+  "usage_count_millions": "{millions}M",
+  "@usage_count_millions": {
+    "placeholders": {
+      "millions": {"type": "string"}
+    },
+    "x-same-text-reason": "A count of tokens in millions («M»)."
+  },
+  "usage_count_thousands": "{thousands}K",
+  "@usage_count_thousands": {
+    "placeholders": {
+      "thousands": {"type": "string"}
+    }
+  },
+  "usage_credits": "{amount} credits",
+  "@usage_credits": {
+    "placeholders": {
+      "amount": {"type": "string"}
+    }
+  },
+  "usage_input": "Input",
+  "@usage_input": {
+    "x-same-text-reason": "The row of the session's usage with the input tokens."
+  },
+  "usage_model": "Model",
+  "@usage_model": {
+    "x-same-text-reason": "The model of a session, a step or a project, beside its value or over its column."
+  },
+  "usage_output": "Output",
+  "usage_resets_in": "Resets in {left} · {when}",
+  "@usage_resets_in": {
+    "placeholders": {
+      "left": {"type": "string"},
+      "when": {"type": "string"}
+    }
+  },
+  "usage_sheet_title": "Usage",
+  "usage_show_detail": "Show usage",
+  "usage_title": "Token usage",
+  "usage_unavailable": "The agent has not reported its usage yet",
+  "usage_view_full": "View full usage",
+  "waiting": "Waiting...",
+  "waiting_accessibility_count": "{title}, {count}",
+  "@waiting_accessibility_count": {
+    "placeholders": {
+      "title": {"type": "string"},
+      "count": {"type": "int"}
+    }
+  },
+  "waiting_answer": "Waiting for your answer",
+  "waiting_connection": "Waiting for connection",
+  "waiting_dialog_on_screen": "Seems to be waiting in its terminal",
+  "waiting_empty_title": "Nothing is waiting for you",
+  "waiting_escalation_answer": "Your answer",
+  "waiting_escalation_answer_failed": "The answer did not reach the engine",
+  "waiting_escalation_answer_placeholder": "Answer in your own words",
+  "waiting_escalation_done": "Done",
+  "@waiting_escalation_done": {
+    "x-same-text-reason": "The button of a waiting item that says the request is dealt with, without choosing an option."
+  },
+  "waiting_escalation_go_to_session": "Go to the Session",
+  "waiting_escalation_options": "Options",
+  "waiting_escalation_send": "Send",
+  "@waiting_escalation_send": {
+    "x-same-text-reason": "The button that sends the written answer of a waiting item."
+  },
+  "waiting_for_background_work": "Waiting for its background work",
+  "waiting_for_user": "Waiting for you",
+  "@waiting_for_user": {
+    "x-same-text-reason": "The phase of a session waiting for the user, in the status bar and the session rows."
+  },
+  "waiting_kind_escalation": "Koe asks you",
+  "waiting_kind_plan": "Plan",
+  "@waiting_kind_plan": {
+    "x-same-text-reason": "The kind of a waiting item that comes from a plan."
+  },
+  "waiting_kind_session": "Session",
+  "@waiting_kind_session": {
+    "x-same-text-reason": "The kind of a waiting item that comes from a session."
+  },
+  "waiting_list": "What's waiting for you",
+  "waiting_permission": "Waiting for permission",
+  "waiting_reason_plan": "The plan needs you",
+  "working_in_background": "Working in the background"
+}

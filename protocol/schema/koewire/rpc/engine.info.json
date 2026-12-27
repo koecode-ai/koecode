@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.info.json",
+  "title": "engine.info",
+  "description": "The engine's identity and capabilities.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.info`.",
+      "properties": {
+        "debug": {
+          "type": "boolean",
+          "description": "Also return process figures (`debug`)."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.info`.",
+      "properties": {
+        "engine": {
+          "$ref": "../defs/EngineInfo.json",
+          "description": "Identity."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Capability.json"
+          },
+          "description": "Additions it supports."
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "SHA-256 of the engine SPKI in lowercase hex, as in the pairing link."
+        },
+        "debug": {
+          "$ref": "../defs/EngineDebugInfo.json",
+          "description": "Only with `params.debug`."
+        }
+      },
+      "required": [
+        "engine",
+        "capabilities"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

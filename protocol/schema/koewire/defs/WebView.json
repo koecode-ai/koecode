@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/WebView.json",
+  "title": "WebView",
+  "description": "A web page a session shows next to its chat.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "Page URL."
+    },
+    "title": {
+      "type": "string",
+      "description": "Page title."
+    },
+    "presentation": {
+      "type": "string",
+      "description": "How the apps present it (`sheet`, `split`…). Open text."
+    }
+  },
+  "required": [
+    "url"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/DecisionStatus.json",
+  "title": "DecisionStatus",
+  "description": "Where an escalation or a plan item is.\n\n- `open`: waits for the user.\n- `answered`: the user answered it.\n- `resolved`: closed by itself because its cause went (`cause`: the request answered, the session gone, the plan ended) or, for a plan item, its reason.\n- `withdrawn`: Koe no longer needs it. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "open",
+    "answered",
+    "resolved",
+    "withdrawn"
+  ]
+}

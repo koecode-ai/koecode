@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KoeCodeAppServices</key>
+	<string>$(KOECODE_APP_SERVICES)</string>
+	<!-- The container of the entitlements. CKContainer.default() takes the one named after the
+	     bundle identifier, which each app would have to itself. -->
+	<key>KoeCodeICloudContainer</key>
+	<string>$(KOECODE_ICLOUD_CONTAINER)</string>
+	<!-- The keychain group the app shares its push keys in with the notification service extension (PushKeychain). -->
+	<key>KoeCodePushKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).push</string>
+	<!-- The web preview loads development servers over plain http. InWebContent
+	     relaxes ATS only for the content of WKWebView; the native connections
+	     of the app stay under strict ATS. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_koecode._tcp</string>
+	</array>
+	<!-- Type of the internal drag and drop of tabs (SessionTabDragPayload):
+	     UTType(exportedAs:) needs it declared in the bundle to resolve it. -->
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.koecode.session-tab</string>
+			<key>UTTypeDescription</key>
+			<string>KoeCode session tab</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<!-- The `resolved` pushes of the relay withdraw an alert already shown. -->
+		<string>remote-notification</string>
+#ifdef KOE_GLASSES
+		<!-- The Meta Wearables Device Access Toolkit needs these to keep the session with
+		     the glasses while the app is in the background. -->
+		<string>bluetooth-peripheral</string>
+		<string>external-accessory</string>
+#endif
+	</array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Used to convert your speech into text commands for the coding agent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used to capture your voice and send commands to the coding agent on your Mac.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>To scan the QR code on your computer and, if you want, record your coding sessions.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>To find and connect to your computer on the local network.</string>
+	<!-- Meta Ray-Ban glasses only with KOE_GLASSES (KOECODE_GLASSES in
+	     Config/Local.xcconfig; never in Release): App Review rejects apps that
+	     declare their MFi protocol, because Meta does not admit third-party
+	     apps in its MFi program yet. This file is preprocessed
+	     (INFOPLIST_PREPROCESS, with -traditional so that a double slash is not
+	     a comment). -->
+#ifdef KOE_GLASSES
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Needed to connect to your Meta Ray-Ban glasses and stream their camera during a take.</string>
+	<!-- The external accessory protocol the toolkit talks to the paired glasses with. -->
+	<key>UISupportedExternalAccessoryProtocols</key>
+	<array>
+		<string>com.meta.ar.wearable</string>
+	</array>
+#endif
+	<!-- The scheme of the pairing links (koecode://pair). Meta AI also returns to the
+	     app through it after the registration (Wearables.shared.startRegistration()). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>koecode</string>
+			</array>
+		</dict>
+	</array>
+#ifdef KOE_GLASSES
+	<!-- Lets the toolkit find and open the Meta AI app through UIApplication.canOpenURL. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fb-viewapp</string>
+	</array>
+	<!-- Meta Wearables toolkit settings, from Config/Base.xcconfig: Debug and
+	     Fast run in Developer Mode (MetaAppID 0, no client token), which
+	     testing on your own device needs; Release takes the app id and client
+	     token of KOECODE_META_APP_ID and KOECODE_META_CLIENT_TOKEN.
+	     AppLinkURLScheme is the app scheme in every configuration, as in the
+	     toolkit samples: with a universal link there, Meta AI does not return
+	     to the app. -->
+	<key>MWDAT</key>
+	<dict>
+		<key>AppLinkURLScheme</key>
+		<string>$(META_APP_LINK_URL)</string>
+		<key>MetaAppID</key>
+		<string>$(META_APP_ID)</string>
+		<key>ClientToken</key>
+		<string>$(META_CLIENT_TOKEN)</string>
+		<key>TeamID</key>
+		<string>$(DEVELOPMENT_TEAM)</string>
+	</dict>
+#endif
+	<!-- Publisher settings from Config/Base.xcconfig and Config/Local.xcconfig.
+	     Empty values turn the service off: no telemetry. -->
+	<key>KoeCodeTelemetryDeckAppID</key>
+	<string>$(KOECODE_TELEMETRYDECK_APP_ID_IOS)</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+</dict>
+</plist>

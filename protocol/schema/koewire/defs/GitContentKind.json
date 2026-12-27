@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/GitContentKind.json",
+  "title": "GitContentKind",
+  "description": "Which version of a file `git.content` reads.\n\n- `head`: the file at `HEAD`.\n- `working`: the file in the working tree.\n- `commit_parent`: the file in the parent of `sha` (`<sha>^`).\n- `commit`: the file in `sha`.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "head",
+    "working",
+    "commit_parent",
+    "commit"
+  ]
+}

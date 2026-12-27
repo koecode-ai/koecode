@@ -1,0 +1,15 @@
+{"at_ms":466,"hook":"SessionStart","body":{"session_id":"f7b4448f-e419-41f4-817c-239f91eea0a4","transcript_path":"/home/user/.claude/projects/-work-project/f7b4448f-e419-41f4-817c-239f91eea0a4.jsonl","cwd":"/work/project","hook_event_name":"SessionStart","source":"startup","model":"claude-haiku-5-5","session_title":"001"}}
+{"at_ms":478,"hook":"(probe)"}
+{"at_ms":510,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":2467,"hook":"(typed)","body":{"prompt":"Reply with the single word OK."}}
+{"at_ms":2643,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":2648,"hook":"UserPromptSubmit","body":{"session_id":"f7b4448f-e419-41f4-817c-239f91eea0a4","transcript_path":"/home/user/.claude/projects/-work-project/f7b4448f-e419-41f4-817c-239f91eea0a4.jsonl","cwd":"/work/project","prompt_id":"eb339fa7-aa0d-4abb-bfb1-de5d4c278b27","permission_mode":"auto","hook_event_name":"UserPromptSubmit","prompt":"Reply with the single word OK.","session_title":"001"}}
+{"at_ms":3770,"hook":"Stop","body":{"session_id":"f7b4448f-e419-41f4-817c-239f91eea0a4","transcript_path":"/home/user/.claude/projects/-work-project/f7b4448f-e419-41f4-817c-239f91eea0a4.jsonl","cwd":"/work/project","prompt_id":"eb339fa7-aa0d-4abb-bfb1-de5d4c278b27","permission_mode":"auto","effort":{"level":"medium"},"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"OK","background_tasks":[],"session_crons":[]}}
+{"at_ms":3770,"hook":"(typed)","body":{"prompt":"/compact"}}
+{"at_ms":3796,"hook":"(status)","body":{"state":"done","app":"claude-code"}}
+{"at_ms":3957,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":3971,"hook":"PreCompact","body":{"session_id":"f7b4448f-e419-41f4-817c-239f91eea0a4","transcript_path":"/home/user/.claude/projects/-work-project/f7b4448f-e419-41f4-817c-239f91eea0a4.jsonl","cwd":"/work/project","prompt_id":"3938a44d-7a35-45cc-be53-02906959b217","hook_event_name":"PreCompact","trigger":"manual","custom_instructions":null}}
+{"at_ms":5472,"hook":"(escape)"}
+{"at_ms":5474,"hook":"(box)","body":{"box":""}}
+{"at_ms":5506,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":5525,"hook":"(box)","body":{"box":"/compact  \u003coptional custom summarization instructions\u003e"}}

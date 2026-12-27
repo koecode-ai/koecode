@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.forward.json",
+  "title": "remote.forward",
+  "description": "Open a local forward to a remote engine through Tailcat, for a desktop app that has no Tailcat of its own: the engine listens on a port of 127.0.0.1 and carries each connection to it, untouched, to the remote engine's TLS port inside the tunnel. The app connects there with its own certificate and pins the remote engine as always: the engine does not end the TLS. The forward closes with `remote.forward_close` or when the connection that opened it closes. The answer does not wait for the remote engine: a remote that cannot be reached closes the local connections. Accepted only over the engine's local Unix socket; any call over TCP or Tailcat gets `unauthorized`. With `identity`, the forward dials with that local client's own key (`remote.forward_key`); without it, with the engine's legacy key (`RemoteStatus.forward_node_key`). Errors: `invalid_params` (an address that is not a Tailcat address, or the engine's own, or an identity that is not 64 lower-case hex characters), `rate_limited` (too many forwards open, or a new identity beyond 64).",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.forward`.",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The remote engine's Tailcat address, the `tc` of its pairing link."
+        },
+        "identity": {
+          "type": "string",
+          "description": "The local client opening it: the SHA-256 of the device certificate it presents to remote engines, 64 lower-case hex characters. The forward dials with that client's key. Absent or empty: the engine's legacy key. Removal condition: it is removed when no in-repo client sends `remote.forward` without `identity` or reads `forward_node_key`, that is, when the Mac app's `EngineForwardTunnel.open` and `EngineRemoteForward.forwardNodeKey` and the desktop app's `RemoteForwards.params` always send `identity`. Then the engine answers `invalid_params` to a forward without `identity`, and `forward_node_key` leaves the schema."
+        },
+        "tunnels": {
+          "type": "boolean",
+          "description": "A forward of tunnels: its connections carry loopback tunnels (`CONNECT`, README §Transport) to the remote engine, so it takes up to 64 connections at a time instead of 16. It counts against the forwards per connection and in all like any other. Open one apart for the tunnels, not the one of the KoeWire connection. Only with the `localhost_tunnel` capability."
+        }
+      },
+      "required": [
+        "address"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.forward`.",
+      "properties": {
+        "forward_id": {
+          "type": "string",
+          "description": "The forward, for `remote.forward_close`."
+        },
+        "port": {
+          "type": "integer",
+          "description": "The local port, on 127.0.0.1."
+        }
+      },
+      "required": [
+        "forward_id",
+        "port"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

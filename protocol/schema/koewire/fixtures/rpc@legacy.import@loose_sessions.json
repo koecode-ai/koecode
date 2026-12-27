@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-legacy.import",
+  "method": "legacy.import",
+  "params": {
+    "loose_sessions": true
+  }
+}

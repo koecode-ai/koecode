@@ -1,0 +1,49 @@
+### usage: koecode pair extra
+--- stdout
+--- stderr
+unexpected arguments: extra
+--- exit 2
+
+### -h: koecode pair -h
+--- stdout
+--- stderr
+Usage of pair:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -json
+    	print the window as one JSON line and return without waiting
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### wrong: koecode pair --json=maybe
+--- stdout
+--- stderr
+invalid boolean value "maybe" for -json: parse error
+Usage of pair:
+  -data-dir string
+    	engine data directory (overrides the default)
+  -json
+    	print the window as one JSON line and return without waiting
+  -socket string
+    	path of the engine's local socket (on Windows, or the name of its pipe)
+--- exit 2
+
+### absent: koecode pair
+--- stdout
+--- stderr
+error: no engine is running at <ABSENT> (start it with «koecode serve»): failed to WebSocket dial: failed to send handshake request: Get "http://koecode/": dial <ABSENT>: <NO ENGINE>
+--- exit 1
+
+### refused: koecode pair --json
+--- stdout
+--- stderr
+error: the engine does not accept a process of its own sessions as a client
+--- exit 1
+
+### works: koecode pair --json
+--- stdout
+--- stderr
+error: the engine answered unavailable: Pairing is not available on this engine
+--- exit 1
+

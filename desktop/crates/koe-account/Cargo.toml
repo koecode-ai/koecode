@@ -1,0 +1,36 @@
+[package]
+name = "koe-account"
+description = "KoeCode desktop: the installation key and the account record in the system's secret store, the accounts service of the build, and the one door to it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-account"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain key, record and service, which its tests use.
+tauri = ["dep:tauri", "dep:tauri-plugin"]
+
+[dependencies]
+base64 = "0.22"
+hex = "0.4"
+# The secret store's entry (SecretSlot), the same one the client identity uses.
+koe-engines = { path = "../koe-engines" }
+# The service's HTTP client: rustls with ring and the system's trust store, as koe-voice's downloads.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+# The installation key: ECDSA P-256 with SHA-256, signatures in ASN.1 DER.
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-platform-verifier = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", optional = true }
+thiserror = "2"
+
+[build-dependencies]
+serde_json = "1"
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }

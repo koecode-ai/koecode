@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/permission.answer.json",
+  "title": "permission.answer",
+  "description": "Answer a permission request of a session. The answer reaches the agent only while the request it names is open: one already closed (answered from another device or in the agent's terminal, cancelled), or one that is not the session's, is `conflict`. On an `AskUserQuestion` only `deny` answers (it cancels the question): its options are chosen with `question.answer`. Errors: `conflict` for a request that is not open, and for `allow` / `allow_always` on an `AskUserQuestion`; `invalid_params` for an `option_id` the request does not offer. With any error, nothing reaches the agent.",
+  "type": "object",
+  "x-area": "permissions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `permission.answer`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "`PendingPermission.request_id` of the request the answer is for."
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "allow_always",
+            "deny"
+          ],
+          "description": "The answer. With `option_id`, ignored. Without it, the engine picks the request's option of that kind (`allow`: allow once; `deny`: reject once, otherwise reject always), never a wider one: `allow` on a request without an allow-once option is `invalid_params`, and so is a decision the engine does not know. Readers keep values they do not know."
+        },
+        "option_id": {
+          "type": "string",
+          "description": "The option chosen, one of `PendingPermission.options` of the open request: the engine follows it and ignores `decision`, which is then the decision of the option's kind. An option that is not among the open request's, or one on an `AskUserQuestion`, is `invalid_params`, and nothing reaches the agent."
+        }
+      },
+      "required": [
+        "session_id",
+        "request_id",
+        "decision"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `permission.answer`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

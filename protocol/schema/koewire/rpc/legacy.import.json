@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/legacy.import.json",
+  "title": "legacy.import",
+  "description": "Internal: only for the Mac app's move to its engine. Copies data of the Mac app into the engine, replacing the copy the engine has of it. The Mac app's engine (`serve --embedded`) imports nothing when it starts: the app calls this when it hands a project to the engine (`project_id`) and at the cut-over (`global`). A headless engine imports once when it starts, and answers this rpc the same way.\n\n- `project_id` imports one project from the app's `savedProjects` and `savedSessions` (the project, its sessions stopped, with `providerSessionId` as `agent_session_id`), its session task lists and its picture (the PNG of its `customIconPath` in the app's `ProjectIcons` folder; a project without one has none). It replaces the project and its sessions and appends each task file once; other projects, the global layers and plans are not touched. It never creates an orchestrator.\n- `project_images` copies only the pictures: each project the engine and the app both have, and the app has a picture of, gets the app's; nothing else changes, nothing needs to be stopped, and it can be repeated. It is how an engine that took its projects before pictures existed gets them.\n- `global` imports loose sessions’ tasks and replaces open decisions: a file the app does not have stands for its defaults (no open decision), the engine's open decisions give way to the app's and its closed ones stay. Projects, their sessions and the orchestrator are not touched.\n- `loose_sessions` brings the sessions the app kept outside every project (Koe is not one of them), stopped and with their conversation and tasks. One goes to the engine's project whose root, or one of whose sessions' folders, is its folder or holds it, the nearest one; those that no project holds make a new project per folder, with the first agent session as its main one and its name. The engine's own sessions stay as they are, so it can be repeated; no folder is created. The app calls it once, after its projects are in the engine.\n\nThe engine reads the app's data only from the sources it was configured with (its environment, for tests); with none it fails with `unavailable` and reads nothing. It never writes the app's data. Clients see the new state through the usual events (`project.upsert`, `session.upsert`, `session.removed` and the areas' own: `task.*`, `decision.upsert`, `decision.removed`).\n\nErrors: `invalid_params` unless exactly one of `project_id`, `global`, `project_images` and `loose_sessions` comes; `not_found` when the project is not among the app's projects; `conflict` when one of the project's sessions or processes is running, one of its plans is active, or another import of it is in progress; `unavailable` when the app's data has no source or its project or session list cannot be read (nothing changes); `unauthorized` for any role but `mac_app`. A task, autonomy or picture file that cannot be read does not fail the call: the rest is imported, `failed` names it, and the engine keeps what it had of it (previously imported tasks or open decisions).",
+  "type": "object",
+  "x-internal": true,
+  "x-area": "engine",
+  "x-auth": [
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `legacy.import`. Exactly one of `project_id`, `global`, `project_images` and `loose_sessions`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The app's project to import. Lower-case UUID string; the engine compares it without case."
+        },
+        "global": {
+          "type": "boolean",
+          "description": "Import the global layers. Only `true` is meaningful."
+        },
+        "project_images": {
+          "type": "boolean",
+          "description": "Import only the projects' pictures. Only `true` is meaningful."
+        },
+        "loose_sessions": {
+          "type": "boolean",
+          "description": "Import the sessions of no project. Only `true` is meaningful."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `legacy.import`.",
+      "properties": {
+        "imported": {
+          "$ref": "../defs/LegacyImportCounts.json",
+          "description": "What was imported, by area."
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/LegacyImportFailure.json"
+          },
+          "description": "The sources that could not be read, in no particular order. Absent when none failed."
+        },
+        "main_session_missing": {
+          "type": "boolean",
+          "description": "The project's main session is not among its saved sessions: the project was imported without `main_session_id`. Absent means false."
+        }
+      },
+      "required": [
+        "imported"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

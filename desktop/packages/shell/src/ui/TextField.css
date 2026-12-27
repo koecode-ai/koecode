@@ -1,0 +1,44 @@
+/*
+ * TextField: the Mac's .roundedBorder text field (apple/macOS/Views/NewSessionView.swift): the content background,
+ * a 1 px control border and the small radius, at the control heights. The base layer gives it the keyboard focus
+ * ring.
+ */
+@layer koe-ui {
+  .koe-ui-text-field {
+    appearance: none;
+    box-sizing: border-box;
+    height: var(--koe-control-h);
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 var(--koe-space-3);
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-field-bg);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    vertical-align: middle;
+  }
+
+  /* .controlSize(.small): 22 px high, 11 pt text. */
+  .koe-ui-text-field[data-size="sm"] {
+    height: var(--koe-control-h-sm);
+    padding: 0 var(--koe-space-2);
+    font-size: var(--koe-text-subheadline);
+  }
+
+  .koe-ui-text-field::placeholder {
+    color: var(--koe-text-secondary);
+    opacity: 1;
+  }
+
+  .koe-ui-text-field[aria-invalid="true"] {
+    border-color: var(--koe-system-red);
+  }
+
+  .koe-ui-text-field:disabled {
+    opacity: 0.5;
+  }
+}

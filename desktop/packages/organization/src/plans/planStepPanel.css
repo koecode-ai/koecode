@@ -1,0 +1,51 @@
+/* The detail of a step (PlanStepPanel.tsx): a panel beside the Plan tab's page or over it, with a fixed bar; only what is below scrolls. */
+.koe-plan-split { position: relative; flex: 1; min-height: 0; display: flex; }
+.koe-plan-split > .koe-plan-page { min-width: 0; }
+.koe-plan-step-panel { flex: none; width: 360px; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; border-left: 1px solid var(--koe-separator); background: var(--koe-content-bg); font-size: var(--koe-text-callout); }
+.koe-plan-split[data-panel="over"] > .koe-plan-step-panel { position: absolute; inset: 0; width: auto; border-left: 0; }
+.koe-plan-step-panel-bar { flex: none; display: flex; align-items: center; gap: var(--koe-space-3); padding: var(--koe-space-4) var(--koe-space-5) var(--koe-space-4) var(--koe-space-8); border-bottom: 1px solid var(--koe-separator); color: var(--koe-text-secondary); font-weight: var(--koe-weight-medium); }
+.koe-plan-step-panel-kind { display: inline-flex; align-items: center; gap: var(--koe-space-3); min-width: 0; white-space: nowrap; }
+.koe-plan-step-gone { margin: auto; padding: var(--koe-space-8); text-align: center; }
+.koe-plan-step-page { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--koe-space-8); padding: var(--koe-space-8); overflow-wrap: break-word; }
+.koe-plan-step-page > * { flex-shrink: 0; } /* it scrolls: its parts keep their height */
+.koe-plan-step-page p { margin: 0; }
+.koe-plan-step-heading { display: flex; flex-direction: column; gap: var(--koe-space-3); }
+.koe-plan-step-panel-title { margin: 0; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-semibold); -webkit-user-select: text; user-select: text; }
+.koe-plan-step-path { color: var(--koe-text-secondary); }
+.koe-plan-step-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-3) var(--koe-space-6); padding-top: var(--koe-space-1); color: var(--koe-text-secondary); }
+.koe-plan-step-facts > .koe-plan-waits { color: var(--koe-system-orange); }
+.koe-plan-step-box { display: flex; align-items: baseline; gap: var(--koe-space-4); padding: var(--koe-space-5); border-radius: var(--koe-radius-md); background: color-mix(in srgb, var(--koe-text) 5%, transparent); }
+.koe-plan-step-box > .koe-icon { flex: none; align-self: flex-start; margin-top: 2px; color: var(--koe-text-secondary); }
+.koe-plan-step-box[data-sequel="passed"] { background: color-mix(in srgb, var(--koe-system-green) 10%, transparent); }
+.koe-plan-step-box[data-sequel="passed"] > .koe-icon { color: var(--koe-system-green); }
+/* Its stop: orange when it waits for the person, the grey of the text otherwise. */
+.koe-plan-stop { display: flex; flex-direction: column; gap: var(--koe-space-4); padding: var(--koe-space-6); border: 1px solid color-mix(in srgb, var(--koe-text) 20%, transparent); border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-text) 5%, transparent); }
+.koe-plan-stop[data-waits="person"] { border-color: color-mix(in srgb, var(--koe-system-orange) 45%, transparent); background: color-mix(in srgb, var(--koe-system-orange) 10%, transparent); }
+.koe-plan-stop-title { display: flex; align-items: center; gap: var(--koe-space-4); font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); }
+.koe-plan-stop[data-waits="person"] .koe-plan-stop-title { color: var(--koe-system-orange); }
+.koe-plan-stop-says { white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.koe-plan-stop-form { display: flex; flex-direction: column; gap: var(--koe-space-4); }
+.koe-plan-stop-hint, .koe-plan-step-depends { font-size: var(--koe-text-caption); }
+.koe-plan-stop-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-4); }
+.koe-plan-stop[data-waits="person"] .koe-ui-button[data-variant="primary"] { background-color: var(--koe-system-orange); }
+/* What there is to read of it. */
+.koe-plan-step-reader, .koe-plan-step-reader > [data-reads], .koe-plan-verdict { display: flex; flex-direction: column; gap: var(--koe-space-7); }
+.koe-plan-step-reader > .koe-ui-segmented { align-self: flex-start; max-width: 100%; }
+.koe-plan-step-reader > [data-reads] { -webkit-user-select: text; user-select: text; }
+.koe-plan-step-page .koe-md { font-size: inherit; }
+.koe-plan-part { display: flex; flex-direction: column; gap: var(--koe-space-3); }
+.koe-plan-part-title { display: flex; align-items: center; gap: var(--koe-space-3); margin: 0; font-size: inherit; font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-plan-part-title[data-tint="red"] { color: var(--koe-system-red); }
+.koe-plan-finding { padding: var(--koe-space-4); border-radius: var(--koe-radius-sm); background: color-mix(in srgb, var(--koe-text) 4%, transparent); }
+.koe-plan-finding[data-blocks] { background: color-mix(in srgb, var(--koe-system-red) 8%, transparent); }
+.koe-plan-verdict-says { font-weight: var(--koe-weight-medium); white-space: normal; }
+.koe-plan-criteria { display: flex; flex-direction: column; gap: var(--koe-space-5); margin: 0; padding: 0; list-style: none; }
+.koe-plan-criteria > li { display: flex; align-items: baseline; gap: var(--koe-space-4); }
+.koe-plan-criterion-number { flex: none; min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; color: var(--koe-text-secondary); }
+.koe-plan-criterion-mark { flex: none; align-self: flex-start; margin-top: 2px; color: var(--koe-system-red); }
+[data-met="true"] > .koe-plan-criterion-mark { color: var(--koe-system-green); }
+[data-outdated] .koe-plan-criterion-mark { color: var(--koe-text-secondary); }
+.koe-plan-criterion { min-width: 0; display: flex; flex-direction: column; gap: var(--koe-space-1); }
+.koe-plan-criterion-check { font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-plan-step-spend { padding-top: var(--koe-space-5); border-top: 1px solid var(--koe-separator); }
+.koe-plan-step-spend .koe-plan-data, .koe-plan-step-spend p { font-size: var(--koe-text-caption); }

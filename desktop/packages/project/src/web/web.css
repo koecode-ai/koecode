@@ -1,0 +1,7 @@
+/* The Web tab: the shared toolbar (the address between its buttons; the page's title is the field's tooltip) over the surface the core's page webview covers. */
+.koe-web { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--koe-window-bg); }
+.koe-web-address { flex: 1; min-width: 0; display: flex; }
+.koe-web-address > .koe-ui-text-field { flex: 1; }
+.koe-web-address-error { flex: none; margin: var(--koe-space-2) var(--koe-space-6) 0; }
+.koe-web-surface { position: relative; flex: 1; min-height: 0; }
+.koe-web-error { position: absolute; inset: 0; background: var(--koe-window-bg); }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStop.json",
+  "title": "PlanStop",
+  "description": "A stop of a step: it does not go on until its owner answers it (`plan.answer_step`) or skips it (`plan.skip_step`).",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "$ref": "../defs/PlanStopReason.json",
+      "description": "Why it stopped."
+    },
+    "text": {
+      "$ref": "../defs/Text.json",
+      "description": "Why it is stopped, for a person: a code of the catalogue of its own for each cause, with what happened as its arguments (the agent's question or reason in its own words, the files and the step they are of, a branch and a path…). It names no tool: what answers it is in `answers` and `approval`. A stop recorded by an earlier engine carries its words in English, with the code `plan_agent_failure`."
+    },
+    "at": {
+      "type": "integer",
+      "description": "When it stopped, in milliseconds since 1970-01-01 UTC."
+    },
+    "approval": {
+      "$ref": "../defs/PlanApproval.json",
+      "description": "With the reason `approval`, what waits to be approved. Derived when sent, never stored. Absent: another reason."
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanStopAnswer.json",
+        "description": "An answer it takes."
+      },
+      "description": "The answers the engine takes for it now, the ones `plan.answer_step` and `plan.skip_step` do not refuse: a client offers these and no other. Empty: none, as in a plan that is no longer launched. Derived when sent, never stored."
+    }
+  },
+  "required": [
+    "reason",
+    "text",
+    "at"
+  ]
+}

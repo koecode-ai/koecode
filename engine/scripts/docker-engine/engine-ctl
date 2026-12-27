@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Think Big Labs S.L.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Runs inside the container of scripts/docker-engine.sh: starts, stops and
+# pairs the koecode engine with the functions of scripts/lib/engine.sh,
+# which the image carries in /usr/local/lib/koecode. The container's main
+# process is `engine-ctl boot`, which starts the engine and then stays up,
+# so the engine can be stopped and started again without the container
+# going away.
+#
+#   engine-ctl boot    start the engine, then wait forever (the container's CMD)
+#   engine-ctl start   start the engine in the background; returns when it listens
+#   engine-ctl stop    stop it (SIGTERM; waits up to 30 s)
+#   engine-ctl pid     the engine's pid, if it runs
+#   engine-ctl pair    open a pairing window (koecode pair)
+#   engine-ctl log     the engine's log
+#
+# $KOE_ENGINE_NAME is the engine's name (default linux-docker). The data
+# dir lives in the persistent volume mounted on /home/koe.
+set -euo pipefail
+
+lib=/usr/local/lib/koecode/engine.sh
+# From the repo (scripts/docker-engine/engine-ctl), the tree's own library.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+[[ -r "$here/../lib/engine.sh" ]] && lib="$here/../lib/engine.sh"
+# shellcheck source=scripts/lib/engine.sh
+source "$lib"
+
+# The layout engine_* read (lib/engine.sh).
+# shellcheck disable=SC2034
+{
+	engine_bin=koecode
+	engine_data="/home/koe/koecode/data"
+	engine_sock="/tmp/koecode/engine.sock"
+	engine_pidfile="/tmp/koecode-serve.pid"
+	engine_log="/home/koe/koecode/serve.log"
+	engine_port=8765
+	engine_name="${KOE_ENGINE_NAME:-linux-docker}"
+}
+
+case "${1:-}" in
+boot)
+	# In a subshell, so the engine is reparented to the container's init
+	# (docker run --init), which reaps it if it dies; sleep would not.
+	(engine_start) || true
+	exec sleep infinity
+	;;
+start) engine_start ;;
+stop) engine_stop ;;
+pid) engine_pid ;;
+pair) engine_pair ;;
+log) exec tail -n "${2:-100}" "$engine_log" ;;
+*)
+	echo "usage: engine-ctl boot|start|stop|pid|pair|log" >&2
+	exit 2
+	;;
+esac

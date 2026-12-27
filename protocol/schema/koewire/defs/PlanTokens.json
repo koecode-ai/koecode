@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanTokens.json",
+  "title": "PlanTokens",
+  "description": "The tokens the agents of a step, or of a whole plan, spent, split as each agent tells them. They are what an agent tells by a structured path of its output, never worked out from anything else: a count no agent told is absent, which is not none spent, and `agents` says how many agents told any.",
+  "type": "object",
+  "properties": {
+    "agents": {
+      "type": "integer",
+      "description": "How many agents told their tokens: the counts are of those alone. Fewer than the agents launched: the others were cut off before telling them, or tell none."
+    },
+    "input": {
+      "type": "integer",
+      "description": "Tokens read that were not cached. Absent: not told."
+    },
+    "output": {
+      "type": "integer",
+      "description": "Tokens written. Absent: not told."
+    },
+    "cache_read": {
+      "type": "integer",
+      "description": "Tokens read from the agent's cache. Absent: not told."
+    },
+    "cache_write": {
+      "type": "integer",
+      "description": "Tokens written to the agent's cache. Absent: not told."
+    }
+  },
+  "required": [
+    "agents"
+  ]
+}

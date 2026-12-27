@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanSummary.json",
+  "title": "PlanSummary",
+  "description": "A plan without its steps, as `list_plans` shows it.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Plan id. Lower-case UUID string."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Its project. Lower-case UUID string."
+    },
+    "number": {
+      "type": "integer",
+      "description": "Sequential per project."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short name."
+    },
+    "status": {
+      "$ref": "../defs/PlanStatus.json",
+      "description": "Where it is."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was created. Milliseconds since 1970-01-01 UTC."
+    },
+    "finished_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it ended. Milliseconds since 1970-01-01 UTC."
+    },
+    "step_count": {
+      "type": "integer",
+      "description": "Its steps."
+    },
+    "done_step_count": {
+      "type": "integer",
+      "description": "Its steps done or skipped."
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "number",
+    "title",
+    "status",
+    "created_at"
+  ]
+}

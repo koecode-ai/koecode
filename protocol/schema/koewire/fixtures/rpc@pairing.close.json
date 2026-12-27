@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-pairing.close",
+  "method": "pairing.close"
+}

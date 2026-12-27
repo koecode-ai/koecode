@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "e-editor.open_file",
+  "result": {
+    "resolved_path": "/home/me/koecode/daemon/internal/server/server.go"
+  }
+}

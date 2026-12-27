@@ -1,0 +1,56 @@
+/*
+ * The session list of the sidebar (@koe/sessions): its row is the shared ListRow and its project headers are the
+ * shell's (`@koe/shell/styles.css`); here only what the row adds. A line truncated in the middle (the Mac's
+ * `.truncationMode(.middle)`): its start shrinks with an ellipsis, its end stays.
+ */
+.koe-middle-truncated { display: flex; min-width: 0; }
+/* `pre`, not `nowrap`: a flex item drops the space at its edge, so «Respuesta » + «sin leer» would read «Respuestasin leer». */
+.koe-middle-truncated-head { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.koe-middle-truncated-tail { flex: none; white-space: pre; }
+/* A session's second line is its folder (the Mac's `.caption2`, 10 px on macOS like `.caption`). */
+.koe-session-folder { color: var(--koe-text-secondary); font-size: var(--koe-text-caption); }
+.koe-session-title-line { display: flex; align-items: center; gap: var(--koe-space-1); min-width: 0; }
+.koe-session-title-line > .koe-session-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-session-block { display: block; color: var(--koe-system-orange); font-size: var(--koe-text-caption); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A project's row (ProjectRowView.swift): name in medium, «N sesiones» in caption secondary, a tertiary chevron. */
+.koe-project-row-name { overflow: hidden; font-weight: var(--koe-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.koe-project-count { color: var(--koe-text-secondary); font-size: var(--koe-text-caption); }
+.koe-project-chevron { flex: none; width: var(--koe-sidebar-row-end); color: var(--koe-text-tertiary); }
+.koe-project-row > .koe-ui-list-row-accessory { display: flex; align-items: center; gap: var(--koe-space-4); }
+/* The row whose icon picker is open: the accent ring the Mac draws round the row a context menu acts on. */
+.koe-project-row[data-menu-target] { box-shadow: inset 0 0 0 var(--koe-focus-ring-width) var(--koe-accent); }
+/* The sessions outside any project follow the projects, a little apart. */
+.koe-project-list + .koe-loose-sessions { margin-top: var(--koe-space-1); }
+/* Inside a project, its main session is set apart from the rest (its own section on the Mac). */
+.koe-project-main { margin-bottom: var(--koe-space-5); }
+.koe-session-menu-frame { display: inline-flex; }
+/* The menu of a project's or a session's row (the right button, the context-menu key) hangs from an anchor that draws
+ * nothing: out of the accessory's flow, at its end, so it takes no gap and the chevron or the dot keeps to the row's
+ * edge in every row, with a menu (the own engine's projects) or without (a remote engine's that offers no action). */
+.koe-project-row > .koe-ui-list-row-accessory, .koe-session-row > .koe-ui-list-row-accessory { position: relative; }
+.koe-project-row .koe-project-menu, .koe-session-row .koe-session-menu-frame { position: absolute; inset-inline-end: 0; top: 50%; }
+/* A project of the active list without a main session: its icon and name, then its inactive sessions' chevron. */
+.koe-active-project-header { display: flex; align-items: center; gap: var(--koe-space-2); }
+.koe-active-project-header .koe-session-group-title { flex: 0 1 auto; min-width: 0; }
+.koe-inactive-sessions { display: inline-flex; color: var(--koe-text-tertiary); }
+
+/* The active list's projects are as close as any two rows (styles.css's `.koe-session-item`), as in the projects list. */
+.koe-session-group[data-list="active"] + .koe-session-group[data-list="active"] { margin-top: var(--koe-space-1); }
+
+/* A project or a session being dragged to a new place: it stays dimmed in its place, above the
+ * others; the row whose place it would take is tinted. */
+.koe-sidebar-drag[data-dragging] { position: relative; z-index: 1; opacity: 0.5; }
+.koe-sidebar-drag[data-drop-before]:not([data-dragging]) { border-radius: var(--koe-radius-sm); background-color: var(--koe-accent-fill); }
+/*
+ * A session row's indicators on the right (SessionRowView.swift's trailing indicators): on one line at the row's
+ * mid-height, the paw print (16 px, only with a footprint), the bell and the dot, which keeps to the edge so every row's
+ * dot lines up.
+ */
+.koe-session-row > .koe-ui-list-row-accessory { align-self: stretch; }
+.koe-session-status-column { display: flex; flex: none; align-items: center; align-self: center; gap: var(--koe-space-3); }
+.koe-session-footprint-slot { display: flex; align-items: center; justify-content: center; width: 16px; }
+.koe-session-footprint-slot:empty { display: none; }
+.koe-session-status { display: inline-flex; align-items: center; gap: var(--koe-space-3); }
+.koe-session-status:empty { display: none; }
+/* A project with nothing running has no dot: its bell keeps the column it has beside one. */
+.koe-session-status > .koe-session-bell:last-child { margin-inline-end: calc(var(--koe-dot-size) + var(--koe-space-3)); }

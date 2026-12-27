@@ -1,0 +1,97 @@
+KoeCode
+Copyright © 2026 Think Big Labs S.L.
+
+KoeCode is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License, in
+LICENSE, for more details.
+
+Licences
+--------
+
+- The engine (engine/), the Apple apps (apple/), the Android app (android/),
+  the desktop app (desktop/) and everything else not named below: GNU General
+  Public License, version 3 or later (LICENSE).
+- The signed formats and their Go implementation (assets/signed/): MIT License
+  (assets/signed/LICENSE). docs/account.md and docs/push.md, which describe
+  them, are MIT too, as their SPDX lines say.
+- The KoeWire protocol schema and its documentation (protocol/schema/) and the
+  client packages generated from it (protocol/clients/): MIT License
+  (protocol/schema/LICENSE, protocol/clients/LICENSE), so that any client, open
+  or closed, can use them.
+- apple/LICENSE and android/LICENSE add, under section 7 of the GPL, a
+  permission to combine each app with the proprietary libraries they name.
+
+The names, icons and logos of KoeCode, Koe and the agents are trademarks and
+are not covered by these licences: see TRADEMARKS.md in apple/, android/ and
+desktop/.
+
+Every source file of the engine names its licence in an SPDX line.
+
+Third-party components
+----------------------
+
+- The engine binary links Go modules and the Go standard library under
+  permissive licences; engine/THIRD_PARTY_LICENSES lists each with its
+  licence text (engine/scripts/third-party-licenses.sh regenerates it).
+  Among them are the ones behind remote access: Tailcat
+  (github.com/tailscale/tailcat) and the Tailscale modules (tailscale.com),
+  under the BSD 3-Clause License, wireguard-go
+  (github.com/tailscale/wireguard-go), under the MIT License, and gVisor
+  (gvisor.dev/gvisor), under the Apache License 2.0.
+- The desktop app's packages (desktop/) carry the engine, so they carry
+  those Go modules too, along with the app's Rust crates and npm packages
+  and the voice models it downloads.
+  desktop/packages/distribution/licenses/third-party-licenses.json (the
+  app's licences view) and desktop/packages/distribution/linux/copyright
+  (the packages' copyright file) list each with its licence, copyright and
+  text (desktop/scripts/licenses.ts regenerates both).
+- engine/internal/provider/codex/protocol/schema/: the Codex app-server
+  protocol schema, Copyright OpenAI, under the Apache License 2.0 (LICENSE
+  and NOTICE in that folder).
+- engine/internal/provider/acp/protocol/schema/: the Agent Client Protocol
+  schema, Copyright 2025 the Agent Client Protocol authors, under the Apache
+  License 2.0 (LICENSE and NOTICE in that folder).
+- android/third_party/termux-terminal/: the Termux terminal-emulator and
+  terminal-view libraries, modified, under the Apache License 2.0 (LICENSE
+  and NOTICE in that folder).
+- The Gradle wrapper (gradlew, gradlew.bat and gradle/wrapper/) of the
+  Android app and the Kotlin client package: from the Gradle project,
+  under the Apache License 2.0.
+- apple/third_party/tailcat-swift/: tailcat-swift, a Swift port of Tailcat,
+  modified, Copyright (c) 2020 Tailscale Inc & contributors and Copyright
+  (c) 2026 slopus & contributors, under the BSD 3-Clause License (LICENSE
+  and VENDORED.md in that folder).
+- android/third_party/tailcat-kotlin/: tailcat-kotlin, a Kotlin port of
+  Tailcat, modified, Copyright (c) 2020 Tailscale Inc & contributors and
+  Copyright (c) 2026 slopus & contributors, under the BSD 3-Clause License
+  (LICENSE and VENDORED.md in that folder).
+- apple/Shared/Monaco/Resources/vs/: Monaco Editor, Copyright (c) 2016 -
+  present Microsoft Corporation, under the MIT License. apple/THIRD_PARTY_NOTICES
+  has its text and the notices of what it bundles.
+- apple/Shared/FileExplorer/Resources/FileIcons/: file icons from
+  vscode-icons, Copyright Roberto Huertas and the vscode-icons contributors,
+  under the Creative Commons Attribution-ShareAlike 4.0 International
+  licence (https://creativecommons.org/licenses/by-sa/4.0/). LICENSE.txt in
+  that folder is the MIT License of that project's code. Branded icons
+  remain their owners' trademarks.
+- engine/internal/plantemplates/builtin/software-full/: the spec, plan and
+  tasks templates of spec-kit (https://github.com/github/spec-kit, tag
+  v1.1.0), Copyright GitHub, Inc., under the MIT License
+  (spec-kit-LICENSE.txt in that folder).
+- The parser of `git diff` in the Apple, Android and desktop apps
+  (GitDiffParser, and GitDiffModels in the Apple apps): adapted from
+  swifty-diff (https://github.com/michaelneale/swifty-diff), by Michael
+  Neale, whose README places it under the MIT License. Each app's notices
+  have the text.
+- CODE_OF_CONDUCT.md: the Contributor Covenant 3.0, stewarded by the
+  Organization for Ethical Source, under the Creative Commons
+  Attribution-ShareAlike 4.0 International licence.
+- CLA.md: adapted from the Harmony Agreements, under the Creative Commons
+  Attribution 3.0 licence, as its last paragraph says.
+- The dependencies the apps fetch when they are built (Swift packages,
+  Gradle, Cargo and npm packages) carry their own licences, declared in
+  their packages.

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/pairing.pin_confirm.json",
+  "title": "pairing.pin_confirm",
+  "description": "Second message of pairing by PIN: key confirmation of the exchange started by `pairing.pin_exchange` on this connection. The engine checks the client's `Ta`; if it matches, it pairs this connection's client certificate, closes the window and returns its own `Tb`, which the client must check, together with `engine_certificate` being the certificate it saw in TLS, before storing and pinning it. The connection closes after the answer and the client reconnects. Errors: `invalid_params` (no exchange pending on this connection), `pairing_closed` (the window expired, closed or was replaced since `pairing.pin_exchange`), `invalid_credentials` (`Ta` does not match: a wrong PIN or someone in the middle).",
+  "type": "object",
+  "x-area": "pairing",
+  "x-auth": [
+    "unauthenticated",
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `pairing.pin_confirm`.",
+      "properties": {
+        "confirmation": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The client's key confirmation `Ta`: HMAC-SHA-512 (64 bytes). MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "confirmation"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `pairing.pin_confirm`.",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id the engine gives the device. Lower-case UUID string."
+        },
+        "engine_certificate": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The engine's certificate, DER. MessagePack bin; base64 in JSON."
+        },
+        "engine": {
+          "$ref": "../defs/EngineInfo.json",
+          "description": "The engine's identity."
+        },
+        "confirmation": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "The engine's key confirmation `Tb`: HMAC-SHA-512 (64 bytes). MessagePack bin; base64 in JSON."
+        }
+      },
+      "required": [
+        "device_id",
+        "engine_certificate",
+        "engine",
+        "confirmation"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

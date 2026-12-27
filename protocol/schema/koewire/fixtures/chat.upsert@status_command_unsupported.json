@@ -1,0 +1,20 @@
+{
+  "type": "chat.upsert",
+  "seq": 182,
+  "item": {
+    "id": "st-0004",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780806300,
+    "kind": "status",
+    "status": {
+      "code": "command_unsupported",
+      "text": "Codex does not support the command /foo",
+      "message": {
+        "code": "chat_command_unsupported",
+        "args": { "agent": "Codex", "command": "/foo" },
+        "text": "Codex does not support the command /foo"
+      }
+    }
+  }
+}

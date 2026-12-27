@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ChatError.json",
+  "title": "ChatError",
+  "description": "An error of the agent, shown in the chat.",
+  "type": "object",
+  "properties": {
+    "message": {
+      "$ref": "../defs/Text.json",
+      "description": "What went wrong: the engine's text, or the agent's own error wrapped in `agent_error`."
+    }
+  },
+  "required": [
+    "message"
+  ]
+}

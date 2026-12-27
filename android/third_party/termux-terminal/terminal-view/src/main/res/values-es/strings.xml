@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added by KoeCode (2026-11-11): the Spanish of the text selection menu (the app is in English and Spanish). -->
+<resources>
+  <string name="paste_text">Pegar</string>
+  <string name="copy_text">Copiar</string>
+  <string name="text_selection_more">Más…</string>
+</resources>

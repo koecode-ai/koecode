@@ -1,0 +1,165 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "prompt": "first"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "prompt": "draft"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "prompt": "oldsecond"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "04cd576d-c92a-47c0-94c9-5d2e90b212f9",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "04cd576d-c92a-47c0-94c9-5d2e90b212f9": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "first"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "draft"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "oldsecond"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

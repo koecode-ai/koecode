@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineInfo.json",
+  "title": "EngineInfo",
+  "description": "Identity of an engine. Clients key everything they store about an engine (sessions, settings, trust) by `engine_id`.",
+  "type": "object",
+  "properties": {
+    "engine_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable id, derived from the engine's public key (first 16 bytes of SHA-256 of the SPKI, as a UUID). Lower-case UUID string."
+    },
+    "engine_name": {
+      "type": "string",
+      "description": "Display name."
+    },
+    "engine_color": {
+      "$ref": "../defs/EngineColor.json",
+      "description": "The engine's colour: the one the user chose (`engine.set_color`), else the one the engine takes from its `engine_id`: every client shows the one the engine sends and never works it out itself."
+    },
+    "kind": {
+      "$ref": "../defs/EngineKind.json",
+      "description": "How the engine runs."
+    },
+    "os": {
+      "type": "string",
+      "description": "`darwin`, `linux` or `windows`."
+    },
+    "arch": {
+      "type": "string",
+      "description": "`arm64` or `amd64`."
+    },
+    "machine": {
+      "$ref": "../defs/MachineKind.json",
+      "description": "The kind of computer the engine runs on, so a client draws it as a laptop or a desktop. Absent: the engine could not read it from its system; a client then draws a desktop."
+    },
+    "engine_version": {
+      "type": "string",
+      "description": "Engine version."
+    }
+  },
+  "required": [
+    "engine_id",
+    "engine_name",
+    "kind",
+    "os",
+    "arch",
+    "engine_version"
+  ]
+}

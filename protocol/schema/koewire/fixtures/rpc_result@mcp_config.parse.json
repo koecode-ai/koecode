@@ -1,0 +1,19 @@
+{
+  "type": "rpc_result",
+  "id": "r-mcp_config.parse",
+  "result": {
+    "servers": [
+      {
+        "name": "weather",
+        "origin": "user",
+        "definition": {
+          "type": "stdio",
+          "command": "weather"
+        },
+        "enabled": true,
+        "disabled": false,
+        "overrides": false
+      }
+    ]
+  }
+}

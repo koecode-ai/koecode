@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentLogin.json",
+  "title": "AgentLogin",
+  "description": "Whether an agent of the catalogue is signed in, as far as the engine knows from what the agent said. The engine never reads an agent's credentials: it learns this only from the agent's answers.\n\n- `ok`: its last session started.\n- `required`: it asked the user to sign in, with its own CLI.\n- `unchecked`: no session of it has started since the engine started. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "ok",
+    "required",
+    "unchecked"
+  ]
+}

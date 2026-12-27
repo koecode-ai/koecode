@@ -1,0 +1,15 @@
+{
+  "type": "chat.upsert",
+  "seq": 193,
+  "item": {
+    "id": "thought-3-1",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 2,
+    "ts": 1762780809250,
+    "kind": "thought",
+    "thought": {
+      "text": "The hunks need three lines of context, as git gives them.",
+      "duration_ms": 6000
+    }
+  }
+}

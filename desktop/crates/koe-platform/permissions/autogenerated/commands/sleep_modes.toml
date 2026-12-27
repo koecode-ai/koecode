@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-sleep-modes"
+description = "Enables the sleep_modes command without any pre-configured scope."
+commands.allow = ["sleep_modes"]
+
+[[permission]]
+identifier = "deny-sleep-modes"
+description = "Denies the sleep_modes command without any pre-configured scope."
+commands.deny = ["sleep_modes"]

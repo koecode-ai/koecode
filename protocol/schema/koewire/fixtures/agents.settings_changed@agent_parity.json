@@ -1,0 +1,26 @@
+{
+  "type": "agents.settings_changed",
+  "seq": 172,
+  "settings": {
+    "session_agent": "codex",
+    "session_agent_saved": true,
+    "plan_agent": "claude_code",
+    "co_authorship": true,
+    "agents": [
+      {
+        "id": "claude_code",
+        "effective_permission_mode": "default",
+        "new_session": true,
+        "plans": true
+      },
+      {
+        "id": "codex",
+        "effective_permission_mode": "autoMode",
+        "effort": "high",
+        "effective_effort": "high",
+        "new_session": true,
+        "plans": true
+      }
+    ]
+  }
+}

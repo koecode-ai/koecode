@@ -1,0 +1,13 @@
+{
+  "type": "session.patch",
+  "seq": 166,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "rev": 46,
+  "changes": {
+    "web_view": {
+      "url": "http://localhost:3000/",
+      "title": "Vite App",
+      "presentation": "split"
+    }
+  }
+}

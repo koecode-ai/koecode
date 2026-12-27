@@ -1,0 +1,15 @@
+{
+  "type": "rpc_result",
+  "id": "r-engine.rename",
+  "error": {
+    "code": "invalid_params",
+    "message": "the engine's name must have 1 to 64 characters and no control characters",
+    "detail": {
+      "code": "engine_name_invalid",
+      "args": {
+        "max": 64
+      },
+      "text": "The engine's name must have 1 to 64 characters and no control characters"
+    }
+  }
+}

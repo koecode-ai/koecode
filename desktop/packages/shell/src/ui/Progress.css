@@ -1,0 +1,52 @@
+/*
+ * Progress: the Mac's linear ProgressView (apple/Shared/Views/Plans/PlanTabView.swift): a thin rounded track
+ * with a fill in the tint (the accent unless the caller gives one). Indeterminate, a short fill slides along the
+ * track; with reduced motion it stands still as a faint full track.
+ */
+@layer koe-ui {
+  .koe-ui-progress {
+    --koe-ui-tint: var(--koe-accent);
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    height: var(--koe-progress-h);
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-progress-track);
+    overflow: hidden;
+  }
+
+  .koe-ui-progress-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: var(--koe-ui-tint);
+    transition: width 0.2s ease;
+  }
+
+  .koe-ui-progress[data-state="indeterminate"] .koe-ui-progress-fill {
+    width: 30%;
+    animation: koe-ui-progress-slide 1.2s ease-in-out infinite;
+  }
+
+  @keyframes koe-ui-progress-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(calc(100% / 0.3));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .koe-ui-progress-fill {
+      transition: none;
+    }
+
+    .koe-ui-progress[data-state="indeterminate"] .koe-ui-progress-fill {
+      width: 100%;
+      opacity: 0.35;
+      animation: none;
+    }
+  }
+}

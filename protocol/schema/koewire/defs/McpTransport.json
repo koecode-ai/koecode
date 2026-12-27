@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpTransport.json",
+  "title": "McpTransport",
+  "description": "How Claude Code reaches an MCP server.\n\n- `stdio`: it starts `command` with `args` and talks over its standard input and output.\n- `http`: streamable HTTP at `url`.\n- `sse`: legacy server-sent events at `url`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "stdio",
+    "http",
+    "sse"
+  ]
+}

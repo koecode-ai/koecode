@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.save.json",
+  "title": "git.save",
+  "description": "Write a file of the repository's working tree (an edit from the diff viewer). The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`. With `if_version` the engine writes only over the content the client read, as `files.write` does: when the file has another one, or is gone, nothing is written and the call fails with `conflict` and the detail `file_changed`. A file that already has `content` counts as written.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.save`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        },
+        "path": {
+          "type": "string",
+          "description": "File path relative to `repo_root`: not empty, not absolute, no `..` component."
+        },
+        "content": {
+          "type": "string",
+          "description": "The file's new text (UTF-8)."
+        },
+        "if_version": {
+          "type": "string",
+          "description": "The `version` of the text the client's `content` comes from (`git.content` of `working`, or its last `git.save`). Absent: the file is written whatever it holds."
+        }
+      },
+      "required": [
+        "repo_root",
+        "path",
+        "content"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.save`.",
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "The `version` of what was written, for the next `if_version`. An engine that does not honour `if_version` does not send it."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

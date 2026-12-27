@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpApproval.json",
+  "title": "McpApproval",
+  "description": "Whether a `.mcp.json` server may start in a folder: Claude Code asks once and keeps the answer in the folder's settings.\n\n- `approved`: in `enabledMcpjsonServers`, or `enableAllProjectMcpServers` is on.\n- `pending`: never answered.\n- `rejected`: in `disabledMcpjsonServers`. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "approved",
+    "pending",
+    "rejected"
+  ]
+}

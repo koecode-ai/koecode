@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.import_settings.json",
+  "title": "agents.import_settings",
+  "description": "The Mac app hands over what it kept before the engine had agent settings: its one permission mode for every agent becomes Claude Code's default mode, and its co-authorship choice the engine's. Each applies only when the engine has no value saved for it, so a value changed from another client wins and repeating the import changes nothing. A mode Claude Code does not offer is skipped. The clients get `agents.settings_changed` (and `agents.changed`) when something applied.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.import_settings`.",
+      "properties": {
+        "permission_mode": {
+          "$ref": "../defs/PermissionMode.json",
+          "description": "The Mac's mode for every agent, `default` included. Absent: none to import."
+        },
+        "co_authorship": {
+          "type": "boolean",
+          "description": "The Mac kept the AI co-authorship of commits. Absent: none to import."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.import_settings`.",
+      "properties": {
+        "settings": {
+          "$ref": "../defs/AgentSettings.json",
+          "description": "The whole settings, as `agents.settings` gives them."
+        },
+        "permission_mode_applied": {
+          "type": "boolean",
+          "description": "`permission_mode` became Claude Code's default mode. False: none was sent, one was already saved, or Claude Code does not offer it."
+        },
+        "co_authorship_applied": {
+          "type": "boolean",
+          "description": "`co_authorship` became the engine's. False: none was sent or one was already saved."
+        }
+      },
+      "required": [
+        "settings",
+        "permission_mode_applied",
+        "co_authorship_applied"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

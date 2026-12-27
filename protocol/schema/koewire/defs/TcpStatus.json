@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TcpStatus.json",
+  "title": "TcpStatus",
+  "description": "The engine's TCP port for devices: whether it listens and where (`engine.tcp_status`, `identity.import`).",
+  "type": "object",
+  "properties": {
+    "state": {
+      "$ref": "../defs/TcpState.json",
+      "description": "Whether the engine listens, and if not, what it waits for."
+    },
+    "address": {
+      "type": "string",
+      "description": "The address (`host:port`): the one it listens on when `listening`, the one it waits for otherwise. Absent with `none`."
+    }
+  },
+  "required": [
+    "state"
+  ]
+}

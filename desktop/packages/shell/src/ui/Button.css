@@ -1,0 +1,95 @@
+/*
+ * Button: the Mac's push buttons (apple/Shared/Views/Plans/PlanTabView.swift,
+ * apple/macOS/Views/Settings/DevicesSettingsView.swift). The base layer already gives a bare <button> its
+ * hover and pressed tint (a background image) and the keyboard focus ring; these rules set the frame of each variant.
+ */
+@layer koe-ui {
+  .koe-ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--koe-space-2);
+    box-sizing: border-box;
+    height: var(--koe-control-h);
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 var(--koe-space-5);
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background-color: var(--koe-control-bg);
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  /* .controlSize(.small): 22 px high, 11 pt text. */
+  .koe-ui-button[data-size="sm"] {
+    height: var(--koe-control-h-sm);
+    padding: 0 var(--koe-space-4);
+    gap: var(--koe-space-1);
+    font-size: var(--koe-text-subheadline);
+  }
+
+  /* .controlSize(.large): taller and wider, body text (apple/Shared/Views/VoiceTestView.swift). */
+  .koe-ui-button[data-size="lg"] {
+    height: var(--koe-control-h-lg);
+    padding: 0 var(--koe-space-8);
+    gap: var(--koe-space-3);
+  }
+
+  .koe-ui-button-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .koe-ui-button-icon {
+    display: block;
+    flex: none;
+  }
+
+  /* .borderedProminent: the accent, white text. */
+  .koe-ui-button[data-variant="primary"] {
+    border-color: transparent;
+    background-color: var(--koe-accent-fill);
+    color: var(--koe-text-on-accent);
+  }
+
+  .koe-ui-button[data-variant="destructive"] {
+    border-color: transparent;
+    background-color: var(--koe-destructive-fill);
+    color: var(--koe-text-on-accent);
+  }
+
+  /* .link and .plain: only the label; the shorthand also drops the base layer's hover and pressed tint. */
+  .koe-ui-button:is([data-variant="link"], [data-variant="plain"]) {
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--koe-radius-sm);
+    background: none;
+  }
+
+  .koe-ui-button[data-variant="link"] {
+    color: var(--koe-accent);
+  }
+
+  .koe-ui-button[data-variant="plain"] {
+    color: inherit;
+  }
+
+  .koe-ui-button[data-variant="link"]:active:not(:disabled),
+  .koe-ui-button[data-variant="plain"]:active:not(:disabled) {
+    opacity: 0.7;
+  }
+
+  .koe-ui-button:disabled {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "rpc_result",
+  "id": "r-task.delete",
+  "result": {
+    "scope": "session",
+    "scope_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "task_ids": [
+      "d4c3b2a1-0f9e-4d8c-b7a6-958473625140"
+    ]
+  }
+}

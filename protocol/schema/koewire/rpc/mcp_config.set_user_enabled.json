@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.set_user_enabled.json",
+  "title": "mcp_config.set_user_enabled",
+  "description": "Enable or disable a user MCP server in all projects at next launch. Project switches are preserved.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.set_user_enabled`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "User server name."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "On or off."
+        }
+      },
+      "required": [
+        "name",
+        "enabled"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.set_user_enabled`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

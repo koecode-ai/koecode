@@ -1,0 +1,273 @@
+/*
+ * The base look of the native controls and the body text, so that a control with no class already looks like its
+ * Mac counterpart in both themes, and a keyboard user always sees where the focus is.
+ *
+ * Layer order (a contract): `koe-base` holds these rules, `koe-ui` the shared primitives of @koe/shell. Feature
+ * stylesheets stay unlayered, so every declaration of a class beats both layers whatever its specificity or the
+ * order the sheets load in. The first `@layer` statement the page meets fixes the order, so this sheet must load
+ * before any other (right after theme/tokens.css, which has no layers).
+ *
+ * Geometry rule: no `height` or `min-height` here. A single-line control reaches --koe-control-h (28 px) through
+ * its line height, padding and border, so a classed control with its own height or two lines of content is not
+ * forced.
+ */
+@layer koe-base, koe-ui;
+
+@layer koe-base {
+  :root {
+    accent-color: var(--koe-accent);
+  }
+
+  body {
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+    color: var(--koe-text);
+    background: var(--koe-content-bg);
+    -webkit-font-smoothing: antialiased;
+    /* An app, not a page: labels, titles, buttons and lists are not selectable and keep the arrow cursor, as on the
+       Mac. What the Mac lets you select (textSelection(.enabled): the chat, documents, logs, the decision inbox…)
+       says so where it is drawn, with the -webkit- prefix WebKit needs (WKWebView and WebKitGTK). */
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Pictures and links are not dragged out of the window as a page's are (a ghost image, a URL to drop). */
+  img,
+  a {
+    -webkit-user-drag: none;
+  }
+
+  a {
+    color: var(--koe-accent);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Push button: SwiftUI .bordered (apple/macOS/Views/PairingSheetView.swift). 18 + 2 × 4 + 2 × 1 = 28 px. */
+  button {
+    appearance: none;
+    box-sizing: border-box;
+    padding: var(--koe-space-2) var(--koe-space-5);
+    line-height: 18px;
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-control-bg);
+    cursor: default;
+  }
+
+  /* An icon keeps its size. An icon button whose class fixes its width and height (24 × 24) and
+   * leaves the padding to the browser would otherwise squeeze its glyph into what the base padding leaves (4 px);
+   * the glyph stays whole and centred instead. Inline icons follow the text midpoint.
+   */
+  button svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* A mark cut out of a filled symbol (the check of `checkmark.circle.fill`): stroked in the content background, as
+   * the Mac's symbol shows what is behind it through the cut. */
+  .koe-icon .koe-icon-knockout {
+    stroke: var(--koe-content-bg);
+  }
+
+  /* Hover and pressed tint whatever fill the button has; a class with `background: none` turns them off too. */
+  button:hover:not(:disabled) {
+    background-image: linear-gradient(var(--koe-hover), var(--koe-hover));
+  }
+
+  button:active:not(:disabled) {
+    background-image: linear-gradient(var(--koe-pressed), var(--koe-pressed));
+  }
+
+  button:disabled {
+    opacity: 0.5;
+  }
+
+  /* Text fields: .textFieldStyle(.roundedBorder). 18 + 2 × 4 + 2 × 1 = 28 px on one line. */
+  input:where(
+      :not([type]),
+      [type="text"],
+      [type="search"],
+      [type="url"],
+      [type="email"],
+      [type="password"],
+      [type="number"],
+      [type="tel"],
+      [type="date"],
+      [type="time"],
+      [type="datetime-local"]
+    ),
+  textarea {
+    appearance: none;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--koe-space-2) var(--koe-space-3);
+    line-height: 18px;
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-field-bg);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--koe-text-tertiary);
+    opacity: 1;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    opacity: 0.5;
+  }
+
+  /* Pop-up button: a bordered button with the up/down chevrons (chevron.up.chevron.down) on the right. A data URI
+   * cannot use currentColor and light-dark() cannot switch an image, so the glyph is the system grey, legible on
+   * both themes. */
+  select:where(:not([multiple], [size])) {
+    appearance: none;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--koe-space-2) 26px var(--koe-space-2) var(--koe-space-4);
+    line-height: 18px;
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12' fill='none' stroke='%238e8e93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4.25 4 1.25l3 3M1 7.75l3 3 3-3'/%3E%3C/svg%3E")
+        right var(--koe-space-4) center / 8px 12px no-repeat,
+      var(--koe-control-bg);
+    cursor: default;
+  }
+
+  select[multiple],
+  select[size] {
+    box-sizing: border-box;
+    border: 1px solid var(--koe-control-border);
+    border-radius: var(--koe-radius-sm);
+    background: var(--koe-field-bg);
+  }
+
+  /* Linear ProgressView: a thin rounded track filled with the accent. */
+  progress {
+    appearance: none;
+    box-sizing: border-box;
+    height: 6px;
+    border: 0;
+    border-radius: var(--koe-radius-pill);
+    background: color-mix(in srgb, var(--koe-text) 12%, transparent);
+    color: var(--koe-accent);
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  progress::-webkit-progress-bar {
+    border-radius: var(--koe-radius-pill);
+    background: color-mix(in srgb, var(--koe-text) 12%, transparent);
+  }
+
+  progress::-webkit-progress-value {
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-accent);
+  }
+
+  progress::-moz-progress-bar {
+    border-radius: var(--koe-radius-pill);
+    background: var(--koe-accent);
+  }
+
+  /* Checkbox and radio: the Mac's 14 px boxes, filled with the accent when on. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border: 1px solid var(--koe-control-border);
+    border-radius: 4px;
+    background: var(--koe-control-bg) center / 10px 10px no-repeat;
+    vertical-align: -2px;
+    cursor: default;
+  }
+
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+
+  input[type="checkbox"]:checked,
+  input[type="radio"]:checked,
+  input[type="checkbox"]:indeterminate {
+    border-color: var(--koe-accent);
+    background-color: var(--koe-accent);
+  }
+
+  input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.2 4.1 7.3 8 2.8'/%3E%3C/svg%3E");
+  }
+
+  input[type="checkbox"]:indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2.5 5h5'/%3E%3C/svg%3E");
+  }
+
+  input[type="radio"]:checked {
+    background-image: radial-gradient(circle, var(--koe-text-on-accent) 0 2.5px, transparent 3px);
+    background-size: 100% 100%;
+  }
+
+  /* Switch (`role="switch"` on a checkbox): the Mac's small toggle, a pill track with a white knob. */
+  input[type="checkbox"][role="switch"] {
+    width: 26px;
+    height: 15px;
+    border: 0;
+    border-radius: var(--koe-radius-pill);
+    background:
+      radial-gradient(circle, #ffffff 0 5.5px, rgb(0 0 0 / 0.18) 6px, transparent 6.5px) left 0.5px center / 14px 14px
+        no-repeat,
+      color-mix(in srgb, var(--koe-text) 16%, transparent);
+    transition: background-position 0.15s ease;
+  }
+
+  input[type="checkbox"][role="switch"]:checked {
+    background:
+      radial-gradient(circle, #ffffff 0 5.5px, rgb(0 0 0 / 0.18) 6px, transparent 6.5px) right 0.5px center / 14px
+        14px no-repeat,
+      var(--koe-accent);
+  }
+
+  input[type="checkbox"]:disabled,
+  input[type="radio"]:disabled {
+    opacity: 0.5;
+  }
+
+  /* Keyboard focus: 2 px of the accent, 1 px off the control's edge. An outline follows border-radius in WebKit and
+   * never fights a component's own shadow; :focus-visible keeps it off mouse clicks on buttons. */
+  :focus-visible {
+    outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color);
+    outline-offset: var(--koe-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input[type="checkbox"][role="switch"] {
+      transition: none;
+    }
+  }
+}

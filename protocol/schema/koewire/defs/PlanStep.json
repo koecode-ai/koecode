@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStep.json",
+  "title": "PlanStep",
+  "description": "A step of a plan made of steps: a node of the plan's tree. An agent does it, or it holds other steps (those whose `parent_id` is its id), which run in series or in parallel. `Plan.steps` and `plan.upsert` carry it without `brief`, `deliverable`, `paths`, `contract`, `handoff` and `verdict`, which `plan.step` gives.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Step id. Lower-case UUID string."
+    },
+    "number": {
+      "type": "integer",
+      "description": "Unique within the plan, from 1."
+    },
+    "parent_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The step that holds it. Absent: a step of the plan itself, whose steps run in series. Lower-case UUID string."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short title."
+    },
+    "title_text": {
+      "$ref": "../defs/Text.json",
+      "description": "Its title for a person, in a step the engine added: a client shows it, in its language, in place of `title`, which stays the text for the agents. Absent: `title` is the planner's own."
+    },
+    "kind": {
+      "$ref": "../defs/PlanStepKind.json",
+      "description": "What it is for."
+    },
+    "mode": {
+      "$ref": "../defs/PlanStepMode.json",
+      "description": "How it runs its children. It only counts in a step that has them."
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Steps that must be done before this one starts, besides the order its parent gives. Lower-case UUID strings."
+    },
+    "agent": {
+      "type": "string",
+      "description": "The agent that does it, by its catalogue id. Absent: the project's agent (`Project.agent`) when plans may run it, else the default agent of plans."
+    },
+    "model": {
+      "type": "string",
+      "description": "Its agent's model. Absent: the project's (`Project.model`) when the step runs the project's agent, else the agent's default."
+    },
+    "launch": {
+      "$ref": "../defs/PlanStepLaunch.json",
+      "description": "The agent and the model it is launched with. In a step of an open plan that has not started, the ones the engine would launch it with now: derived when sent, and sent again when the agent settings or the project's agent or model change them. Once its agent was launched, the ones the last launch asked for; what did it is in `metrics` and `usage`. Absent: a step that holds others, or one that will not be launched."
+    },
+    "checkpoint": {
+      "type": "boolean",
+      "description": "Once finished it stops until its owner accepts it."
+    },
+    "check_level": {
+      "$ref": "../defs/PlanCheckLevel.json",
+      "description": "In a `review` step, which of the project's checks its reviewer runs. The first review defaults to full. A correction review keeps contract-only checks or limits tests to changed packages."
+    },
+    "planner": {
+      "type": "boolean",
+      "description": "It may add steps to its parent and change those that have not started."
+    },
+    "workspace": {
+      "type": "boolean",
+      "description": "It has a working copy of its own, where it and the steps it holds work, one at a time."
+    },
+    "auto": {
+      "type": "boolean",
+      "description": "The engine made it, not whoever planned."
+    },
+    "review_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The review step whose blocking findings it follows, in a step the engine added: a `work` step corrects them, and a `review` step judges that correction. Absent: not part of a correction. Lower-case UUID string."
+    },
+    "template": {
+      "type": "string",
+      "description": "Label of the template it came from, for the plan's metrics. Absent: none."
+    },
+    "brief": {
+      "type": "string",
+      "description": "Its self-contained brief: what its agent must do. Only in `plan.step`."
+    },
+    "deliverable": {
+      "type": "string",
+      "description": "What it leaves done. Only in `plan.step`."
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The files and folders of its working copy that are its own, relative to the project's folder. Only in `plan.step`, and only in a step with `workspace`."
+    },
+    "contract": {
+      "$ref": "../defs/PlanContract.json",
+      "description": "Its contract: with one, its work is reviewed against it. Only in `plan.step`."
+    },
+    "started_at": {
+      "type": "integer",
+      "description": "When it started: its agent's first launch or, in a step that holds others, the first of theirs. Milliseconds since 1970-01-01 UTC. Absent: not started."
+    },
+    "finished_at": {
+      "type": "integer",
+      "description": "When it was done, in milliseconds since 1970-01-01 UTC. Absent: not done."
+    },
+    "skipped_at": {
+      "type": "integer",
+      "description": "When its owner skipped it, in milliseconds since 1970-01-01 UTC. Absent: not skipped."
+    },
+    "stop": {
+      "$ref": "../defs/PlanStop.json",
+      "description": "Its stop. Absent: it is not stopped."
+    },
+    "relaunched": {
+      "type": "boolean",
+      "description": "Its agent was cut off without closing it and a fresh one was launched in its place, which happens once. Absent: no."
+    },
+    "start_commit": {
+      "type": "string",
+      "description": "The commit of its working copy when its agent started. Absent: not started, or a step that holds others."
+    },
+    "end_commit": {
+      "type": "string",
+      "description": "The commit of its working copy with what it did. Absent: its agent has not closed it."
+    },
+    "usage": {
+      "$ref": "../defs/AgentUsage.json",
+      "description": "What its agents spent. Absent: none ran."
+    },
+    "metrics": {
+      "$ref": "../defs/PlanStepMetrics.json",
+      "description": "What it took, beside `usage`. Absent: no agent was launched for it and nothing of it is derived."
+    },
+    "handoff": {
+      "$ref": "../defs/PlanHandoff.json",
+      "description": "What its agent left for whoever comes next. Only in `plan.step`. Absent: its agent has not closed it."
+    },
+    "verdict": {
+      "$ref": "../defs/PlanStepVerdict.json",
+      "description": "What its agent found, in a `review` step. Only in `plan.step`. Absent: its agent has not closed it, or a step of another kind."
+    },
+    "has_contract": {
+      "type": "boolean",
+      "description": "It has a contract. Derived when sent: always present in what the engine sends, never stored."
+    },
+    "status": {
+      "$ref": "../defs/PlanStepStatus.json",
+      "description": "Derived when sent: always present in what the engine sends, never stored."
+    },
+    "added_by": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The step whose agent added it while the plan ran: a planner, which adds steps behind it, or a step that split its work into steps inside it. Absent: whoever planned it, or the engine (`auto`). Lower-case UUID string."
+    }
+  },
+  "required": [
+    "id",
+    "number",
+    "title",
+    "kind",
+    "mode",
+    "depends_on",
+    "checkpoint",
+    "planner",
+    "workspace",
+    "auto"
+  ]
+}

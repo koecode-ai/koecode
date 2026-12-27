@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/koe.agent.json",
+  "title": "koe.agent",
+  "description": "Reads Koe's agent, the setting of the agent of the catalogue Koe runs on, and the agents that could run it, each with its state. An agent can run Koe when it has KoeCode's tools, resumes a conversation and has an auto mode that judges each action (`CatalogAgent.auto_kind` `classifier`), Koe's guard; to be chosen it must also be installed and signed in. A new Koe runs on the saved agent; with none saved, on Claude Code when it is available, else on the default agent of sessions when it can, else on the first available, and that choice is saved. The engine never moves Koe to another agent by itself.\n\nThere is no event of its own: when Koe's agent changes, every client gets `session.upsert` of Koe with its new `agent` and `provider`.",
+  "type": "object",
+  "x-area": "koe",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `koe.agent` (none).",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `koe.agent`.",
+      "properties": {
+        "agent": {
+          "type": "string",
+          "description": "The catalogue id of Koe's agent. Absent while none is saved: no Koe was created on this engine yet."
+        },
+        "state": {
+          "$ref": "../defs/KoeAgentState.json",
+          "description": "The state of `agent`, absent with it. Other than `available`, Koe does not start until the user fixes it or chooses another agent."
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/KoeAgentOption.json"
+          },
+          "description": "The agents of the catalogue that could run Koe, in the catalogue's order, each with its state here. Agents that cannot run Koe at all are not listed."
+        }
+      },
+      "required": [
+        "agents"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

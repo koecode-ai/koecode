@@ -1,0 +1,32 @@
+{
+  "type": "rpc_result",
+  "id": "r-plan.integrate",
+  "error": {
+    "code": "conflict",
+    "message": "the plan was not integrated. Unreviewed: no review covers what #2 «Motor», #4 «Apps» changed in its repository. integrate_plan integrates nothing of it until whoever asks accepts that: tell the user which changes no review covers, and call it with `accept_unreviewed` when they agree.",
+    "detail": {
+      "code": "plan_error_unreviewed",
+      "args": {
+        "steps": [
+          {
+            "args": {
+              "number": 2,
+              "title": "Motor"
+            },
+            "code": "plan_step_ref",
+            "text": "#2 “Motor”"
+          },
+          {
+            "args": {
+              "number": 4,
+              "title": "Apps"
+            },
+            "code": "plan_step_ref",
+            "text": "#4 “Apps”"
+          }
+        ]
+      },
+      "text": "The plan was not integrated: no review covers what these steps changed: #2 “Motor”, #4 “Apps”. To integrate it, someone has to accept those unreviewed changes."
+    }
+  }
+}

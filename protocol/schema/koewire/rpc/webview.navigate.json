@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/webview.navigate.json",
+  "title": "webview.navigate",
+  "description": "Device rpc: load another page in the session's web view, or move in its history. Give `url` or `nav_action`. Without an open web view, a `url` opens one; a `nav_action` fails. Device capability: `webview`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "webview",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `webview.navigate`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "url": {
+          "type": "string",
+          "description": "The page to load."
+        },
+        "nav_action": {
+          "$ref": "../defs/WebViewNavAction.json",
+          "description": "The move in the history."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `webview.navigate`.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL loaded, when `url` was given."
+        },
+        "nav_action": {
+          "$ref": "../defs/WebViewNavAction.json",
+          "description": "The move done, when `nav_action` was given."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

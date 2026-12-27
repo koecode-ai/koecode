@@ -1,0 +1,3409 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "name": "the mockup's session while it works: the reads and the search join, the edit in course starts closed and the turn says it is working",
+   "working": true,
+   "items": [
+    {
+     "id": "u1",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "La búsqueda de recetas se cuelga con muchos resultados. Pagínala y añade una prueba.",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "t1",
+     "ts": 1797240785000,
+     "kind": "thought",
+     "thought": {
+      "text": "La búsqueda devuelve todo de una vez. Antes de tocar nada quiero ver la consulta del API y cómo pinta la lista los resultados; si el componente ya admite scroll infinito, basta con paginar el endpoint.",
+      "duration_ms": 6000
+     }
+    },
+    {
+     "id": "plan-1",
+     "ts": 1797240792000,
+     "kind": "plan",
+     "plan": {
+      "entries": [
+       {
+        "content": "Localizar la consulta de búsqueda",
+        "status": "completed"
+       },
+       {
+        "content": "Paginar el endpoint con cursor",
+        "status": "in_progress",
+        "priority": "high"
+       },
+       {
+        "content": "Cargar más al final de la lista",
+        "status": "pending"
+       },
+       {
+        "content": "Añadir una prueba",
+        "status": "pending"
+       },
+       {
+        "content": "Pasar las pruebas",
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r1",
+     "ts": 1797240794000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 40
+     }
+    },
+    {
+     "id": "s1",
+     "ts": 1797240795000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s1",
+      "name": "buscarRecetas en src",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search",
+      "duration_ms": 120
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240796000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "src/components/ListaBusqueda.tsx",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "line": 1
+       }
+      ],
+      "duration_ms": 35
+     }
+    },
+    {
+     "id": "r3",
+     "ts": 1797240797000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r3",
+      "name": "src/hooks/useBusqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/hooks/useBusqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 30
+     }
+    },
+    {
+     "id": "a1",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "La consulta pide las 400 recetas de golpe y la lista las pinta todas. Voy a paginar el endpoint con un cursor de 20 en 20 y a pedir la página siguiente al llegar al final de la lista."
+     }
+    },
+    {
+     "id": "e1",
+     "ts": 1797240850000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "running",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r1",
+        "s1",
+        "r2",
+        "r3"
+       ],
+       "reads": 3,
+       "searches": 1
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e1",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240850000,
+     "steps": 5,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "the mockup's session waiting for its permission: the card takes its command's place and cuts the thread, the edit starts closed",
+   "working": true,
+   "items": [
+    {
+     "id": "u1",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "La búsqueda de recetas se cuelga con muchos resultados. Pagínala y añade una prueba.",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "t1",
+     "ts": 1797240785000,
+     "kind": "thought",
+     "thought": {
+      "text": "La búsqueda devuelve todo de una vez. Antes de tocar nada quiero ver la consulta del API y cómo pinta la lista los resultados; si el componente ya admite scroll infinito, basta con paginar el endpoint.",
+      "duration_ms": 6000
+     }
+    },
+    {
+     "id": "plan-1",
+     "ts": 1797240792000,
+     "kind": "plan",
+     "plan": {
+      "entries": [
+       {
+        "content": "Localizar la consulta de búsqueda",
+        "status": "completed"
+       },
+       {
+        "content": "Paginar el endpoint con cursor",
+        "status": "completed",
+        "priority": "high"
+       },
+       {
+        "content": "Cargar más al final de la lista",
+        "status": "completed"
+       },
+       {
+        "content": "Añadir una prueba",
+        "status": "in_progress"
+       },
+       {
+        "content": "Pasar las pruebas",
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r1",
+     "ts": 1797240794000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 40
+     }
+    },
+    {
+     "id": "s1",
+     "ts": 1797240795000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s1",
+      "name": "buscarRecetas en src",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search",
+      "duration_ms": 120
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240796000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "src/components/ListaBusqueda.tsx",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "line": 1
+       }
+      ],
+      "duration_ms": 35
+     }
+    },
+    {
+     "id": "r3",
+     "ts": 1797240797000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r3",
+      "name": "src/hooks/useBusqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/hooks/useBusqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 30
+     }
+    },
+    {
+     "id": "a1",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "La consulta pide las 400 recetas de golpe y la lista las pinta todas. Voy a paginar el endpoint con un cursor de 20 en 20 y a pedir la página siguiente al llegar al final de la lista."
+     }
+    },
+    {
+     "id": "e1",
+     "ts": 1797240850000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 60
+     }
+    },
+    {
+     "id": "e2",
+     "ts": 1797240880000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e2",
+      "name": "src/components/ListaBusqueda.tsx",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "line": 8
+       }
+      ],
+      "diff": {
+       "file_path": "src/components/ListaBusqueda.tsx",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 8,
+         "old_lines": 2,
+         "new_start": 8,
+         "new_lines": 2,
+         "lines": [
+          "-  const { recetas } = useBusqueda(texto)",
+          "+  const { recetas, cargarMas, cargando } = useBusqueda(texto)",
+          " "
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 50
+     }
+    },
+    {
+     "id": "e3",
+     "ts": 1797240910000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e3",
+      "name": "src/api/busqueda.test.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.test.ts"
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.test.ts",
+       "is_new_file": true,
+       "hunks": [
+        {
+         "old_start": 0,
+         "old_lines": 0,
+         "new_start": 1,
+         "new_lines": 6,
+         "lines": [
+          "+import { buscarRecetas } from './busqueda'",
+          "+",
+          "+test('devuelve 20 recetas y un cursor', async () => {",
+          "+  const pagina = await buscarRecetas('tarta')",
+          "+  expect(pagina.recetas).toHaveLength(20)",
+          "+})"
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 45
+     }
+    },
+    {
+     "id": "x1",
+     "ts": 1797240930000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x1",
+      "name": "npm install --save-dev msw",
+      "input": {
+       "command": "npm install --save-dev msw"
+      },
+      "state": "running",
+      "kind": "execute"
+     }
+    },
+    {
+     "id": "perm-x1",
+     "ts": 1797240931000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "tool": "npm install --save-dev msw",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "npm install --save-dev msw"
+       },
+       "text": "Run: npm install --save-dev msw"
+      },
+      "tool_use_id": "x1",
+      "options": [
+       {
+        "option_id": "allow_once",
+        "kind": "allow_once",
+        "name": "Permitir una vez"
+       },
+       {
+        "option_id": "allow_always",
+        "kind": "allow_always",
+        "name": "Permitir siempre «npm install»"
+       },
+       {
+        "option_id": "reject_once",
+        "kind": "reject_once",
+        "name": "Rechazar"
+       }
+      ]
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r1",
+        "s1",
+        "r2",
+        "r3"
+       ],
+       "reads": 3,
+       "searches": 1
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e1",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e2",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e3",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "permission",
+     "item": "perm-x1",
+     "tool": "x1"
+    }
+   ]
+  },
+  {
+   "name": "the mockup's session finished: the answered permission is its command's step, the edit and the commands that succeeded start closed, the time follows the final text",
+   "working": false,
+   "items": [
+    {
+     "id": "u1",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "La búsqueda de recetas se cuelga con muchos resultados. Pagínala y añade una prueba.",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "t1",
+     "ts": 1797240785000,
+     "kind": "thought",
+     "thought": {
+      "text": "La búsqueda devuelve todo de una vez. Antes de tocar nada quiero ver la consulta del API y cómo pinta la lista los resultados; si el componente ya admite scroll infinito, basta con paginar el endpoint.",
+      "duration_ms": 6000
+     }
+    },
+    {
+     "id": "plan-1",
+     "ts": 1797240792000,
+     "kind": "plan",
+     "plan": {
+      "entries": [
+       {
+        "content": "Localizar la consulta de búsqueda",
+        "status": "completed"
+       },
+       {
+        "content": "Paginar el endpoint con cursor",
+        "status": "completed",
+        "priority": "high"
+       },
+       {
+        "content": "Cargar más al final de la lista",
+        "status": "completed"
+       },
+       {
+        "content": "Añadir una prueba",
+        "status": "completed"
+       },
+       {
+        "content": "Pasar las pruebas",
+        "status": "completed"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r1",
+     "ts": 1797240794000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 40
+     }
+    },
+    {
+     "id": "s1",
+     "ts": 1797240795000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s1",
+      "name": "buscarRecetas en src",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search",
+      "duration_ms": 120
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240796000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "src/components/ListaBusqueda.tsx",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "line": 1
+       }
+      ],
+      "duration_ms": 35
+     }
+    },
+    {
+     "id": "r3",
+     "ts": 1797240797000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r3",
+      "name": "src/hooks/useBusqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/hooks/useBusqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 30
+     }
+    },
+    {
+     "id": "a1",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "La consulta pide las 400 recetas de golpe y la lista las pinta todas. Voy a paginar el endpoint con un cursor de 20 en 20 y a pedir la página siguiente al llegar al final de la lista."
+     }
+    },
+    {
+     "id": "e1",
+     "ts": 1797240850000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e1",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 60
+     }
+    },
+    {
+     "id": "e2",
+     "ts": 1797240880000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e2",
+      "name": "src/components/ListaBusqueda.tsx",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "line": 8
+       }
+      ],
+      "diff": {
+       "file_path": "src/components/ListaBusqueda.tsx",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 8,
+         "old_lines": 2,
+         "new_start": 8,
+         "new_lines": 2,
+         "lines": [
+          "-  const { recetas } = useBusqueda(texto)",
+          "+  const { recetas, cargarMas, cargando } = useBusqueda(texto)",
+          " "
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 50
+     }
+    },
+    {
+     "id": "e3",
+     "ts": 1797240910000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e3",
+      "name": "src/api/busqueda.test.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.test.ts"
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.test.ts",
+       "is_new_file": true,
+       "hunks": [
+        {
+         "old_start": 0,
+         "old_lines": 0,
+         "new_start": 1,
+         "new_lines": 6,
+         "lines": [
+          "+import { buscarRecetas } from './busqueda'",
+          "+",
+          "+test('devuelve 20 recetas y un cursor', async () => {",
+          "+  const pagina = await buscarRecetas('tarta')",
+          "+  expect(pagina.recetas).toHaveLength(20)",
+          "+})"
+         ]
+        }
+       ],
+       "truncated": false
+      },
+      "duration_ms": 45
+     }
+    },
+    {
+     "id": "x1",
+     "ts": 1797240930000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x1",
+      "name": "npm install --save-dev msw",
+      "input": {
+       "command": "npm install --save-dev msw"
+      },
+      "state": "succeeded",
+      "kind": "execute",
+      "output": {
+       "text": "added 18 packages in 3s",
+       "truncated": false,
+       "exit_code": 0
+      },
+      "duration_ms": 3100
+     }
+    },
+    {
+     "id": "perm-x1",
+     "ts": 1797240931000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000002",
+      "tool": "npm install --save-dev msw",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "npm install --save-dev msw"
+       },
+       "text": "Run: npm install --save-dev msw"
+      },
+      "tool_use_id": "x1",
+      "outcome": "allowed",
+      "options": [
+       {
+        "option_id": "allow_once",
+        "kind": "allow_once",
+        "name": "Permitir una vez"
+       },
+       {
+        "option_id": "allow_always",
+        "kind": "allow_always",
+        "name": "Permitir siempre «npm install»"
+       },
+       {
+        "option_id": "reject_once",
+        "kind": "reject_once",
+        "name": "Rechazar"
+       }
+      ],
+      "option_id": "allow_once"
+     }
+    },
+    {
+     "id": "x2",
+     "ts": 1797241000000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x2",
+      "name": "npm test -- busqueda",
+      "input": {
+       "command": "npm test -- busqueda"
+      },
+      "state": "succeeded",
+      "kind": "execute",
+      "output": {
+       "text": "> recetas@2.4.0 test\n> vitest run busqueda\n\n ✓ src/api/busqueda.test.ts (3)\n ✓ src/components/ListaBusqueda.test.tsx (3)\n\n Test Files  2 passed (2)\n      Tests  6 passed (6)\n   Duration  1.82s",
+       "truncated": false,
+       "exit_code": 0
+      },
+      "duration_ms": 8000
+     }
+    },
+    {
+     "id": "a2",
+     "ts": 1797241020000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Listo. La búsqueda pide ahora 20 recetas por página y la lista carga la siguiente al llegar al final, así que con 400 resultados ya no se cuelga. He añadido `busqueda.test.ts` con tres casos y las 6 pruebas pasan. ¿Quieres que lo suba a una rama?"
+     }
+    },
+    {
+     "id": "files-1",
+     "ts": 1797241021000,
+     "kind": "files",
+     "files": {
+      "files": [
+       {
+        "path": "src/api/busqueda.ts",
+        "status": "modified",
+        "additions": 9,
+        "deletions": 3
+       },
+       {
+        "path": "src/components/ListaBusqueda.tsx",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 6
+       },
+       {
+        "path": "src/api/busqueda.test.ts",
+        "status": "added",
+        "additions": 28,
+        "deletions": 0
+       }
+      ]
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r1",
+        "s1",
+        "r2",
+        "r3"
+       ],
+       "reads": 3,
+       "searches": 1
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e1",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e2",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e3",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "x1",
+       "open": false,
+       "permission": "perm-x1"
+      },
+      {
+       "step": "tool",
+       "item": "x2",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a2"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797241021000,
+     "steps": 9,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a command that fails starts open: the one step that does",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "x",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x",
+      "name": "npm test",
+      "input": {
+       "command": "npm test"
+      },
+      "state": "failed",
+      "kind": "execute",
+      "output": {
+       "text": "FAIL src/api/busqueda.test.ts\nTests: 1 failed",
+       "truncated": false,
+       "exit_code": 1
+      },
+      "duration_ms": 2300
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240800000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Falla una prueba."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x",
+       "open": true
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240800000,
+     "steps": 1,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a command that succeeded starts closed, also with a cut output; one ended by a signal without exit code failed and starts open",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "x",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x",
+      "name": "npm run build",
+      "input": {},
+      "state": "succeeded",
+      "kind": "execute",
+      "output": {
+       "text": "…\nbuild/app.js 120 kB\ndone",
+       "truncated": true,
+       "exit_code": 0
+      },
+      "duration_ms": 41000
+     }
+    },
+    {
+     "id": "y",
+     "ts": 1797240830000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "y",
+      "name": "npm run serve",
+      "input": {},
+      "state": "failed",
+      "kind": "execute",
+      "output": {
+       "text": "listening on :3000",
+       "truncated": false,
+       "signal": "SIGTERM"
+      },
+      "duration_ms": 9000
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Compilado."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "y",
+       "open": true
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240840000,
+     "steps": 2,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a command still running has no output yet and starts closed",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "x",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x",
+      "name": "npm test",
+      "input": {
+       "command": "npm test"
+      },
+      "state": "running",
+      "kind": "execute"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240785000,
+     "steps": 1,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "an edit starts closed, in course or finished, also with its diff",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Cambia el título",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "e",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e",
+      "name": "README.md",
+      "input": {},
+      "state": "running",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "README.md",
+        "line": 1
+       }
+      ],
+      "diff": {
+       "file_path": "README.md",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-# Viejo",
+          "+# Nuevo"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240785000,
+     "steps": 1,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "calls without kind (an engine without chat_thread, an old history) are each a step of their own, never grouped nor open",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "toolu_1",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_1",
+      "name": "Read",
+      "input": {
+       "file_path": "/p/a.go"
+      },
+      "state": "succeeded"
+     }
+    },
+    {
+     "id": "toolu_2",
+     "ts": 1797240783000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_2",
+      "name": "Read",
+      "input": {
+       "file_path": "/p/b.go"
+      },
+      "state": "succeeded"
+     }
+    },
+    {
+     "id": "toolu_3",
+     "ts": 1797240784000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_3",
+      "name": "Edit",
+      "input": {
+       "file_path": "/p/a.go"
+      },
+      "state": "succeeded",
+      "diff": {
+       "file_path": "a.go",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-a",
+          "+b"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "toolu_4",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_4",
+      "name": "Bash",
+      "input": {
+       "command": "go test"
+      },
+      "state": "succeeded"
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240789000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "toolu_1",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "toolu_2",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "toolu_3",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "toolu_4",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240789000,
+     "steps": 4,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a call of an unknown kind or of kind other is a step of its own",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "k1",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "k1",
+      "name": "switch_mode",
+      "input": {},
+      "state": "succeeded",
+      "kind": "switch_mode"
+     }
+    },
+    {
+     "id": "k2",
+     "ts": 1797240783000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "k2",
+      "name": "Something",
+      "input": {},
+      "state": "succeeded",
+      "kind": "other"
+     }
+    },
+    {
+     "id": "k3",
+     "ts": 1797240784000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "k3",
+      "name": "read later",
+      "input": {},
+      "state": "succeeded",
+      "kind": "a_kind_from_the_future"
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240789000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "k1",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "k2",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "k3",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240789000,
+     "steps": 3,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a finished thought without text does not separate adjacent reads",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "r",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r",
+      "name": "a.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "a.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "ts": 1797240783000,
+     "kind": "thought",
+     "thought": {
+      "text": "",
+      "duration_ms": 3000
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240789000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "b.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "b.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240792000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r",
+        "r2"
+       ],
+       "reads": 2,
+       "searches": 0
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240792000,
+     "steps": 2,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a thought still open (without duration) in the turn in course",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "th",
+     "ts": 1797240782000,
+     "kind": "thought",
+     "thought": {
+      "text": ""
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240782000,
+     "steps": 0,
+     "working": true,
+     "thinking": true
+    }
+   ]
+  },
+  {
+   "name": "two turns retain their own times and closed edits, files add no block",
+   "working": false,
+   "items": [
+    {
+     "id": "u1",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Arregla el login",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "e1",
+     "ts": 1797240790000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e1",
+      "name": "login.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "login.ts"
+       }
+      ],
+      "diff": {
+       "file_path": "login.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-a",
+          "+b"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "e2",
+     "ts": 1797240800000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e2",
+      "name": "auth.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "auth.ts"
+       }
+      ],
+      "diff": {
+       "file_path": "auth.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-c",
+          "+d"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "a1",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Arreglado."
+     }
+    },
+    {
+     "id": "f1",
+     "ts": 1797240841000,
+     "kind": "files",
+     "files": {
+      "files": [
+       {
+        "path": "login.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+       },
+       {
+        "path": "auth.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "u2",
+     "ts": 1797241080000,
+     "kind": "user",
+     "user": {
+      "text": "Y el registro",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "e3",
+     "ts": 1797241090000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e3",
+      "name": "registro.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "registro.ts"
+       }
+      ],
+      "diff": {
+       "file_path": "registro.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-e",
+          "+f"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "a2",
+     "ts": 1797241140000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho también."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u1"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e1",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e2",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a1"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240841000,
+     "steps": 2,
+     "working": false,
+     "thinking": false
+    },
+    {
+     "block": "user",
+     "item": "u2"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e3",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a2"
+    },
+    {
+     "block": "meta",
+     "start": 1797241080000,
+     "end": 1797241140000,
+     "steps": 1,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "files do not end the active turn",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "e",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e",
+      "name": "a.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "a.go"
+       }
+      ],
+      "diff": {
+       "file_path": "a.go",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 1,
+         "old_lines": 1,
+         "new_start": 1,
+         "new_lines": 1,
+         "lines": [
+          "-a",
+          "+b"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240789000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho."
+     }
+    },
+    {
+     "id": "f",
+     "ts": 1797240790000,
+     "kind": "files",
+     "files": {
+      "files": [
+       {
+        "path": "a.go",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+       }
+      ]
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "e",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240790000,
+     "steps": 1,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a pending permission without its call in the chat is a card of its own",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "perm-1",
+     "ts": 1797240783000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000003",
+      "tool": "Bash",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "rm -rf build/"
+       },
+       "text": "Run: rm -rf build/"
+      },
+      "tool_use_id": "toolu_9",
+      "options": [
+       {
+        "option_id": "allow",
+        "kind": "allow_once"
+       },
+       {
+        "option_id": "always",
+        "kind": "allow_always"
+       },
+       {
+        "option_id": "deny",
+        "kind": "reject_once"
+       }
+      ]
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "permission",
+     "item": "perm-1"
+    }
+   ]
+  },
+  {
+   "name": "a pending permission from an engine without chat_thread (no options) is the same card",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "toolu_9",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_9",
+      "name": "Bash",
+      "input": {
+       "command": "rm -rf build/"
+      },
+      "state": "running"
+     }
+    },
+    {
+     "id": "perm-toolu_9",
+     "ts": 1797240783000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000004",
+      "tool": "Bash",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "rm -rf build/"
+       },
+       "text": "Run: rm -rf build/"
+      },
+      "tool_use_id": "toolu_9"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "permission",
+     "item": "perm-toolu_9",
+     "tool": "toolu_9"
+    }
+   ]
+  },
+  {
+   "name": "reads and searches in a row join in one step; a failed read and a call without kind break the run",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "r1",
+     "ts": 1797240781000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r1",
+      "name": "a.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "a.go",
+        "line": 10
+       }
+      ]
+     }
+    },
+    {
+     "id": "s1",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s1",
+      "name": "TODO en src",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search"
+     }
+    },
+    {
+     "id": "s2",
+     "ts": 1797240783000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s2",
+      "name": "*.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search"
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240784000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "b.go",
+      "input": {},
+      "state": "failed",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "b.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r3",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r3",
+      "name": "c.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "c.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r4",
+     "ts": 1797240786000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r4",
+      "name": "d.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "d.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "toolu_5",
+     "ts": 1797240787000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "toolu_5",
+      "name": "Read",
+      "input": {
+       "file_path": "/p/e.go"
+      },
+      "state": "succeeded"
+     }
+    },
+    {
+     "id": "r5",
+     "ts": 1797240788000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r5",
+      "name": "f.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "f.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240789000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Leído."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r1",
+        "s1",
+        "s2"
+       ],
+       "reads": 1,
+       "searches": 2
+      },
+      {
+       "step": "tool",
+       "item": "r2",
+       "open": false
+      },
+      {
+       "step": "group",
+       "items": [
+        "r3",
+        "r4"
+       ],
+       "reads": 2,
+       "searches": 0
+      },
+      {
+       "step": "tool",
+       "item": "toolu_5",
+       "open": false
+      },
+      {
+       "step": "group",
+       "items": [
+        "r5"
+       ],
+       "reads": 1,
+       "searches": 0
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240789000,
+     "steps": 8,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "an answered permission is a step: on its call's step, denied or allowed, or of its own without its call",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "x1",
+     "ts": 1797240781000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x1",
+      "name": "rm -rf build/",
+      "input": {
+       "command": "rm -rf build/"
+      },
+      "state": "denied",
+      "kind": "execute"
+     }
+    },
+    {
+     "id": "perm-x1",
+     "ts": 1797240782000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000005",
+      "tool": "rm -rf build/",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "rm -rf build/"
+       },
+       "text": "Run: rm -rf build/"
+      },
+      "tool_use_id": "x1",
+      "outcome": "denied",
+      "options": [
+       {
+        "option_id": "allow_once",
+        "kind": "allow_once",
+        "name": "Permitir una vez"
+       },
+       {
+        "option_id": "allow_always",
+        "kind": "allow_always",
+        "name": "Permitir siempre «npm install»"
+       },
+       {
+        "option_id": "reject_once",
+        "kind": "reject_once",
+        "name": "Rechazar"
+       }
+      ],
+      "option_id": "reject_once"
+     }
+    },
+    {
+     "id": "perm-x9",
+     "ts": 1797240783000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000006",
+      "tool": "Bash",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "git push"
+       },
+       "text": "Run: git push"
+      },
+      "tool_use_id": "x9",
+      "outcome": "allowed_always"
+     }
+    },
+    {
+     "id": "perm-x8",
+     "ts": 1797240784000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000007",
+      "tool": "Bash",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "git pull"
+       },
+       "text": "Run: git pull"
+      },
+      "tool_use_id": "x8",
+      "outcome": "closed"
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240789000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "No borro nada."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x1",
+       "open": false,
+       "permission": "perm-x1"
+      },
+      {
+       "step": "permission",
+       "item": "perm-x9"
+      },
+      {
+       "step": "permission",
+       "item": "perm-x8"
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240789000,
+     "steps": 3,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "other rows are drawn as today and cut the thread; a message from another session starts a turn",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "r",
+     "ts": 1797240781000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r",
+      "name": "a.go",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "a.go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "ts": 1797240782000,
+     "kind": "status",
+     "status": {
+      "code": "cancelled"
+     }
+    },
+    {
+     "id": "pm",
+     "ts": 1797240840000,
+     "kind": "peer",
+     "peer": {
+      "message_id": "pm",
+      "text": "¿Puedes revisar el esquema?",
+      "outgoing": false,
+      "peer_kind": "session",
+      "session_name": "android"
+     }
+    },
+    {
+     "id": "r2",
+     "ts": 1797240845000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r2",
+      "name": "schema.json",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "schema.json"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240849000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Revisado."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r"
+       ],
+       "reads": 1,
+       "searches": 0
+      }
+     ]
+    },
+    {
+     "block": "row",
+     "item": "st"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240782000,
+     "steps": 1,
+     "working": false,
+     "thinking": false
+    },
+    {
+     "block": "row",
+     "item": "pm"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r2"
+       ],
+       "reads": 1,
+       "searches": 0
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240840000,
+     "end": 1797240849000,
+     "steps": 1,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "the plan is no block: it is the bar above the composer",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "plan",
+     "ts": 1797240781000,
+     "kind": "plan",
+     "plan": {
+      "entries": [
+       {
+        "content": "Leer",
+        "status": "completed"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240782000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Hecho."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240782000,
+     "steps": 0,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a turn in course with nothing of the agent yet says it is working",
+   "working": true,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240780000,
+     "steps": 0,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a finished turn with nothing of the agent has no time line",
+   "working": false,
+   "items": [
+    {
+     "id": "st0",
+     "ts": 1797240780000,
+     "kind": "status",
+     "status": {
+      "code": "session_started"
+     }
+    },
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "row",
+     "item": "st0"
+    },
+    {
+     "block": "user",
+     "item": "u"
+    }
+   ]
+  },
+  {
+   "name": "a failed tool with output starts open even without a command kind, but an empty output stays closed",
+   "working": false,
+   "items": [
+    {
+     "id": "u",
+     "ts": 1797240780000,
+     "kind": "user",
+     "user": {
+      "text": "Pasa las pruebas",
+      "voice": false,
+      "delivery": "delivered"
+     }
+    },
+    {
+     "id": "x",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x",
+      "name": "npm run build",
+      "input": {},
+      "state": "failed",
+      "kind": "execute",
+      "output": {
+       "text": "",
+       "truncated": false,
+       "exit_code": 2
+      },
+      "duration_ms": 41000
+     }
+    },
+    {
+     "id": "y",
+     "ts": 1797240830000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "y",
+      "name": "npm run serve",
+      "input": {},
+      "state": "failed",
+      "kind": "other",
+      "output": {
+       "text": "listening on :3000",
+       "truncated": false
+      },
+      "duration_ms": 9000
+     }
+    },
+    {
+     "id": "a",
+     "ts": 1797240840000,
+     "kind": "assistant",
+     "assistant": {
+      "text": "Compilado."
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "user",
+     "item": "u"
+    },
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "y",
+       "open": true
+      }
+     ]
+    },
+    {
+     "block": "text",
+     "item": "a"
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240840000,
+     "steps": 2,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "files and completed thinking do not split the active step card",
+   "working": true,
+   "items": [
+    {
+     "id": "r",
+     "ts": 1797240780000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 40
+     }
+    },
+    {
+     "id": "s",
+     "ts": 1797240781000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "s",
+      "name": "buscarRecetas en src",
+      "input": {},
+      "state": "succeeded",
+      "kind": "search",
+      "duration_ms": 120
+     }
+    },
+    {
+     "id": "e",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "kind": "files",
+     "files": {
+      "files": []
+     },
+     "id": "f",
+     "ts": 1797240783000
+    },
+    {
+     "id": "b",
+     "ts": 1797240784000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "b",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "t",
+     "ts": 1797240785000,
+     "kind": "thought",
+     "thought": {
+      "text": "La búsqueda devuelve todo de una vez. Antes de tocar nada quiero ver la consulta del API y cómo pinta la lista los resultados; si el componente ya admite scroll infinito, basta con paginar el endpoint.",
+      "duration_ms": 6000
+     }
+    },
+    {
+     "id": "c",
+     "ts": 1797240786000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "c",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "id": "z",
+     "ts": 1797240787000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "z",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "succeeded",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    },
+    {
+     "kind": "files",
+     "files": {
+      "files": []
+     },
+     "id": "g",
+     "ts": 1797240788000
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "group",
+       "items": [
+        "r",
+        "s"
+       ],
+       "reads": 1,
+       "searches": 1
+      },
+      {
+       "step": "tool",
+       "item": "e",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "b",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "c",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "z",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240788000,
+     "steps": 6,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "an orphan denial, a failed read and a running edit remain separate steps",
+   "working": true,
+   "items": [
+    {
+     "id": "p",
+     "ts": 1797240780000,
+     "kind": "permission",
+     "permission": {
+      "request_id": "00000000-0000-4000-8000-000000000008",
+      "tool": "Bash",
+      "message": {
+       "code": "permission_run",
+       "args": {
+        "command": "git push"
+       },
+       "text": "Run: git push"
+      },
+      "tool_use_id": "x9",
+      "outcome": "denied"
+     }
+    },
+    {
+     "id": "r",
+     "ts": 1797240781000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "r",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "failed",
+      "kind": "read",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 1
+       }
+      ],
+      "duration_ms": 40
+     }
+    },
+    {
+     "id": "e",
+     "ts": 1797240782000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "e",
+      "name": "src/api/busqueda.ts",
+      "input": {},
+      "state": "running",
+      "kind": "edit",
+      "locations": [
+       {
+        "path": "src/api/busqueda.ts",
+        "line": 12
+       }
+      ],
+      "diff": {
+       "file_path": "src/api/busqueda.ts",
+       "is_new_file": false,
+       "hunks": [
+        {
+         "old_start": 12,
+         "old_lines": 3,
+         "new_start": 12,
+         "new_lines": 5,
+         "lines": [
+          " export async function buscarRecetas(",
+          "-  texto: string",
+          "+  texto: string,",
+          "+  cursor?: string,",
+          "+  limite = 20",
+          " ): Promise<PaginaRecetas> {"
+         ]
+        }
+       ],
+       "truncated": false
+      }
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "permission",
+       "item": "p"
+      },
+      {
+       "step": "tool",
+       "item": "r",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "e",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240780000,
+     "end": 1797240782000,
+     "steps": 3,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "a failed command with only whitespace has no output to open",
+   "working": false,
+   "items": [
+    {
+     "id": "x",
+     "ts": 1797240785000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "x",
+      "name": "npm test",
+      "input": {
+       "command": "npm test"
+      },
+      "state": "failed",
+      "kind": "execute",
+      "output": {
+       "text": " \n\t",
+       "truncated": false,
+       "exit_code": 1
+      },
+      "duration_ms": 2300
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "x",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1797240785000,
+     "end": 1797240785000,
+     "steps": 1,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "an open thought replaces the working label on the same step card",
+   "working": true,
+   "items": [
+    {
+     "id": "a",
+     "ts": 1000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "a",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    },
+    {
+     "id": "th",
+     "ts": 1500,
+     "kind": "thought",
+     "thought": {
+      "text": "private"
+     }
+    },
+    {
+     "id": "b",
+     "ts": 2000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "b",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "a",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "b",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1000,
+     "end": 2000,
+     "steps": 2,
+     "working": true,
+     "thinking": true
+    }
+   ]
+  },
+  {
+   "name": "the duration revision restores the working label without splitting the steps",
+   "working": true,
+   "items": [
+    {
+     "id": "a",
+     "ts": 1000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "a",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    },
+    {
+     "id": "th",
+     "ts": 1500,
+     "kind": "thought",
+     "thought": {
+      "text": "private",
+      "duration_ms": 0
+     }
+    },
+    {
+     "id": "b",
+     "ts": 2000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "b",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "a",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "b",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1000,
+     "end": 2000,
+     "steps": 2,
+     "working": true,
+     "thinking": false
+    }
+   ]
+  },
+  {
+   "name": "reloaded history with an unclosed thought has only the finished clock",
+   "working": false,
+   "items": [
+    {
+     "id": "a",
+     "ts": 1000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "a",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    },
+    {
+     "id": "th",
+     "ts": 1500,
+     "kind": "thought",
+     "thought": {
+      "text": "private"
+     }
+    },
+    {
+     "id": "b",
+     "ts": 2000,
+     "kind": "tool",
+     "tool": {
+      "tool_use_id": "b",
+      "name": "Bash",
+      "state": "succeeded",
+      "kind": "execute"
+     }
+    }
+   ],
+   "blocks": [
+    {
+     "block": "steps",
+     "steps": [
+      {
+       "step": "tool",
+       "item": "a",
+       "open": false
+      },
+      {
+       "step": "tool",
+       "item": "b",
+       "open": false
+      }
+     ]
+    },
+    {
+     "block": "meta",
+     "start": 1000,
+     "end": 2000,
+     "steps": 2,
+     "working": false,
+     "thinking": false
+    }
+   ]
+  }
+ ]
+}

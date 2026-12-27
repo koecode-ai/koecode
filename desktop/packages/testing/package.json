@@ -1,0 +1,29 @@
+{
+  "name": "@koe/testing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What the tests of the desktop app share: the fake engine and its domains, the in-memory frame pipe, the builders of frames, the fake host of the state tests, the bridge to the Rust core and the harness of real engines.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bridge": "./src/bridge/index.ts",
+    "./fixtures": "./src/fixtures.ts",
+    "./real": "./src/real/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/koewire-client": "*",
+    "@koe/state": "*",
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/ws": "8.18.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

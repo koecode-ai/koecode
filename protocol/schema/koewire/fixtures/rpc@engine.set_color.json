@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-engine.set_color",
+  "method": "engine.set_color",
+  "params": {
+    "color": "teal"
+  }
+}

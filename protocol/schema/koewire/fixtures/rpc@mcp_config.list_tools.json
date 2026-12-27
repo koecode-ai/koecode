@@ -1,0 +1,10 @@
+{
+  "type": "rpc",
+  "id": "r-mcp_config.list_tools",
+  "method": "mcp_config.list_tools",
+  "params": {
+    "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+    "name": "weather",
+    "refresh": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/local_network.changed.json",
+  "title": "local_network.changed",
+  "description": "Complete snapshot after a change to the direct setting, TCP listener, addresses or announcement.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "remote",
+  "properties": {
+    "status": {
+      "$ref": "../defs/LocalNetworkStatus.json",
+      "description": "Connections from the local network now."
+    }
+  },
+  "required": [
+    "status"
+  ]
+}

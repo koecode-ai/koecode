@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Think Big Labs S.L. -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>ai.koecode.standalone</string>
+	<key>CFBundleName</key>
+	<string>KoeCode</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>KoeCode lets nearby devices find this engine on your local network while pairing is open.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_koecode._tcp</string>
+	</array>
+</dict>
+</plist>

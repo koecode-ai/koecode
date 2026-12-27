@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.voice_exchange.json",
+  "title": "session.voice_exchange",
+  "description": "The client is, or is no longer, in a voice exchange with a session: its voice machine left idle listening there (capturing, transcribing, waiting for the agent, speaking) or went back to it. While it lasts the client repeats `active: true` every minute. The engine counts it as active until `active: false`, the connection closes or 2 minutes pass without a renewal, and for 10 minutes at most: an exchange renewed longer no longer holds the session until the client ends it and starts another. While one holds, the engine types nothing into the session on its own (Koe's wake digest, notes for Koe, delegations). Errors: `not_found` (no such session).",
+  "type": "object",
+  "x-area": "koe",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.voice_exchange`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "The exchange started or goes on (`true`), or ended (`false`)."
+        }
+      },
+      "required": [
+        "session_id",
+        "active"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.voice_exchange`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,298 @@
+== works/valid: copy_to_clipboard {"text":"héllo"}
+ok:
+Copied 5 characters to clipboard on: iPhone (ios)
+
+== works/missing: copy_to_clipboard {}
+error:
+Missing required 'text' argument
+
+== works/valid: open_webview {"presentation":"split","title":"App","url":"http://localhost:5173"}
+ok:
+Web view opened: http://localhost:5173
+Target: iPhone (ios)
+
+== works/missing: open_webview {}
+error:
+Missing required parameter: url
+
+== works/invalid: open_webview {"url":"http://[::1"}
+error:
+Failed to open web view: invalid or missing url: only an http or https URL with a host, or a local file or folder, can be opened
+
+== works/url: webview_navigate {"url":"http://127.0.0.1:3000"}
+ok:
+Navigated to http://127.0.0.1:3000
+Target: iPhone (ios)
+
+== works/action: webview_navigate {"action":"reload"}
+ok:
+Navigation action 'reload' dispatched.
+Target: iPhone (ios)
+
+== works/missing: webview_navigate {"action":"sideways"}
+error:
+Provide either 'url' or 'action' (back/forward/reload).
+
+== works/valid: webview_screenshot {}
+ok:
+[image image/png cG5n]
+
+== works/valid: webview_console_logs {"clear":true,"level":"warn","limit":5,"pattern":"s"}
+ok:
+[<time>] [WARN] slow
+[<time>] [LOG] hi
+
+== works/valid: open_file {"end_line":"7","line":3,"path":"main.go"}
+ok:
+Opened $TMP/001/main.go, selection lines 3–7
+Target: iPhone (ios)
+
+== works/line: open_file {"line":3,"path":"$TMP/001/main.go"}
+ok:
+Opened $TMP/001/main.go at line 3
+Target: iPhone (ios)
+
+== works/missing: open_file {}
+error:
+Missing required parameter: path
+
+== works/not-found: open_file {"path":"nope.go"}
+error:
+Failed to open file: file not found: $TMP/001/nope.go
+
+== works/directory: open_file {"path":"$TMP/001"}
+error:
+Failed to open file: path is a directory: $TMP/001
+
+== works/outside: open_file {"path":"main.go"}
+error:
+Failed to open file: session not found
+
+== works/valid: get_editor_state {}
+ok:
+{"open":true,"path":"$TMP/001/main.go","relative_path":"main.go","language":"go"}
+
+== declines/valid: copy_to_clipboard {"text":"héllo"}
+error:
+Failed to copy to clipboard: Mac (mac_app) did not copy it
+
+== declines/missing: copy_to_clipboard {}
+error:
+Missing required 'text' argument
+
+== declines/valid: open_webview {"presentation":"split","title":"App","url":"http://localhost:5173"}
+ok:
+Web view opened: http://localhost:5173
+Opened in the user's default browser on the Mac. The webview_* tools cannot inspect it; they only work when the preview opens on an iPhone/iPad.
+Target: Mac (mac_app)
+
+== declines/missing: open_webview {}
+error:
+Missing required parameter: url
+
+== declines/invalid: open_webview {"url":"http://[::1"}
+error:
+Failed to open web view: invalid or missing url: only an http or https URL with a host, or a local file or folder, can be opened
+
+== declines/url: webview_navigate {"url":"http://127.0.0.1:3000"}
+error:
+Failed to navigate: no connected client has the device capability for webview.navigate
+
+== declines/action: webview_navigate {"action":"reload"}
+error:
+Failed to navigate: no connected client has the device capability for webview.navigate
+
+== declines/missing: webview_navigate {"action":"sideways"}
+error:
+Provide either 'url' or 'action' (back/forward/reload).
+
+== declines/valid: webview_screenshot {}
+error:
+Screenshot response missing image data
+
+== declines/valid: webview_console_logs {"clear":true,"level":"warn","limit":5,"pattern":"s"}
+ok:
+No console messages.
+
+== declines/valid: open_file {"end_line":"7","line":3,"path":"main.go"}
+error:
+Failed to open file: no connected client has the device capability for editor.open_file
+
+== declines/line: open_file {"line":3,"path":"$TMP/001/main.go"}
+error:
+Failed to open file: no connected client has the device capability for editor.open_file
+
+== declines/missing: open_file {}
+error:
+Missing required parameter: path
+
+== declines/not-found: open_file {"path":"nope.go"}
+error:
+Failed to open file: file not found: $TMP/001/nope.go
+
+== declines/directory: open_file {"path":"$TMP/001"}
+error:
+Failed to open file: path is a directory: $TMP/001
+
+== declines/outside: open_file {"path":"main.go"}
+error:
+Failed to open file: session not found
+
+== declines/valid: get_editor_state {}
+ok:
+{"open": false}
+
+== fails/valid: copy_to_clipboard {"text":"héllo"}
+error:
+Failed to copy to clipboard: the client went away
+
+== fails/missing: copy_to_clipboard {}
+error:
+Missing required 'text' argument
+
+== fails/valid: open_webview {"presentation":"split","title":"App","url":"http://localhost:5173"}
+error:
+Failed to open web view: the client went away
+
+== fails/missing: open_webview {}
+error:
+Missing required parameter: url
+
+== fails/invalid: open_webview {"url":"http://[::1"}
+error:
+Failed to open web view: invalid or missing url: only an http or https URL with a host, or a local file or folder, can be opened
+
+== fails/url: webview_navigate {"url":"http://127.0.0.1:3000"}
+error:
+Failed to navigate: the client went away
+
+== fails/action: webview_navigate {"action":"reload"}
+error:
+Failed to navigate: the client went away
+
+== fails/missing: webview_navigate {"action":"sideways"}
+error:
+Provide either 'url' or 'action' (back/forward/reload).
+
+== fails/valid: webview_screenshot {}
+error:
+Failed to capture screenshot: the client went away
+
+== fails/valid: webview_console_logs {"clear":true,"level":"warn","limit":5,"pattern":"s"}
+error:
+Failed to read console logs: the client went away
+
+== fails/valid: open_file {"end_line":"7","line":3,"path":"main.go"}
+error:
+Failed to open file: the client went away
+
+== fails/line: open_file {"line":3,"path":"$TMP/001/main.go"}
+error:
+Failed to open file: the client went away
+
+== fails/missing: open_file {}
+error:
+Missing required parameter: path
+
+== fails/not-found: open_file {"path":"nope.go"}
+error:
+Failed to open file: file not found: $TMP/001/nope.go
+
+== fails/directory: open_file {"path":"$TMP/001"}
+error:
+Failed to open file: path is a directory: $TMP/001
+
+== fails/outside: open_file {"path":"main.go"}
+error:
+Failed to open file: session not found
+
+== fails/valid: get_editor_state {}
+error:
+Failed to read editor state: the client went away
+
+== none/valid: copy_to_clipboard {"text":"héllo"}
+error:
+Failed to copy to clipboard: no connected client has the device capability for clipboard.copy
+
+== none/missing: copy_to_clipboard {}
+error:
+Missing required 'text' argument
+
+== none/valid: open_webview {"presentation":"split","title":"App","url":"http://localhost:5173"}
+error:
+Failed to open web view: no connected client has the device capability webview (nor open_url, to open it in a browser)
+
+== none/missing: open_webview {}
+error:
+Missing required parameter: url
+
+== none/invalid: open_webview {"url":"http://[::1"}
+error:
+Failed to open web view: invalid or missing url: only an http or https URL with a host, or a local file or folder, can be opened
+
+== none/url: webview_navigate {"url":"http://127.0.0.1:3000"}
+error:
+Failed to navigate: no connected client has the device capability for webview.navigate
+
+== none/action: webview_navigate {"action":"reload"}
+error:
+Failed to navigate: no connected client has the device capability for webview.navigate
+
+== none/missing: webview_navigate {"action":"sideways"}
+error:
+Provide either 'url' or 'action' (back/forward/reload).
+
+== none/valid: webview_screenshot {}
+error:
+Failed to capture screenshot: no connected client has the device capability for webview.screenshot
+
+== none/valid: webview_console_logs {"clear":true,"level":"warn","limit":5,"pattern":"s"}
+error:
+Failed to read console logs: no connected client has the device capability for webview.console_logs
+
+== none/valid: open_file {"end_line":"7","line":3,"path":"main.go"}
+error:
+Failed to open file: no connected client has the device capability for editor.open_file
+
+== none/line: open_file {"line":3,"path":"$TMP/001/main.go"}
+error:
+Failed to open file: no connected client has the device capability for editor.open_file
+
+== none/missing: open_file {}
+error:
+Missing required parameter: path
+
+== none/not-found: open_file {"path":"nope.go"}
+error:
+Failed to open file: file not found: $TMP/001/nope.go
+
+== none/directory: open_file {"path":"$TMP/001"}
+error:
+Failed to open file: path is a directory: $TMP/001
+
+== none/outside: open_file {"path":"main.go"}
+error:
+Failed to open file: session not found
+
+== none/valid: get_editor_state {}
+error:
+Failed to read editor state: no connected client has the device capability for editor.state
+
+== old-app/loopback: open_webview {"url":"http://localhost:5173"}
+error:
+Failed to open web view: the KoeCode app on old iPhone (ios) cannot preview this computer's localhost until it is updated; nothing was opened
+
+== old-app/public: open_webview {"url":"https://koecode.ai"}
+ok:
+Web view opened: https://koecode.ai
+Target: old iPhone (ios)
+
+== old-app/loopback: webview_navigate {"url":"http://[::1]:3000"}
+error:
+Failed to navigate: the KoeCode app on old iPhone (ios) cannot preview this computer's localhost until it is updated; nothing was opened
+
+== old-app/action: webview_navigate {"action":"reload"}
+ok:
+Navigation action 'reload' dispatched.
+Target: old iPhone (ios)
+

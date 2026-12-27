@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/CloseCode.json",
+  "title": "CloseCode",
+  "description": "Why the engine closes a connection.\n\n- `protocol_incompatible`: the versions do not overlap; the client shows `message` and does not reconnect.\n- `revoked`: this device was unpaired (`device.revoke`, `device.unpair`); the client forgets the engine.\n- `unauthorized`: a frame other than `hello`, `pairing.claim` or `engine.ping` before authentication.\n- `slow_consumer`: the client does not read fast enough; it reconnects and resyncs.\n\nReaders keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "protocol_incompatible",
+    "revoked",
+    "unauthorized",
+    "slow_consumer"
+  ]
+}

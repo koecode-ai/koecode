@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/knowledge.mark_reviewed.json",
+  "title": "knowledge.mark_reviewed",
+  "description": "Mark an entry reviewed without changing its text or author. The engine also sends `knowledge.upsert` when it changed. Errors: `not_found` for an unknown project or entry.",
+  "type": "object",
+  "x-area": "knowledge",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `knowledge.mark_reviewed`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/KnowledgeScope.json",
+          "description": "Scope."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project, when `scope` is `project`. Lower-case UUID string."
+        },
+        "entry_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The entry. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "scope",
+        "entry_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `knowledge.mark_reviewed`.",
+      "properties": {
+        "entry": {
+          "$ref": "../defs/KnowledgeEntry.json",
+          "description": "The entry as stored."
+        }
+      },
+      "required": [
+        "entry"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

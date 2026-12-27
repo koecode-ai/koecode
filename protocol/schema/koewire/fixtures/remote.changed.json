@@ -1,0 +1,16 @@
+{
+  "type": "remote.changed",
+  "seq": 515,
+  "enabled": true,
+  "state": "starting",
+  "reason": {
+    "code": "remote_retrying",
+    "args": {
+      "reason": {
+        "code": "remote_relay_unreachable",
+        "text": "No relay server answers. The engine keeps trying."
+      }
+    },
+    "text": "Trying again after a failure: No relay server answers. The engine keeps trying."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Decision.json",
+  "title": "Decision",
+  "description": "An escalation of Koe's to the user: a decision Koe needs the user to settle, or something only the user can do. It always reaches the user as an alert and is in «What's waiting for you».",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The item. Lower-case UUID string."
+    },
+    "kind": {
+      "$ref": "../defs/DecisionKind.json",
+      "description": "What it asks for."
+    },
+    "title": {
+      "type": "string",
+      "description": "What to decide, at most 200 characters."
+    },
+    "context": {
+      "type": "string",
+      "description": "Why it matters, at most 600 characters."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/DecisionOption.json",
+        "description": "An option."
+      },
+      "description": "The options of a decision, 2 to 5; empty for an action."
+    },
+    "recommendation": {
+      "type": "integer",
+      "description": "The index of Koe's pick in `options`."
+    },
+    "recommendation_reason": {
+      "type": "string",
+      "description": "Why Koe recommends it."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The project it is about. Lower-case UUID string."
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The session it is about, the same as `cause.session_id`. Lower-case UUID string."
+    },
+    "cause": {
+      "$ref": "../defs/DecisionCause.json",
+      "description": "What it is about, which closes it by itself when it goes."
+    },
+    "urgency": {
+      "$ref": "../defs/DecisionUrgency.json",
+      "description": "How much it holds things up."
+    },
+    "status": {
+      "$ref": "../defs/DecisionStatus.json",
+      "description": "Where it is."
+    },
+    "answer": {
+      "$ref": "../defs/DecisionAnswer.json",
+      "description": "The user's answer, once answered."
+    },
+    "closed_reason": {
+      "type": "string",
+      "description": "Why it closed without an answer: Koe's reason to withdraw it, or the event."
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it was posted. Milliseconds since 1970-01-01 UTC."
+    },
+    "closed_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it closed. Milliseconds since 1970-01-01 UTC."
+    },
+    "closed_by": {
+      "$ref": "../defs/DecisionCloser.json",
+      "description": "Who closed it, once closed."
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "The plans, in order, Koe may start one after another once the user approves them with option 0. Lower-case UUID strings."
+    },
+    "answer_kind": {
+      "$ref": "../defs/DecisionAnswerKind.json",
+      "description": "How the user settles it, decided by the engine."
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "context",
+    "options",
+    "urgency",
+    "status",
+    "created_at"
+  ]
+}

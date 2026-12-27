@@ -1,0 +1,20 @@
+{
+  "type": "rpc_result",
+  "id": "r-task.update",
+  "result": {
+    "scope": "project",
+    "scope_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "task": {
+      "id": "9a7b3c1d-2e4f-4a5b-8c6d-7e8f9a0b1c2d",
+      "title": "Revisar el modo oscuro",
+      "status": "done",
+      "priority": "high",
+      "created_at": 1762694400000,
+      "completed_at": 1762698000000,
+      "verified_at": 1762701600500,
+      "notes": "Los textos secundarios no se leen.",
+      "resolution": "Colores del tema ajustados; abrir Ajustes en oscuro.",
+      "area": "app"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "agents.changed",
+  "seq": 415,
+  "agents": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "provider": "codex",
+      "origin": "included",
+      "installed": true,
+      "login": "ok",
+      "permission_modes": [
+        "default",
+        "plan",
+        "bypassPermissions"
+      ],
+      "default_permission_mode": "default",
+      "efforts": [
+        {
+          "value": "low",
+          "display_name": "Low"
+        },
+        {
+          "value": "medium",
+          "display_name": "Medium"
+        },
+        {
+          "value": "high",
+          "display_name": "High"
+        }
+      ],
+      "default_effort": "high"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[package]
+name = "koe-connections"
+description = "KoeCode desktop: connections to engines (Unix socket and mTLS WebSocket), a frame pipe for the UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-connections"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain API that the test bridge (koe-conn-bridge, in
+# koe-tunnel-proxy) wraps, so the bridge builds without Tauri.
+tauri = ["dep:tauri", "dep:tauri-plugin"]
+
+[dependencies]
+base64 = "0.22"
+flate2 = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+gethostname = "1"
+hex = "0.4"
+# Files and folders for the user only (0600 and 0700), one implementation for the whole app.
+koe-platform = { path = "../koe-platform" }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", optional = true }
+thiserror = "2"
+time = "0.3"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+x509-parser = "0.18"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tempfile = "3"
+tokio = { version = "1", features = ["process"] }

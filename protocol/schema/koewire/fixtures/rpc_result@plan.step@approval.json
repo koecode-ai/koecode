@@ -1,0 +1,48 @@
+{
+  "type": "rpc_result",
+  "id": "r-plan.step-approval",
+  "result": {
+    "step": {
+      "id": "8b2c3d4e-5f6a-4b7c-9d8e-1f2a3b4c5d6e",
+      "number": 2,
+      "title": "Contrato del motor",
+      "kind": "contract",
+      "mode": "serial",
+      "depends_on": [],
+      "checkpoint": true,
+      "planner": false,
+      "workspace": false,
+      "auto": false,
+      "parent_id": "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+      "started_at": 1762694400000,
+      "stop": {
+        "reason": "approval",
+        "text": {
+          "code": "plan_stop_contract_written",
+          "args": {
+            "criteria": 1,
+            "number": 1,
+            "title": "Motor"
+          },
+          "text": "It wrote the contract of step #1 “Motor”, which waits for approval. Number of criteria: 1."
+        },
+        "at": 1762694700000,
+        "approval": "contract",
+        "answers": [
+          "as_is",
+          "text"
+        ]
+      },
+      "start_commit": "3f2a9c1d4b5e6f708192a3b4c5d6e7f801234567",
+      "end_commit": "3f2a9c1d4b5e6f708192a3b4c5d6e7f801234567",
+      "handoff": {
+        "done": "El contrato del motor, con un criterio.",
+        "deviations": "Ninguna.",
+        "doubts": "Ninguna.",
+        "next": "Construir contra el contrato."
+      },
+      "has_contract": false,
+      "status": "stopped"
+    }
+  }
+}

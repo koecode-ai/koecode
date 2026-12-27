@@ -1,0 +1,35 @@
+{
+  "type": "rpc_result",
+  "id": "r-decision.answer",
+  "result": {
+    "decision": {
+      "id": "3f2a1b0c-9d8e-4f7a-8b6c-5d4e3f2a1b0c",
+      "kind": "decision",
+      "title": "¿MQTT o HTTP para la telemetría?",
+      "context": "weather-api necesita saber el transporte antes de seguir.",
+      "options": [
+        {
+          "label": "MQTT",
+          "detail": "Menos tráfico"
+        },
+        {
+          "label": "HTTP"
+        }
+      ],
+      "recommendation": 0,
+      "recommendation_reason": "El broker ya está desplegado.",
+      "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+      "session_id": "6a1f0c3e-2b4d-4c8e-9f10-112233445566",
+      "urgency": "blocking",
+      "status": "answered",
+      "answer": {
+        "option_index": 0,
+        "text": "y documenta el tópico",
+        "at": 1762698000000,
+        "device": "Sam's iPhone"
+      },
+      "created_at": 1762694400000,
+      "closed_at": 1762698000000
+    }
+  }
+}

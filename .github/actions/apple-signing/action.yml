@@ -1,0 +1,33 @@
+name: Apple signing
+description: >-
+  Leaves the job able to sign for Apple, with a keychain of this run only (scripts/apple-signing.sh). The job needs the
+  environment release, and a last step that always runs scripts/apple-signing.sh cleanup.
+
+inputs:
+  certificate:
+    description: Developer ID Application or Apple Distribution
+    required: true
+  p12:
+    description: The certificate with its private key, a .p12 in base64
+    required: true
+  password:
+    description: Password of the .p12
+    required: true
+  team:
+    description: Team the certificate must be of
+    required: true
+  profiles:
+    description: Provisioning profiles of an app, a tar.gz in base64. The engine has none
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KOECODE_SIGN_P12: ${{ inputs.p12 }}
+        KOECODE_SIGN_P12_PASSWORD: ${{ inputs.password }}
+        KOECODE_TEAM_ID: ${{ inputs.team }}
+        KOECODE_PROFILES: ${{ inputs.profiles }}
+        CERTIFICATE: ${{ inputs.certificate }}
+      run: '"$GITHUB_WORKSPACE/scripts/apple-signing.sh" setup "$CERTIFICATE"'

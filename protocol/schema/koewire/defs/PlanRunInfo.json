@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanRunInfo.json",
+  "title": "PlanRunInfo",
+  "description": "Set when a plan is started: its branch and worktrees.",
+  "type": "object",
+  "properties": {
+    "branch": {
+      "type": "string",
+      "description": "The plan branch."
+    },
+    "worktrees": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanWorktree.json",
+        "description": "A worktree."
+      },
+      "description": "The plan worktrees, one per repository."
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanLane.json",
+        "description": "A lane."
+      },
+      "description": "Step working copies."
+    },
+    "component_directories": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Step id → its folder inside the worktree it works in."
+    },
+    "component_worktrees": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Step id → root of the worktree it works in."
+    },
+    "build_output_root": {
+      "type": "string",
+      "description": "Builds go here, outside the worktrees."
+    },
+    "started_by": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The owner session, when `owner` is `session`: the session that started the plan or the one it was given to. Absent with any other owner. Lower-case UUID string."
+    },
+    "owner": {
+      "$ref": "../defs/PlanOwnerKind.json",
+      "description": "The plan's owner: a session (`started_by`), Koe or the user. Always set by the engine on a launched plan."
+    },
+    "disk": {
+      "$ref": "../defs/PlanDisk.json",
+      "description": "The plan's disk use, free space and minimum."
+    },
+    "holds": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/PlanAgentHold.json",
+        "description": "An agent held."
+      },
+      "description": "The plan's agents held now, one per agent (a usage limit, credentials…); missing when none."
+    }
+  },
+  "required": [
+    "branch",
+    "worktrees"
+  ]
+}

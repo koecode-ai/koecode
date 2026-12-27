@@ -1,0 +1,55 @@
+/* The empty home (Home.tsx): the page centred in the window's centre, which it
+   scrolls when it does not fit; Koe, the title and the line; the cards; under them what the features put in the foot.
+   The page is a container: the cards go one per row, with the compact drawing on their left, when it is narrower than
+   three cards side by side need (three 240 drawings with their 14 px sides, 16 apart, and the page's 40 px sides). */
+.koe-session[data-empty="home"] { min-width: 0; }
+.koe-home { flex: 1; display: flex; min-width: 0; min-height: 0; overflow: auto; container: koe-home / inline-size; }
+.koe-home-page { box-sizing: border-box; width: 100%; margin: auto; padding: 36px 40px 32px; display: flex; flex-direction: column; align-items: center; }
+
+.koe-home-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.koe-home-fox { display: block; }
+.koe-home-title { margin: 14px 0 0; font-size: var(--koe-home-title); line-height: 1.15; font-weight: var(--koe-weight-bold); letter-spacing: -0.01em; }
+.koe-home-lede { margin: 8px 0 0; max-width: var(--koe-home-lede-w); font-size: var(--koe-text-title3); color: var(--koe-text-secondary); text-wrap: balance; }
+
+/* The cards: side by side, one column per card that shows (none left empty when a feature shows none), as high as
+   the highest, each button at the foot of its card. */
+.koe-slot[data-slot="window.homeCards"] { box-sizing: border-box; width: 100%; max-width: var(--koe-home-cards-w); margin-top: 30px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; }
+.koe-home-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-align: left; background: var(--koe-home-card-bg); border-radius: var(--koe-radius-home-card); box-shadow: var(--koe-shadow-home-card); cursor: pointer; }
+/* The edge over the drawing's ground, so the ground does not cover it. */
+.koe-home-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: var(--koe-shadow-home-card-edge); transition: box-shadow 0.15s; }
+.koe-home-card:hover::after { box-shadow: var(--koe-shadow-home-card-edge-hover); }
+.koe-home-card[data-main]::after { box-shadow: var(--koe-shadow-home-card-main); }
+.koe-home-card[data-main]:hover::after { box-shadow: var(--koe-shadow-home-card-main-hover); }
+.koe-home-card-art { padding: 10px 14px 4px; background: var(--koe-home-card-art); box-shadow: var(--koe-shadow-hairline-bottom); }
+.koe-home-card[data-main] .koe-home-card-art { background: color-mix(in srgb, var(--koe-accent) 5%, var(--koe-home-card-art)); }
+.koe-home-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 14px 16px 16px; }
+.koe-home-card-title { margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-semibold); }
+.koe-home-card-title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A title with a name in it (HomeCard's `titleName`): only the name is cut short, what comes around it stays whole. */
+.koe-home-card-title > span[data-name] { display: flex; }
+.koe-home-card-title-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.koe-home-card-done { color: var(--koe-system-green); }
+.koe-home-card-line { flex: 1; margin: 4px 0 14px; color: var(--koe-text-secondary); text-wrap: pretty; }
+.koe-home-card .koe-ui-button { align-self: flex-start; max-width: 100%; }
+
+/* A drawing, shown at 1:1 (assets/home/README.md): the full one, or the compact one in a narrow page. */
+.koe-home-art { display: flex; justify-content: center; }
+.koe-home-art-image[data-size="compact"] { display: none; }
+
+/* A button drawn in a line of text (HomeTextSymbol): the voice button, the round wave of a session's chat bar. */
+.koe-home-text-symbol { display: inline-grid; place-items: center; width: var(--koe-home-text-symbol); height: var(--koe-home-text-symbol); margin: 0 1px; vertical-align: -3px; border-radius: 50%; box-shadow: var(--koe-shadow-home-text-symbol); color: var(--koe-text-secondary); }
+
+/* Under the cards, one above the other, centred. */
+.koe-slot[data-slot="window.homeFoot"] { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+@container koe-home (width < 916px) {
+  .koe-home-page { padding: 28px 24px 24px; }
+  .koe-home-title { font-size: var(--koe-home-title-narrow); }
+  .koe-slot[data-slot="window.homeCards"] { grid-auto-flow: row; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 10px; margin-top: 22px; }
+  .koe-home-card { flex-direction: row; }
+  .koe-home-card-art { flex: none; width: var(--koe-home-art-narrow-w); box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 8px 10px; box-shadow: var(--koe-shadow-hairline-trailing); }
+  .koe-home-card-text { padding: 12px 14px; }
+  .koe-home-card-line { margin: 3px 0 10px; }
+  .koe-home-art-image[data-size="full"] { display: none; }
+  .koe-home-art-image[data-size="compact"] { display: inline-flex; }
+}

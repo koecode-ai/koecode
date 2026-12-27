@@ -1,0 +1,18 @@
+{
+  "type": "chat.upsert",
+  "seq": 178,
+  "item": {
+    "id": "pm-1",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780809250,
+    "kind": "peer",
+    "peer": {
+      "message_id": "pm-1",
+      "text": "Can you review the schema?",
+      "outgoing": false,
+      "peer_kind": "session",
+      "session_name": "android"
+    }
+  }
+}

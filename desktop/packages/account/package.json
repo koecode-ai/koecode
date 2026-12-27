@@ -1,0 +1,41 @@
+{
+  "name": "@koe/account",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The KoeCode account of the desktop app: the proof of Pro and its rule (assets/pro), the signed client of the accounts service, the one holder of the Pro state, buying through the service, and Settings › KoeCode Pro.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/koewire-client": "*",
+    "@koe/platform": "*",
+    "@koe/shell": "*",
+    "@koe/texts": "*",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@tauri-apps/api": "2.12.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@koe/state": "*",
+    "@koe/testing": "*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

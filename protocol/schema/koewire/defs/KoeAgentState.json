@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KoeAgentState.json",
+  "title": "KoeAgentState",
+  "description": "Whether an agent of the catalogue can run Koe on this engine.\n\n- `available`: it can run Koe now.\n- `not_installed`: it could, but the engine cannot run it here (its CLI is not found).\n- `signed_out`: it could, but it is not signed in.\n- `not_eligible`: it cannot run Koe at all: it lacks KoeCode's tools, resuming a conversation, or an auto mode that judges each action (`CatalogAgent.auto_kind` `classifier`). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "available",
+    "not_installed",
+    "signed_out",
+    "not_eligible"
+  ]
+}

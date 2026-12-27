@@ -1,0 +1,18 @@
+{
+  "type": "rpc",
+  "id": "r-knowledge.save",
+  "method": "knowledge.save",
+  "params": {
+    "id": "3f0e6b2a-1c4d-4e5f-8a9b-0c1d2e3f4a53",
+    "scope": "global",
+    "kind": "procedure",
+    "title": "Publicar una versión",
+    "description": "Cuando haya que subir una versión a TestFlight.",
+    "tags": [
+      "Release",
+      "testflight",
+      "release"
+    ],
+    "body": "1. Sube el número de build.\n2. Sube el archivo a TestFlight.\n"
+  }
+}

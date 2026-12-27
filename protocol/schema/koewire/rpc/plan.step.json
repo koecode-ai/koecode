@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.step.json",
+  "title": "plan.step",
+  "description": "A step of a plan in full: with its `brief`, `deliverable`, `paths` and `contract`, which the plan's list of steps leaves out. Errors: `not_found` for an unknown plan or step.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.step`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        },
+        "step_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The step. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id",
+        "step_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.step`.",
+      "properties": {
+        "step": {
+          "$ref": "../defs/PlanStep.json",
+          "description": "The step, in full."
+        }
+      },
+      "required": [
+        "step"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

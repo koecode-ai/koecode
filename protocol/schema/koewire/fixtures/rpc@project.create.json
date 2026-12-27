@@ -1,0 +1,20 @@
+{
+  "type": "rpc",
+  "id": "r-project.create",
+  "method": "project.create",
+  "params": {
+    "id": "3f0e6b2a-1c4d-4e5f-8a9b-0c1d2e3f4a51",
+    "name": "Web",
+    "root_directory": "~/code/web",
+    "color": "blue",
+    "icon": "globe",
+    "main_session": {
+      "name": "Web",
+      "provider": "claude_code",
+      "cwd": "frontend",
+      "start": true
+    },
+    "agent": "claude_code",
+    "model": "opus"
+  }
+}

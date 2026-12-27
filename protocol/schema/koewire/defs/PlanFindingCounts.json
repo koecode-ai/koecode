@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanFindingCounts.json",
+  "title": "PlanFindingCounts",
+  "description": "How many findings of each kind a review's verdict has (`PlanFindingKind`).",
+  "type": "object",
+  "properties": {
+    "blocking": {
+      "type": "integer",
+      "description": "Findings that ask for a correction."
+    },
+    "notes": {
+      "type": "integer",
+      "description": "Findings worth knowing, with nothing to correct."
+    },
+    "preexisting": {
+      "type": "integer",
+      "description": "Findings that were there before the work under review."
+    }
+  },
+  "required": [
+    "blocking",
+    "notes",
+    "preexisting"
+  ]
+}

@@ -1,0 +1,23 @@
+/* The two-pane tabs, Files (the Mac's FileExplorerView) and Git (GitDiffSplitView): a 280 px sidebar on the Mac's sidebar background (FileExplorerView.swift; GitDiffSplitView.swift) with its PanelHeader on it, and the detail, whose viewer holds the Monaco page under the layers that replace it. */
+.koe-files, .koe-git { position: relative; display: flex; height: 100%; min-height: 0; font-size: var(--koe-text-callout); color: var(--koe-text); }
+.koe-files-sidebar, .koe-git-sidebar { flex: none; width: var(--koe-side-panel-w); display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--koe-border); background: var(--koe-side-panel-bg); }
+.koe-files-sidebar .koe-files-sidebar-header, .koe-git-sidebar .koe-git-header { background: none; }
+.koe-files-detail, .koe-git-detail { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.koe-files-tree, .koe-git-list { flex: 1; min-height: 0; overflow: auto; padding: var(--koe-space-2) 0; }
+.koe-files-row[data-expanded="true"] .koe-files-chevron, .koe-git-section[data-expanded="true"] .koe-git-chevron { transform: rotate(90deg); }
+.koe-files-error, .koe-git-notice { flex: none; margin: var(--koe-space-4) var(--koe-space-4) 0; }
+.koe-files-viewer, .koe-git-viewer { position: relative; flex: 1; min-height: 0; }
+.koe-files-editor, .koe-files-layer, .koe-git-diff, .koe-git-layer { position: absolute; inset: 0; display: flex; }
+:is(.koe-files-editor, .koe-git-diff)[data-hidden="true"] { visibility: hidden; }
+:is(.koe-files-editor, .koe-git-diff) .koe-monaco-frame { flex: 1; width: 100%; height: 100%; border: 0; color-scheme: normal; }
+/* The Mac's Monaco pages (apple/Shared/Monaco/Resources/monaco-*.html) are transparent and declare no colour scheme. An
+ * iframe whose scheme (the dark window's, inherited) differs from its page's gets an opaque light canvas behind the
+ * page, which showed through the diff's half-transparent overview ruler in the dark theme. With the page's own scheme
+ * on the frame the canvas stays transparent and the window shows through, as the Mac's transparent WKWebView does;
+ * the editor paints its own theme (vs / vs-dark) over it. */
+.koe-files-layer, .koe-git-layer { background: var(--koe-content-bg); }
+.koe-files-row[data-git-color="green"] .koe-files-name, :is(.koe-git-letter, .koe-git-action)[data-color="green"] { color: var(--koe-system-green); } /* The Mac's git colours: the tree's names (FileExplorerView.swift), the status letters and the row actions. */
+.koe-files-row[data-git-color="orange"] .koe-files-name, :is(.koe-git-letter, .koe-git-action)[data-color="orange"] { color: var(--koe-system-orange); }
+.koe-files-row[data-git-color="red"] .koe-files-name, :is(.koe-git-letter, .koe-git-action)[data-color="red"] { color: var(--koe-system-red); }
+.koe-files-row[data-git-color="blue"] .koe-files-name, .koe-git-letter[data-color="blue"] { color: var(--koe-system-blue); }
+.koe-git-letter[data-color="purple"] { color: var(--koe-system-purple); }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/session.queue_changed.json",
+  "title": "session.queue_changed",
+  "description": "A session's queue changed: a message was queued, delivered, dropped or withdrawn. It carries the whole queue (at most 50 entries), in delivery order, so a reader replaces its copy. `Session.queued_messages` changes with it.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session id. Lower-case UUID string."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/QueueEntry.json"
+      },
+      "description": "The waiting messages, in delivery order. Empty when none is left."
+    }
+  },
+  "required": [
+    "session_id",
+    "entries"
+  ]
+}

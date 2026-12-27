@@ -1,0 +1,19 @@
+{
+  "type": "rpc_result",
+  "id": "r-mcp_config.list_tools",
+  "result": {
+    "status": "listed",
+    "tools": [
+      {
+        "name": "list_devices",
+        "description": "Lists the devices of the account.",
+        "denied": false
+      },
+      {
+        "name": "delete_device",
+        "description": "Deletes a device.",
+        "denied": true
+      }
+    ]
+  }
+}

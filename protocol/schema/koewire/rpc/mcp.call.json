@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp.call.json",
+  "title": "mcp.call",
+  "description": "Run a tool of the `koecode` MCP server for the session that calls: the one the engine found by the ancestry of the connection's process, never one named in the call. Only `koecode mcp`, a process of a session, may call it. A tool's own failures (a task that does not exist, no device that can do it…) are a result with `is_error`, worded for the agent; the rpc errors are `invalid_params` for a tool outside the catalogue or arguments that do not fit, and `unauthorized` for a caller that is not a session.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "session"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp.call`.",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "description": "The tool's name, as in `tools/list` (`create_task`…)."
+        },
+        "arguments": {
+          "type": "object",
+          "x-any": true,
+          "description": "The tool's arguments, as the agent sent them. Absent: none."
+        }
+      },
+      "required": [
+        "tool"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp.call`: the MCP tool result.",
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/McpContent.json"
+          },
+          "description": "The blocks of the result, in order."
+        },
+        "is_error": {
+          "type": "boolean",
+          "description": "The tool failed; `content` says why. Absent: false."
+        }
+      },
+      "required": [
+        "content"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

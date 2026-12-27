@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/task.update.json",
+  "title": "task.update",
+  "description": "Change a task; absent fields keep their value. A new `status` sets the dates: `done` sets `completed_at` (and `verified`, from a client of before, is taken as `done`); `pending` and `in_progress` clear it. The engine also sends `task.upsert`. Errors: `not_found` for an unknown task, `invalid_params` for an empty title.",
+  "type": "object",
+  "x-area": "tasks",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `task.update`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the task. Absent: the engine looks for the task in every scope."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope; required with `scope`. Lower-case UUID string."
+        },
+        "task_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The task. Lower-case UUID string."
+        },
+        "title": {
+          "type": "string",
+          "description": "New title. Trimmed."
+        },
+        "status": {
+          "$ref": "../defs/TaskStatus.json",
+          "description": "New status."
+        },
+        "priority": {
+          "$ref": "../defs/TaskPriority.json",
+          "description": "New priority."
+        },
+        "notes": {
+          "type": "string",
+          "description": "New requirement. Trimmed; blank removes it."
+        },
+        "resolution": {
+          "type": "string",
+          "description": "What was done. Trimmed; blank removes it."
+        },
+        "area": {
+          "type": "string",
+          "description": "New area, as in `task.create`. Blank makes it general."
+        }
+      },
+      "required": [
+        "task_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `task.update`.",
+      "properties": {
+        "scope": {
+          "$ref": "../defs/TaskScope.json",
+          "description": "Owner of the list."
+        },
+        "scope_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project or session id of the scope. Lower-case UUID string."
+        },
+        "task": {
+          "$ref": "../defs/Task.json",
+          "description": "The task as stored."
+        }
+      },
+      "required": [
+        "scope",
+        "scope_id",
+        "task"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

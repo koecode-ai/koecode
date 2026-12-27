@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/git.content.json",
+  "title": "git.content",
+  "description": "One version of a file: `git show HEAD:<path>`, the working tree file, `git show <sha>^:<path>` or `git show <sha>:<path>`. The scope is exactly one of `session_id` and `project_id`; with none or both the call fails with `invalid_params`, and an unknown id with `not_found`.",
+  "type": "object",
+  "x-area": "git",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `git.content`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session whose folder (`full_path`) is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project whose `root_directory` is the root. Lower-case UUID string. Exactly one of `session_id` and `project_id`."
+        },
+        "repo_root": {
+          "type": "string",
+          "description": "Absolute path of the repository: one of the `root`s that `git.repos` returns for the same scope."
+        },
+        "path": {
+          "type": "string",
+          "description": "File path relative to `repo_root`: not empty, not absolute, no `..` component."
+        },
+        "kind": {
+          "$ref": "../defs/GitContentKind.json",
+          "description": "Which version."
+        },
+        "sha": {
+          "type": "string",
+          "description": "Commit, for `commit_parent` and `commit`: 4 to 64 hexadecimal characters."
+        }
+      },
+      "required": [
+        "repo_root",
+        "path",
+        "kind"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `git.content`.",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The file's text. Absent when that version does not exist (a new file has no `head` version), which is not the same as an empty file."
+        },
+        "too_large": {
+          "type": "boolean",
+          "description": "The version exists but does not fit in a frame; `content` is absent."
+        },
+        "version": {
+          "type": "string",
+          "description": "What the file's content was at this read, for the text of `working`: `git.save` takes it as `if_version`. Compare it only for equality; it changes with the content alone. An engine that does not honour `if_version` in `git.save` does not send it."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

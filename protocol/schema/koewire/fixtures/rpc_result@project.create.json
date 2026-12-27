@@ -1,0 +1,44 @@
+{
+  "type": "rpc_result",
+  "id": "r-project.create",
+  "result": {
+    "project": {
+      "id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+      "rev": 2,
+      "name": "Web",
+      "color": "blue",
+      "icon": "globe",
+      "custom_icon": "iVBORw0KGgo=",
+      "context_updated_by": "session",
+      "context_updated_by_session": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+      "main_session_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "agent": "claude_code",
+      "model": "opus"
+    },
+    "session": {
+      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "rev": 1,
+      "name": "Web",
+      "kind": "agent",
+      "project_id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+      "path": "~/code/web/frontend",
+      "full_path": "/home/dev/code/web/frontend",
+      "sort_order": 0,
+      "is_orchestrator": false,
+      "provider": "claude_code",
+      "provider_capabilities": [
+        "pty_terminal",
+        "hooks",
+        "tool_deny",
+        "cross_session_messaging",
+        "background_turns",
+        "ask_user_question",
+        "resume"
+      ],
+      "status": "starting",
+      "activity": "idle",
+      "active_subagent_ids": [],
+      "holding_peer_message": false
+    }
+  }
+}

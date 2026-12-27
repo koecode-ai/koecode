@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/TaskAreaCount.json",
+  "title": "TaskAreaCount",
+  "description": "How many tasks of an area there are.",
+  "type": "object",
+  "properties": {
+    "area": {
+      "type": "string",
+      "description": "The area. Absent: the general tasks."
+    },
+    "count": {
+      "type": "integer",
+      "description": "How many tasks it has."
+    }
+  },
+  "required": [
+    "count"
+  ]
+}

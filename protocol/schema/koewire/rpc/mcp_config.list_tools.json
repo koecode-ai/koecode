@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.list_tools.json",
+  "title": "mcp_config.list_tools",
+  "description": "The tools of a server: the engine starts it (`stdio`, through a login shell, in the folder) or calls it (`http`), runs the MCP handshake (`initialize`, `notifications/initialized`, `tools/list`) with a 10 s limit and stops it. The result is kept per definition while the engine runs. Errors: `not_found` for a project or server that does not exist.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.list_tools`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string. Present: the server in effect in the project's root folder, started there. Absent: the user server of that name, started in the home folder."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        },
+        "refresh": {
+          "type": "boolean",
+          "description": "List again instead of answering with the kept result."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.list_tools`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/McpToolsStatus.json",
+          "description": "What came of it."
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/McpTool.json"
+          },
+          "description": "The tools (`listed`)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Why it failed, in English (`failed`)."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

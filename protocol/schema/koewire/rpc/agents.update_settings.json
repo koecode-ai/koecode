@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.update_settings.json",
+  "title": "agents.update_settings",
+  "description": "Change the agent settings; absent fields keep their value. Resets apply first, then the values given. The change is checked as a whole: an invalid one changes nothing and gets `invalid_params` with a localized `detail` (an unknown agent, a mode, model or effort the agent does not offer, a model for an agent without models, a default agent hidden in «New session» or not allowed in plans, plans for an agent that cannot run unattended). The clients get `agents.settings_changed`, and `agents.changed` too when a default mode or model changed.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.update_settings`.",
+      "properties": {
+        "session_agent": {
+          "type": "string",
+          "description": "The default agent of new sessions, a catalogue id shown in «New session»."
+        },
+        "plan_agent": {
+          "type": "string",
+          "description": "The default agent of plans, a catalogue id allowed in plans."
+        },
+        "co_authorship": {
+          "type": "boolean",
+          "description": "Commits keep the AI co-authorship."
+        },
+        "start_on_use": {
+          "type": "boolean",
+          "description": "Start restored agents on use. Defaults to true."
+        },
+        "restore_sessions": {
+          "type": "boolean",
+          "description": "Reopen active sessions on startup. Defaults to true. Engine-initiated restarts always restore them."
+        },
+        "reset": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/AgentSettingsField.json"
+          },
+          "description": "The common values that go back to their default: `session_agent`, `plan_agent`, `restore_sessions`, `start_on_use` or `co_authorship`."
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/AgentConfigUpdate.json"
+          },
+          "description": "The changes of each agent's configuration, at most one per agent."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.update_settings`.",
+      "properties": {
+        "settings": {
+          "$ref": "../defs/AgentSettings.json",
+          "description": "The whole settings, as `agents.settings` gives them."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "The call changed something (and the engine saved it)."
+        }
+      },
+      "required": [
+        "settings",
+        "changed"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

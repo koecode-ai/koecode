@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ToolApproval.json",
+  "title": "ToolApproval",
+  "description": "How the engine approved a tool call on its own, without a permission card.\n\n- `auto`: a KoeCode tool the engine allows by its name, the same list as Claude Code's settings, where the agent has no way to pre-allow it (Codex, ACP agents).\n- `always`: by an «always» the user answered on an earlier card of the session (an MCP tool of a Codex session). Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "auto",
+    "always"
+  ]
+}

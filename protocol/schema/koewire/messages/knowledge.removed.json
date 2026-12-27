@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/knowledge.removed.json",
+  "title": "knowledge.removed",
+  "description": "A knowledge entry was deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "knowledge",
+  "properties": {
+    "scope": {
+      "$ref": "../defs/KnowledgeScope.json",
+      "description": "Scope."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Project, when `scope` is `project`. Lower-case UUID string."
+    },
+    "entry_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The entry. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "scope",
+    "entry_id"
+  ]
+}

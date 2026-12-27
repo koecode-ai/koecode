@@ -1,0 +1,11 @@
+.koe-problem-note { margin-top: var(--koe-space-2); }
+.koe-context-saved { display: flex; align-items: center; gap: var(--koe-space-3); margin: 0; font-size: var(--koe-text-callout); } /* The context pane (ProjectTabView.swift): 10 apart, the document or the editor taking the rest. */
+.koe-context-saved .koe-icon { flex: none; color: var(--koe-system-green); }
+.koe-context-editor { flex: 1; min-height: 180px; }
+.koe-context-length { display: flex; gap: var(--koe-space-4); margin: 0; font-size: var(--koe-text-caption); color: var(--koe-text-secondary); }
+.koe-context-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.koe-context-document { padding: var(--koe-space-8); border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-text) 4%, transparent); }
+/* The project in the project's bar (apple/Shared/Processes/ProjectBarView.swift): badge and name 5 px apart, the
+   name semibold in the primary text, cut with «…» before the plans give way. */
+.koe-project-bar-name { flex: 0 1 auto; display: inline-flex; align-items: center; gap: var(--koe-space-2); min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--koe-text); cursor: default; }
+.koe-project-bar-name-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: var(--koe-weight-semibold); }

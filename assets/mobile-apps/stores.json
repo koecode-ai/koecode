@@ -1,0 +1,58 @@
+{
+  "stores": [
+    {
+      "id": "app_store",
+      "listing": {
+        "en": "https://apps.apple.com/us/app/id6758522991",
+        "es": "https://apps.apple.com/es/app/id6758522991"
+      },
+      "badge": {
+        "en": {
+          "file": "badges/app-store-en.svg",
+          "text": "Download on the App Store",
+          "width": 119.66407,
+          "height": 40,
+          "sha256": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f",
+          "source": "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us",
+          "retrieved": "2026-12-10"
+        },
+        "es": {
+          "file": "badges/app-store-es.svg",
+          "text": "Consíguelo en el App Store",
+          "width": 119.66407,
+          "height": 40,
+          "sha256": "e4d7c2c1606454536482735c96b933b04ea86a2e72701b3319ae1f3a369b0479",
+          "source": "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-es",
+          "retrieved": "2026-12-10"
+        }
+      }
+    },
+    {
+      "id": "google_play",
+      "listing": {
+        "en": "https://play.google.com/store/apps/details?id=ai.koecode.android&hl=en",
+        "es": "https://play.google.com/store/apps/details?id=ai.koecode.android&hl=es"
+      },
+      "badge": {
+        "en": {
+          "file": "badges/google-play-en.svg",
+          "text": "Get it on Google Play",
+          "width": 238.96,
+          "height": 70.87,
+          "sha256": "4ffa4c7edd2f10b297ca4de2131eddaa00d03b2278d1e178fe512920d824ca34",
+          "source": "https://partnermarketinghub.withgoogle.com/storage/api/pages/27277/assets/",
+          "retrieved": "2026-12-10"
+        },
+        "es": {
+          "file": "badges/google-play-es.svg",
+          "text": "Descargar en Google Play",
+          "width": 238.96,
+          "height": 70.87,
+          "sha256": "56c4cd8b027e58bfd03bd0000eda1858d0ed7182af59b18e9f22acb182721a2c",
+          "source": "https://partnermarketinghub.withgoogle.com/storage/api/pages/27277/assets/",
+          "retrieved": "2026-12-10"
+        }
+      }
+    }
+  ]
+}

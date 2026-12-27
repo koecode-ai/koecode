@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/FolderTrustDecision.json",
+  "title": "FolderTrustDecision",
+  "description": "The user's trust in a folder, kept by the engine (`folder_trust.status`, `folder_trust.set`): the decision made on the folder or on the nearest folder that holds it.\n\n- `undecided`: no decision; the engine tells the agents nothing, and an agent that asks about the folder asks the user itself.\n- `trusted`: the engine tells each agent the user trusts it, as the agent declares, before its session starts.\n- `declined`: the engine tells the agents nothing; an agent that asks about the folder asks the user itself. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "undecided",
+    "trusted",
+    "declined"
+  ]
+}

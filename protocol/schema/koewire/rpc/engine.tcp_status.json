@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.tcp_status.json",
+  "title": "engine.tcp_status",
+  "description": "Where the engine's TCP port for devices stands: whether it listens and on which address, or what it waits for (`TcpStatus`). The Mac app reads it during its cut-over, to know when its engine has taken the port its own server left. Accepted only over the engine's local Unix socket, from the Mac app (`mac_app`); any other caller, and any call over TCP, gets `unauthorized`.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.tcp_status`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.tcp_status`.",
+      "properties": {
+        "tcp": {
+          "$ref": "../defs/TcpStatus.json",
+          "description": "The engine's TCP port now."
+        }
+      },
+      "required": [
+        "tcp"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

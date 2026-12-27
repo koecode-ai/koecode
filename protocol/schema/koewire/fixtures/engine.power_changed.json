@@ -1,0 +1,5 @@
+{
+  "type": "engine.power_changed",
+  "seq": 332,
+  "on_battery": false
+}

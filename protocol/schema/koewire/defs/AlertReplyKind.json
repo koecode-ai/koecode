@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertReplyKind.json",
+  "title": "AlertReplyKind",
+  "description": "How an alert is answered from the notification itself (`AlertReply`).\n\n- `permission`: allow or deny with `permission.answer {session_id, request_id}`.\n- `question`: choose an option with `question.answer {session_id, request_id, question_index: 0, option_index}`.\n- `decision`: choose an option of an escalation with `decision.answer {decision_id, option_index}`.\n- `action`: mark an escalation of kind `action` done with `decision.answer {decision_id}`. Readers keep values they do not know, and only open the alert for one they do not know.",
+  "type": "string",
+  "enum": [
+    "permission",
+    "question",
+    "decision",
+    "action"
+  ]
+}

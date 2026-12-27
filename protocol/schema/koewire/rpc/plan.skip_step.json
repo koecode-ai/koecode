@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/plan.skip_step.json",
+  "title": "plan.skip_step",
+  "description": "Give up a step of a launched plan, as the user: the plan goes on without it, and the steps that waited for it start as if it were done, told that it was skipped. A step that holds others is skipped with all of them. Its agents are stopped, the commits they made stay on its branch and what they left uncommitted is set aside. The engine also sends `plan.upsert`. Errors: `not_found` for an unknown plan or step, `conflict` for a plan that is not launched or a step already done or skipped.",
+  "type": "object",
+  "x-area": "plans",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `plan.skip_step`.",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The plan. Lower-case UUID string."
+        },
+        "step_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The step. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "plan_id",
+        "step_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `plan.skip_step`.",
+      "properties": {
+        "plan": {
+          "$ref": "../defs/PlanSummary.json",
+          "description": "The plan after the skip."
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

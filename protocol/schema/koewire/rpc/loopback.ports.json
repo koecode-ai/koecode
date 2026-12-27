@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/loopback.ports.json",
+  "title": "loopback.ports",
+  "description": "The ports of the engine's computer's loopback that a tunnel may reach now (`CONNECT`, README §Transport), sorted by port. The engine's one admission rule decides them, the same that decides a tunnel: a port where a process of the user the engine runs as listens on loopback, never the engine's own ports, a port below 1024 or one where another user listens. The engine reads its listening sockets at most every 2 seconds. On a system where it cannot read them the list is empty. The list is a hint, not a permission: a tunnel to a port of it may still be refused if its server stopped meanwhile. `loopback.ports_changed` tells every later change while the device is connected.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device"
+  ],
+  "x-capability": "localhost_tunnel",
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `loopback.ports` (none).",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `loopback.ports`.",
+      "properties": {
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/LoopbackPort.json"
+          },
+          "description": "The admitted ports, sorted by port."
+        }
+      },
+      "required": [
+        "ports"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

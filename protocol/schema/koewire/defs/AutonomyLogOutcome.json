@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AutonomyLogOutcome.json",
+  "title": "AutonomyLogOutcome",
+  "description": "What became of a message of Koe, an action or a decision (the last step reached).\n\n- `queued`: waits for the session to be free.\n- `sent`: typed into the session.\n- `verified`: the session's prompt hook matched it to what the engine typed.\n- `expired`: dropped: not delivered in time, or the user answered otherwise (older entries).\n- `refused`: a check failed.\n- `imitation`: a prompt with the delegation header the engine did not type.\n- `done`: an action was carried out.\n- `delivered`: a message reached its session, as a new turn or inside its running turn.\n- `withdrawn`: a message left the queue undelivered: its session stopped or was deleted, the user took it from Koe, Koe was paused, or the engine restarted while it was on its way. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "queued",
+    "sent",
+    "verified",
+    "expired",
+    "refused",
+    "imitation",
+    "done",
+    "delivered",
+    "withdrawn"
+  ]
+}

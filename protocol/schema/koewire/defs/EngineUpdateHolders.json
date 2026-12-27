@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateHolders.json",
+  "title": "EngineUpdateHolders",
+  "description": "What keeps the engine from being idle while an update or a restart waits for it (`engine.update_status`). A session at its agent's folder-trust prompt or another dialog, starting, holding a peer message or waiting for the user to read its reply does not count. Each list is absent when empty.",
+  "type": "object",
+  "properties": {
+    "turn_sessions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A session's id."
+      },
+      "description": "The sessions whose agent is in a turn: working, compacting or cancelling one."
+    },
+    "request_sessions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A session's id."
+      },
+      "description": "The sessions with a permission or a question open, inside a turn or after it (a background subagent's)."
+    },
+    "running_plans": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A plan's id."
+      },
+      "description": "The plans running."
+    },
+    "plan_agents": {
+      "type": "integer",
+      "description": "How many plan agents work now. Absent when none."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Publisher's own build settings (team, identifiers, services): see Config/Local.xcconfig.example
+Config/Local.xcconfig
+
+# Build output
+build/
+DerivedData/
+
+# Xcode
+*.xcuserstate
+*.xcscmblueprint
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/
+
+# KoeCode (local MCP config)
+.koecode/
+.mcp.json
+
+# CocoaPods (si se usa)
+Pods/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Python bytecode from the illustration scripts
+__pycache__/

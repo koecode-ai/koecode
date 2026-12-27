@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AgentSettingsField.json",
+  "title": "AgentSettingsField",
+  "description": "A value of the agent settings that `agents.update_settings` can set back to its default (`reset`).\n\n- `session_agent`, `plan_agent`, `restore_sessions`, `co_authorship`: the common values (`AgentSettings`).\n- `permission_mode`, `model`, `effort`, `new_session`, `plans`: one agent's values (`AgentConfig`).",
+  "type": "string",
+  "enum": [
+    "session_agent",
+    "plan_agent",
+    "co_authorship",
+    "permission_mode",
+    "model",
+    "new_session",
+    "plans",
+    "restore_sessions",
+    "start_on_use",
+    "effort"
+  ]
+}

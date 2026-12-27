@@ -1,0 +1,11 @@
+{"at_ms":468,"hook":"SessionStart","body":{"session_id":"4873c96f-04b5-40e0-ba19-9e237462f177","transcript_path":"/home/user/.claude/projects/-work-project/4873c96f-04b5-40e0-ba19-9e237462f177.jsonl","cwd":"/work/project","hook_event_name":"SessionStart","source":"startup","model":"claude-haiku-5-5","session_title":"001"}}
+{"at_ms":483,"hook":"(probe)"}
+{"at_ms":515,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":2469,"hook":"(typed)","body":{"prompt":"Think carefully, then write a 300-word poem about the sea."}}
+{"at_ms":2653,"hook":"(status)","body":{"state":"working","app":"claude-code"}}
+{"at_ms":2659,"hook":"UserPromptSubmit","body":{"session_id":"4873c96f-04b5-40e0-ba19-9e237462f177","transcript_path":"/home/user/.claude/projects/-work-project/4873c96f-04b5-40e0-ba19-9e237462f177.jsonl","cwd":"/work/project","prompt_id":"6b6558d5-97eb-40e3-b365-eeaf32f9bd3f","permission_mode":"auto","hook_event_name":"UserPromptSubmit","prompt":"Think carefully, then write a 300-word poem about the sea.","session_title":"001"}}
+{"at_ms":3260,"hook":"(escape)"}
+{"at_ms":3260,"hook":"(box)","body":{"box":""}}
+{"at_ms":3276,"hook":"Interrupt","body":{"session_id":"4873c96f-04b5-40e0-ba19-9e237462f177","transcript_path":"/home/user/.claude/projects/-work-project/4873c96f-04b5-40e0-ba19-9e237462f177.jsonl","cwd":"/work/project","prompt_id":"6b6558d5-97eb-40e3-b365-eeaf32f9bd3f","permission_mode":"auto","effort":{"level":"medium"},"hook_event_name":"Interrupt","source":"user","reason":"stop","via":"terminal"}}
+{"at_ms":3282,"hook":"(status)","body":{"state":"idle","app":"claude-code"}}
+{"at_ms":3311,"hook":"(box)","body":{"box":"Think carefully, then write a 300-word poem about the sea."}}

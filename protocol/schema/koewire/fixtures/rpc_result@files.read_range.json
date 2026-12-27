@@ -1,0 +1,11 @@
+{
+  "type": "rpc_result",
+  "id": "r-files.read_range",
+  "result": {
+    "kind": "file",
+    "data": "c3RhcnR4cmVmCiUlRU9GCg==",
+    "size": 5368709120,
+    "modified_at": 1764770400000,
+    "eof": true
+  }
+}

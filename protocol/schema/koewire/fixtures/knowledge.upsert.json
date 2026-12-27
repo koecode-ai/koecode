@@ -1,0 +1,20 @@
+{
+  "type": "knowledge.upsert",
+  "seq": 221,
+  "scope": "global",
+  "entry": {
+    "id": "5e1f2a3b-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+    "kind": "procedure",
+    "slug": "publicar-una-version",
+    "title": "Publicar una versión",
+    "description": "Cuando haya que subir una versión a TestFlight.",
+    "tags": [
+      "release",
+      "testflight"
+    ],
+    "created_at": 1762780800250,
+    "updated_at": 1762784400750,
+    "author": "user",
+    "reviewed": true
+  }
+}

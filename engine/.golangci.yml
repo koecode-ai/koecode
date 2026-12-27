@@ -1,0 +1,55 @@
+# Security and error checks of the engine (scripts/ci.sh, step 7).
+# staticcheck runs on its own in step 2, with the build tags of the e2e and
+# real-CLI tests; this file adds gosec and errcheck.
+#
+# Every exclusion below says why. A finding outside them is fixed, or
+# justified where it is with `//nolint:<linter> // <reason>`.
+version: "2"
+
+run:
+  timeout: 10m
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - gosec
+
+  settings:
+    errcheck:
+      exclude-functions:
+        # The CLI's output to its terminal: there is nothing to do when
+        # writing to stdout or stderr fails.
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (*text/tabwriter.Writer).Flush
+
+    gosec:
+      excludes:
+        # G204, a command started with variable arguments: starting agents,
+        # git, shells and the user's processes is the engine's job. They
+        # are started without a shell, or with every interpolated value
+        # single-quoted (term.SingleQuote).
+        - G204
+        # G304, a file opened by a variable path: the engine reads and
+        # writes its own state, transcripts and knowledge folders by paths
+        # it builds. Paths that come from a client go through os.Root
+        # (internal/platform, internal/domain/files), which confines them.
+        - G304
+        # G104, an error not checked: errcheck does that job, with the
+        # exclusions below.
+        - G104
+
+  exclusions:
+    rules:
+      # Code that is not shipped: tests, their fakes and harnesses, and the
+      # developer tools. Tests write temporary files with open modes, start
+      # fakes, and drop the errors of their teardown on purpose.
+      - path: '(_test\.go$|(^|/)internal/testutil/|(^|/)e2e/|(^|/)tools/)'
+        linters: [errcheck, gosec]
+      # Close and CloseNow on read paths and in teardown. Where a file was
+      # written its Close is checked (platform.WriteFileAtomic,
+      # knowledge.copyFile); a connection's close error has nothing to tell.
+      - linters: [errcheck]
+        source: '\.Close(Now)?\('

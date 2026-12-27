@@ -1,0 +1,1 @@
+{"mcpServers":{"events":{"headers":{"X-Key":"s3cr3t-value"},"url":"https://y/sse"},"koecode":{"args":["mcp"],"command":"/opt/koe code/koecode","env":{"KOECODE_SOCKET":"/state/engine.sock"}},"local":{"args":["-v"],"command":"srv","env":{"TOKEN":"s3cr3t-value"}},"remote":{"headers":{"Authorization":"Bearer s3cr3t-value"},"httpUrl":"https://x/mcp"}}}

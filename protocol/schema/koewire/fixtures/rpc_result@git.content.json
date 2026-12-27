@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-git.content",
+  "result": {
+    "content": "# KoeCode\n"
+  }
+}

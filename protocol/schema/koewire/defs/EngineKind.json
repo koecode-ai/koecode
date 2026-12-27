@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineKind.json",
+  "title": "EngineKind",
+  "description": "How the engine runs. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "mac_app_bundled",
+    "mac_headless",
+    "linux",
+    "windows"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "chat.upsert",
+  "seq": 181,
+  "item": {
+    "id": "st-0003",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780806250,
+    "kind": "status",
+    "status": {
+      "code": "cancelled",
+      "text": "Interrupted by the user"
+    }
+  }
+}

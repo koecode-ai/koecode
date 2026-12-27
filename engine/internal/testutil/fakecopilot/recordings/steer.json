@@ -1,0 +1,160 @@
+{
+  "trace": [
+    "\u001b[?2004h",
+    "\u001b]7501;state=idle:app=copilot\u001b\\",
+    "SessionStart",
+    "UserPromptSubmit",
+    "\u001b]7501;state=working:app=copilot\u001b\\",
+    "PreToolUse",
+    "PostToolUse",
+    "UserPromptSubmit",
+    "Stop",
+    "SessionEnd"
+  ],
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "prompt": "[slow]"
+    },
+    {
+      "hook_event_name": "PreToolUse",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "tool_name": "Bash",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "command": "sleep 30",
+        "description": "test"
+      }
+    },
+    {
+      "hook_event_name": "PostToolUse",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "tool_name": "Bash",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "command": "sleep 30",
+        "description": "test"
+      }
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "prompt": "more"
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot"
+  ],
+  "logs": {
+    "ae86ba0d-2e0c-49fe-87c8-27ee27fabb27": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[slow]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": ""
+        }
+      },
+      {
+        "type": "tool.execution_start",
+        "data": {
+          "toolCallId": "call_1",
+          "toolName": "bash",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "tool.execution_complete",
+        "data": {
+          "toolCallId": "call_1",
+          "success": true,
+          "model": "scripted",
+          "result": {}
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "steering",
+          "content": "more"
+        }
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

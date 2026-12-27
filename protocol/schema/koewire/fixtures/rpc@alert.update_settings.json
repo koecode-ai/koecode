@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-alert.update_settings",
+  "method": "alert.update_settings",
+  "params": {
+    "turn_ended": true,
+    "at": 1762698000000
+  }
+}

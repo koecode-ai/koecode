@@ -1,0 +1,28 @@
+{
+  "type": "session.upsert",
+  "seq": 413,
+  "session": {
+    "id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 42,
+    "name": "koecode",
+    "kind": "agent",
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "path": "~/code/sample-app",
+    "full_path": "/home/dev/code/sample-app",
+    "sort_order": 0,
+    "task_area": "app",
+    "is_orchestrator": false,
+    "provider": "acp",
+    "agent": "gemini",
+    "provider_capabilities": [
+      "cross_session_messaging",
+      "resume",
+      "internal_messages"
+    ],
+    "agent_session_id": "sess_7f3a2c",
+    "status": "running",
+    "activity": "idle",
+    "active_subagent_ids": [],
+    "holding_peer_message": false
+  }
+}

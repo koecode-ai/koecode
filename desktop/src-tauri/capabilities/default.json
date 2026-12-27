@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions of the main window: core, the window chrome the page draws (drag, resize, minimize, maximize, close), the app's icon for the tray icon (core:default leaves it out), and one line per feature crate.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-start-resize-dragging",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:app:allow-default-window-icon",
+    "koe-connections:default",
+    "koe-engine-supervisor:default",
+    "koe-platform:default",
+    "koe-voice:default",
+    "koe-organization:default",
+    "koe-distribution:default",
+    "koe-engines:default",
+    "koe-project:default",
+    "koe-account:default"
+  ]
+}

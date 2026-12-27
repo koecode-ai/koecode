@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateOutcome.json",
+  "title": "EngineUpdateOutcome",
+  "description": "What the engine does after `engine.update_apply` or `engine.restart_when_idle`.\n\n- `up_to_date`: the channel has no newer version; nothing to do (`engine.update_apply` only).\n- `scheduled`: the engine will do it as soon as it is idle (no turn running, no pending permission, no plan running).\n- `now`: the engine does it at once: it swaps the binary (`engine.update_apply`) and exits so its service manager starts it again. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "up_to_date",
+    "scheduled",
+    "now"
+  ]
+}

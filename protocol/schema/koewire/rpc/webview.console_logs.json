@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/webview.console_logs.json",
+  "title": "webview.console_logs",
+  "description": "Device rpc: read what the page of the session's web view wrote to its console (and its uncaught errors), oldest first. Fails when no web view is open for the session. Device capability: `console_logs`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "console_logs",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `webview.console_logs`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "level": {
+          "type": "string",
+          "description": "Only messages of this level."
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Only messages that match this regular expression."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "At most this many, the newest (200 when absent)."
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "Empty the buffer after reading it."
+        }
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `webview.console_logs`.",
+      "properties": {
+        "logs": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/ConsoleLogEntry.json",
+            "description": "A message."
+          },
+          "description": "The messages, oldest first."
+        }
+      },
+      "required": [
+        "logs"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

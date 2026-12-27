@@ -1,0 +1,10 @@
+# KoeCode release signing keys: two Ed25519 public keys, each the 32 raw
+# bytes in standard base64, one per line. First the current key, the one
+# releases are signed with; then the next key, whose private half is kept
+# offline (docs/release.md §3 and §11). A manifest signed with either is
+# good. Format and use: packaging/manifest.md.
+#
+# This is the only copy in the repository. After changing it, run
+# packaging/gen-installers.sh so the installers carry it.
+LypBhwnA5cWy1vSzu9DqrAjC+MS0RvC4nm0DNzYF+fY=
+WeRYy5Dxk8oPA/1W4++ZSrFwGx+/BR2JkcB2AMjHzBE=

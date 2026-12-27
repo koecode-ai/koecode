@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanCriterion.json",
+  "title": "PlanCriterion",
+  "description": "A criterion of a step's contract: what must hold and how a reviewer checks it.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "What must hold."
+    },
+    "check": {
+      "type": "string",
+      "description": "How it is checked: a command, a test, something to look at."
+    }
+  },
+  "required": [
+    "text",
+    "check"
+  ]
+}

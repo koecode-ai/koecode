@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpServer.json",
+  "title": "McpServer",
+  "description": "An MCP server as a project's sessions get it once scopes are resolved (`mcp_config.get`), whatever their agent, or a user server (`mcp_config.user_servers`).",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name, unique in its scope."
+    },
+    "origin": {
+      "$ref": "../defs/McpServerOrigin.json",
+      "description": "The scope in effect: the project's own (`engine`) over local over an approved project server over user."
+    },
+    "definition": {
+      "$ref": "../defs/McpServerDefinition.json",
+      "description": "The definition in effect."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Whether the project's sessions get it, whatever their agent: not disabled and, for a project server, approved. In user_servers this is the global switch."
+    },
+    "disabled_by_user": {
+      "type": "boolean",
+      "description": "True when off in Settings. Takes precedence over the project switch for user definitions."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Turned off for this project: in the project's own list of servers turned off, or in `disabledMcpServers` of the root folder's entry."
+    },
+    "approval": {
+      "$ref": "../defs/McpApproval.json",
+      "description": "For a name defined in a `.mcp.json`: its approval in the root folder. Absent for other names."
+    },
+    "overrides": {
+      "type": "boolean",
+      "description": "A local server with a user or project server of the same name under it: a customization, which `mcp_config.revert` removes."
+    },
+    "local_copy": {
+      "type": "boolean",
+      "description": "For one of the project's own servers (`engine`): a copy of it is still in Claude Code's local configuration of a folder of the project, with its values in `~/.claude.json`, which a failed `mcp_config.save_to_project` left there. Calling it again removes the copy. Absent otherwise."
+    },
+    "project_file": {
+      "type": "string",
+      "description": "Path of the `.mcp.json` that defines the project server of this name, if there is one."
+    },
+    "denied_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tools of the server denied in the root folder (`mcp__<server>__<tool>` in a `permissions.deny`), by their name in the rule."
+    },
+    "differing_folders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other folders of the project where the server resolves differently from the root (changed outside KoeCode)."
+    },
+    "missing_values": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keys of `env` and `headers` whose value is empty: a value the user has not given yet. Absent when there is none."
+    },
+    "agents_skipping": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/AgentProvider.json"
+      },
+      "description": "The agents whose sessions do not get it although it is on, by provider: Codex takes no `sse` server, and no agent takes a transport it does not know or a name with other characters than letters, digits, `_` and `-`. An ACP agent that announces no `http` or `sse` skips such a server too: that is known only once its session starts, and said in its chat. Absent when every agent takes it."
+    }
+  },
+  "required": [
+    "name",
+    "origin",
+    "definition",
+    "enabled",
+    "disabled",
+    "overrides"
+  ]
+}

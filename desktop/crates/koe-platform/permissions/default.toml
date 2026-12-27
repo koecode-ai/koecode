@@ -1,0 +1,28 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "The system's language and OS, the radius of the window's corners, the app's own files (data and cache), system notifications (with their sound and the system's permission), bringing the window to the front, quitting, the system's folder picker, the clipboard, the browser, a folder in the file manager, the system tray and keeping the system awake."
+permissions = [
+    "allow-system",
+    "allow-window-corners",
+    "allow-read-file",
+    "allow-write-file",
+    "allow-set-aside",
+    "allow-notify",
+    "allow-withdraw",
+    "allow-preview-notification-sound",
+    "allow-notification-permission",
+    "allow-open-notification-settings",
+    "allow-focus",
+    "allow-exit",
+    "allow-pick-folder",
+    "allow-copy-text",
+    "allow-clipboard-images",
+    "allow-open-url",
+    "allow-open-folder",
+    "allow-tray-available",
+    "allow-keep-in-tray",
+    "allow-ask-before-closing",
+    "allow-sleep-modes",
+    "allow-set-sleep-prevention",
+]

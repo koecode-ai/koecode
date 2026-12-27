@@ -1,0 +1,25 @@
+/* The app icon with Koe over it (apple/Shared/Views/KoePixelView.swift, `KoeAppTileView`), with the welcome's shadow. */
+@layer koe-ui {
+  .koe-app-tile {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    filter: drop-shadow(var(--koe-shadow-app-tile));
+  }
+
+  .koe-app-tile-icon {
+    display: block;
+    /* SwiftUI's continuous corners at 22.5 % of the side. */
+    border-radius: 22.5%;
+    user-select: none;
+  }
+
+  .koe-app-tile-fox {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

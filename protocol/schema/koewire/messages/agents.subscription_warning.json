@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/agents.subscription_warning.json",
+  "title": "agents.subscription_warning",
+  "description": "A window of an agent's subscription is close to its limit. Sent once per agent, window and period of the window, when it goes past 90 % or the agent itself says it is close. Each client turns it into a localized notification; Koe hears it too.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "warning": {
+      "$ref": "../defs/SubscriptionWarning.json",
+      "description": "The warning."
+    }
+  },
+  "required": [
+    "warning"
+  ]
+}

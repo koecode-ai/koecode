@@ -1,0 +1,104 @@
+/* The layout of the gallery screens (gallery.tsx). Development only, with the app's tokens. */
+
+.koe-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+  align-content: start;
+  gap: var(--koe-space-10) var(--koe-space-12);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--koe-space-10) var(--koe-space-12);
+  background: var(--koe-window-bg);
+  color: var(--koe-text);
+  font-family: var(--koe-font-ui);
+  font-size: var(--koe-text-body);
+  line-height: var(--koe-line-height);
+}
+
+.koe-gallery-section {
+  min-width: 0;
+}
+
+.koe-gallery-section[data-wide="true"] {
+  grid-column: 1 / -1;
+}
+
+.koe-gallery-title {
+  margin: 0 0 var(--koe-space-4);
+  font-size: var(--koe-text-title3);
+  font-weight: var(--koe-weight-semibold);
+}
+
+.koe-gallery-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--koe-space-6);
+  padding: var(--koe-space-2) 0;
+}
+
+.koe-gallery-label {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-gallery-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--koe-space-4) var(--koe-space-6);
+  min-width: 0;
+}
+
+.koe-gallery-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--koe-space-1);
+  min-width: 0;
+}
+
+.koe-gallery-cell[data-narrow="true"] {
+  width: 140px;
+}
+
+.koe-gallery-cell-sample {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--koe-control-h-sm);
+}
+
+.koe-gallery-cell[data-narrow="true"] .koe-gallery-cell-sample {
+  width: 100%;
+}
+
+.koe-gallery-caption {
+  color: var(--koe-text-tertiary);
+  font-size: var(--koe-text-caption);
+}
+
+/* The width of a sample that takes its parent's (a progress bar), through its className. */
+.koe-gallery-bar {
+  width: 140px;
+}
+
+.koe-gallery-panel {
+  display: flex;
+  flex: 1 1 240px;
+  height: 180px;
+  min-width: 0;
+  border: 1px solid var(--koe-separator);
+  border-radius: var(--koe-radius-md);
+  background: var(--koe-content-bg);
+  overflow: hidden;
+}
+
+/* Wide samples (notices, panels) side by side. */
+.koe-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  align-items: start;
+  gap: var(--koe-space-6) var(--koe-space-12);
+}

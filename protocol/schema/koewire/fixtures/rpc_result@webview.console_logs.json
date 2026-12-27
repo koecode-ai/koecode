@@ -1,0 +1,13 @@
+{
+  "type": "rpc_result",
+  "id": "e-webview.console_logs",
+  "result": {
+    "logs": [
+      {
+        "level": "error",
+        "message": "Uncaught TypeError: x is undefined",
+        "timestamp": 1794470400123
+      }
+    ]
+  }
+}

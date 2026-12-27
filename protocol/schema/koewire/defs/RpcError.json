@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/RpcError.json",
+  "title": "RpcError",
+  "description": "Error of an `rpc` call.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "$ref": "../defs/RpcErrorCode.json",
+      "description": "Kind of error."
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable text, in English, for logs. Clients show their own localized text for `code`, or for `detail` when it is present."
+    },
+    "detail": {
+      "$ref": "../defs/Text.json",
+      "description": "The specific reason behind `code`, for the person: a client shows its own translation of `detail.code`, or `detail.text` when it does not know the code."
+    },
+    "retry_after_ms": {
+      "type": "integer",
+      "description": "Only with `rate_limited`: milliseconds before trying again."
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ]
+}

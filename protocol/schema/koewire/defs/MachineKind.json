@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/MachineKind.json",
+  "title": "MachineKind",
+  "description": "The kind of computer an engine runs on, as the engine reads it from its system once when it starts: `laptop`, one with a battery of its own (not a peripheral's, such as a mouse's or a keyboard's); `desktop`, one without. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "laptop",
+    "desktop"
+  ]
+}

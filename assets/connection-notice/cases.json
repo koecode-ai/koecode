@@ -1,0 +1,103 @@
+{
+  "secondary_action": "engine_details",
+  "reasons": [
+    {
+      "key": "unreachable",
+      "signals": ["unreachable", "Unreachable"],
+      "title": "No se puede conectar con el motor",
+      "advice": "Comprueba que el equipo del motor está encendido y tiene red. La app sigue intentándolo sola.",
+      "action": "retry",
+      "auto_retry": true,
+      "icons": {"apple": "bolt.horizontal.circle", "android": "cloud_off", "desktop": "unplug"}
+    },
+    {
+      "key": "pair_again",
+      "signals": ["notPaired", "revoked", "certificateRejected"],
+      "title": "Hay que volver a vincular este motor",
+      "advice": "Pide un código nuevo o un enlace en el equipo del motor.",
+      "action": "pair_again",
+      "auto_retry": false,
+      "icons": {"apple": "lock.trianglebadge.exclamationmark", "android": "link_off", "desktop": "link-2-off"}
+    },
+    {
+      "key": "update_engine",
+      "signals": ["macNeedsUpdate", "Incompatible.engine_older"],
+      "title": "Este motor necesita actualizarse",
+      "advice": "Actualiza KoeCode en el equipo del motor y vuelve a intentarlo.",
+      "action": "retry",
+      "auto_retry": false,
+      "icons": {"apple": "arrow.up.circle", "android": "system_update", "desktop": "circle-arrow-up"}
+    },
+    {
+      "key": "update_app",
+      "signals": ["updateRequired", "Incompatible.app_older"],
+      "title": "Actualiza KoeCode",
+      "advice": "Actualiza esta app para conectar con este motor.",
+      "action": "update_app",
+      "auto_retry": false,
+      "icons": {"apple": "arrow.up.circle", "android": "system_update", "desktop": "circle-arrow-up"}
+    },
+    {
+      "key": "local_start_failed",
+      "signals": ["engine_state_failed"],
+      "title": "El motor no ha podido arrancar",
+      "advice": "El motor de este equipo se ha parado.",
+      "action": "retry",
+      "auto_retry": false,
+      "icons": {"apple": "power", "desktop": "power"}
+    }
+  ],
+  "transitions": [
+    {
+      "id": "exhaustion_and_retries",
+      "relay": "none",
+      "steps": [
+        {"signal": "attempt", "state": "connecting", "announce": true},
+        {"signal": "candidate_failed", "state": "connecting", "announce": false},
+        {"signal": "unreachable", "state": "failed", "reason": "unreachable", "announce": true},
+        {"signal": "retry", "state": "failed", "reason": "unreachable", "announce": false},
+        {"signal": "unreachable", "state": "failed", "reason": "unreachable", "announce": false},
+        {"signal": "retry", "state": "failed", "reason": "unreachable", "announce": false},
+        {"signal": "connected", "state": "connected", "announce": true}
+      ]
+    },
+    {
+      "id": "return_and_abandon",
+      "steps": [
+        {"signal": "connected", "state": "connected", "announce": true},
+        {"signal": "resume_open", "state": "connected", "announce": false},
+        {"signal": "suspend", "state": "connected", "announce": false},
+        {"signal": "attempt", "state": "reconnecting", "announce": true},
+        {"signal": "abandon", "state": "failed", "reason": "unreachable", "announce": true},
+        {"signal": "suspend", "state": "failed", "reason": "unreachable", "announce": false},
+        {"signal": "attempt", "state": "failed", "reason": "unreachable", "announce": false},
+        {"signal": "connected", "state": "connected", "announce": true},
+        {"signal": "reconnect", "state": "reconnecting", "announce": true}
+      ]
+    },
+    {
+      "id": "changed_refusal",
+      "steps": [
+        {"signal": "attempt", "state": "connecting", "announce": true},
+        {"signal": "Unreachable", "state": "failed", "reason": "unreachable", "announce": true},
+        {"signal": "revoked", "state": "failed", "reason": "pair_again", "detail": "revoked", "announce": true},
+        {"signal": "attempt", "state": "failed", "reason": "pair_again", "detail": "revoked", "announce": false},
+        {"signal": "certificateRejected", "state": "failed", "reason": "pair_again", "detail": "certificateRejected", "announce": true},
+        {"signal": "certificateRejected", "state": "failed", "reason": "pair_again", "detail": "certificateRejected", "announce": false},
+        {"signal": "notPaired", "state": "failed", "reason": "pair_again", "detail": "notPaired", "announce": true},
+        {"signal": "connected", "state": "connected", "announce": true}
+      ]
+    }
+  ],
+  "close": [
+    {"code": "protocol_incompatible", "outcome": "update_app", "engine_older": "update_engine"},
+    {"code": "revoked", "outcome": "pair_again"},
+    {"code": "unauthorized", "outcome": "reconnect"},
+    {"code": "slow_consumer", "outcome": "reconnect"}
+  ],
+  "auth_status": [
+    {"code": "pairing_required", "outcome": "pair_again", "during_pairing": "continue_pairing"},
+    {"code": "no_certificate", "outcome": "pair_again"},
+    {"code": "session_process", "outcome": "continue_session"}
+  ]
+}

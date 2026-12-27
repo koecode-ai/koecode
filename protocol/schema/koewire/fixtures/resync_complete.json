@@ -1,0 +1,6 @@
+{
+  "type": "resync_complete",
+  "last_seq": 160,
+  "replayed": 10,
+  "gap": false
+}

@@ -1,0 +1,41 @@
+{
+  "items" : [
+    {
+      "context" : "La portada nueva está lista en la rama.",
+      "createdAt" : "2026-11-13T09:00:00Z",
+      "id" : "4D5E6F7A-8B9C-4DAE-BFC0-3B4C5D6E7F8A",
+      "kind" : "decision",
+      "options" : [ { "label" : "Publicar hoy" }, { "detail" : "Tras revisar los textos", "label" : "Esperar" } ],
+      "projectId" : "5E0B7C2A-1D3F-4A6B-8C9D-0E1F2A3B4C5D",
+      "recommendation" : 0,
+      "recommendationReason" : "Los tests pasan.",
+      "sessionId" : "C1A2B3C4-D5E6-4F70-8192-A3B4C5D6E7F8",
+      "status" : "open",
+      "title" : "¿Publico la portada nueva?",
+      "urgency" : "normal"
+    },
+    {
+      "context" : "Hace falta la clave de producción de la API.",
+      "createdAt" : "2026-11-13T10:00:00Z",
+      "id" : "5E6F7A8B-9CAD-4EBF-C0D1-4C5D6E7F8A9B",
+      "kind" : "action",
+      "options" : [ ],
+      "projectId" : "9A8B7C6D-5E4F-4321-8765-0FEDCBA98765",
+      "status" : "open",
+      "title" : "Pon la clave de producción en el llavero",
+      "urgency" : "blocking"
+    },
+    {
+      "answer" : { "at" : "2026-11-12T18:00:00Z", "device" : "Mac", "optionIndex" : 1 },
+      "closedAt" : "2026-11-12T18:00:00Z",
+      "context" : "Dos nombres para la rama.",
+      "createdAt" : "2026-11-12T17:00:00Z",
+      "id" : "6F7A8B9C-ADBE-4FC0-D1E2-5D6E7F8A9BAC",
+      "kind" : "decision",
+      "options" : [ { "label" : "feature/portada" }, { "label" : "web/portada" } ],
+      "status" : "answered",
+      "title" : "¿Qué nombre le pongo a la rama?",
+      "urgency" : "normal"
+    }
+  ]
+}

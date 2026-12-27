@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/LegacyImportCounts.json",
+  "title": "LegacyImportCounts",
+  "description": "How much `legacy.import` copied, by area. An area the import does not cover is absent: a project import has no `decisions`, a global one no `sessions`.",
+  "type": "object",
+  "x-internal": true,
+  "properties": {
+    "projects": {
+      "type": "integer",
+      "description": "Projects imported (1 for a project import; for `loose_sessions`, the ones made for them)."
+    },
+    "sessions": {
+      "type": "integer",
+      "description": "Sessions of the project, or the loose ones brought."
+    },
+    "tasks": {
+      "type": "integer",
+      "description": "Tasks added from project sessions or, for a global or a loose sessions' import, loose sessions."
+    },
+    "decisions": {
+      "type": "integer",
+      "description": "Open decisions (global import)."
+    },
+    "project_images": {
+      "type": "integer",
+      "description": "Project pictures copied (a project import: 1 or 0; `project_images`: how many projects got the app's)."
+    }
+  }
+}

@@ -1,0 +1,649 @@
+#!/usr/bin/env python3
+"""Build, check and publish the pieces of a version.
+
+'build' leaves one piece signed for its system, except the Mac app, not notarized, and Android's, unsigned: 'sign' ends
+them apart from the code of others that a build runs. GitHub runs both (.github/workflows/release.yml), and then 'store',
+which sends the iPhone and Android apps to their stores. 'download' brings what GitHub built for a tag, to try it before
+it is public. 'publish' takes that same build of the engine and the other apps, shows it, asks, adds the signatures of
+the updates, whose keys are only on the publisher's machine, and uploads it. 'rehearse' builds with test signing on the
+build hosts or, with --tag, does all of 'publish' but the real signatures and the upload. 'package' makes a signed and
+notarized Mac disk image outside a release.
+"""
+import argparse
+import base64
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+import zipfile
+import xml.etree.ElementTree as ElementTree
+
+sys.dont_write_bytecode = True
+import github_build
+from versions import PIECES, ROOT, check_build, sync
+
+# A build leaves its debug symbols in this folder. They end up in a folder of the same name
+# beside the download tree, so nothing that uploads a tree can reach them.
+SYMBOLS = "symbols"
+
+# GitHub's workflow, and its jobs that only send a build to its store: what they answer says nothing about the build.
+BUILDS, STORE_JOBS = "release.yml", ("App Store Connect", "Google Play")
+# What 'download' leaves to know the same build again.
+RECORD = "builds.json"
+
+# What GitHub leaves of each piece, and nothing else.
+PREPARED = {
+    "engine": ("koecode-linux-amd64", "koecode-linux-arm64", "koecode-darwin-universal",
+               "koecode-windows-amd64.exe", "koecode-windows-arm64.exe"),
+    "mac": ("KoeCode-{}.dmg", "KoeCode-{}.zip"),
+    "ios": ("KoeCode-{}.ipa",),
+    "android": ("KoeCode-{}.aab",),
+    "linux": ("koecode_{}_amd64.deb", "koecode_{}_amd64.AppImage"),
+    "windows": ("KoeCode_{}_x64-setup.exe",),
+}
+# The engine and the Windows app are signed in jobs of their own, which write no inventory.
+INVENTORIED = ("mac", "ios", "android", "linux")
+# What 'build' leaves of the pieces that 'sign' ends.
+UNFINISHED = {"mac": "KoeCode-{}.app.zip", "android": "KoeCode-{}.unsigned.aab"}
+# Who signs KoeCode for Apple, with a Developer ID certificate, and the feed the published Mac app reads.
+TEAM = "QS9964F28L"
+SIGNED_BY_US = ("anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and "
+                f'certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "{TEAM}"')
+SITE = "https://get.koecode.ai/"
+MAC_DOWNLOADS = SITE + "desktop/mac/"
+BRIDGE_VERSION = "3.0.0"
+# What 'publish' uploads, in this order: the engine's publication can still refuse a version, by what is already out.
+PUBLISHED = ("engine", "mac", "linux", "windows")
+# What the publisher's machine needs for each piece. SETTINGS_FILE gives what the environment does not.
+SETTINGS_FILE = Path(os.environ.get("KOECODE_RELEASE_SETTINGS", "~/.config/koecode/release.env")).expanduser()
+UPDATER_KEY = "TAURI_SIGNING_PRIVATE_KEY_PATH"
+SETTINGS = {
+    "engine": ("KOECODE_RELEASE_KEY_FILE", "KOECODE_RELEASE_BUCKET", "KOECODE_RELEASE_DISTRIBUTION", "AWS_REGION"),
+    "mac": ("GENERATE_APPCAST", "KOECODE_RELEASE_BUCKET"),
+    "linux": (UPDATER_KEY, "KOECODE_RELEASE_BUCKET"),
+    "windows": (UPDATER_KEY, "KOECODE_RELEASE_BUCKET"),
+}
+
+
+def run(*args, **kwargs):
+    sp.run(args, check=True, **kwargs)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1048576), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def inventory(folder, piece, version, build, mode):
+    files = {}
+    for path in sorted(folder.rglob("*")):
+        name = path.relative_to(folder)
+        if path.is_file() and name.parts[0] != SYMBOLS and name.as_posix() != f"{piece}.json":
+            files[name.as_posix()] = sha256(path)
+    if not files:
+        raise ValueError(f"{piece}: no artifacts")
+    data = dict(piece=piece, version=version, build=build, mode=mode, sha256=files)
+    (folder / f"{piece}.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+def verify(folder, piece, version, build, mode):
+    manifest = json.loads((folder / f"{piece}.json").read_text())
+    if (manifest["version"], manifest["build"], manifest["mode"]) != (version, build, mode):
+        raise ValueError("unexpected build")
+    for name, expected in manifest["sha256"].items():
+        if sha256(folder / name) != expected:
+            raise ValueError(f"transfer checksum mismatch for {name}")
+
+
+def desktop_feed(piece, version, packages, out):
+    """Leaves in out the signed packages, their update manifest and their stable names."""
+    run("node", "desktop/scripts/write-manifest.ts", "--version", version,
+        "--base-url", f"{SITE}{destination(piece)}/", "--out", out / "latest.json", packages)
+    for file in packages.iterdir():
+        shutil.copy2(file, out / file.name)
+        if file.suffix in (".exe", ".AppImage", ".deb"):
+            shutil.copy2(file, out / f"KoeCode-{piece}-x64{file.suffix}")
+
+
+def linux(version, out, mode):
+    if mode == "build":
+        # The updater's key is not here: whoever publishes adds the .sig files.
+        for name in list(os.environ):
+            if name.startswith(("TAURI_SIGNING_", "KOE_UPDATER_TEST_")):
+                raise ValueError(f"{name} is not for a build")
+        with tempfile.TemporaryDirectory() as tmp:
+            run("bash", "desktop/scripts/package.sh", "amd64", version,
+                env=dict(os.environ, KOECODE_BUILD_DIR=tmp, KOE_REQUIRE_TELEMETRY="1"))
+            for name in PREPARED["linux"]:
+                shutil.copy2(Path(tmp) / "packages/amd64" / name.format(version), out)
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        packages = Path(tmp) / "packages"
+        packages.mkdir()
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("TAURI_SIGNING_", "KOE_UPDATER_TEST_"))}
+        run("bash", "desktop/scripts/package.sh", "--inside", "amd64", version, version,
+            env=dict(env, KOE_PACKAGE_OUT=str(packages), KOECODE_EPHEMERAL_KEY="1"))
+        desktop_feed("linux", version, packages, out)
+
+
+def build_one(piece, out, mode, version, build):
+    """Builds a piece on this machine and leaves it in out."""
+    if piece == "engine":
+        run(sys.executable, "engine/scripts/rehearse.py", out, env=dict(os.environ, KOE_VERSION="v" + version))
+    elif piece in ("mac", "ios"):
+        run("bash", "apple/scripts/release.sh", piece, version, build, out, mode)
+    elif piece == "android":
+        run("bash", "android/scripts/release.sh", version, out, mode, build)
+    else:
+        linux(version, out, mode)
+    inventories(piece, out, mode, version, build)
+
+
+def sign_one(piece, unfinished, out, version, build):
+    """Ends here the piece that a build left in the folder unfinished: signs Android's, notarizes the Mac's."""
+    verify(unfinished, piece, version, build, "build")
+    file = unfinished / UNFINISHED[piece].format(version)
+    if piece == "mac":
+        run("bash", "apple/scripts/release.sh", piece, version, build, out, "notarize", file)
+    else:
+        run("bash", "android/scripts/release.sh", version, out, "sign", file)
+    inventories(piece, out, "sign", version, build)
+
+
+def package(version, out, build):
+    """The Mac's disk image alone, to hand out."""
+    # Before a long build. The build itself does not see what notarizes.
+    run("engine/packaging/notarize.sh", "--check")
+    if not os.environ.get("KOECODE_SIGN_IDENTITY"):
+        raise ValueError("KOECODE_SIGN_IDENTITY is not set")
+    with tempfile.TemporaryDirectory() as tmp:
+        unfinished = Path(tmp)
+        build_one("mac", unfinished, "build", version, build)
+        sign_one("mac", unfinished, out, version, build)
+        shutil.move(unfinished / SYMBOLS, out / SYMBOLS)
+    (out / f"KoeCode-{version}.zip").unlink()
+    # Handed out by hand, where only the build number tells two of the same version apart.
+    (out / f"KoeCode-{version}.dmg").rename(out / f"KoeCode-{version}-{build}.dmg")
+    inventories("mac", out, "package", version, build)
+
+
+def inventories(piece, out, mode, version, build):
+    for folder in (out / SYMBOLS, out):
+        if folder.is_dir():
+            inventory(folder, piece, version, build, mode)
+
+
+def left_by_github(piece):
+    return "sign" if piece in UNFINISHED else "build"
+
+
+def fetch(piece, tag, version, build, folder, run_id=None, known={}, newest=False):
+    """Brings to folder what GitHub built of a piece for the tag, and its symbols to a folder inside. Returns its origin.
+
+    `known` are the ids of the artifacts that a download recorded."""
+    artifacts = {}
+
+    def bring(name, folder):
+        origin = github_build.fetch(BUILDS, name, tag, folder, run_id, known.get(name), newest, STORE_JOBS)
+        artifacts.update(origin["artifacts"])
+        return origin
+    names = [f"{piece}-{system}" for system in ("linux", "darwin", "windows")] if piece == "engine" else [piece]
+    folder.mkdir(parents=True)
+    for name in names:
+        origin = bring(f"KoeCode-{name}-{version}", folder)
+        run_id = origin["id"]
+    folders = [folder]
+    if piece in ("mac", "ios"):
+        folders.append(folder / SYMBOLS)
+        folders[1].mkdir()
+        bring(f"KoeCode-{piece}-symbols-{version}", folders[1])
+    if piece in INVENTORIED:
+        for each in folders:
+            verify(each, piece, version, build, left_by_github(piece) if each == folder else "build")
+    # Its place is for the inventory of what is published.
+    (folder / f"{piece}.json").unlink(missing_ok=True)
+    left = {p.name for p in folder.iterdir() if p.name != SYMBOLS}
+    expected = {name.format(version) for name in PREPARED[piece]}
+    if left != expected:
+        raise ValueError(f"{origin['run']} left {sorted(left)} of {piece}, not {sorted(expected)}")
+    return origin | {"artifacts": artifacts}
+
+
+def updater_signatures(piece, version, files, out, key, password, pubkey):
+    """Leaves in out the desktop app's packages, signed for its updater, with their feed."""
+    # The key comes from the file alone.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("TAURI_")}
+    env["TAURI_SIGNING_PRIVATE_KEY_PASSWORD"] = password
+    with tempfile.TemporaryDirectory() as tmp:
+        packages = [Path(shutil.copy2(file, tmp)) for file in files]
+        for package in packages:
+            run("npx", "--no-install", "tauri", "signer", "sign", "-f", key, "--app-version", version, package,
+                cwd="desktop", env=env, stdout=sp.DEVNULL)
+        run("node", "desktop/scripts/verify-signature.ts", pubkey, *packages)
+        desktop_feed(piece, version, Path(tmp), out)
+
+
+def updater_key(rehearsal, folder):
+    """The key of the desktop app's updates, its password and the public key they must match."""
+    if not Path("desktop/node_modules/.bin/tauri").exists():
+        run("npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", cwd="desktop")
+    if rehearsal:
+        key = folder / "rehearsal.key"
+        env = {k: v for k, v in os.environ.items() if not k.startswith("TAURI_")}
+        run("npx", "--no-install", "tauri", "signer", "generate", "--ci", "-p", "", "-w", key,
+            cwd="desktop", env=env, stdout=sp.DEVNULL)
+        return key, "", Path(f"{key}.pub").read_text().strip()
+    config = json.loads(Path("desktop/src-tauri/tauri.conf.json").read_text())
+    password = os.environ.get("TAURI_SIGNING_PRIVATE_KEY_PASSWORD")
+    if password is None:
+        password = getpass.getpass("Password of the desktop app's update key: ")
+    return Path(os.environ[UPDATER_KEY]).expanduser().resolve(strict=True), password, config["plugins"]["updater"]["pubkey"].strip()
+
+
+def mac_info(archive):
+    with zipfile.ZipFile(archive) as z:
+        return plistlib.loads(z.read("KoeCode.app/Contents/Info.plist"))
+
+
+def check_apple(piece, version, prepared):
+    """Refuses a Mac binary that is not signed by us, an app that is not notarized or one that looks for updates elsewhere."""
+    def signed(path, *options):
+        run("codesign", "--verify", "--strict", *options, "-R=" + SIGNED_BY_US, path)
+
+    if piece == "engine":
+        signed(prepared / "koecode-darwin-universal")
+    if piece != "mac":
+        return
+    archive, image = (prepared / f"KoeCode-{version}{suffix}" for suffix in (".zip", ".dmg"))
+    feed = mac_info(archive).get("SUFeedURL")
+    if feed != MAC_DOWNLOADS + "appcast.xml":
+        raise ValueError(f"the Mac app looks for its updates in {feed}, not in {MAC_DOWNLOADS}appcast.xml")
+    with tempfile.TemporaryDirectory() as tmp:
+        run("ditto", "-x", "-k", archive, tmp)
+        app = Path(tmp) / "KoeCode.app"
+        signed(app, "--deep")
+        signed(image)
+        for path in (app, image):
+            run("xcrun", "stapler", "validate", path, stdout=sp.DEVNULL)
+
+
+def check_newer(piece, version):
+    """Refuses a desktop app that is not newer than the one its feed announces: nobody would get it."""
+    name = f"{destination(piece)}/latest.json"
+    found = sp.check_output(["aws", "s3api", "list-objects-v2", "--bucket", bucket(), "--prefix", name,
+                             "--query", "Contents[].Key", "--output", "text"], text=True).split()
+    if name not in found:
+        return
+    published = json.loads(sp.check_output(["aws", "s3", "cp", f"s3://{bucket()}/{name}", "-"]))["version"]
+    if number(version) <= number(published):
+        raise ValueError(f"{piece} {version} is not newer than {published}, already published")
+
+
+def number(version):
+    return [int(part) for part in version.split(".")]
+
+
+def appcast(version, out):
+    """Writes the Mac app's update feed, signed with the key the app in the archive trusts."""
+    archive = out / f"KoeCode-{version}.zip"
+    run(Path(os.environ["GENERATE_APPCAST"]).expanduser(), "--download-url-prefix", MAC_DOWNLOADS, out)
+    info = mac_info(archive)
+    if not base64.b64decode(info.get("SUPublicEDKey", "")):
+        raise ValueError("the Mac app has no public key for its updates")
+    entry = ElementTree.parse(out / "appcast.xml").find("channel/item/enclosure")
+    if entry is None or entry.get("url") != MAC_DOWNLOADS + archive.name:
+        raise ValueError("the Mac appcast must link to the versioned ZIP on get.koecode.ai")
+    signature = entry.get("{http://www.andymatuschak.org/xml-namespaces/sparkle}edSignature", "")
+    run("node", "apple/scripts/verify-ed25519.mjs", info["SUPublicEDKey"], signature, archive)
+
+
+def finish(piece, version, build, prepared, out, rehearsal, key):
+    """Leaves in out what is published of a piece: GitHub's files and what only this machine can sign."""
+    out.mkdir(parents=True)
+    files = sorted(p for p in prepared.iterdir() if p.is_file())
+    if piece in ("linux", "windows"):
+        updater_signatures(piece, version, files, out, *key)
+    elif piece == "engine":
+        for file in files:
+            file.chmod(0o755)
+        if rehearsal:
+            # Its binaries only trust the real key: there is nothing to try with another.
+            run("engine/scripts/testapp-check.sh", "--absent", *files)
+        else:
+            run("engine/packaging/publish.sh", "--dry-run", "--key", engine_key(), "--site", out,
+                "--from-dist", prepared, "v" + version)
+        return
+    elif piece == "mac":
+        archive, image = (prepared / f"KoeCode-{version}{suffix}" for suffix in (".zip", ".dmg"))
+        shutil.copy2(archive, out)
+        if not rehearsal:
+            appcast(version, out)
+        shutil.copy2(image, out)
+        shutil.copy2(image, out / "KoeCode.dmg")
+    else:
+        for file in files:
+            shutil.copy2(file, out)
+    mode = "rehearse" if rehearsal else "publish"
+    inventory(out, piece, version, build, mode)
+    verify(out, piece, version, build, mode)
+
+
+def engine_key():
+    return Path(os.environ["KOECODE_RELEASE_KEY_FILE"]).expanduser().resolve(strict=True)
+
+
+def upload(piece, version, prepared, out):
+    if piece == "engine":
+        with tempfile.TemporaryDirectory() as site:
+            run("engine/packaging/publish.sh", "--publish", "--key", engine_key(), "--site", site,
+                "--from-dist", prepared, "v" + version)
+        return
+    # The feed goes last: it announces the others.
+    for file in sorted(out.iterdir(), key=lambda p: (p.name in ("latest.json", "appcast.xml"), p.name)):
+        key = f"{destination(piece)}/{file.name}"
+        if piece == "mac" and file.name in (f"KoeCode-{version}.zip", f"KoeCode-{version}.dmg"):
+            # A retry after a partial upload may reuse identical bytes, never replace a release.
+            try:
+                run("aws", "s3api", "put-object", "--bucket", bucket(), "--key", key, "--body", file,
+                    "--if-none-match", "*", "--content-type", mac_type(file), "--cache-control", "max-age=31536000, immutable")
+            except sp.CalledProcessError:
+                with tempfile.TemporaryDirectory() as tmp:
+                    existing = Path(tmp) / file.name
+                    run("aws", "s3", "cp", f"s3://{bucket()}/{key}", existing)
+                    if sha256(existing) != sha256(file):
+                        raise ValueError(f"{key} already exists with different contents")
+            continue
+        options = ["--cache-control", "max-age=300"]
+        if piece == "mac":
+            options.extend(["--content-type", mac_type(file)])
+        run("aws", "s3", "cp", file, f"s3://{bucket()}/{key}", *options)
+        if piece == "mac" and version == BRIDGE_VERSION and file.name == "appcast.xml":
+            run("aws", "s3", "cp", file, bridge_url(), *options)
+
+
+def mac_type(file):
+    return {".zip": "application/zip", ".dmg": "application/x-apple-diskimage",
+            ".xml": "application/xml", ".json": "application/json"}[file.suffix]
+
+
+def bridge_url():
+    return f"s3://{os.environ['DEPLOY_S3_BUCKET']}/downloads/appcast.xml"
+
+
+def bucket():
+    return os.environ["KOECODE_RELEASE_BUCKET"]
+
+
+def read_settings():
+    """Takes from the publisher's file, NAME=value lines, what the environment does not say."""
+    if SETTINGS_FILE.exists():
+        for line in SETTINGS_FILE.read_text().splitlines():
+            name, separator, value = line.partition("=")
+            if separator and not line.startswith("#"):
+                os.environ.setdefault(name.strip(), value.strip())
+
+
+def is_rehearsal(tag):
+    # As the workflow looks at it: GitHub's contains() ignores case.
+    return "rehearsal" in tag.lower()
+
+
+def last_build(tag):
+    """The highest build number of the versions tagged here, but for those that came after this one."""
+    last = int(os.environ.get("KOE_LAST_BUILD", "0"))
+    for other in sp.check_output(["git", "tag", "--list", "v*", "--no-contains", tag], text=True).split():
+        found = sp.run(["git", "show", f"{other}:release.json"], stdout=sp.PIPE, stderr=sp.DEVNULL)
+        if not is_rehearsal(other) and found.returncode == 0:
+            last = max(last, json.loads(found.stdout)["build"])
+    return last
+
+
+def confirm(tag, pieces, versions, build, origins, prepared):
+    """Shows what is about to be public, and goes on only if whoever publishes types the tag."""
+    print(f"\nReady to publish from {tag}, build {build}")
+    for piece in pieces:
+        print(f"  {piece} {versions[piece]}, to s3://{bucket()}/{destination(piece)}/")
+        if piece == "mac" and versions[piece] == BRIDGE_VERSION:
+            print(f"    also copy the feed for older Macs to {bridge_url()}")
+        print(f"    built by GitHub from {origins[piece]['commit'][:12]}: {origins[piece]['run']}, "
+              f"run by {origins[piece]['by']}")
+        for file in sorted(p for p in (prepared / piece).iterdir() if p.is_file()):
+            print(f"    {sha256(file)}  {file.name}")
+    try:
+        answer = input(f"Type {tag} to publish it: ")
+    except EOFError:
+        answer = ""
+    if answer.strip() != tag:
+        raise ValueError("not confirmed, nothing was published")
+
+
+def bring_all(pieces, tag, versions, build, folder, **which):
+    """Every piece GitHub built for the tag, each in its folder, once they prove to be ours. Returns their origins."""
+    origins = {piece: fetch(piece, tag, versions[piece], build, folder / piece, **which) for piece in pieces}
+    for piece in pieces:
+        check_apple(piece, versions[piece], folder / piece)
+    return origins
+
+
+def download(pieces, tag, versions, build, output, run_id=None):
+    """What GitHub built, as it will be published, to try it before. It changes nothing anywhere."""
+    origins = bring_all(pieces, tag, versions, build, output, run_id=run_id, newest=True)
+    artifacts = {name: number for origin in origins.values() for name, number in origin["artifacts"].items()}
+    (output / RECORD).write_text(json.dumps(dict(tag=tag, artifacts=artifacts), indent=2) + "\n")
+    for piece in pieces:
+        print(f"{piece} {versions[piece]}, from {origins[piece]['run']}: {output / piece}")
+    if set(pieces) & set(PUBLISHED):
+        print(f"To publish these same files: scripts/release publish --tag {tag} --from {output}")
+
+
+def recorded(folder, tag):
+    record = json.loads((folder / RECORD).read_text())
+    if record["tag"] != tag:
+        raise ValueError(f"{folder} has the build of {record['tag']}, not of {tag}")
+    return record["artifacts"]
+
+
+def publish(pieces, tag, versions, build, output, rehearsal, run_id=None, tried=None):
+    """A release from what GitHub built, the build in the folder tried if there is one. Nothing is uploaded until every
+    piece is here, checked and signed."""
+    known = recorded(tried, tag) if tried else {}
+    if not rehearsal:
+        pieces = [piece for piece in PUBLISHED if piece in pieces]
+        if is_rehearsal(tag):
+            raise ValueError(f"{tag} is a rehearsal: publish from the version's tag")
+        missing = {name for piece in pieces for name in SETTINGS[piece] if not os.environ.get(name)}
+        if "mac" in pieces and versions["mac"] == BRIDGE_VERSION and not os.environ.get("DEPLOY_S3_BUCKET"):
+            missing.add("DEPLOY_S3_BUCKET")
+        if missing:
+            raise ValueError(f"set {', '.join(sorted(missing))} in {SETTINGS_FILE} or in the environment")
+        for piece in pieces:
+            if piece in ("linux", "windows"):
+                check_newer(piece, versions[piece])
+    prepared, ready = output / "github", output / "ready"
+    origins = bring_all(pieces, tag, versions, build, prepared, run_id=run_id, known=known, newest=rehearsal)
+    if not rehearsal:
+        if "mac" in pieces:
+            check_build(build, last_build(tag))
+        confirm(tag, pieces, versions, build, origins, prepared)
+    with tempfile.TemporaryDirectory() as tmp:
+        key = updater_key(rehearsal, Path(tmp)) if {"linux", "windows"} & set(pieces) else None
+        for piece in pieces:
+            finish(piece, versions[piece], build, prepared / piece, ready / piece, rehearsal, key)
+    if rehearsal:
+        runs = ", ".join(sorted({origin["run"] for origin in origins.values()}))
+        print(f"{', '.join(pieces)} rehearsed with {tag}, {runs}. Nothing was uploaded")
+        return
+    done = []
+    for piece in pieces:
+        try:
+            upload(piece, versions[piece], prepared / piece, ready / piece)
+        except (OSError, RuntimeError, ValueError, sp.CalledProcessError) as error:
+            left = " ".join(piece for piece in pieces if piece not in done)
+            same = f" --from {tried}" if tried else f" --run {run_id}" if run_id else ""
+            raise ValueError(f"{piece}: {error}\npublished: {' '.join(done) or 'nothing'}. Look at what was left halfway, "
+                             f"then: scripts/release publish {left} --tag {tag}{same}")
+        done.append(piece)
+    print(f"Published from {tag}: {', '.join(done)}")
+    for symbols in sorted(prepared.glob(f"*/{SYMBOLS}/*.zip")):
+        print(f"Keep it to read this build's crash reports: {symbols}")
+
+
+def store(piece, tag, version, build, folder):
+    """Sends to its store the build that another job left in the folder. Nobody receives it until it is released there."""
+    if is_rehearsal(tag):
+        raise ValueError(f"{tag} is a rehearsal: only a version goes to the stores")
+    verify(folder, piece, version, build, left_by_github(piece))
+    file = folder / PREPARED[piece][0].format(version)
+    if piece == "ios":
+        run("bash", "apple/scripts/upload-ios.sh", file)
+    else:
+        run(sys.executable, "android/scripts/upload-play.py", file, build, version)
+
+
+def check_notes(version):
+    """Refuses a version whose release notes are missing, stale or a draft: release builds hide a draft."""
+    # Every app's notes come from one source. Apple's copy is the one that keeps the review status.
+    for command in (["assets/whatsnew/generate.py", "--check"], ["apple/scripts/whatsnew.py", "check", version]):
+        if sp.run([sys.executable, *command]).returncode:
+            raise ValueError(f"the release notes of {version} are not ready (see assets/whatsnew/README.md)")
+
+
+def destination(piece):
+    return {"mac": "desktop/mac", "ios": "stores/ios", "android": "stores/android",
+            "engine": ".", "linux": "desktop/linux", "windows": "desktop/windows"}[piece]
+
+
+def rehearse_or_build(action, piece, version, build, output, unfinished=None):
+    """Builds a piece here, or on its build host for a rehearsal, and leaves it in output."""
+    target = output / {"package": "package", "build": piece, "sign": piece}.get(action, destination(piece))
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        if action == "rehearse":
+            host = "apple" if piece in ("mac", "ios") else "linux"
+            run("scripts/remote", "--out", stage, host, "scripts/release", "rehearse", piece, "--worker")
+        elif action == "sign":
+            sign_one(piece, unfinished, stage, version, build)
+        elif action == "package":
+            package(version, stage, build)
+        else:
+            build_one(piece, stage, action, version, build)
+        symbols = stage / SYMBOLS
+        if symbols.is_dir():
+            (output / SYMBOLS).mkdir(exist_ok=True)
+            verify(symbols, piece, version, build, action)
+            shutil.move(symbols, output / SYMBOLS / piece)
+        verify(stage, piece, version, build, action)
+        shutil.copytree(stage, target, dirs_exist_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("action", choices=["sync", "check", "rehearse", "build", "sign", "package", "download", "publish",
+                                           "store"],
+                        default="rehearse", nargs="?")
+    parser.add_argument("pieces", metavar="piece", choices=[*PIECES, "all"], default="all", nargs="*",
+                        help=f"{', '.join(PIECES)} or all, the default")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--tag", 
+                        help="the tag GitHub builds, or built (default: v and the highest version)")
+    parser.add_argument("--run", type=int, help="download, publish: the run whose builds are taken")
+    parser.add_argument("--from", dest="source", type=Path,
+                        help="the folder that build left, for sign and store, or download, for publish")
+    parser.add_argument("--json", action="store_true", help="check: print the plan of the pieces for a workflow")
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    named = [args.pieces] if isinstance(args.pieces, str) else args.pieces
+    pieces = [piece for piece in PIECES if piece in named or "all" in named]
+    output = args.out.resolve() if args.out else None
+    source = args.source.resolve() if args.source else None
+    os.chdir(ROOT)
+    versions, build = sync(args.action == "sync")
+    if sp.check_output(["bash", "engine/scripts/version.sh", "--release"], text=True).strip() != "v" + versions["engine"]:
+        parser.error("engine version mismatch")
+    if args.tag and args.action not in ("check", "rehearse", "download", "publish", "store"):
+        parser.error("--tag is for what GitHub builds")
+    tag = args.tag or "v" + max((versions[piece] for piece in pieces), key=number)
+    if args.action == "check" and args.tag and not is_rehearsal(tag) and {"mac", "ios", "android"} & set(pieces):
+        try:
+            check_build(build, last_build(tag))
+        except (ValueError, sp.CalledProcessError) as error:
+            parser.error(str(error))
+    if args.action in ("sync", "check"):
+        print(json.dumps(dict(pieces=pieces, versions=versions, build=build)) if args.json else f"{versions} build {build}")
+        return
+    if args.worker:
+        if args.action != "rehearse" or len(pieces) != 1:
+            parser.error("workers only rehearse one piece")
+        build_one(pieces[0], Path(os.environ["KOECODE_OUTPUT"]), args.action, versions[pieces[0]], build)
+        return
+    if args.action == "package" and pieces != ["mac"]:
+        parser.error("only the Mac app is packaged")
+    if args.action == "build" and (len(pieces) != 1 or pieces[0] not in INVENTORIED):
+        parser.error(f"build one of {', '.join(INVENTORIED)}: the workflow builds the engine and Windows by steps")
+    if args.action == "sign" and (len(pieces) != 1 or pieces[0] not in UNFINISHED or not source):
+        parser.error(f"sign one of {', '.join(UNFINISHED)}, with --from")
+    if args.action == "store" and (len(pieces) != 1 or pieces[0] in PUBLISHED or not source):
+        parser.error("store ios or android, with --from")
+    if args.action == "publish":
+        if "all" not in named and not set(pieces) <= set(PUBLISHED):
+            parser.error("GitHub sends iOS and Android to their stores when it builds them")
+        pieces = [piece for piece in pieces if piece in PUBLISHED]
+    if args.action != "rehearse":
+        if sp.check_output(["git", "status", "--porcelain"]):
+            parser.error(f"{args.action} requires a clean checkout")
+        # The engine shows no release notes.
+        for version in sorted({versions[piece] for piece in pieces if piece != "engine"}):
+            try:
+                check_notes(version)
+            except ValueError as error:
+                parser.error(str(error))
+    if args.action == "package":
+        try:
+            check_build(build, int(os.environ.get("KOE_LAST_BUILD", "-1")))
+        except ValueError as error:
+            parser.error(str(error))
+    if args.action == "publish":
+        read_settings()
+    if args.action == "store":
+        store(pieces[0], tag, versions[pieces[0]], build, source)
+        return
+    if output is None:
+        output = Path(tempfile.mkdtemp(prefix="koecode-release-"))
+    else:
+        output.mkdir(parents=True)
+    print(output, flush=True)
+    if args.action in ("download", "publish") or args.tag:
+        try:
+            if args.action == "download":
+                download(pieces, tag, versions, build, output, args.run)
+            else:
+                publish(pieces, tag, versions, build, output, args.action == "rehearse", args.run, source)
+        except (KeyError, OSError, RuntimeError, ValueError, sp.CalledProcessError) as error:
+            sys.exit(f"release: {error}")
+        return
+    failures = []
+    for piece in pieces:
+        try:
+            if piece == "windows":
+                # Only GitHub builds it.
+                publish([piece], tag, versions, build, output / "windows", True)
+            else:
+                rehearse_or_build(args.action, piece, versions[piece], build, output, source)
+        except (KeyError, OSError, RuntimeError, ValueError, sp.CalledProcessError) as error:
+            print(piece, error, file=sys.stderr)
+            failures.append(piece)
+    if failures:
+        sys.exit("Incomplete: " + ", ".join(failures))
+
+
+if __name__ == "__main__":
+    main()

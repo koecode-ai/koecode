@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "e-webview.navigate",
+  "result": {
+    "nav_action": "reload"
+  }
+}

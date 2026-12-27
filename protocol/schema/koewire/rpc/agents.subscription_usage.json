@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/agents.subscription_usage.json",
+  "title": "agents.subscription_usage",
+  "description": "The use of each agent's subscription, as the agents themselves last told it: Codex's rate limits; Claude Code's status line, the `rate_limit_event` of its plan agents, and what the CLI answers when the engine asks it for the usage of the account it is signed in with (with no prompt, so no token is spent), only when the answer can be new: at start, on a change of account, on this request with `refresh` at most once every 5 minutes, every 15 minutes while a client is connected and no session reported, after a reset. The engine never reads an agent's token nor calls a vendor's endpoint itself; an agent that told nothing has no entry. It answers at once with the figures the engine has; with `refresh`, it also asks the agent again when they may be old, and the new figures reach the clients as `agents.subscription_usage_changed`, as every later change does.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `agents.subscription_usage`.",
+      "properties": {
+        "refresh": {
+          "type": "boolean",
+          "description": "Ask the agents for their usage again (the user opened the meter, or asked to refresh it). The engine does so at most once every 5 minutes, never two at once, and not while a query runs: asking costs the agent's CLI a process (under a second of CPU; `/usage`'s fallback, about 10 s). Absent or false: only the figures the engine has."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `agents.subscription_usage`.",
+      "properties": {
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/SubscriptionUsage.json"
+          },
+          "description": "The agents with some window, in the catalogue's order."
+        }
+      },
+      "required": [
+        "agents"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

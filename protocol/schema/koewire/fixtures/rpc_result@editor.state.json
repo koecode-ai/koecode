@@ -1,0 +1,26 @@
+{
+  "type": "rpc_result",
+  "id": "e-editor.state",
+  "result": {
+    "open": true,
+    "path": "/home/me/koecode/daemon/go.mod",
+    "relative_path": "go.mod",
+    "language": "go",
+    "cursor": {
+      "line": 3,
+      "column": 5
+    },
+    "selection": {
+      "start": {
+        "line": 3,
+        "column": 1
+      },
+      "end": {
+        "line": 3,
+        "column": 5
+      },
+      "is_empty": false,
+      "text": "go 1"
+    }
+  }
+}

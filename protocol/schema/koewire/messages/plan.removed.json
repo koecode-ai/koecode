@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/plan.removed.json",
+  "title": "plan.removed",
+  "description": "A plan was deleted.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "plans",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The plan's project. Lower-case UUID string."
+    },
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The plan. Lower-case UUID string."
+    }
+  },
+  "required": [
+    "project_id",
+    "plan_id"
+  ]
+}

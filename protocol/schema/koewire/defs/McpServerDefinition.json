@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpServerDefinition.json",
+  "title": "McpServerDefinition",
+  "description": "An MCP server as Claude Code stores it: the keys the editor knows, and the rest kept as they are. For a `device` the values of `env` and `headers` are masked as `••••` and `extra` is absent.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "$ref": "../defs/McpTransport.json",
+      "description": "How it is reached. A stored server without `type` is `http` when it has a `url` and no `command`, and `stdio` otherwise."
+    },
+    "command": {
+      "type": "string",
+      "description": "Command to start (`stdio`)."
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arguments of `command` (`stdio`)."
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Environment of the process (`stdio`). Values may use `${VAR}` and `${VAR:-default}`."
+    },
+    "url": {
+      "type": "string",
+      "description": "Address of the server (`http`, `sse`)."
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "HTTP headers sent to the server (`http`, `sse`)."
+    },
+    "extra": {
+      "type": "object",
+      "x-any": true,
+      "description": "Keys of the definition the editor does not edit (`oauth`, `timeout`…), written back as they were. In `mcp_config.save`, absent keeps those of the server being changed."
+    }
+  },
+  "required": [
+    "type"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.delete.json",
+  "title": "project.delete",
+  "description": "Delete a project. Its sessions stay, without a project, its main session among them; no session and no folder on disk is deleted. The project's processes stop and are forgotten, and its picture goes. The engine sends `project.removed` and a `session.patch` for each session that had it. Errors: `not_found` for an unknown project; `unavailable` while one of its sessions is busy (working, compacting, waiting for a permission or an answer, or running subagents).",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.delete`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The project. Lower-case UUID string."
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.delete`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

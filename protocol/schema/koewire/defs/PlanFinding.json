@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanFinding.json",
+  "title": "PlanFinding",
+  "description": "Something the reviewer of a step found.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../defs/PlanFindingKind.json",
+      "description": "What it asks for."
+    },
+    "text": {
+      "type": "string",
+      "description": "What was found and where, in the reviewer's words."
+    }
+  },
+  "required": [
+    "kind",
+    "text"
+  ]
+}

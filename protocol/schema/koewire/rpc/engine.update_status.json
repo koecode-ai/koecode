@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.update_status.json",
+  "title": "engine.update_status",
+  "description": "State of the engine's updates: the installed version, the channel and what its last check found, whether an update waits for the engine to be idle, the last failure and the last rollback, or why the updater is off. The engine checks its channel a few minutes after it starts and then every 6 hours; when a check finds a newer version it also sends `engine.notice` (level `info`) to its clients.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.update_status`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.update_status`.",
+      "properties": {
+        "installed": {
+          "type": "string",
+          "description": "The engine's version."
+        },
+        "channel": {
+          "type": "string",
+          "description": "The channel the engine follows: `stable` or `beta`."
+        },
+        "available": {
+          "type": "string",
+          "description": "The channel's version, when the last check found it newer than the installed one."
+        },
+        "held": {
+          "type": "boolean",
+          "description": "`available` is the version last rolled back: the engine does not apply it on its own, only when asked with `engine.update_apply`. Absent means false."
+        },
+        "waiting_idle": {
+          "type": "boolean",
+          "description": "An update or a restart waits for the engine to be idle: no turn running, no pending permission or question, no plan running and no plan agent working. Absent means false."
+        },
+        "holders": {
+          "$ref": "../defs/EngineUpdateHolders.json",
+          "description": "What the waiting update or restart waits for, while `waiting_idle`; absent otherwise."
+        },
+        "restart_requested": {
+          "type": "boolean",
+          "description": "A client asked `engine.restart_when_idle` and the engine has not restarted yet. Absent means false."
+        },
+        "applying": {
+          "type": "boolean",
+          "description": "An update is being downloaded, verified or swapped in now. Absent means false."
+        },
+        "supervised": {
+          "type": "boolean",
+          "description": "The engine runs under a service manager (systemd, launchd), which starts it again when it exits. Without one the engine applies no update on its own: it only tells. Absent means false."
+        },
+        "last_check_at": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "When the channel was last checked, successfully or not. Absent before the first check."
+        },
+        "next_check_at": {
+          "type": "integer",
+          "format": "unix-ms",
+          "description": "When the next periodic check is due. Absent when the updater is off."
+        },
+        "last_error": {
+          "$ref": "../defs/EngineUpdateError.json",
+          "description": "The failure of the last check or update, when it failed. The engine goes on working and tries again at the next check."
+        },
+        "last_rollback": {
+          "$ref": "../defs/EngineUpdateRollback.json",
+          "description": "The last rollback, when there was one."
+        },
+        "disabled": {
+          "$ref": "../defs/EngineUpdateDisabled.json",
+          "description": "Why the updater is off; absent when it is on. An engine with its updater off checks nothing and applies nothing."
+        }
+      },
+      "required": [
+        "installed",
+        "channel"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

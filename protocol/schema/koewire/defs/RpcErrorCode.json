@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/RpcErrorCode.json",
+  "title": "RpcErrorCode",
+  "description": "Machine-readable kind of an `rpc_result` error. Readers treat a value they do not know as `internal`.\n\n- `not_found`: the target (session, project, device, item) does not exist.\n- `invalid_params`: `params` missing, of the wrong type or out of range.\n- `unauthorized`: the caller may not do this (not authenticated, or a read-only role).\n- `unavailable`: the engine cannot do it now or here (a provider it cannot run, a session that is not running).\n- `unknown_method`: the callee does not know or implement the method (an engine method it lacks, or a device RPC the client cannot do).\n- `conflict`: the state changed under the call (an answer to a question that is no longer current, a resize by a viewer that does not drive).\n- `rate_limited`: too many attempts; see `retry_after_ms`.\n- `pairing_closed`: `pairing.claim` with no pairing window open.\n- `invalid_credentials`: wrong PIN or token.\n- `internal`: anything else. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "not_found",
+    "invalid_params",
+    "unauthorized",
+    "unavailable",
+    "unknown_method",
+    "conflict",
+    "rate_limited",
+    "pairing_closed",
+    "invalid_credentials",
+    "internal"
+  ]
+}

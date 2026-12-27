@@ -1,0 +1,7 @@
+{"at_ms": 428, "hook": "SessionStart", "body": {"session_id": "b6908fa7-5402-46d0-9818-d4d474780598", "transcript_path": "/home/user/.claude/projects/-work-project/b6908fa7-5402-46d0-9818-d4d474780598.jsonl", "cwd": "/work/project", "scratchpad_dir": "/tmp/scratch", "hook_event_name": "SessionStart", "source": "startup", "model": "claude-opus-5-5", "session_title": "osc-held-rec"}}
+{"at_ms": 435, "hook": "(probe)"}
+{"at_ms": 471, "hook": "(status)", "body": {"state": "idle", "app": "claude-code"}}
+{"at_ms": 12871, "hook": "(status)", "body": {"state": "blocked", "app": "claude-code", "kind": "permission", "msg": "permission prompt"}}
+{"at_ms": 18901, "hook": "Notification", "body": {"session_id": "b6908fa7-5402-46d0-9818-d4d474780598", "transcript_path": "/home/user/.claude/projects/-work-project/b6908fa7-5402-46d0-9818-d4d474780598.jsonl", "cwd": "/work/project", "scratchpad_dir": "/tmp/scratch", "hook_event_name": "Notification", "message": "A message from another session needs your approval", "notification_type": "permission_prompt"}}
+{"at_ms": 43520, "hook": "(keys)", "body": {"keys": "\\r"}}
+{"at_ms": 43535, "hook": "(status)", "body": {"state": "idle", "app": "claude-code"}}

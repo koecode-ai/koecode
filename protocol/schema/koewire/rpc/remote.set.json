@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/remote.set.json",
+  "title": "remote.set",
+  "description": "Change remote access through Tailcat. Supply `enabled`, `relay` or both. Omitted settings are preserved across changes and restarts. On by default, the tunnel waits for a paired device or a pairing window (including opening). Explicitly enabling it removes that wait. With `none` or remote access off, the tunnel closes and new links omit `tc`. Re-enabling the same relay preserves the address and device keys. A caller receives the answer before its tunnel closes, including the replacement address during a relay handover. Clients get `remote.changed`.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `remote.set`.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Remote access on."
+        },
+        "relay": {
+          "$ref": "../defs/Relay.json",
+          "description": "Selected relay, independent of enabled."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `remote.set`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/RemoteStatus.json",
+          "description": "Remote access now."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

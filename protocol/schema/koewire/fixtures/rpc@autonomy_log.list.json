@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-autonomy_log.list",
+  "method": "autonomy_log.list",
+  "params": {
+    "before": 1762700000000
+  }
+}

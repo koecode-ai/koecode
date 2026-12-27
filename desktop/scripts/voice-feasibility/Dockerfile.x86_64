@@ -1,0 +1,27 @@
+# The x86_64 build of the voice's feasibility check (scripts/voice-feasibility.sh, target linux-amd64): Ubuntu LTS
+# on arm64, cross-compiling crates/koe-voice for x86_64-unknown-linux-gnu with the x86_64 GNU toolchain and the
+# amd64 ALSA headers. A linux/amd64 container would run its rustc under qemu on this Mac, where it crashes
+# (SIGSEGV in `rustc -vV`).
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+# The arm64 packages come from ports.ubuntu.com and the amd64 ones from archive.ubuntu.com.
+RUN sed -i 's/^Types: deb$/Types: deb\nArchitectures: arm64/' /etc/apt/sources.list.d/ubuntu.sources \
+	&& printf 'Types: deb\nArchitectures: amd64\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates noble-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+		>/etc/apt/sources.list.d/ubuntu-amd64.sources \
+	&& dpkg --add-architecture amd64 \
+	&& apt-get update \
+	&& apt-get install -y --no-install-recommends build-essential ca-certificates curl pkg-config \
+		gcc-x86-64-linux-gnu g++-x86-64-linux-gnu libc6-dev-amd64-cross libasound2-dev:amd64 \
+	&& rm -rf /var/lib/apt/lists/*
+
+ARG RUST_VERSION=1.95.0
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_VERSION" --no-modify-path \
+	&& rustup target add x86_64-unknown-linux-gnu
+
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=x86_64-linux-gnu-g++ \
+	CC_x86_64_unknown_linux_gnu=x86_64-linux-gnu-gcc \
+	CXX_x86_64_unknown_linux_gnu=x86_64-linux-gnu-g++ \
+	PKG_CONFIG_ALLOW_CROSS=1 \
+	PKG_CONFIG_LIBDIR=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig

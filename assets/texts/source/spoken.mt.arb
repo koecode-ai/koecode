@@ -1,0 +1,33 @@
+{
+  "@@locale": "mt",
+  "@@x-words": {
+    "affirmative": ["ippermetti", "aċċetta", "ikkonferma", "approva", "iva", "ok", "tajjeb", "mela", "ċertament"],
+    "negative": ["ikkanċella", "irrifjuta", "iċħad", "tiċħad", "le", "qatt", "stop", "waqqaf"],
+    "always": ["dejjem", "għal dejjem", "permanenti", "kull darba", "b'mod permanenti", "kostantement"],
+    "numbers": {"1": ["wieħed"], "2": ["tnejn"], "3": ["tlieta"], "4": ["erbgħa"], "5": ["ħamsa"]}
+  },
+  "spoken_permission_bash": "Għandi bżonn permess biex nesegwi.",
+  "spoken_permission_bash_detail": "Għandi bżonn permess biex nesegwi: {detail}.",
+  "spoken_permission_edit": "Għandi bżonn permess biex neditja.",
+  "spoken_permission_edit_detail": "Għandi bżonn permess biex neditja {detail}.",
+  "spoken_permission_glob": "Għandi bżonn permess biex infittex fajls.",
+  "spoken_permission_glob_detail": "Għandi bżonn permess biex infittex fajls: {detail}.",
+  "spoken_permission_grep": "Għandi bżonn permess biex infittex fil-kontenut.",
+  "spoken_permission_grep_detail": "Għandi bżonn permess biex infittex fil-kontenut: {detail}.",
+  "spoken_permission_not_understood": "Ma fhimtx. {options}",
+  "spoken_permission_options": "Għid: ippermetti jew ikkanċella.",
+  "spoken_permission_options_always": "Għid: ippermetti, ikkanċella, jew dejjem.",
+  "spoken_permission_other": "Għandi bżonn permess għal {tool}.",
+  "spoken_permission_other_detail": "Għandi bżonn permess għal {tool}: {detail}.",
+  "spoken_permission_read": "Għandi bżonn permess biex naqra.",
+  "spoken_permission_read_detail": "Għandi bżonn permess biex naqra {detail}.",
+  "spoken_permission_task": "Għandi bżonn permess biex nesegwi kompitu.",
+  "spoken_permission_webfetch": "Għandi bżonn permess biex naċċessa sit web.",
+  "spoken_permission_webfetch_detail": "Għandi bżonn permess biex naċċessa {detail}.",
+  "spoken_permission_websearch": "Għandi bżonn permess biex infittex fuq l-internet.",
+  "spoken_permission_websearch_detail": "Għandi bżonn permess biex infittex fuq l-internet: {detail}.",
+  "spoken_permission_write": "Għandi bżonn permess biex nikteb.",
+  "spoken_permission_write_detail": "Għandi bżonn permess biex nikteb {detail}.",
+  "spoken_speak_now": "Tkellem issa",
+  "spoken_test_response": "Għedt: {text}"
+}

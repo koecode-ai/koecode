@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-engine.info",
+  "method": "engine.info",
+  "params": {
+    "debug": true
+  }
+}

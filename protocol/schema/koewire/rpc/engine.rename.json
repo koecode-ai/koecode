@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.rename.json",
+  "title": "engine.rename",
+  "description": "Set the engine's display name (`EngineInfo.engine_name`). The name is trimmed and must then have 1 to 64 characters and no control characters; otherwise `invalid_params` with the `detail` `engine_name_invalid` and nothing changes. An empty or absent name goes back to the default one (`serve --name`, else the machine's name). The name is kept across restarts and wins over `serve --name`. It reaches `welcome`, `engine.info`, the pairing links made from then on, and the alerts' texts; every client gets `engine.changed`. The engine's certificate and `engine_id` do not change.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "ordered",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.rename`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The new name. Empty or absent: back to the default name."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.rename`.",
+      "properties": {
+        "engine": {
+          "$ref": "../defs/EngineInfo.json",
+          "description": "The engine's identity with its new name."
+        }
+      },
+      "required": [
+        "engine"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

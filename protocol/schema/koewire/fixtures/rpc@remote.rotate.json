@@ -1,0 +1,6 @@
+{
+  "type": "rpc",
+  "id": "r-remote.rotate",
+  "method": "remote.rotate",
+  "params": {}
+}

@@ -1,0 +1,11 @@
+{
+  "actual_size": "Tamaño original (100%)",
+  "apostrophe": "No me «cites», l'ami",
+  "at_start": "@menciona a alguien",
+  "escapes": "A < B & C\nSiguiente línea",
+  "files_count": {"one": "{1} archivo en {0}", "many": "{1} de archivos en {0}", "other": "{1} archivos en {0}"},
+  "percent_used": "{0} % usado",
+  "question_start": "?Desconocido",
+  "spaces": "  dos  espacios ",
+  "two_args": "A {1} se movió {0}"
+}

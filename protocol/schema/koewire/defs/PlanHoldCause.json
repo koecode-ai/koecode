@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanHoldCause.json",
+  "title": "PlanHoldCause",
+  "description": "Why a plan's agent is held (`PlanAgentHold`).\n\n- `usage_limit`: the agent reached the usage limit of the user's plan or account.\n- `credentials`: the agent is not signed in, or its session expired: the user signs in to that agent.\n- `service`: the service answered with a failure, such as an overload.\n- `network`: the agent got no answer from its service.\n- `unavailable`: the agent is not installed or no longer in the catalogue. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "usage_limit",
+    "credentials",
+    "service",
+    "network",
+    "unavailable"
+  ]
+}

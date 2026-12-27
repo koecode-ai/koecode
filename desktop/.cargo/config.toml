@@ -1,0 +1,5 @@
+# Windows (MSVC): the C runtime linked statically in every binary of the workspace, its tests included. The voice's
+# prebuilt libraries (sherpa-onnx with onnxruntime, and piper-phonemize) are built with /MT, the static runtime, and
+# one binary cannot mix it with the dynamic one. It changes nothing on macOS and Linux.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

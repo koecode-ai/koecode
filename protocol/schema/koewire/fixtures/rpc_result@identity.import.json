@@ -1,0 +1,13 @@
+{
+  "type": "rpc_result",
+  "id": "r-identity.import",
+  "result": {
+    "engine_id": "5d1c9a2e-7b3f-8c4d-9e5f-0a1b2c3d4e5f",
+    "devices_added": 3,
+    "devices": 4,
+    "tcp": {
+      "state": "listening",
+      "address": "0.0.0.0:8765"
+    }
+  }
+}

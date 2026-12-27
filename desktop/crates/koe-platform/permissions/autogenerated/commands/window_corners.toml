@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-window-corners"
+description = "Enables the window_corners command without any pre-configured scope."
+commands.allow = ["window_corners"]
+
+[[permission]]
+identifier = "deny-window-corners"
+description = "Denies the window_corners command without any pre-configured scope."
+commands.deny = ["window_corners"]

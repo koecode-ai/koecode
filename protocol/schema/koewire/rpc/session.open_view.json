@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.open_view.json",
+  "title": "session.open_view",
+  "description": "This device shows the session to its user: it became the session on screen (not a preview, nor a view of the same session coming back, nor a reconnection). When the view the device shows it in is the terminal, the device asks for the session's agent terminal and gets it (`Session.agent_terminal_open_on`), from whichever device had it, which shows its chat then. That view is the one the device's user last chose for this session with Chat (`terminal.release`) or Terminal (a subscription with `drive`, `terminal.drive`), which the engine keeps; otherwise the device preference in `view`. Chat releases this device's terminal without changing the saved choice or another device's terminal. A client without a device identity changes nothing. The result says the view the device shows the session in from now on: until it comes, a device that does not have the terminal shows neither view.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.open_view`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "view": {
+          "$ref": "../defs/SessionView.json",
+          "description": "The device preference, by default `terminal` on computers and tablets or `chat` on phones. A choice for this session on this device takes precedence."
+        }
+      },
+      "required": [
+        "session_id",
+        "view"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.open_view`.",
+      "properties": {
+        "view": {
+          "$ref": "../defs/SessionView.json",
+          "description": "The view the device shows the session in now: `terminal` when its agent's terminal is this device's, `chat` otherwise. It holds although the `session.patch` that says so has not been read yet."
+        }
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

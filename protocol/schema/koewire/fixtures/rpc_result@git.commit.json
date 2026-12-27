@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-git.commit",
+  "result": {
+    "sha": "a8c3f2d9e4b1c07f5a6d2e3b4c5d6e7f8091a2b3"
+  }
+}

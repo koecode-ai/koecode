@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AutonomyLogItem.json",
+  "title": "AutonomyLogItem",
+  "description": "One item of «What Koe did», as the engine reads it from its log: the steps of one delegation are one item, and names are resolved when read.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The item: the delegation's id, or `entry-<n>` for the rest. Pass it back to `autonomy_log.disagree`."
+    },
+    "at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When it happened (a delegation: when it started). Milliseconds since 1970-01-01 UTC."
+    },
+    "kind": {
+      "$ref": "../defs/AutonomyLogKind.json",
+      "description": "What it records."
+    },
+    "outcome": {
+      "$ref": "../defs/AutonomyLogOutcome.json",
+      "description": "What became of a delegation or an action."
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The session it is about. Lower-case UUID string."
+    },
+    "session_name": {
+      "type": "string",
+      "description": "That session's name, as it is now."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The project it is about. Lower-case UUID string."
+    },
+    "project_name": {
+      "type": "string",
+      "description": "That project's name."
+    },
+    "text": {
+      "type": "string",
+      "description": "The delegated message, the plan («3 · Title») or the decision's title."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Koe's reason, in Koe's words (a delegation's)."
+    },
+    "answer": {
+      "type": "string",
+      "description": "The user's answer to a decision."
+    },
+    "decision_status": {
+      "$ref": "../defs/DecisionStatus.json",
+      "description": "The decision's status then."
+    },
+    "decision_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The escalation a `decision` item is about. Lower-case UUID string. Absent for the other kinds and for entries written before it."
+    },
+    "context_before": {
+      "type": "string",
+      "description": "A `project_context` item: the project's context before the change, whole («» when it had none)."
+    },
+    "context_after": {
+      "type": "string",
+      "description": "A `project_context` item: the project's context after the change, whole («» when it was cleared)."
+    },
+    "wake_sessions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The sessions a wake was about, by name."
+    },
+    "wake_event_count": {
+      "type": "integer",
+      "description": "How many events a wake carried."
+    },
+    "paused": {
+      "type": "boolean",
+      "description": "A pause item: the pause was turned on (`false`: off)."
+    },
+    "needs_look": {
+      "type": "boolean",
+      "description": "The user should look at it first («Review»): an action under a rule, a delegation that went out, a message imitating one."
+    }
+  },
+  "required": [
+    "id",
+    "at",
+    "kind",
+    "needs_look"
+  ]
+}

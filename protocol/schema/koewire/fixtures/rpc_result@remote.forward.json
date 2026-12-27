@@ -1,0 +1,8 @@
+{
+  "type": "rpc_result",
+  "id": "r-remote.forward",
+  "result": {
+    "forward_id": "f-3c9a1e",
+    "port": 52814
+  }
+}

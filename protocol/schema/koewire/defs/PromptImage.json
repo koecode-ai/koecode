@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PromptImage.json",
+  "title": "PromptImage",
+  "description": "JPEG or PNG bytes. The entire encoded request must fit welcome.max_frame_bytes.",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "string",
+      "x-encoding": "bin",
+      "description": "The image. MessagePack bin; base64 in JSON."
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "Its type: `image/jpeg` or `image/png`. Any other is refused with `invalid_params`."
+    }
+  },
+  "required": [
+    "data",
+    "mime_type"
+  ]
+}

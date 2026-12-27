@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/McpTool.json",
+  "title": "McpTool",
+  "description": "A tool an MCP server offers (`tools/list`).",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name, as the server gives it."
+    },
+    "description": {
+      "type": "string",
+      "description": "What it does, as the server describes it."
+    },
+    "denied": {
+      "type": "boolean",
+      "description": "With a project: denied in its root folder (`permissions.deny`)."
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

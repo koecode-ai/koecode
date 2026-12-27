@@ -1,0 +1,16 @@
+{
+  "type": "rpc_result",
+  "id": "r-agents.update_settings",
+  "error": {
+    "code": "invalid_params",
+    "message": "Codex does not offer the permission mode acceptEdits",
+    "detail": {
+      "code": "agent_settings_mode_not_offered",
+      "args": {
+        "agent": "Codex",
+        "mode": "acceptEdits"
+      },
+      "text": "Codex does not offer the permission mode acceptEdits"
+    }
+  }
+}

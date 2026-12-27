@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/project.reorder.json",
+  "title": "project.reorder",
+  "description": "Put the projects in a new order: the whole list of project ids, first to last. The engine renumbers `Project.sort_order` from 1, saves it, and sends `project.upsert` for each project that moved; `project.list` then returns them in this order. Errors: `invalid_params` when the list is not exactly the engine's projects (one missing, unknown or repeated).",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `project.reorder`.",
+      "properties": {
+        "project_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Every project's id, in the new order. Lower-case UUID strings."
+        }
+      },
+      "required": [
+        "project_ids"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `project.reorder`.",
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/Project.json"
+          },
+          "description": "The projects in their new order, as stored."
+        }
+      },
+      "required": [
+        "projects"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

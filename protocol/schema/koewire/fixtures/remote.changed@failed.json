@@ -1,0 +1,10 @@
+{
+  "type": "remote.changed",
+  "seq": 516,
+  "enabled": true,
+  "state": "failed",
+  "reason": {
+    "code": "remote_keys_unreadable",
+    "text": "The keys of the remote address cannot be read. Change the remote address to make new ones."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/clipboard.copy.json",
+  "title": "clipboard.copy",
+  "description": "Device rpc: put a text in the device's clipboard. Device capability: `clipboard`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "clipboard",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `clipboard.copy`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text. Not empty."
+        }
+      },
+      "required": [
+        "session_id",
+        "text"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `clipboard.copy`.",
+      "properties": {
+        "copied": {
+          "type": "boolean",
+          "description": "The text is in the clipboard."
+        }
+      },
+      "required": [
+        "copied"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

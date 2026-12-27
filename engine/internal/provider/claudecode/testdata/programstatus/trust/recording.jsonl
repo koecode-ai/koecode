@@ -1,0 +1,2 @@
+{"at_ms": 235, "hook": "(probe)"}
+{"at_ms": 237, "hook": "(status)", "body": {"state": "blocked", "app": "claude-code", "kind": "permission", "msg": "trust this folder"}}

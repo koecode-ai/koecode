@@ -1,0 +1,190 @@
+/*
+ * The grouped form (`Form { Section }.formStyle(.grouped)`, apple/Shared/Views/SharedGeneralSettingsView.swift):
+ * - the section header is a Label, symbol and title, in 13 px semibold, aligned with the rows' text;
+ * - the rows sit in one container filled at 5 % (--koe-fill-subtle) with radius 10, 10 px in from its edges, and a
+ *   separator inset by the same 10 px between two rows;
+ * - a row has its label (13 px, wrapping) and an optional .caption detail line on the left, 4 px apart, and the
+ *   control on the right at its natural width, vertically centred;
+ * - the header sits 10 px over the rows and the footer 8 px under them, and two sections are form-section-gap (30)
+ *   apart, as measured on the Mac's Settings (macOS 26);
+ * - the footer under the rows is 11 px secondary text;
+ * - a FormSection is a header over content of its own (a contributed Settings section), its groups as far apart.
+ */
+@layer koe-ui {
+  .koe-ui-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--koe-space-4);
+    min-width: 0;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+  }
+
+  .koe-ui-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--koe-space-3);
+    min-width: 0;
+    color: var(--koe-text);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-body);
+    line-height: var(--koe-line-height);
+  }
+
+  /* A folded section's header: the group header as a button, no chrome, the chevron after the title. */
+  .koe-ui-form-disclosure-header {
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--koe-weight-semibold);
+    text-align: start;
+    cursor: default;
+  }
+
+  .koe-ui-form-disclosure-chevron {
+    flex: none;
+    color: var(--koe-text-secondary);
+  }
+
+  .koe-ui-form-section-content[hidden] {
+    display: none;
+  }
+
+  .koe-ui-form-section-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--koe-form-section-gap);
+    min-width: 0;
+  }
+
+  .koe-ui-form-group-header {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-3);
+    min-width: 0;
+    padding-inline: var(--koe-space-5);
+    padding-bottom: var(--koe-space-1);
+    font-weight: var(--koe-weight-semibold);
+  }
+
+  .koe-ui-form-group-icon {
+    flex: none;
+  }
+
+  .koe-ui-form-group-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-form-group-rows {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--koe-radius-lg);
+    background: var(--koe-fill-subtle);
+  }
+
+  .koe-ui-form-group-rows:empty { display: none; }
+
+  /* A component can render zero, one or several rows. Divide the rendered siblings. */
+  .koe-ui-form-group-rows > :not([hidden]) ~ :not([hidden]) {
+    position: relative;
+  }
+
+  .koe-ui-form-group-rows > :not([hidden]) ~ :not([hidden])::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--koe-space-5) auto;
+    height: 1px;
+    background: var(--koe-separator);
+    pointer-events: none;
+  }
+
+  .koe-ui-form-footer:empty { display: none; }
+
+  .koe-ui-form-footer:not(:empty) { padding-block-end: var(--koe-space-4); }
+
+  .koe-ui-form-footer {
+    padding-inline: var(--koe-space-5);
+    color: var(--koe-text-secondary);
+    font-family: var(--koe-font-ui);
+    font-size: var(--koe-text-callout);
+    line-height: var(--koe-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-form-row {
+    display: flex;
+    align-items: center;
+    gap: var(--koe-space-6);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--koe-control-h);
+    padding: var(--koe-space-4) var(--koe-space-5);
+  }
+
+  .koe-ui-form-row-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--koe-space-2);
+    min-width: 0;
+  }
+
+  .koe-ui-form-row-label {
+    overflow-wrap: anywhere;
+  }
+
+  /* A setting's one line under its label, and a group's footer: callout (12), since caption (10) reads
+     too small. */
+  .koe-ui-form-row-detail {
+    color: var(--koe-text-secondary);
+    font-size: var(--koe-text-callout);
+    overflow-wrap: anywhere;
+  }
+
+  .koe-ui-form-row-value {
+    min-width: 0;
+    color: var(--koe-text-secondary);
+    text-align: end;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text; user-select: text;
+  }
+
+  .koe-ui-form-row-icon {
+    flex: none;
+    color: var(--koe-text-secondary);
+  }
+
+  /* A row that opens a page: the whole row answers, the chevron last and secondary, as the Mac's grouped lists. */
+  .koe-ui-form-row[data-navigates] {
+    cursor: default;
+    border-radius: var(--koe-radius-lg);
+  }
+
+  .koe-ui-form-row[data-navigates]:hover {
+    background: var(--koe-hover);
+  }
+
+  .koe-ui-form-row[data-navigates]:focus-visible {
+    outline: var(--koe-focus-ring-width) solid var(--koe-focus-ring-color);
+    outline-offset: calc(-1 * var(--koe-focus-ring-width));
+  }
+
+  .koe-ui-form-row-chevron {
+    flex: none;
+    color: var(--koe-text-tertiary);
+  }
+
+  .koe-ui-form-row-control {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    max-width: 60%;
+  }
+}

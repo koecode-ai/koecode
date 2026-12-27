@@ -1,0 +1,30 @@
+{
+  "type": "rpc",
+  "id": "r-agents.update_settings",
+  "method": "agents.update_settings",
+  "params": {
+    "plan_agent": "codex",
+    "co_authorship": false,
+    "agents": [
+      {
+        "id": "claude_code",
+        "model": "opus"
+      },
+      {
+        "id": "opencode",
+        "plans": false
+      },
+      {
+        "id": "gemini",
+        "reset_all": true
+      },
+      {
+        "id": "user-sample",
+        "new_session": false,
+        "reset": [
+          "permission_mode"
+        ]
+      }
+    ]
+  }
+}

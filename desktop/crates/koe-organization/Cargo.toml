@@ -1,0 +1,22 @@
+[package]
+name = "koe-organization"
+description = "KoeCode desktop: what the organization needs of the system, the window's theme"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# tauri-plugin's build script passes the plugin's permissions to the app through this.
+links = "koe-organization"
+
+[features]
+# The Tauri adapter (the plugin). Without it the crate is the plain theme, which its tests use.
+tauri = ["dep:tauri", "dep:tauri-plugin"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", optional = true }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"

@@ -1,0 +1,20 @@
+{
+  "type": "chat.upsert",
+  "seq": 177,
+  "item": {
+    "id": "toolu_01SUB",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 5,
+    "ts": 1762780801250,
+    "kind": "subagent",
+    "subagent": {
+      "agent_id": "agent-1",
+      "tool_use_id": "toolu_01SUB",
+      "subagent_type": "Explore",
+      "description": "Find tests",
+      "current_tool": "Grep",
+      "tool_count": 5,
+      "running": true
+    }
+  }
+}

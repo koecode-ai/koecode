@@ -1,0 +1,37 @@
+{
+  "type": "session.upsert",
+  "seq": 414,
+  "session": {
+    "id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 42,
+    "name": "koecode",
+    "kind": "agent",
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "path": "~/code/sample-app",
+    "full_path": "/home/dev/code/sample-app",
+    "sort_order": 0,
+    "is_orchestrator": false,
+    "provider": "codex",
+    "provider_capabilities": [
+      "cross_session_messaging",
+      "ask_user_question",
+      "resume",
+      "internal_messages",
+      "permission_mode_switch"
+    ],
+    "model": "gpt-5.1-codex",
+    "agent_session_id": "019a6f2e-6c1d-7f00-a1b2-3c4d5e6f7a8b",
+    "status": "running",
+    "activity": "idle",
+    "active_subagent_ids": [],
+    "holding_peer_message": false,
+    "permission_mode": "plan",
+    "permission_mode_saved": true,
+    "usage": {
+      "input_tokens": 9120,
+      "output_tokens": 845,
+      "cache_read_tokens": 4096,
+      "model": "gpt-5.1-codex"
+    }
+  }
+}

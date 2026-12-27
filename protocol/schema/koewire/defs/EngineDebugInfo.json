@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineDebugInfo.json",
+  "title": "EngineDebugInfo",
+  "description": "Process figures of the engine, for diagnostics. Only in `engine.info` with `params.debug`.",
+  "type": "object",
+  "properties": {
+    "goroutines": {
+      "type": "integer",
+      "description": "Live goroutines."
+    },
+    "rss_bytes": {
+      "type": "integer",
+      "description": "Resident memory."
+    },
+    "open_fds": {
+      "type": "integer",
+      "description": "Open file descriptors."
+    },
+    "child_processes": {
+      "type": "integer",
+      "description": "Live child processes (agents, shells)."
+    }
+  },
+  "required": [
+    "goroutines",
+    "rss_bytes",
+    "open_fds",
+    "child_processes"
+  ]
+}

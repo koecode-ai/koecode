@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/engine.power.json",
+  "title": "engine.power",
+  "description": "Whether the engine's machine runs on battery (macOS `pmset`, Linux `/sys/class/power_supply`; a machine without a battery, or a read that fails, is on mains power). While a client is connected the engine reads it every minute and sends `engine.power_changed` when it changes. The Plan tab shows it: plan agents on battery drain it.",
+  "type": "object",
+  "x-area": "engine",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `engine.power`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `engine.power`.",
+      "properties": {
+        "on_battery": {
+          "type": "boolean",
+          "description": "The machine runs on battery."
+        }
+      },
+      "required": [
+        "on_battery"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

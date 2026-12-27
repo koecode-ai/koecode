@@ -1,0 +1,16 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "How the app's engine runs (systemd user unit or separate process), the bundled engine's version, linger, the autostart entry and the app's updates."
+permissions = [
+    "allow-engine-service",
+    "allow-bundled-engine-version",
+    "allow-linger",
+    "allow-set-linger",
+    "allow-autostart",
+    "allow-set-autostart",
+    "allow-update-status",
+    "allow-update-check",
+    "allow-update-download",
+    "allow-update-install",
+]

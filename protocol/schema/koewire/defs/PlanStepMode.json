@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanStepMode.json",
+  "title": "PlanStepMode",
+  "description": "How a step with children runs them.\n\n- `serial`: each child waits for the one before it.\n- `parallel`: the children do not wait for each other; each works in a working copy of its own. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "serial",
+    "parallel"
+  ]
+}

@@ -1,0 +1,12 @@
+Termux terminal libraries, as used by KoeCode (third_party/termux-terminal)
+
+This folder contains the terminal-emulator and terminal-view libraries of Termux
+(https://github.com/termux/termux-app, tag v0.118.3, commit 5b657c6adf4304e5198951ce815fe0205dcac29c).
+Copyright their authors: the Termux developers. The libraries are based on Terminal Emulator for
+Android by Jack Palevich (https://github.com/jackpal/Android-Terminal-Emulator).
+
+Both are licensed under the Apache License, Version 2.0 (see LICENSE in this folder).
+
+Modified for KoeCode by Think Big Labs (2026): the local process and its native code were removed and
+a session for a remote terminal was added. README.md lists every change, and each changed file says so
+in its header.

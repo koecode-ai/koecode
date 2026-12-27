@@ -1,0 +1,60 @@
+{
+  "when": "Work whose result is knowledge, not code: comparing options, studying a system or a market, answering a question with evidence. Its independent parts are researched at the same time and then made into one answer.",
+  "steps": [
+    {
+      "title": "<The research: the question it answers>",
+      "template": "research",
+      "brief": "<The question, why it is asked, what is already known, and what the answer will be used for.>",
+      "steps": [
+        {
+          "title": "Questions and contract",
+          "template": "research",
+          "kind": "contract",
+          "checkpoint": true,
+          "brief": "Read what the research is asked and decide what would make its answer good: the questions it must answer, the evidence each one needs (sources read, measurements taken, code read) and what is out.\n\nWrite the contract from that. Its criteria are checked by reading the result, so each `check` says what to look for and where: a claim with its source, a comparison made on the same terms, a recommendation that follows from what was found.",
+          "deliverable": "The contract of the research"
+        },
+        {
+          "title": "Parts",
+          "template": "research",
+          "mode": "parallel",
+          "steps": [
+            {
+              "title": "Part A: <its question>",
+              "template": "research",
+              "workspace": true,
+              "paths": [
+                "research/part-a"
+              ],
+              "brief": "<The question of this part, where to look, and what is out of it.>\n\nWrite what you find to `research/part-a/`: each claim with where it comes from (a link, a file and its line, a command and what it said), and what you could not find out, said as such. Stay in your folder: the other parts are being written at the same time. Commit it.",
+              "deliverable": "`research/part-a/`, committed"
+            },
+            {
+              "title": "Part B: <its question>",
+              "template": "research",
+              "workspace": true,
+              "paths": [
+                "research/part-b"
+              ],
+              "brief": "<The question of this part, where to look, and what is out of it.>\n\nWrite what you find to `research/part-b/`: each claim with where it comes from (a link, a file and its line, a command and what it said), and what you could not find out, said as such. Stay in your folder: the other parts are being written at the same time. Commit it.",
+              "deliverable": "`research/part-b/`, committed"
+            }
+          ]
+        },
+        {
+          "title": "Coherence",
+          "template": "research",
+          "brief": "The parts were researched separately, at the same time. Read them all (`research/`) and make one result of them, in `research/README.md`: the answer to the question the research is asked, in short, and then what supports it, pointing to the parts.\n\nWhere two parts contradict each other, or use a different term or measure for the same thing, settle it from their sources and correct the part. Where a part leaves out what another needed, say so. Do not research again what a part covers. Commit it.",
+          "deliverable": "`research/README.md`, committed, and the parts agreeing with each other"
+        },
+        {
+          "title": "Review",
+          "template": "research",
+          "kind": "review",
+          "check_level": "contract",
+          "brief": "The work of this block is written research, not code: the criteria are checked by reading it, following its claims to their sources."
+        }
+      ]
+    }
+  ]
+}

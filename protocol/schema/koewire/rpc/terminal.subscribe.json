@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/terminal.subscribe.json",
+  "title": "terminal.subscribe",
+  "description": "Start receiving a terminal (`terminal.out`). Every subscriber gets the stream; `terminal.driver` says who sets the size.",
+  "type": "object",
+  "x-area": "terminal",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `terminal.subscribe`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id; with slot `process`, the project process's id. Lower-case UUID string."
+        },
+        "slot": {
+          "type": "string",
+          "description": "Terminal of the session: `agent` (the agent's PTY), `shell`, or `process`: a project process's terminal, also once it ended (its last screen, then `terminal.closed`). Open text."
+        },
+        "cols": {
+          "type": "integer",
+          "description": "The client's view columns."
+        },
+        "rows": {
+          "type": "integer",
+          "description": "The client's view rows."
+        },
+        "drive": {
+          "type": "boolean",
+          "description": "Become the driver (with `cols`×`rows`) and open the terminal on this device: the user took it (the Terminal button, «Open here»). Every other subscription of a view leaves it out and says `resume` instead."
+        },
+        "resume": {
+          "type": "boolean",
+          "description": "A view of the terminal, not a preview: every subscription of a view without `drive` says it. When the terminal is open on this device, this connection drives its size now (the device's newest view), even while an older connection of the device has not gone yet; it takes nothing. A preview leaves it out."
+        }
+      },
+      "required": [
+        "session_id",
+        "slot"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `terminal.subscribe`.",
+      "properties": {
+        "buffer": {
+          "type": "string",
+          "x-encoding": "bin",
+          "description": "Recent output (the scrollback), to replay before the stream. MessagePack bin; base64 in JSON."
+        },
+        "cols": {
+          "type": "integer",
+          "description": "Current PTY columns."
+        },
+        "rows": {
+          "type": "integer",
+          "description": "Current PTY rows."
+        },
+        "driver_client_id": {
+          "type": "string",
+          "description": "The driving connection. Absent when the engine sets the size."
+        },
+        "open_on": {
+          "$ref": "../defs/ClientInfo.json",
+          "description": "The device where the terminal is open: the subscriber that took it last (it subscribed with `drive`, called `terminal.drive` or typed in it), until another device takes it, also while that device is away (its view closed or its connection went: its view gets the terminal back when it subscribes again with `resume`). Absent when the terminal is open on no device: nobody took it, or the one that had it was a client with no device that comes back (a command-line client) and went. A subscriber that only sets the size because nobody else does has not opened it. A client shows the terminal only where it is open (protocol.md, «Terminals: open on one device»)."
+        },
+        "open_on_client_id": {
+          "type": "string",
+          "description": "`welcome.client_id` of the connection where the terminal is open (`open_on`): the device's newest that had it; absent while that device is away or when the terminal is open on no device."
+        },
+        "open_on_device": {
+          "type": "string",
+          "description": "Where the terminal is open, as an identity to compare with `welcome.terminal_device`: equal, it is open on this device (on this connection or another of the same device, connected or away); different, on another device. Absent when it is open on no device."
+        }
+      },
+      "required": [
+        "buffer",
+        "cols",
+        "rows"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

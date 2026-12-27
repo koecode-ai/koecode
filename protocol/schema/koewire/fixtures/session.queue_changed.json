@@ -1,0 +1,29 @@
+{
+  "type": "session.queue_changed",
+  "seq": 620,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "entries": [
+    {
+      "id": "q-7c42",
+      "sender": {
+        "kind": "koe",
+        "session_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+        "name": "Koe"
+      },
+      "kind": "koe",
+      "queued_at": 1764362100000,
+      "excerpt": "El usuario pregunta cuándo estará listo el informe…",
+      "waiting": "behind"
+    },
+    {
+      "id": "q-7c43",
+      "sender": {
+        "kind": "engine"
+      },
+      "kind": "notice",
+      "queued_at": 1764362160000,
+      "excerpt": "KoeCode] Plan notice: step 3 is ready for review.",
+      "waiting": "behind"
+    }
+  ]
+}

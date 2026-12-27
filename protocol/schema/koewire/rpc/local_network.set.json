@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/local_network.set.json",
+  "title": "local_network.set",
+  "description": "Change direct connections without restarting. Supply `enabled`, `additional_address` or both. Omitted settings are preserved across changes and restarts. Turning the switch off closes the port and its connections after answering the caller. New links omit hosts (`h`) and the local PIN. Turning it on opens the port again. If another program holds the address, the switch stays on and the port stays `awaiting_port` until the next attempt. Clients get `local_network.changed`.",
+  "type": "object",
+  "x-area": "remote",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "parallel",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `local_network.set`.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Connections from the local network on."
+        },
+        "additional_address": {
+          "type": "string",
+          "description": "Additional host or IP with optional port (up to 259 characters). Empty clears the setting.",
+          "maxLength": 259
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `local_network.set`.",
+      "properties": {
+        "status": {
+          "$ref": "../defs/LocalNetworkStatus.json",
+          "description": "Connections from the local network now."
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

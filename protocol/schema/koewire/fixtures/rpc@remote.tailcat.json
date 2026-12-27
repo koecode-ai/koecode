@@ -1,0 +1,8 @@
+{
+  "type": "rpc",
+  "id": "r-remote.tailcat",
+  "method": "remote.tailcat",
+  "params": {
+    "node_key": "nodekey:5f1d6c0b8a3e47f29b0c1d2e3f405162738495a6b7c8d9e0f1a2b3c4d5e6f708"
+  }
+}

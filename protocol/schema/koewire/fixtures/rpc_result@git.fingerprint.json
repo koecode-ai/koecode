@@ -1,0 +1,7 @@
+{
+  "type": "rpc_result",
+  "id": "r-git.fingerprint",
+  "result": {
+    "fingerprint": " M README.md\n?? notes.txt\n1\t0\tREADME.md\n"
+  }
+}

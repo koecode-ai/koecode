@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/Question.json",
+  "title": "Question",
+  "description": "An open `AskUserQuestion` and the user's progress through it.",
+  "type": "object",
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs/QuestionItem.json"
+      },
+      "description": "The questions, in order."
+    },
+    "current_index": {
+      "type": "integer",
+      "description": "Index of the question being answered."
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Chosen option index of each answered question, in order."
+    }
+  },
+  "required": [
+    "questions",
+    "current_index",
+    "answers"
+  ]
+}

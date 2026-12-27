@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/KnowledgeKind.json",
+  "title": "KnowledgeKind",
+  "description": "What a knowledge entry is.\n\n- `procedure`: how to do something; served to Claude Code sessions as a skill (`/global:<slug>`, `/project:<slug>`).\n- `note`: information: a decision and its reasons, history, a detail. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "procedure",
+    "note"
+  ]
+}

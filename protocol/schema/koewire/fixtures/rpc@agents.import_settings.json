@@ -1,0 +1,9 @@
+{
+  "type": "rpc",
+  "id": "r-agents.import_settings",
+  "method": "agents.import_settings",
+  "params": {
+    "permission_mode": "bypassPermissions",
+    "co_authorship": false
+  }
+}

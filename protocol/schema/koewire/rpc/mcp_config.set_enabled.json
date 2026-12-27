@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.set_enabled.json",
+  "title": "mcp_config.set_enabled",
+  "description": "Turn a server on or off for a project's sessions, whatever its scope and their agent. The engine keeps the switch in the project's own list, never in a folder nor in `~/.claude.json`, and turning a server on also takes it out of `disabledMcpServers` of each `~/.claude.json` entry of the project's folders that has it. Turning on a project server that some folder has not approved, or that the user rejected in Claude Code, also approves it in every folder (`.claude/settings.local.json`). A server with `missing_values` is not turned on until its values are given, whoever asks. The change applies when a session starts again (`session.close` and `session.start`). Errors: `not_found` for a project or server that does not exist; `invalid_params` for turning on a server that lacks a value; `unavailable` when the `claude` command is missing or fails (with its English text), when a file cannot be read or written, or when another process overwrites the change twice. A paired device may call it, as the only write of `mcp_config` open to it: it switches a server on or off, which approves a repository server it turns on as on the Mac, and never defines, changes nor removes one.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.set_enabled`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Server name."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "On or off."
+        }
+      },
+      "required": [
+        "project_id",
+        "name",
+        "enabled"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.set_enabled`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {"name": "folder", "symbol": "folder.fill", "en": "Folder", "es": "Carpeta"},
+  {"name": "code", "symbol": "chevron.left.forwardslash.chevron.right", "en": "Code", "es": "Código"},
+  {"name": "terminal", "symbol": "terminal.fill", "en": "Terminal", "es": "Terminal"},
+  {"name": "app", "symbol": "app.fill", "en": "App", "es": "App"},
+  {"name": "gear", "symbol": "gearshape.fill", "en": "Gear", "es": "Engranaje"},
+  {"name": "star", "symbol": "star.fill", "en": "Star", "es": "Estrella"},
+  {"name": "heart", "symbol": "heart.fill", "en": "Heart", "es": "Corazón"},
+  {"name": "bookmark", "symbol": "bookmark.fill", "en": "Bookmark", "es": "Marcador"},
+  {"name": "flag", "symbol": "flag.fill", "en": "Flag", "es": "Bandera"},
+  {"name": "bolt", "symbol": "bolt.fill", "en": "Lightning bolt", "es": "Rayo"},
+  {"name": "leaf", "symbol": "leaf.fill", "en": "Leaf", "es": "Hoja"},
+  {"name": "globe", "symbol": "globe", "en": "Globe", "es": "Globo terráqueo"},
+  {"name": "cloud", "symbol": "cloud.fill", "en": "Cloud", "es": "Nube"},
+  {"name": "server", "symbol": "server.rack", "en": "Server", "es": "Servidor"},
+  {"name": "cpu", "symbol": "cpu.fill", "en": "Chip", "es": "Chip"},
+  {"name": "doc", "symbol": "doc.fill", "en": "Document", "es": "Documento"},
+  {"name": "cube", "symbol": "cube.fill", "en": "Cube", "es": "Cubo"},
+  {"name": "gamecontroller", "symbol": "gamecontroller.fill", "en": "Game controller", "es": "Mando de juego"},
+  {"name": "music", "symbol": "music.note", "en": "Music", "es": "Música"},
+  {"name": "photo", "symbol": "photo.fill", "en": "Photo", "es": "Foto"}
+]

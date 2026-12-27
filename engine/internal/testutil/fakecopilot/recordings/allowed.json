@@ -1,0 +1,143 @@
+{
+  "trace": [
+    "\u001b[?2004h",
+    "\u001b]7501;state=idle:app=copilot\u001b\\",
+    "SessionStart",
+    "UserPromptSubmit",
+    "\u001b]7501;state=working:app=copilot\u001b\\",
+    "PreToolUse",
+    "PostToolUse",
+    "Stop",
+    "\u001b]7501;state=done:app=copilot\u001b\\",
+    "SessionEnd"
+  ],
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "prompt": "[ping]"
+    },
+    {
+      "hook_event_name": "PreToolUse",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "tool_name": "koecode-ping",
+      "tool_use_id": "call_1",
+      "tool_input": {}
+    },
+    {
+      "hook_event_name": "PostToolUse",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "tool_name": "koecode-ping",
+      "tool_use_id": "call_1",
+      "tool_input": {}
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "e9685d0d-2029-4ae9-9d06-045f41377aa2",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "e9685d0d-2029-4ae9-9d06-045f41377aa2": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[ping]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": ""
+        }
+      },
+      {
+        "type": "tool.execution_start",
+        "data": {
+          "toolCallId": "call_1",
+          "toolName": "koecode-ping",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "tool.execution_complete",
+        "data": {
+          "toolCallId": "call_1",
+          "success": true,
+          "model": "scripted",
+          "result": {}
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

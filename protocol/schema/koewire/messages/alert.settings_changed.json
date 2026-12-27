@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/alert.settings_changed.json",
+  "title": "alert.settings_changed",
+  "description": "The user's switches of alerts changed (`alert.settings`).",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "alerts",
+  "properties": {
+    "settings": {
+      "$ref": "../defs/AlertSettings.json",
+      "description": "The whole new settings."
+    }
+  },
+  "required": [
+    "settings"
+  ]
+}

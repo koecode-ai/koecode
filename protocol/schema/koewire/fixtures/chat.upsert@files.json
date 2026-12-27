@@ -1,0 +1,27 @@
+{
+  "type": "chat.upsert",
+  "seq": 180,
+  "item": {
+    "id": "files-0007",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780805250,
+    "kind": "files",
+    "files": {
+      "files": [
+        {
+          "path": "internal/wire/wire.go",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 3
+        },
+        {
+          "path": "schema/fixtures/ping.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0
+        }
+      ]
+    }
+  }
+}

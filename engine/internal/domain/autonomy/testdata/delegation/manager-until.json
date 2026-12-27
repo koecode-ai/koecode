@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "policy": {
+    "paused": false,
+    "rules": ["relay_user_answer", "user_instruction"],
+    "manager_until": "2026-12-01T10:00:00Z",
+    "manager_note": "until the release is out"
+  }
+}

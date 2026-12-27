@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/AlertSettings.json",
+  "title": "AlertSettings",
+  "description": "The user's switches of alerts, kept by the engine for every client and device alike. They decide what sounds, not what waits: «What's waiting for you» lists the same with any value. Escalations of Koe's have no switch. Each value carries when it was last changed, so that a client of several engines brings each the latest (`alert.update_settings.at`).",
+  "type": "object",
+  "properties": {
+    "needs_you": {
+      "type": "boolean",
+      "description": "Waiting for a reply. On by default."
+    },
+    "needs_you_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "When `needs_you` was last changed. Absent: never, it is the default."
+    },
+    "plan_finished": {
+      "type": "boolean",
+      "description": "Requires alert_switches. Default: true."
+    },
+    "plan_finished_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Last change to plan_finished, absent until edited."
+    },
+    "koe_message": {
+      "type": "boolean",
+      "description": "Requires alert_switches. Default: true."
+    },
+    "koe_message_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Last change to koe_message, absent until edited."
+    },
+    "turn_ended": {
+      "type": "boolean",
+      "description": "Requires alert_switches. Default: false."
+    },
+    "turn_ended_at": {
+      "type": "integer",
+      "format": "unix-ms",
+      "description": "Last change to turn_ended, absent until edited."
+    }
+  },
+  "required": [
+    "needs_you"
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PermissionFile",
+  "description": "Permission file that can define a default permission, a set of permissions or a list of inlined permissions.",
+  "type": "object",
+  "properties": {
+    "default": {
+      "description": "The default permission set for the plugin",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/DefaultPermission"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "set": {
+      "description": "A list of permissions sets defined",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PermissionSet"
+      }
+    },
+    "permission": {
+      "description": "A list of inlined permissions",
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Permission"
+      }
+    }
+  },
+  "definitions": {
+    "DefaultPermission": {
+      "description": "The default permission set of the plugin.\n\nWorks similarly to a permission with the \"default\" identifier.",
+      "type": "object",
+      "required": [
+        "permissions"
+      ],
+      "properties": {
+        "version": {
+          "description": "The version of the permission.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 1.0
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does. Tauri convention is to use `<h4>` headings in markdown content for Tauri documentation generation purposes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permissions": {
+          "description": "All permissions this set contains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PermissionSet": {
+      "description": "A set of direct permissions grouped together under a new name.",
+      "type": "object",
+      "required": [
+        "description",
+        "identifier",
+        "permissions"
+      ],
+      "properties": {
+        "identifier": {
+          "description": "A unique identifier for the permission.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does.",
+          "type": "string"
+        },
+        "permissions": {
+          "description": "All permissions this set contains.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PermissionKind"
+          }
+        }
+      }
+    },
+    "Permission": {
+      "description": "Descriptions of explicit privileges of commands.\n\nIt can enable commands to be accessible in the frontend of the application.\n\nIf the scope is defined it can be used to fine grain control the access of individual or multiple commands.",
+      "type": "object",
+      "required": [
+        "identifier"
+      ],
+      "properties": {
+        "version": {
+          "description": "The version of the permission.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 1.0
+        },
+        "identifier": {
+          "description": "A unique identifier for the permission.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Human-readable description of what the permission does. Tauri internal convention is to use `<h4>` headings in markdown content for Tauri documentation generation purposes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commands": {
+          "description": "Allowed or denied commands when using this permission.",
+          "default": {
+            "allow": [],
+            "deny": []
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Commands"
+            }
+          ]
+        },
+        "scope": {
+          "description": "Allowed or denied scoped when using this permission.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Scopes"
+            }
+          ]
+        },
+        "platforms": {
+          "description": "Target platforms this permission applies. By default all platforms are affected by this permission.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Target"
+          }
+        }
+      }
+    },
+    "Commands": {
+      "description": "Allowed and denied commands inside a permission.\n\nIf two commands clash inside of `allow` and `deny`, it should be denied by default.",
+      "type": "object",
+      "properties": {
+        "allow": {
+          "description": "Allowed command.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deny": {
+          "description": "Denied command, which takes priority.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Scopes": {
+      "description": "An argument for fine grained behavior control of Tauri commands.\n\nIt can be of any serde serializable type and is used to allow or prevent certain actions inside a Tauri command. The configured scope is passed to the command and will be enforced by the command implementation.\n\n## Example\n\n```json { \"allow\": [{ \"path\": \"$HOME/**\" }], \"deny\": [{ \"path\": \"$HOME/secret.txt\" }] } ```",
+      "type": "object",
+      "properties": {
+        "allow": {
+          "description": "Data that defines what is allowed by the scope.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        },
+        "deny": {
+          "description": "Data that defines what is denied by the scope. This should be prioritized by validation logic.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        }
+      }
+    },
+    "Value": {
+      "description": "All supported ACL values.",
+      "anyOf": [
+        {
+          "description": "Represents a null JSON value.",
+          "type": "null"
+        },
+        {
+          "description": "Represents a [`bool`].",
+          "type": "boolean"
+        },
+        {
+          "description": "Represents a valid ACL [`Number`].",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Number"
+            }
+          ]
+        },
+        {
+          "description": "Represents a [`String`].",
+          "type": "string"
+        },
+        {
+          "description": "Represents a list of other [`Value`]s.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Value"
+          }
+        },
+        {
+          "description": "Represents a map of [`String`] keys to [`Value`]s.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Value"
+          }
+        }
+      ]
+    },
+    "Number": {
+      "description": "A valid ACL number.",
+      "anyOf": [
+        {
+          "description": "Represents an [`i64`].",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "description": "Represents a [`f64`].",
+          "type": "number",
+          "format": "double"
+        }
+      ]
+    },
+    "Target": {
+      "description": "Platform target.",
+      "oneOf": [
+        {
+          "description": "MacOS.",
+          "type": "string",
+          "enum": [
+            "macOS"
+          ]
+        },
+        {
+          "description": "Windows.",
+          "type": "string",
+          "enum": [
+            "windows"
+          ]
+        },
+        {
+          "description": "Linux.",
+          "type": "string",
+          "enum": [
+            "linux"
+          ]
+        },
+        {
+          "description": "Android.",
+          "type": "string",
+          "enum": [
+            "android"
+          ]
+        },
+        {
+          "description": "iOS.",
+          "type": "string",
+          "enum": [
+            "iOS"
+          ]
+        }
+      ]
+    },
+    "PermissionKind": {
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Enables the ask_before_closing command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-ask-before-closing",
+          "markdownDescription": "Enables the ask_before_closing command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the ask_before_closing command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-ask-before-closing",
+          "markdownDescription": "Denies the ask_before_closing command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the clipboard_images command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-clipboard-images",
+          "markdownDescription": "Enables the clipboard_images command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the clipboard_images command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-clipboard-images",
+          "markdownDescription": "Denies the clipboard_images command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the copy_text command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-copy-text",
+          "markdownDescription": "Enables the copy_text command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the copy_text command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-copy-text",
+          "markdownDescription": "Denies the copy_text command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the exit command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-exit",
+          "markdownDescription": "Enables the exit command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the exit command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-exit",
+          "markdownDescription": "Denies the exit command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the focus command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-focus",
+          "markdownDescription": "Enables the focus command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the focus command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-focus",
+          "markdownDescription": "Denies the focus command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the keep_in_tray command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-keep-in-tray",
+          "markdownDescription": "Enables the keep_in_tray command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the keep_in_tray command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-keep-in-tray",
+          "markdownDescription": "Denies the keep_in_tray command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the notification_permission command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-notification-permission",
+          "markdownDescription": "Enables the notification_permission command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the notification_permission command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-notification-permission",
+          "markdownDescription": "Denies the notification_permission command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the notify command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-notify",
+          "markdownDescription": "Enables the notify command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the notify command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-notify",
+          "markdownDescription": "Denies the notify command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the open_folder command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-open-folder",
+          "markdownDescription": "Enables the open_folder command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the open_folder command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-open-folder",
+          "markdownDescription": "Denies the open_folder command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the open_notification_settings command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-open-notification-settings",
+          "markdownDescription": "Enables the open_notification_settings command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the open_notification_settings command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-open-notification-settings",
+          "markdownDescription": "Denies the open_notification_settings command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the open_url command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-open-url",
+          "markdownDescription": "Enables the open_url command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the open_url command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-open-url",
+          "markdownDescription": "Denies the open_url command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the pick_folder command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-pick-folder",
+          "markdownDescription": "Enables the pick_folder command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the pick_folder command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-pick-folder",
+          "markdownDescription": "Denies the pick_folder command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the preview_notification_sound command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-preview-notification-sound",
+          "markdownDescription": "Enables the preview_notification_sound command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the preview_notification_sound command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-preview-notification-sound",
+          "markdownDescription": "Denies the preview_notification_sound command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the read_file command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-read-file",
+          "markdownDescription": "Enables the read_file command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the read_file command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-read-file",
+          "markdownDescription": "Denies the read_file command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the set_aside command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-set-aside",
+          "markdownDescription": "Enables the set_aside command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the set_aside command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-set-aside",
+          "markdownDescription": "Denies the set_aside command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the set_sleep_prevention command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-set-sleep-prevention",
+          "markdownDescription": "Enables the set_sleep_prevention command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the set_sleep_prevention command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-set-sleep-prevention",
+          "markdownDescription": "Denies the set_sleep_prevention command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the sleep_modes command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-sleep-modes",
+          "markdownDescription": "Enables the sleep_modes command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the sleep_modes command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-sleep-modes",
+          "markdownDescription": "Denies the sleep_modes command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the system command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-system",
+          "markdownDescription": "Enables the system command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the system command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-system",
+          "markdownDescription": "Denies the system command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the tray_available command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-tray-available",
+          "markdownDescription": "Enables the tray_available command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the tray_available command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-tray-available",
+          "markdownDescription": "Denies the tray_available command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the window_corners command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-window-corners",
+          "markdownDescription": "Enables the window_corners command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the window_corners command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-window-corners",
+          "markdownDescription": "Denies the window_corners command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the withdraw command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-withdraw",
+          "markdownDescription": "Enables the withdraw command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the withdraw command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-withdraw",
+          "markdownDescription": "Denies the withdraw command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the write_file command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-write-file",
+          "markdownDescription": "Enables the write_file command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the write_file command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-write-file",
+          "markdownDescription": "Denies the write_file command without any pre-configured scope."
+        },
+        {
+          "description": "The system's language and OS, the radius of the window's corners, the app's own files (data and cache), system notifications (with their sound and the system's permission), bringing the window to the front, quitting, the system's folder picker, the clipboard, the browser, a folder in the file manager, the system tray and keeping the system awake.\n#### This default permission set includes:\n\n- `allow-system`\n- `allow-window-corners`\n- `allow-read-file`\n- `allow-write-file`\n- `allow-set-aside`\n- `allow-notify`\n- `allow-withdraw`\n- `allow-preview-notification-sound`\n- `allow-notification-permission`\n- `allow-open-notification-settings`\n- `allow-focus`\n- `allow-exit`\n- `allow-pick-folder`\n- `allow-copy-text`\n- `allow-clipboard-images`\n- `allow-open-url`\n- `allow-open-folder`\n- `allow-tray-available`\n- `allow-keep-in-tray`\n- `allow-ask-before-closing`\n- `allow-sleep-modes`\n- `allow-set-sleep-prevention`",
+          "type": "string",
+          "const": "default",
+          "markdownDescription": "The system's language and OS, the radius of the window's corners, the app's own files (data and cache), system notifications (with their sound and the system's permission), bringing the window to the front, quitting, the system's folder picker, the clipboard, the browser, a folder in the file manager, the system tray and keeping the system awake.\n#### This default permission set includes:\n\n- `allow-system`\n- `allow-window-corners`\n- `allow-read-file`\n- `allow-write-file`\n- `allow-set-aside`\n- `allow-notify`\n- `allow-withdraw`\n- `allow-preview-notification-sound`\n- `allow-notification-permission`\n- `allow-open-notification-settings`\n- `allow-focus`\n- `allow-exit`\n- `allow-pick-folder`\n- `allow-copy-text`\n- `allow-clipboard-images`\n- `allow-open-url`\n- `allow-open-folder`\n- `allow-tray-available`\n- `allow-keep-in-tray`\n- `allow-ask-before-closing`\n- `allow-sleep-modes`\n- `allow-set-sleep-prevention`"
+        }
+      ]
+    }
+  }
+}

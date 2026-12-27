@@ -1,0 +1,16 @@
+{
+  "type": "session.patch",
+  "seq": 622,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "rev": 44,
+  "changes": {
+    "activity": "idle",
+    "state": "idle",
+    "queued_messages": 0
+  },
+  "unset": [
+    "pending_permission",
+    "waiting_for",
+    "waiting_since"
+  ]
+}

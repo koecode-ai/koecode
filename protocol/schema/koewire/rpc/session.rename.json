@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/session.rename.json",
+  "title": "session.rename",
+  "description": "Rename a secondary session. The engine saves the trimmed name and sends session.patch to all clients. Use project.update for the main session. Koe cannot be renamed.",
+  "type": "object",
+  "x-area": "sessions",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-concurrency": "inline",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `session.rename`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session id. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "The new nonblank session name."
+        }
+      },
+      "required": [
+        "session_id",
+        "name"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `session.rename`.",
+      "properties": {}
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

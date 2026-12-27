@@ -1,0 +1,14 @@
+{
+  "type": "session.patch",
+  "seq": 163,
+  "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "rev": 43,
+  "changes": {
+    "activity": "working",
+    "current_tool": "Edit",
+    "active_subagent_ids": [
+      "agent-1",
+      "agent-2"
+    ]
+  }
+}

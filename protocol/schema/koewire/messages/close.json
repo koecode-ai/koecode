@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/close.json",
+  "title": "close",
+  "description": "The engine is about to close this connection, and why. The WebSocket close follows.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "s2c",
+  "x-area": "connection",
+  "properties": {
+    "code": {
+      "$ref": "../defs/CloseCode.json",
+      "description": "Why."
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable text, in English, for logs."
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ]
+}

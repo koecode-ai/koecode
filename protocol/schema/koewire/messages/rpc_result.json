@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/rpc_result.json",
+  "title": "rpc_result",
+  "description": "Answer to one `rpc`. Exactly one of `result` and `error` is present.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "both",
+  "x-area": "engine",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The `rpc`'s id."
+    },
+    "as_of_seq": {
+      "type": "integer",
+      "description": "In a `result` of the engine: the `seq` of its last event when it began the call. The result has everything up to that event, so a client that keeps what a result says up to date applies only events with a later `seq`. Absent in an `error` and in what a client answers."
+    },
+    "result": {
+      "type": "object",
+      "x-any": true,
+      "description": "The method's result (`rpc/<method>.json`)."
+    },
+    "error": {
+      "$ref": "../defs/RpcError.json",
+      "description": "The error."
+    }
+  },
+  "required": [
+    "id"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "rpc",
+  "id": "r-chat.history",
+  "method": "chat.history",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "before": "c:0042",
+    "limit": 50
+  }
+}

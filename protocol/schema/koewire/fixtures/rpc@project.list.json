@@ -1,0 +1,5 @@
+{
+  "type": "rpc",
+  "id": "r-project.list",
+  "method": "project.list"
+}

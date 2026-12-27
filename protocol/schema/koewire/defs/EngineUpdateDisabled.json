@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EngineUpdateDisabled.json",
+  "title": "EngineUpdateDisabled",
+  "description": "Why the engine's updater does nothing.\n\n- `managed_by_app`: the engine a KoeCode desktop app carries (a binary in a `.app`, or `serve --embedded`), which the desktop app updates: Sparkle on the Mac, the app's own updater on Linux.\n- `dev_build`: a development build, whose version is not a semantic version.\n- `not_configured`: a binary built without a release key. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "managed_by_app",
+    "dev_build",
+    "not_configured"
+  ]
+}

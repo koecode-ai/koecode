@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The engine away: a horizontal bolt in a thin circle, as the other platforms' «bolt.horizontal.circle». -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.5"
+        android:pathData="M2.75,12a9.25,9.25 0,1 0,18.5 0a9.25,9.25 0,1 0,-18.5 0z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M6.3,15.1L10.4,9.3L13.8,11.9L17.7,8.9L13.6,14.7L10.2,12.1Z" />
+</vector>

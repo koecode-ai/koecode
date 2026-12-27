@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/EditorPosition.json",
+  "title": "EditorPosition",
+  "description": "A place in a file: line and column, both from 1.",
+  "type": "object",
+  "properties": {
+    "line": {
+      "type": "integer",
+      "description": "Line, from 1."
+    },
+    "column": {
+      "type": "integer",
+      "description": "Column, from 1."
+    }
+  },
+  "required": [
+    "line",
+    "column"
+  ],
+  "x-capability": "device_rpc"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "rpc",
+  "id": "r-git.commit_diff",
+  "method": "git.commit_diff",
+  "params": {
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "repo_root": "/home/alex/code/koecode",
+    "sha": "a8c3f2d"
+  }
+}

@@ -1,0 +1,365 @@
+== works/valid: list_sessions {}
+ok:
+[
+  {
+    "id": "0b000000-0000-4000-8000-000000000001",
+    "is_running": true,
+    "name": "caller",
+    "path": "$TMP/001/caller",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "idle",
+    "type": "agent"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000002",
+    "is_main": true,
+    "is_running": false,
+    "name": "App",
+    "path": "$TMP/001/App",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "stopped",
+    "type": "agent"
+  },
+  {
+    "attention_rank": 2,
+    "attention_reason": "permission",
+    "id": "0b000000-0000-4000-8000-000000000003",
+    "is_running": true,
+    "name": "perm",
+    "needs_attention": true,
+    "path": "$TMP/001/perm",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "waiting_for_user",
+    "type": "agent",
+    "waiting_for": {
+      "kind": "permission",
+      "signal": "protocol"
+    },
+    "waiting_since": "<time>"
+  },
+  {
+    "attention_rank": 1,
+    "attention_reason": "turn_ended",
+    "id": "0b000000-0000-4000-8000-000000000004",
+    "is_next_needing_attention": true,
+    "is_running": true,
+    "name": "replied",
+    "needs_attention": true,
+    "path": "$TMP/001/replied",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "idle",
+    "type": "agent",
+    "waiting_since": "<time>"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000005",
+    "is_running": false,
+    "name": "stopped",
+    "path": "$TMP/001/stopped",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "stopped",
+    "type": "agent"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000006",
+    "is_running": true,
+    "name": "busy",
+    "path": "$TMP/001/busy",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "working",
+    "type": "agent"
+  }
+]
+
+== works/valid: open_session {"session":"repl"}
+ok:
+Session replied is running, but the user's screen did not change: no app where the user is could show it.
+device_switched: false
+
+== works/background: open_session {"open":false,"session":"0b000000-0000-4000-8000-000000000001"}
+ok:
+Session caller is running and ready; the user's screen did not change. You can send_message it.
+
+== works/missing: open_session {}
+error:
+Missing required parameter: session
+
+== works/not-found-uuid: open_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to switch session: session not found: 0c000000-0000-4000-8000-0000000000cc
+
+== works/not-found-name: open_session {"open":false,"session":"nope"}
+error:
+Failed to start session: session not found: nope
+
+== works/missing: create_session {}
+error:
+Missing required parameter: path
+
+== works/relative: create_session {"path":"sub"}
+error:
+Failed to create session: path must be absolute (or start with ~), or relative to the root folder of an existing project passed in `project`: sub
+
+== works/file: create_session {"path":"$TMP/001/f.txt"}
+error:
+Failed to create session: path is a file, not a directory: $TMP/001/f.txt
+
+== works/valid: create_session {"name":"new","open":false,"path":"$TMP/001/new","project":"App"}
+ok:
+Session created and launched: new
+Path: $TMP/001/new
+ID: 0b000000-0000-4000-8000-0000000000ff
+Project: App
+The folder did not exist and was created.
+device_switched: false
+
+== works/missing: delete_session {}
+error:
+Missing required parameter: session
+
+== works/not-found-uuid: delete_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to delete session: session not found: 0c000000-0000-4000-8000-0000000000cc
+
+== works/not-found-name: delete_session {"session":"nope"}
+error:
+Failed to delete session: session not found: nope
+
+== works/candidates: delete_session {"session":"re"}
+error:
+Failed to delete session: no exact match for 're'; deletion requires the exact name or UUID. Candidates: 'replied' (0b000000-0000-4000-8000-000000000004)
+
+== works/self: delete_session {"session":"caller"}
+error:
+Failed to delete session: cannot delete the session this agent is running in — do it from another session or ask the user
+
+== works/main: delete_session {"session":"App"}
+error:
+Failed to delete session: 'App' is the main session of project 'App': it goes with the project (delete_project), it cannot be deleted alone
+
+== works/valid: delete_session {"session":"replied"}
+ok:
+Session deleted: replied. The project folder was not modified.
+
+== works/missing: stop_session {}
+error:
+Missing required parameter: session
+
+== works/not-found-uuid: stop_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to stop session: session not found: 0c000000-0000-4000-8000-0000000000cc (use UUID or exact name from list_sessions)
+
+== works/not-found-name: stop_session {"session":"nope"}
+error:
+Failed to stop session: session not found: nope (use UUID or exact name from list_sessions)
+
+== works/self: stop_session {"session":"0b000000-0000-4000-8000-000000000001"}
+error:
+Failed to stop session: cannot stop the session this agent is running in — do it from another session or ask the user
+
+== works/stopped: stop_session {"session":"stopped"}
+ok:
+Session stopped was already stopped.
+
+== works/busy: stop_session {"session":"busy"}
+error:
+Failed to stop session: 'busy' is working on a turn; stopping it now would cut that off. Wait until it is idle (get_sessions_overview), or tell the user and pass force: true only if they confirm.
+
+== works/valid: stop_session {"force":true,"session":"perm"}
+ok:
+Session stopped: perm. It stays saved with its conversation; open_session resumes it.
+
+== works/valid: clear_session {}
+ok:
+Session cleared. Conversation history has been reset.
+
+== works/outside: clear_session {}
+error:
+Failed to clear session: missing session id
+
+== fails/valid: list_sessions {}
+ok:
+[
+  {
+    "id": "0b000000-0000-4000-8000-000000000001",
+    "is_running": true,
+    "name": "caller",
+    "path": "$TMP/002/caller",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "idle",
+    "type": "agent"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000002",
+    "is_main": true,
+    "is_running": false,
+    "name": "App",
+    "path": "$TMP/002/App",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "stopped",
+    "type": "agent"
+  },
+  {
+    "attention_rank": 2,
+    "attention_reason": "permission",
+    "id": "0b000000-0000-4000-8000-000000000003",
+    "is_running": true,
+    "name": "perm",
+    "needs_attention": true,
+    "path": "$TMP/002/perm",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "waiting_for_user",
+    "type": "agent",
+    "waiting_for": {
+      "kind": "permission",
+      "signal": "protocol"
+    },
+    "waiting_since": "<time>"
+  },
+  {
+    "attention_rank": 1,
+    "attention_reason": "turn_ended",
+    "id": "0b000000-0000-4000-8000-000000000004",
+    "is_next_needing_attention": true,
+    "is_running": true,
+    "name": "replied",
+    "needs_attention": true,
+    "path": "$TMP/002/replied",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "idle",
+    "type": "agent",
+    "waiting_since": "<time>"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000005",
+    "is_running": false,
+    "name": "stopped",
+    "path": "$TMP/002/stopped",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "stopped",
+    "type": "agent"
+  },
+  {
+    "id": "0b000000-0000-4000-8000-000000000006",
+    "is_running": true,
+    "name": "busy",
+    "path": "$TMP/002/busy",
+    "project": "App",
+    "queued_messages": 0,
+    "state": "working",
+    "type": "agent"
+  }
+]
+
+== fails/valid: open_session {"session":"repl"}
+ok:
+Session replied is running, but the user's screen did not change: no app where the user is could show it.
+device_switched: false
+
+== fails/background: open_session {"open":false,"session":"0b000000-0000-4000-8000-000000000001"}
+ok:
+Session caller is running and ready; the user's screen did not change. You can send_message it.
+
+== fails/missing: open_session {}
+error:
+Missing required parameter: session
+
+== fails/not-found-uuid: open_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to switch session: session not found: 0c000000-0000-4000-8000-0000000000cc
+
+== fails/not-found-name: open_session {"open":false,"session":"nope"}
+error:
+Failed to start session: session not found: nope
+
+== fails/missing: create_session {}
+error:
+Missing required parameter: path
+
+== fails/relative: create_session {"path":"sub"}
+error:
+Failed to create session: path must be absolute (or start with ~), or relative to the root folder of an existing project passed in `project`: sub
+
+== fails/file: create_session {"path":"$TMP/002/f.txt"}
+error:
+Failed to create session: path is a file, not a directory: $TMP/002/f.txt
+
+== fails/valid: create_session {"name":"new","open":false,"path":"$TMP/002/new","project":"App"}
+error:
+Failed to create session: the engine failed
+
+== fails/missing: delete_session {}
+error:
+Missing required parameter: session
+
+== fails/not-found-uuid: delete_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to delete session: session not found: 0c000000-0000-4000-8000-0000000000cc
+
+== fails/not-found-name: delete_session {"session":"nope"}
+error:
+Failed to delete session: session not found: nope
+
+== fails/candidates: delete_session {"session":"re"}
+error:
+Failed to delete session: no exact match for 're'; deletion requires the exact name or UUID. Candidates: 'replied' (0b000000-0000-4000-8000-000000000004)
+
+== fails/self: delete_session {"session":"caller"}
+error:
+Failed to delete session: cannot delete the session this agent is running in — do it from another session or ask the user
+
+== fails/main: delete_session {"session":"App"}
+error:
+Failed to delete session: 'App' is the main session of project 'App': it goes with the project (delete_project), it cannot be deleted alone
+
+== fails/valid: delete_session {"session":"replied"}
+error:
+Failed to delete session: the engine failed
+
+== fails/missing: stop_session {}
+error:
+Missing required parameter: session
+
+== fails/not-found-uuid: stop_session {"session":"0c000000-0000-4000-8000-0000000000cc"}
+error:
+Failed to stop session: session not found: 0c000000-0000-4000-8000-0000000000cc (use UUID or exact name from list_sessions)
+
+== fails/not-found-name: stop_session {"session":"nope"}
+error:
+Failed to stop session: session not found: nope (use UUID or exact name from list_sessions)
+
+== fails/self: stop_session {"session":"0b000000-0000-4000-8000-000000000001"}
+error:
+Failed to stop session: cannot stop the session this agent is running in — do it from another session or ask the user
+
+== fails/stopped: stop_session {"session":"stopped"}
+ok:
+Session stopped was already stopped.
+
+== fails/busy: stop_session {"session":"busy"}
+error:
+Failed to stop session: 'busy' is working on a turn; stopping it now would cut that off. Wait until it is idle (get_sessions_overview), or tell the user and pass force: true only if they confirm.
+
+== fails/valid: stop_session {"force":true,"session":"perm"}
+error:
+Failed to stop session: the engine failed
+
+== fails/valid: clear_session {}
+error:
+Failed to clear session: the engine failed
+
+== fails/outside: clear_session {}
+error:
+Failed to clear session: missing session id
+

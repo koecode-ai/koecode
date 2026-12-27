@@ -1,0 +1,228 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "prompt": "[delegate]"
+    },
+    {
+      "hook_event_name": "PreToolUse",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "tool_name": "Agent",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "description": "test",
+        "name": "research",
+        "agent_type": "explore",
+        "prompt": "reply ok",
+        "mode": "sync"
+      }
+    },
+    {
+      "route": "SubagentStart",
+      "sessionId": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "agent_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "agent_type": "explore"
+    },
+    {
+      "agent_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "agent_type": "explore",
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "prompt": "reply ok"
+    },
+    {
+      "agent_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "agent_type": "explore",
+      "hook_event_name": "Stop",
+      "session_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "stop_reason": "end_turn"
+    },
+    {
+      "agent_id": "7da9c53c-73da-4fab-9e7a-f5ce2d80cd4b",
+      "agent_type": "explore",
+      "hook_event_name": "SubagentStop",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "PostToolUse",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "tool_name": "Agent",
+      "tool_use_id": "call_1",
+      "tool_input": {
+        "description": "test",
+        "name": "research",
+        "agent_type": "explore",
+        "prompt": "reply ok",
+        "mode": "sync"
+      }
+    },
+    {
+      "hook_event_name": "Stop",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "stop_reason": "end_turn"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=done:app=copilot"
+  ],
+  "logs": {
+    "8a9c90cc-79bf-4411-8a53-a3e9fa3bc650": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[delegate]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": ""
+        }
+      },
+      {
+        "type": "tool.execution_start",
+        "data": {
+          "toolCallId": "call_1",
+          "toolName": "task",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "subagent.started",
+        "data": {
+          "toolCallId": "call_1",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "subagent.configured",
+        "data": {
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "subagent.selected",
+        "data": {}
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "reply ok"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "subagent.completed",
+        "data": {
+          "toolCallId": "call_1",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "tool.execution_complete",
+        "data": {
+          "toolCallId": "call_1",
+          "success": true,
+          "model": "scripted",
+          "result": {}
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "session.usage_record",
+        "data": {
+          "usage": {
+            "model": "scripted",
+            "inputTokens": 100,
+            "outputTokens": 5,
+            "cacheWriteTokens": 0
+          }
+        }
+      },
+      {
+        "type": "assistant.message",
+        "data": {
+          "model": "scripted",
+          "outputTokens": 5,
+          "content": "Done."
+        }
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      }
+    ]
+  }
+}

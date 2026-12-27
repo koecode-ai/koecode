@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/alert.removed.json",
+  "title": "alert.removed",
+  "description": "An alert was withdrawn: its event was settled, its session closed or deleted, it went to Koe, or its family's switch was turned off. A client removes it from wherever it shows it. Its `id` is never published again.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "alerts",
+  "properties": {
+    "alert_id": {
+      "type": "string",
+      "description": "The `Alert.id`."
+    }
+  },
+  "required": [
+    "alert_id"
+  ]
+}

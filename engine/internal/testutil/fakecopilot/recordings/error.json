@@ -1,0 +1,56 @@
+{
+  "hooks": [
+    {
+      "hook_event_name": "SessionStart",
+      "session_id": "d02c64d8-a2bb-4de2-a31c-799d420db741",
+      "source": "new"
+    },
+    {
+      "hook_event_name": "UserPromptSubmit",
+      "session_id": "d02c64d8-a2bb-4de2-a31c-799d420db741",
+      "prompt": "[fail]"
+    },
+    {
+      "hook_event_name": "SessionEnd",
+      "session_id": "d02c64d8-a2bb-4de2-a31c-799d420db741",
+      "reason": "user_exit"
+    }
+  ],
+  "reports": [
+    "state=idle:app=copilot",
+    "state=working:app=copilot",
+    "state=error:app=copilot"
+  ],
+  "logs": {
+    "d02c64d8-a2bb-4de2-a31c-799d420db741": [
+      {
+        "type": "session.start",
+        "data": {
+          "copilotVersion": "1.0.128"
+        }
+      },
+      {
+        "type": "user.message",
+        "data": {
+          "delivery": "idle",
+          "content": "[fail]"
+        }
+      },
+      {
+        "type": "assistant.turn_start",
+        "data": {}
+      },
+      {
+        "type": "assistant.turn_end",
+        "data": {}
+      },
+      {
+        "type": "session.error",
+        "data": {
+          "statusCode": 400,
+          "message": "400 scripted failure"
+        }
+      }
+    ]
+  }
+}

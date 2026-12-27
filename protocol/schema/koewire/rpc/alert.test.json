@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/alert.test.json",
+  "title": "alert.test",
+  "description": "Send a test alert (`kind` `test`) through the push relay to every device registered with it, whether or not a device is connected (`koecode alerts test`), and say what became of it on each.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "cli",
+    "desktop_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `alert.test`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `alert.test`.",
+      "properties": {
+        "push_deliveries": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/PushDelivery.json"
+          },
+          "description": "One per device registered with the push relay (`apns`, `fcm`)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why `push_deliveries` is empty: `no_relay` (the engine was built without the push relay), `no_devices` (no device is registered), `pending` (the relay is still being retried when the engine stopped waiting, after 100 seconds), or the engine's reason for sending nothing (`queue_full`, `closed`). Readers keep values they do not know."
+        }
+      },
+      "required": [
+        "push_deliveries"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

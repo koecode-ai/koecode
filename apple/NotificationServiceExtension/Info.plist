@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The keychain group the app shares its push keys in (PushKeychain). -->
+	<key>KoeCodePushKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).push</string>
+	<!-- YES when the build has Apple's filtering entitlement: a push that does not open shows nothing. -->
+	<key>KoeCodeNotificationFiltering</key>
+	<string>$(KOECODE_NOTIFICATION_FILTERING)</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.usernotifications.service</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).NotificationService</string>
+	</dict>
+</dict>
+</plist>

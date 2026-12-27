@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/process.define.json",
+  "title": "process.define",
+  "description": "Create or change a process definition; it does not start it. With `process_id` of an existing process it changes that one; with a `process_id` that does not exist it creates a process with that id; without `process_id` it changes the process with that `name`, or creates one. Spaces around every text are trimmed; an empty `folder` or `url` is no value. The engine also sends `process.upsert`. Errors: `not_found` for a project that does not exist; `invalid_params` for an empty `name` or `command`; `conflict` for a `name` another process of the project has (regardless of case), or a `process_id` another project has (a process id is unique among all projects: its terminal is named by it alone).",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `process.define`.",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project id. Lower-case UUID string."
+        },
+        "process_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Process to change, or id of the new one. Lower-case UUID string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name, unique in the project regardless of case."
+        },
+        "command": {
+          "type": "string",
+          "description": "Shell command line."
+        },
+        "folder": {
+          "type": "string",
+          "description": "Relative to the project's root folder, absolute, or starting with `~`. Absent or empty: the root folder."
+        },
+        "url": {
+          "type": "string",
+          "description": "Where it serves. Absent or empty: nowhere."
+        }
+      },
+      "required": [
+        "project_id",
+        "name",
+        "command"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `process.define`.",
+      "properties": {
+        "process": {
+          "$ref": "../defs/ProjectProcess.json",
+          "description": "The process as saved."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether it is new."
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/ProcessWarning.json"
+          },
+          "description": "What the caller should know: the definition was saved anyway."
+        }
+      },
+      "required": [
+        "process",
+        "created"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

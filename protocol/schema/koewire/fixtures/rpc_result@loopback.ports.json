@@ -1,0 +1,14 @@
+{
+  "type": "rpc_result",
+  "id": "r-loopback.ports",
+  "result": {
+    "ports": [
+      {
+        "port": 3000
+      },
+      {
+        "port": 5173
+      }
+    ]
+  }
+}

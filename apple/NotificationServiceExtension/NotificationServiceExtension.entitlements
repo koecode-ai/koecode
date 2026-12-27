@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Signed with these when KOECODE_APP_SERVICES = YES and KOECODE_NOTIFICATION_FILTERING = NO
+	     (Config/Base.xcconfig); without any entitlements otherwise. The group the app keeps the
+	     push keys in (PushKeychain). -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(KOECODE_BUNDLE_ID_PREFIX).push</string>
+	</array>
+</dict>
+</plist>

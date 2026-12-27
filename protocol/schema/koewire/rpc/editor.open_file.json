@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/editor.open_file.json",
+  "title": "editor.open_file",
+  "description": "Device rpc: open a file of the session in the client's editor, and select a range when given. A relative `path` is from the session's folder. An absolute one may be outside it: the engine then serves that file to the session's clients (`files.read`, `files.read_range`, `files.write`), so the client opens it as any other of the session, by this very path. Device capability: `editor`. A client that cannot do it answers `unknown_method`.",
+  "type": "object",
+  "x-area": "devices",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "x-callee": "client",
+  "x-device-capability": "editor",
+  "x-capability": "device_rpc",
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `editor.open_file`.",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The session the call is for: the one whose agent asked. Lower-case UUID string."
+        },
+        "path": {
+          "type": "string",
+          "description": "The file: absolute, or relative to the session's folder."
+        },
+        "line": {
+          "type": "integer",
+          "description": "Line to go to, from 1."
+        },
+        "column": {
+          "type": "integer",
+          "description": "Column to go to, from 1."
+        },
+        "end_line": {
+          "type": "integer",
+          "description": "End line of the range to select, from 1."
+        },
+        "end_column": {
+          "type": "integer",
+          "description": "End column of the range to select, from 1."
+        }
+      },
+      "required": [
+        "session_id",
+        "path"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `editor.open_file`.",
+      "properties": {
+        "resolved_path": {
+          "type": "string",
+          "description": "The absolute path of the file opened."
+        }
+      },
+      "required": [
+        "resolved_path"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

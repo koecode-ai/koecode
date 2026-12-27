@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/rpc/mcp_config.user_servers.json",
+  "title": "mcp_config.user_servers",
+  "description": "The user's MCP servers (`mcpServers` of `~/.claude.json`), loaded in every folder. An absent or unreadable `~/.claude.json` reads as empty. Claude Code loads them itself; the engine also passes them to the sessions of every other agent, by each agent's own mechanism. A project can turn one off for its sessions (`mcp_config.set_enabled`) or have its own.",
+  "type": "object",
+  "x-area": "projects",
+  "x-auth": [
+    "device",
+    "cli",
+    "desktop_app",
+    "mac_app"
+  ],
+  "properties": {
+    "params": {
+      "type": "object",
+      "description": "Parameters of `mcp_config.user_servers`.",
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "description": "Result of `mcp_config.user_servers`.",
+      "properties": {
+        "pending_session_ids": {
+          "type": "array",
+          "items": { "type": "string", "format": "uuid" },
+          "description": "Running sessions whose effective user MCP configuration differs from launch, including busy sessions. Absent when none. Refresh after changes and restarts."
+        },
+        "servers": {
+          "type": "array",
+          "items": {
+            "$ref": "../defs/McpServer.json"
+          },
+          "description": "The servers, by name."
+        }
+      },
+      "required": [
+        "servers"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

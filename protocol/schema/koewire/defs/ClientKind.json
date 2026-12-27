@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/ClientKind.json",
+  "title": "ClientKind",
+  "description": "Kind of client app. It grants no permission: the role comes from how the client connected (README, Roles). The engine uses it to choose which clients receive device calls.\n\n- `mac_app`: the KoeCode Mac app.\n- `desktop_app`: the KoeCode desktop app on Linux and Windows (Tauri); the Mac app stays `mac_app`.\n- `ios`, `ipad`, `android`: the mobile apps.\n- `web`: a web client.\n- `cli`: `koecode client` and other command-line clients. Readers keep values they do not know.",
+  "type": "string",
+  "enum": [
+    "mac_app",
+    "ios",
+    "ipad",
+    "android",
+    "web",
+    "cli",
+    "desktop_app"
+  ]
+}

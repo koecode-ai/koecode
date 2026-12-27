@@ -1,0 +1,19 @@
+{
+  "type": "rpc_result",
+  "id": "r-knowledge.set_kind",
+  "result": {
+    "entry": {
+      "id": "a0b1c2d3-e4f5-4a6b-8c7d-e8f9a0b1c2d3",
+      "kind": "procedure",
+      "slug": "por-que-msgpack",
+      "title": "Por qué MessagePack",
+      "description": "Antes de cambiar el códec del WebSocket.",
+      "tags": [],
+      "created_at": 1762694400000,
+      "updated_at": 1762694400000,
+      "author": "session",
+      "author_session": "KoeCode · Daemon",
+      "reviewed": false
+    }
+  }
+}

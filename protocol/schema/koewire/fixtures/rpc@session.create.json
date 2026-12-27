@@ -1,0 +1,15 @@
+{
+  "type": "rpc",
+  "id": "r-session.create",
+  "method": "session.create",
+  "params": {
+    "id": "3f0e6b2a-1c4d-4e5f-8a9b-0c1d2e3f4a50",
+    "project_id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "name": "koecode",
+    "kind": "agent",
+    "cwd": ".",
+    "permission_mode": "acceptEdits",
+    "provider": "claude_code",
+    "model": "claude-opus-5-5"
+  }
+}

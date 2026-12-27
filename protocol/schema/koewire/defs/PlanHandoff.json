@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanHandoff.json",
+  "title": "PlanHandoff",
+  "description": "What the agent that did a step leaves for whoever comes next. A step is not done without its four parts.",
+  "type": "object",
+  "properties": {
+    "done": {
+      "type": "string",
+      "description": "What it did."
+    },
+    "deviations": {
+      "type": "string",
+      "description": "Where it left its brief, and why; that there are none, said so."
+    },
+    "doubts": {
+      "type": "string",
+      "description": "What it is not sure of; that there are none, said so."
+    },
+    "next": {
+      "type": "string",
+      "description": "What the next step must know."
+    }
+  },
+  "required": [
+    "done",
+    "deviations",
+    "doubts",
+    "next"
+  ]
+}

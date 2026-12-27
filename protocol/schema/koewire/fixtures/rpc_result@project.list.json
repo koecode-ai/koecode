@@ -1,0 +1,32 @@
+{
+  "type": "rpc_result",
+  "id": "r-project.list",
+  "as_of_seq": 160,
+  "result": {
+    "projects": [
+      {
+        "id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+        "rev": 7,
+        "name": "KoeCode",
+        "color": "#FF8800",
+        "icon": "waveform",
+        "root_directory": "/home/dev/code/sample-app",
+        "main_session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+        "context": "App de voz para Claude Code.",
+        "context_updated_at": 1762780800250,
+        "context_updated_by": "user"
+      },
+      {
+        "id": "0b1c2d3e-4f50-6172-8394-a5b6c7d8e9f0",
+        "rev": 2,
+        "name": "Web",
+        "color": "blue",
+        "icon": "globe",
+        "custom_icon": "iVBORw0KGgo=",
+        "context_updated_by": "session",
+        "context_updated_by_session": "1b4e28ba-2fa1-11d2-883f-0016d3cca427"
+      }
+    ],
+    "next_color": "purple"
+  }
+}

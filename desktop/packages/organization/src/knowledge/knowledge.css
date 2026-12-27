@@ -1,0 +1,38 @@
+.koe-knowledge-browser { --koe-knowledge-kind-w: 18px; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: var(--koe-space-10); } /* The knowledge browser of the Contexto tab and of Koe's Conocimiento (the Mac's KnowledgeBrowserView). Shared rules are in ../common/organization.css. */
+.koe-knowledge-browser[data-narrow] { grid-template-columns: 1fr; }
+.koe-knowledge-side { display: flex; flex-direction: column; gap: var(--koe-space-6); min-height: 0; overflow-y: auto; }
+.koe-knowledge-list, .koe-knowledge-document, .koe-knowledge-empty { border-radius: var(--koe-radius-lg); background: color-mix(in srgb, var(--koe-text) 4%, transparent); } /* The list: one group at text 4 % with radius 10, rows 12/9 apart, inset separators (KnowledgeBrowserView.swift). */
+.koe-knowledge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.koe-knowledge-list[hidden] { display: none; }
+.koe-knowledge-entries > li + li::before { content: ""; display: block; height: 1px; margin-left: calc(var(--koe-space-6) + var(--koe-knowledge-kind-w) + var(--koe-space-5)); background: var(--koe-separator); }
+.koe-knowledge-row-button { display: flex; align-items: flex-start; gap: var(--koe-space-5); width: 100%; padding: var(--koe-space-5) var(--koe-space-6); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: default; }
+.koe-knowledge-row[aria-current="true"] .koe-knowledge-row-button { background: var(--koe-selected); }
+.koe-knowledge-row-title { display: flex; align-items: center; gap: var(--koe-space-3); font-weight: var(--koe-weight-medium); }
+.koe-knowledge-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-knowledge-row-summary, .koe-knowledge-byline, .koe-knowledge-tags span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koe-knowledge-byline { font-size: var(--koe-text-caption); color: var(--koe-text-tertiary); }
+.koe-knowledge-tags { display: inline-flex; align-items: center; gap: var(--koe-space-2); min-width: 0; font-size: var(--koe-text-caption); color: var(--koe-accent); }
+.koe-knowledge-unreviewed { flex: none; width: var(--koe-dot-unreviewed); height: var(--koe-dot-unreviewed); border-radius: 50%; background: var(--koe-system-orange); }
+.koe-knowledge-kind, .koe-context-symbol { flex: none; display: inline-flex; justify-content: center; width: var(--koe-knowledge-kind-w); padding-top: var(--koe-space-1); }
+.koe-knowledge-kind[data-kind="note"] { color: var(--koe-system-purple); }
+.koe-knowledge-section-title h3, .koe-knowledge-detail-title h3, .koe-context-title-row h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--koe-text-body); font-weight: var(--koe-weight-semibold); }
+.koe-knowledge-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--koe-space-3); margin: 0; font-size: var(--koe-text-callout); color: var(--koe-text-secondary); }
+p.koe-knowledge-status { flex-direction: row; align-items: center; gap: var(--koe-space-4); }
+.koe-knowledge-warning, .koe-knowledge-error { display: flex; align-items: baseline; gap: var(--koe-space-3); margin: 0; font-size: var(--koe-text-callout); }
+.koe-knowledge-warning .koe-icon, .koe-knowledge-error .koe-icon { flex: none; align-self: center; }
+.koe-knowledge-detail { min-width: 0; min-height: 0; overflow-y: auto; } /* The detail: the reader or the editor, top to bottom 10 apart (KnowledgeBrowserView.swift). */
+.koe-knowledge-back { margin-bottom: var(--koe-space-4); }
+.koe-knowledge-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-4); }
+.koe-knowledge-skill { font-family: var(--koe-font-mono); font-size: var(--koe-text-caption); color: var(--koe-text-secondary); -webkit-user-select: text; user-select: text; }
+.koe-knowledge-document { padding: var(--koe-space-8); }
+.koe-knowledge-files { display: flex; flex-direction: column; gap: var(--koe-space-2); margin-top: var(--koe-space-8); }
+.koe-knowledge-files ul { display: flex; flex-direction: column; gap: var(--koe-space-2); margin: 0; padding: 0; list-style: none; }
+.koe-knowledge-files-title { margin: 0; font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-text-secondary); }
+.koe-knowledge-files li { display: flex; align-items: center; gap: var(--koe-space-3); font-size: var(--koe-text-caption); }
+.koe-knowledge-files code { font-family: var(--koe-font-mono); -webkit-user-select: text; user-select: text; }
+.koe-knowledge-loading { display: flex; justify-content: center; padding-top: var(--koe-space-10); }
+.koe-knowledge-empty { flex: none; height: auto; padding: var(--koe-space-12); } /* the shared empty state on the list's fill, 24 inside */
+.koe-knowledge-kind-field, .koe-knowledge-field { display: flex; flex-direction: column; gap: var(--koe-space-2); min-width: 0; } /* The editor (KnowledgeBrowserView.swift). */
+.koe-knowledge-field-row { display: flex; gap: var(--koe-space-6); }
+.koe-knowledge-body-editor { flex: 1; min-height: 160px; }
+.koe-knowledge-tab > .koe-screen-header { padding-bottom: var(--koe-space-8); border-bottom: 1px solid var(--koe-separator); } /* Koe's Conocimiento: the divider under its header (apple/macOS/Views/Knowledge/MacKnowledgeViews.swift). */

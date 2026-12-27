@@ -1,0 +1,82 @@
+// Build settings of the whole project, under every target and configuration.
+//
+// The defaults are neutral: a fresh checkout builds and runs without a signing
+// team, telemetry, automatic updates, iCloud or the Meta glasses. Whoever
+// publishes the app puts their own values in Config/Local.xcconfig, which git
+// ignores; Local.xcconfig.example lists every setting. Settings that hold a URL
+// write `//` as `/$()/`, because `//` starts a comment in an xcconfig file.
+
+// Signing team, and the identity the Mac app signs with: without a team,
+// "Sign to Run Locally" (ad hoc), which runs on this Mac only.
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY[sdk=macosx*] = -
+
+// Prefix of every bundle identifier: <prefix>.mac, <prefix>.ios,
+// <prefix>.ios.watch and the extensions under it.
+KOECODE_BUNDLE_ID_PREFIX = org.example.koecode
+
+// CloudKit with silent pushes on Mac and iOS, alert
+// notifications on iOS (through KoeCode's relay), the
+// keychain group the iOS app shares with its notification service extension,
+// and the associated domain. They need App IDs with those capabilities in your
+// team: NO signs without them, and the iOS app then gets no pushes.
+KOECODE_APP_SERVICES = NO
+KOECODE_ASSOCIATED_DOMAIN =
+KOECODE_ICLOUD_CONTAINER = iCloud.$(KOECODE_BUNDLE_ID_PREFIX).shared
+// YES once Apple has granted your team the notification filtering
+// entitlement (com.apple.developer.usernotifications.filtering): a push the
+// extension cannot open then shows nothing instead of its fallback text.
+KOECODE_NOTIFICATION_FILTERING = NO
+
+// TelemetryDeck app ids. Empty: no telemetry.
+KOECODE_TELEMETRYDECK_APP_ID_MACOS =
+KOECODE_TELEMETRYDECK_APP_ID_IOS =
+
+// Sparkle appcast and its EdDSA public key (Mac). Empty: no automatic updates.
+KOECODE_SPARKLE_FEED_URL =
+KOECODE_SPARKLE_PUBLIC_KEY =
+
+// Meta Ray-Ban glasses as a live video source on iOS (the Meta Wearables
+// Device Access Toolkit, under its own terms: see NOTICE). YES builds them into
+// Debug and Fast. Release, the App Store build, leaves them out below.
+KOECODE_GLASSES = NO
+// The app in Meta's Wearables Developer Center, for Release builds. Debug and
+// Fast use Developer Mode (MetaAppID 0, no client token).
+KOECODE_META_APP_ID = 0
+KOECODE_META_CLIENT_TOKEN =
+
+// For official builds, put #include "ThinkBigLabs.xcconfig" last in
+// Local.xcconfig to select the team, bundle IDs and shared CloudKit container.
+#include? "Local.xcconfig"
+
+// Derived from the settings above; not meant to be set in Local.xcconfig.
+
+KOECODE_MACOS_ENTITLEMENTS_NO = macOS/macOS-Basic.entitlements
+KOECODE_MACOS_ENTITLEMENTS_YES = macOS/macOS.entitlements
+KOECODE_MACOS_ENTITLEMENTS = $(KOECODE_MACOS_ENTITLEMENTS_$(KOECODE_APP_SERVICES))
+KOECODE_IOS_ENTITLEMENTS_NO =
+KOECODE_IOS_ENTITLEMENTS_YES = iOS/iOS.entitlements
+KOECODE_IOS_ENTITLEMENTS = $(KOECODE_IOS_ENTITLEMENTS_$(KOECODE_APP_SERVICES))
+// The notification service extension: the shared keychain group with the app
+// services, and Apple's filtering entitlement when granted.
+KOECODE_NSE_ENTITLEMENTS_NO_NO =
+KOECODE_NSE_ENTITLEMENTS_NO_YES =
+KOECODE_NSE_ENTITLEMENTS_YES_NO = NotificationServiceExtension/NotificationServiceExtension.entitlements
+KOECODE_NSE_ENTITLEMENTS_YES_YES = NotificationServiceExtension/NotificationServiceExtension-Filtering.entitlements
+KOECODE_NSE_ENTITLEMENTS = $(KOECODE_NSE_ENTITLEMENTS_$(KOECODE_APP_SERVICES)_$(KOECODE_NOTIFICATION_FILTERING))
+
+KOE_GLASSES_FLAG_NO =
+KOE_GLASSES_FLAG_YES = KOE_GLASSES
+KOE_GLASSES_FLAG = $(KOE_GLASSES_FLAG_$(KOECODE_GLASSES))
+// Meta does not allow apps built with its toolkit in the App Store, and App
+// Review rejects an app that declares its accessory protocol.
+KOE_GLASSES_FLAG[config=Release] =
+
+META_APP_ID = 0
+META_CLIENT_TOKEN =
+META_APP_ID[config=Release] = $(KOECODE_META_APP_ID)
+META_CLIENT_TOKEN[config=Release] = $(KOECODE_META_CLIENT_TOKEN)
+// Meta AI hands control back to the app through its own scheme, in every
+// configuration, as the toolkit's samples do: a universal link here breaks that
+// return.
+META_APP_LINK_URL = koecode:/$()/

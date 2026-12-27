@@ -1,0 +1,23 @@
+{
+  "type": "chat.upsert",
+  "seq": 174,
+  "item": {
+    "id": "toolu_01EDIT",
+    "session_id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "rev": 1,
+    "ts": 1762780802250,
+    "kind": "tool",
+    "tool": {
+      "tool_use_id": "toolu_01EDIT",
+      "name": "Edit",
+      "agent_id": "agent-1",
+      "input": {
+        "file_path": "/tmp/a.go",
+        "old_string": "return 1",
+        "new_string": "return 2",
+        "replace_all": false
+      },
+      "state": "running"
+    }
+  }
+}

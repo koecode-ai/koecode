@@ -1,0 +1,36 @@
+/* The fox's gallery (koeFox.tsx): the sizes' labels, then one column per phase, its caption on top. */
+
+.koe-fox-gallery-screen {
+  margin: 0 0 var(--koe-space-6);
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+}
+
+.koe-fox-gallery {
+  display: grid;
+  grid-template-columns: 160px repeat(5, 176px);
+  /* The paws of a row on one line, whatever the pose. */
+  align-items: end;
+  gap: var(--koe-space-8) var(--koe-space-6);
+}
+
+/* The home's greeting: three phases. */
+.koe-fox-gallery[data-phases="3"] {
+  grid-template-columns: 160px repeat(3, 176px);
+}
+
+.koe-fox-gallery > .koe-gallery-label {
+  align-self: center;
+}
+
+.koe-fox-gallery-phase {
+  color: var(--koe-text-secondary);
+  font-size: var(--koe-text-callout);
+  text-align: center;
+}
+
+.koe-fox-gallery-cell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}

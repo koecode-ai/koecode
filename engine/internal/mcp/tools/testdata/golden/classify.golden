@@ -1,0 +1,867 @@
+# classified: state | waiting_for | Idle | BusyReason | attentionReason
+stopped/idle/perm=none/dialog=none/held=false/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=none/dialog=none/held=false/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=none/dialog=none/held=true/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=none/dialog=none/held=true/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=none/held=false/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=question/hook/dialog=none/held=false/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=question/hook/dialog=none/held=true/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=question/hook/dialog=none/held=true/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: stopped | - | false |  | 
+stopped/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: stopped | - | false |  | 
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+stopped/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=none/held=false/elicitation=false: starting | - | false |  | 
+starting/idle/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+starting/idle/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+starting/idle/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+starting/idle/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+starting/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+starting/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+starting/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+starting/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=none/held=false/elicitation=false: idle | - | true |  | 
+running/idle/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/idle/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/idle/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=none/dialog=none/held=false/elicitation=false: working | - | false | working on a turn | 
+running/working/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/working/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/working/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/working/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=none/dialog=none/held=false/elicitation=false: compacting | - | false | compacting its context | 
+running/compacting/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/compacting/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/compacting/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/compacting/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=none/dialog=none/held=false/elicitation=false: working | - | false | working on a turn | 
+running/waiting_permission/perm=none/dialog=none/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | blocked/hook/agent_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=none/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=none/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=none/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=none/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=none/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | permission/protocol | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=question/hook/dialog=none/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=none/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=none/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=none/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/hook/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/hook | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=none/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=none/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=none/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=none/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=false/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=false: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/protocol/held=true/elicitation=true: waiting_for_user | blocked/protocol/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=false/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=false: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=folder_trust/terminal/held=true/elicitation=true: waiting_for_user | blocked/terminal/startup_dialog | false | waiting for the user to answer a dialog in its terminal | blocked
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/protocol/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=false/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=false/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=true/elicitation=false: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+running/waiting_permission/perm=question/protocol/dialog=other/terminal/held=true/elicitation=true: waiting_for_user | question/protocol | false | waiting for the user to answer a question | question
+stopped/idle/perm=none/retry=usage_limit: stopped | - | false |  | 
+stopped/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+stopped/idle/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+stopped/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+stopped/idle/perm=tool/hook/retry=usage_limit: stopped | - | false |  | 
+stopped/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+stopped/idle/perm=tool/hook/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+stopped/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+starting/idle/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol/usage_limit | false |  | blocked
+starting/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+starting/idle/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+starting/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+starting/idle/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+starting/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol/usage_limit | true |  | blocked
+running/idle/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | true |  | blocked
+running/idle/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | true |  | blocked
+running/idle/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | true |  | blocked
+running/idle/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/idle/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol/usage_limit | false |  | blocked
+running/working/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/working/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+running/working/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/working/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/working/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol/usage_limit | false |  | blocked
+running/compacting/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/compacting/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+running/compacting/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/compacting/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/compacting/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=none/retry=usage_limit: waiting_for_user | blocked/protocol/usage_limit | false |  | blocked
+running/waiting_permission/perm=none/saved=agent_exited: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/waiting_permission/perm=none/plans=p1: waiting_for_user | blocked/engine/plan_needs_attention | false |  | blocked
+running/waiting_permission/perm=none/saved=agent_exited/plans=p1: waiting_for_user | blocked/engine/agent_exited | false |  | blocked
+running/waiting_permission/perm=tool/hook/retry=usage_limit: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/saved=agent_exited: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+running/waiting_permission/perm=tool/hook/saved=agent_exited/plans=p1: waiting_for_user | permission/hook | false | waiting for the user to grant a permission | permission
+
+# unclassified: session.StateName | attentionReason
+stopped/idle/perm=none/holding=false/awaiting=false: stopped | 
+stopped/idle/perm=none/holding=false/awaiting=true: stopped | 
+stopped/idle/perm=none/holding=true/awaiting=false: stopped | 
+stopped/idle/perm=none/holding=true/awaiting=true: stopped | 
+stopped/idle/perm=tool/holding=false/awaiting=false: stopped | 
+stopped/idle/perm=tool/holding=false/awaiting=true: stopped | 
+stopped/idle/perm=tool/holding=true/awaiting=false: stopped | 
+stopped/idle/perm=tool/holding=true/awaiting=true: stopped | 
+stopped/idle/perm=question/holding=false/awaiting=false: stopped | 
+stopped/idle/perm=question/holding=false/awaiting=true: stopped | 
+stopped/idle/perm=question/holding=true/awaiting=false: stopped | 
+stopped/idle/perm=question/holding=true/awaiting=true: stopped | 
+stopped/working/perm=none/holding=false/awaiting=false: stopped | 
+stopped/working/perm=none/holding=false/awaiting=true: stopped | 
+stopped/working/perm=none/holding=true/awaiting=false: stopped | 
+stopped/working/perm=none/holding=true/awaiting=true: stopped | 
+stopped/working/perm=tool/holding=false/awaiting=false: stopped | 
+stopped/working/perm=tool/holding=false/awaiting=true: stopped | 
+stopped/working/perm=tool/holding=true/awaiting=false: stopped | 
+stopped/working/perm=tool/holding=true/awaiting=true: stopped | 
+stopped/working/perm=question/holding=false/awaiting=false: stopped | 
+stopped/working/perm=question/holding=false/awaiting=true: stopped | 
+stopped/working/perm=question/holding=true/awaiting=false: stopped | 
+stopped/working/perm=question/holding=true/awaiting=true: stopped | 
+stopped/compacting/perm=none/holding=false/awaiting=false: stopped | 
+stopped/compacting/perm=none/holding=false/awaiting=true: stopped | 
+stopped/compacting/perm=none/holding=true/awaiting=false: stopped | 
+stopped/compacting/perm=none/holding=true/awaiting=true: stopped | 
+stopped/compacting/perm=tool/holding=false/awaiting=false: stopped | 
+stopped/compacting/perm=tool/holding=false/awaiting=true: stopped | 
+stopped/compacting/perm=tool/holding=true/awaiting=false: stopped | 
+stopped/compacting/perm=tool/holding=true/awaiting=true: stopped | 
+stopped/compacting/perm=question/holding=false/awaiting=false: stopped | 
+stopped/compacting/perm=question/holding=false/awaiting=true: stopped | 
+stopped/compacting/perm=question/holding=true/awaiting=false: stopped | 
+stopped/compacting/perm=question/holding=true/awaiting=true: stopped | 
+stopped/waiting_permission/perm=none/holding=false/awaiting=false: stopped | 
+stopped/waiting_permission/perm=none/holding=false/awaiting=true: stopped | 
+stopped/waiting_permission/perm=none/holding=true/awaiting=false: stopped | 
+stopped/waiting_permission/perm=none/holding=true/awaiting=true: stopped | 
+stopped/waiting_permission/perm=tool/holding=false/awaiting=false: stopped | 
+stopped/waiting_permission/perm=tool/holding=false/awaiting=true: stopped | 
+stopped/waiting_permission/perm=tool/holding=true/awaiting=false: stopped | 
+stopped/waiting_permission/perm=tool/holding=true/awaiting=true: stopped | 
+stopped/waiting_permission/perm=question/holding=false/awaiting=false: stopped | 
+stopped/waiting_permission/perm=question/holding=false/awaiting=true: stopped | 
+stopped/waiting_permission/perm=question/holding=true/awaiting=false: stopped | 
+stopped/waiting_permission/perm=question/holding=true/awaiting=true: stopped | 
+stopped/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | blocked
+stopped/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | blocked
+stopped/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | blocked
+starting/idle/perm=none/holding=false/awaiting=false: starting | 
+starting/idle/perm=none/holding=false/awaiting=true: starting | turn_ended
+starting/idle/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+starting/idle/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+starting/idle/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+starting/idle/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+starting/idle/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+starting/idle/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+starting/idle/perm=question/holding=false/awaiting=false: waiting_for_user | question
+starting/idle/perm=question/holding=false/awaiting=true: waiting_for_user | question
+starting/idle/perm=question/holding=true/awaiting=false: waiting_for_user | question
+starting/idle/perm=question/holding=true/awaiting=true: waiting_for_user | question
+starting/working/perm=none/holding=false/awaiting=false: working | 
+starting/working/perm=none/holding=false/awaiting=true: working | 
+starting/working/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+starting/working/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+starting/working/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+starting/working/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+starting/working/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+starting/working/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+starting/working/perm=question/holding=false/awaiting=false: waiting_for_user | question
+starting/working/perm=question/holding=false/awaiting=true: waiting_for_user | question
+starting/working/perm=question/holding=true/awaiting=false: waiting_for_user | question
+starting/working/perm=question/holding=true/awaiting=true: waiting_for_user | question
+starting/compacting/perm=none/holding=false/awaiting=false: compacting | 
+starting/compacting/perm=none/holding=false/awaiting=true: compacting | turn_ended
+starting/compacting/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+starting/compacting/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+starting/compacting/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+starting/compacting/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+starting/compacting/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+starting/compacting/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+starting/compacting/perm=question/holding=false/awaiting=false: waiting_for_user | question
+starting/compacting/perm=question/holding=false/awaiting=true: waiting_for_user | question
+starting/compacting/perm=question/holding=true/awaiting=false: waiting_for_user | question
+starting/compacting/perm=question/holding=true/awaiting=true: waiting_for_user | question
+starting/waiting_permission/perm=none/holding=false/awaiting=false: working | 
+starting/waiting_permission/perm=none/holding=false/awaiting=true: working | 
+starting/waiting_permission/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+starting/waiting_permission/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+starting/waiting_permission/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+starting/waiting_permission/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+starting/waiting_permission/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+starting/waiting_permission/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+starting/waiting_permission/perm=question/holding=false/awaiting=false: waiting_for_user | question
+starting/waiting_permission/perm=question/holding=false/awaiting=true: waiting_for_user | question
+starting/waiting_permission/perm=question/holding=true/awaiting=false: waiting_for_user | question
+starting/waiting_permission/perm=question/holding=true/awaiting=true: waiting_for_user | question
+starting/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | blocked
+starting/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | blocked
+starting/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | blocked
+running/idle/perm=none/holding=false/awaiting=false: idle | 
+running/idle/perm=none/holding=false/awaiting=true: idle | turn_ended
+running/idle/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+running/idle/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+running/idle/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+running/idle/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+running/idle/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+running/idle/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+running/idle/perm=question/holding=false/awaiting=false: waiting_for_user | question
+running/idle/perm=question/holding=false/awaiting=true: waiting_for_user | question
+running/idle/perm=question/holding=true/awaiting=false: waiting_for_user | question
+running/idle/perm=question/holding=true/awaiting=true: waiting_for_user | question
+running/working/perm=none/holding=false/awaiting=false: working | 
+running/working/perm=none/holding=false/awaiting=true: working | 
+running/working/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+running/working/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+running/working/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+running/working/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+running/working/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+running/working/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+running/working/perm=question/holding=false/awaiting=false: waiting_for_user | question
+running/working/perm=question/holding=false/awaiting=true: waiting_for_user | question
+running/working/perm=question/holding=true/awaiting=false: waiting_for_user | question
+running/working/perm=question/holding=true/awaiting=true: waiting_for_user | question
+running/compacting/perm=none/holding=false/awaiting=false: compacting | 
+running/compacting/perm=none/holding=false/awaiting=true: compacting | turn_ended
+running/compacting/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+running/compacting/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+running/compacting/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+running/compacting/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+running/compacting/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+running/compacting/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+running/compacting/perm=question/holding=false/awaiting=false: waiting_for_user | question
+running/compacting/perm=question/holding=false/awaiting=true: waiting_for_user | question
+running/compacting/perm=question/holding=true/awaiting=false: waiting_for_user | question
+running/compacting/perm=question/holding=true/awaiting=true: waiting_for_user | question
+running/waiting_permission/perm=none/holding=false/awaiting=false: working | 
+running/waiting_permission/perm=none/holding=false/awaiting=true: working | 
+running/waiting_permission/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+running/waiting_permission/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+running/waiting_permission/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+running/waiting_permission/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+running/waiting_permission/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+running/waiting_permission/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+running/waiting_permission/perm=question/holding=false/awaiting=false: waiting_for_user | question
+running/waiting_permission/perm=question/holding=false/awaiting=true: waiting_for_user | question
+running/waiting_permission/perm=question/holding=true/awaiting=false: waiting_for_user | question
+running/waiting_permission/perm=question/holding=true/awaiting=true: waiting_for_user | question
+running/waiting_folder_trust/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+running/waiting_folder_trust/perm=none/holding=true/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=none/holding=true/awaiting=true: waiting_for_user | blocked
+running/waiting_folder_trust/perm=tool/holding=false/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=tool/holding=false/awaiting=true: waiting_for_user | blocked
+running/waiting_folder_trust/perm=tool/holding=true/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=tool/holding=true/awaiting=true: waiting_for_user | blocked
+running/waiting_folder_trust/perm=question/holding=false/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=question/holding=false/awaiting=true: waiting_for_user | blocked
+running/waiting_folder_trust/perm=question/holding=true/awaiting=false: waiting_for_user | blocked
+running/waiting_folder_trust/perm=question/holding=true/awaiting=true: waiting_for_user | blocked
+running/waiting_dialog/perm=none/holding=false/awaiting=false: waiting_for_user | blocked
+running/waiting_dialog/perm=none/holding=false/awaiting=true: waiting_for_user | blocked
+running/waiting_dialog/perm=none/holding=true/awaiting=false: waiting_for_user | permission
+running/waiting_dialog/perm=none/holding=true/awaiting=true: waiting_for_user | permission
+running/waiting_dialog/perm=tool/holding=false/awaiting=false: waiting_for_user | permission
+running/waiting_dialog/perm=tool/holding=false/awaiting=true: waiting_for_user | permission
+running/waiting_dialog/perm=tool/holding=true/awaiting=false: waiting_for_user | permission
+running/waiting_dialog/perm=tool/holding=true/awaiting=true: waiting_for_user | permission
+running/waiting_dialog/perm=question/holding=false/awaiting=false: waiting_for_user | question
+running/waiting_dialog/perm=question/holding=false/awaiting=true: waiting_for_user | question
+running/waiting_dialog/perm=question/holding=true/awaiting=false: waiting_for_user | question
+running/waiting_dialog/perm=question/holding=true/awaiting=true: waiting_for_user | question

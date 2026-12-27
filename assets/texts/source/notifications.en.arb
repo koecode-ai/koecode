@@ -1,0 +1,187 @@
+{
+  "@@locale": "en",
+  "alert_option_approve_series": "Approve the series",
+  "alert_option_not_yet": "Not yet",
+  "@alert_option_not_yet": {
+    "x-same-text-reason": "A button of an alert notification that answers «not yet» to the agent."
+  },
+  "alert_reply_failed": "Could not answer “{answer}”: {reason}",
+  "@alert_reply_failed": {
+    "placeholders": {
+      "answer": {"type": "string"},
+      "reason": {"type": "string"}
+    }
+  },
+  "alert_reply_settled": "It was already answered.",
+  "alerts_switches_no_engine": "They cannot be changed with no engine connected: the engine keeps them.",
+  "notice_anytime": "Even when KoeCode is closed.",
+  "@notice_anytime": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_check": "Check delivery",
+  "notice_closed": "You won’t receive alerts when KoeCode is closed.",
+  "@notice_closed": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_computer": "On this computer",
+  "notice_device": "On this device",
+  "@notice_device": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_events": "What you get notified about",
+  "notice_failed": "Couldn’t save the change. Try again.",
+  "notice_koe": "When Koe writes to you",
+  "notice_koe_info": "Updates from Koe. Questions always reach you.",
+  "notice_missing": "KoeCode needs permission to notify you",
+  "@notice_missing": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_open": "While the app is open",
+  "@notice_open": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_other_channel": "Other alerts",
+  "@notice_other_channel": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android notification channel name."
+  },
+  "notice_other_detail": "Plans, messages from Koe and replies.",
+  "notice_other_sound": "Sound for other alerts",
+  "notice_plan": "When a plan finishes",
+  "notice_plan_info": "So you can review and merge it.",
+  "notice_preview_failed": "Couldn’t play the sound.",
+  "@notice_preview_failed": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Desktop notification controls."
+  },
+  "notice_settings_failed": "Couldn’t open system settings.",
+  "@notice_settings_failed": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Desktop notification controls."
+  },
+  "notice_system": "System settings…",
+  "notice_test_detail": "Sends you a test notification.",
+  "notice_try": "Test",
+  "notice_turn": "When a session finishes replying",
+  "notice_turn_info": "One per reply. You may get a lot of alerts.",
+  "notice_waiting": "When something needs your reply",
+  "notice_waiting_detail": "Also when Koe asks you a question.",
+  "notice_waiting_info": "Permissions, questions and stalled sessions or plans.",
+  "notice_waiting_sound": "Sound when waiting for your reply",
+  "notice_when": "When you receive alerts",
+  "@notice_when": {
+    "x-platforms": ["mac", "ios", "android"],
+    "x-platforms-reason": "Apple and Android support four alert switches and two sounds."
+  },
+  "notice_windows_disabled": "Disabled in system settings: KoeCode can’t notify you",
+  "@notice_windows_disabled": {
+    "x-platforms": ["desktop"],
+    "x-platforms-reason": "Windows notification settings."
+  },
+  "notification_answer_allowed": "Allowed: {tool}",
+  "@notification_answer_allowed": {
+    "placeholders": {
+      "tool": {"type": "string"}
+    }
+  },
+  "notification_answer_denied": "Denied: {tool}",
+  "@notification_answer_denied": {
+    "placeholders": {
+      "tool": {"type": "string"}
+    }
+  },
+  "notification_answer_failed": "The answer did not reach the engine. Open the session to answer it.",
+  "notification_answer_not_connected": "Not sent: {engine} is not connected. Try again or open the session.",
+  "@notification_answer_not_connected": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "notification_answer_sent": "Answer sent",
+  "notification_answer_the_host": "the engine",
+  "notification_answer_the_tool": "the tool",
+  "notification_answer_title": "Permission",
+  "notification_answer_unconfirmed": "Sent to {engine}, not confirmed yet. Open the session to check it.",
+  "@notification_answer_unconfirmed": {
+    "placeholders": {
+      "engine": {"type": "string"}
+    }
+  },
+  "notification_answering": "Answering…",
+  "notification_channel_attention_description": "Permissions, questions, blocked sessions, plans that need you and Koe's escalations",
+  "@notification_channel_attention_description": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's notification channels, which the user sees and changes in Android's settings; no other platform has them."
+  },
+  "notification_channel_turns_description": "Turns ended, plans finished and Koe's messages",
+  "@notification_channel_turns_description": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's notification channels, which the user sees and changes in Android's settings; no other platform has them."
+  },
+  "notification_channel_voice_description": "The ongoing notification while voice mode is on, with its controls",
+  "@notification_channel_voice_description": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "Android's notification channels, which the user sees and changes in Android's settings; no other platform has them."
+  },
+  "notification_open": "Open",
+  "notification_sound_chime": "Chime",
+  "notification_sound_ping": "Ping",
+  "notification_sound_silent": "None",
+  "@notification_sound_silent": {
+    "x-same-text-reason": "The «no sound» choice of the notification sound; masculine in Spanish («Ninguno»: sonido)."
+  },
+  "notification_sound_soft": "Soft",
+  "notification_sound_standard": "Default",
+  "@notification_sound_standard": {
+    "x-same-text-reason": "The system's own alert sound, in the notification settings («Predeterminado»)."
+  },
+  "notification_test_body": "Notifications work. This is how an agent will reach you.",
+  "notification_test_sent": "Sent",
+  "@notification_test_sent": {
+    "x-same-text-reason": "The answer of the test notification button; feminine in Spanish («Enviada»: la notificación)."
+  },
+  "notifications_no_google_play": "This device doesn’t have Google Play services.",
+  "@notifications_no_google_play": {
+    "x-platforms": ["android"],
+    "x-platforms-reason": "It sends the user to Android's own settings or to Google Play services, which only Android has."
+  },
+  "notifications_no_push": "Without push, notifications only reach you while KoeCode is open.",
+  "notifications_off_message": "KoeCode cannot notify you. Turn its notifications on in the system settings.",
+  "notifications_off_title": "Notifications are off",
+  "notifications_permission_allowed": "Allowed",
+  "@notifications_permission_allowed": {
+    "x-same-text-reason": "The state of the notifications permission when it is allowed («Permitidas»: las notificaciones)."
+  },
+  "notifications_switches_loading": "Loading the engine's settings…",
+  "notifications_switches_no_engine": "Connect an engine to choose what alerts you.",
+  "notifications_switches_not_allowed": "This connection is not allowed to change them on the engine.",
+  "notifications_test_body": "This is how KoeCode lets you know.",
+  "notifications_test_failed": "It couldn't be sent. Check notifications in the system settings.",
+  "notifications_test_sent": "Sent. Not seeing it? Check notifications in the system settings.",
+  "notifications_test_text": "This is a test notification. This is how KoeCode lets you know.",
+  "push_alert_fallback": "You have a new alert. Open KoeCode to see it.",
+  "@push_alert_fallback": {
+    "x-loc-key": "The push relay sends it by its name as the loc-key of every APNs alert: iOS shows it, looked up in the app's table, when the app cannot open the alert."
+  },
+  "push_alerts_check": "Check on your devices",
+  "push_alerts_detail": "Sends them a test notification.",
+  "push_alerts_result_invalid_permit": "Access expired. Open KoeCode and sign in again.",
+  "push_alerts_result_no_permit": "Alerts aren’t active yet. Open KoeCode with your Pro account and connect to this engine.",
+  "push_alerts_result_not_entitled": "Alerts while the app is closed aren’t available. Check your Pro account.",
+  "push_alerts_result_other": "Couldn’t send the notification. Try again in a few minutes.",
+  "push_alerts_result_refused": "The notification was rejected. Open KoeCode and check notification permissions.",
+  "push_alerts_result_unreachable": "Couldn’t reach the notification service. Check your internet connection and try again.",
+  "push_alerts_result_unregistered": "This device no longer receives alerts. Open KoeCode and reconnect to this engine.",
+  "push_alerts_sent": "Sent",
+  "push_alerts_test_busy": "Too many notifications are pending. Try again in a few minutes.",
+  "push_alerts_test_no_devices": "Alerts are off. Allow notifications and open KoeCode on your mobile device with this engine connected.",
+  "push_alerts_test_no_relay": "This engine can’t send alerts. Update KoeCode on the computer.",
+  "push_alerts_test_pending": "Still sending. Wait a few minutes before trying again.",
+  "push_alerts_unnamed": "No name",
+  "push_test_alert_title": "Test alert"
+}

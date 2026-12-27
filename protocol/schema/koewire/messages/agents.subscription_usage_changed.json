@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/agents.subscription_usage_changed.json",
+  "title": "agents.subscription_usage_changed",
+  "description": "The use of an agent's subscription changed (`agents.subscription_usage`): the agent reported it again, or one of its windows reset and is no longer published. One per agent and change.",
+  "type": "object",
+  "x-kind": "event",
+  "x-direction": "s2c",
+  "x-area": "sessions",
+  "properties": {
+    "usage": {
+      "$ref": "../defs/SubscriptionUsage.json",
+      "description": "The agent's whole new use; `windows` is empty once none is left."
+    }
+  },
+  "required": [
+    "usage"
+  ]
+}

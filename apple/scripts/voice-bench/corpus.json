@@ -1,0 +1,58 @@
+{
+  "about": "Phrases spoken by the system voices (say) to measure how the live recognizer writes the names of a session. names: every phrase lists the spellings it should come out with; control: phrases without names, for the word error rate. terms: the file with the engine's vocabulary the phrases are measured with.",
+  "terms": "terms-koecode.json",
+  "languages": [
+    {
+      "locale": "es-ES",
+      "voice": "Mónica (Enhanced)",
+      "names": [
+        { "text": "Abre la sesión Web KoeCode y revisa los cambios.", "expect": ["Web KoeCode"] },
+        { "text": "Koe, pregúntale a la sesión Motor si ya terminó el plan.", "expect": ["Koe", "Motor"] },
+        { "text": "Crea un worktree nuevo para la rama de Android.", "expect": ["worktree", "Android"] },
+        { "text": "Pásale a Revisión Codex el último commit de KoeCode.", "expect": ["Revisión Codex", "KoeCode"] },
+        { "text": "En KoeCode el PTYManager gestiona los terminales.", "expect": ["KoeCode", "PTYManager"] },
+        { "text": "Dile a Koe que abra Pruebas automáticas.", "expect": ["Koe", "Pruebas automáticas"] },
+        { "text": "La sesión Conexión remota Tailcat necesita otro worktree.", "expect": ["Conexión remota Tailcat", "worktree"] },
+        { "text": "Prueba el agente de OpenCode en la App Mac.", "expect": ["OpenCode", "App Mac"] },
+        { "text": "El Batch Runner de KoeCode lanza las tareas en orden.", "expect": ["Batch Runner", "KoeCode"] },
+        { "text": "Borra el worktree de Escritorio cuando termines.", "expect": ["worktree", "Escritorio"] },
+        { "text": "Koe, abre la sesión Billing y mira los pagos de Stripe.", "expect": ["Koe", "Billing", "Stripe"] },
+        { "text": "Sube la versión de watchOS desde Xcode.", "expect": ["watchOS", "Xcode"] }
+      ],
+      "control": [
+        "Mañana por la mañana revisaremos el presupuesto del proyecto.",
+        "El tren sale temprano y llega antes de comer.",
+        "Necesito que me mandes el informe antes del viernes.",
+        "Hace mucho calor y prefiero quedarme en casa leyendo.",
+        "Las pruebas fallaron porque faltaba un archivo de configuración.",
+        "Cuando termines la reunión, llámame por teléfono."
+      ]
+    },
+    {
+      "locale": "en-US",
+      "voice": "Samantha",
+      "names": [
+        { "text": "Open the Web KoeCode session and review the changes.", "expect": ["Web KoeCode"] },
+        { "text": "Koe, ask the Motor session whether the plan is finished.", "expect": ["Koe", "Motor"] },
+        { "text": "Create a new worktree for the Android branch.", "expect": ["worktree", "Android"] },
+        { "text": "In KoeCode the PTYManager owns the terminals.", "expect": ["KoeCode", "PTYManager"] },
+        { "text": "Tell Koe to open the Billing session.", "expect": ["Koe", "Billing"] },
+        { "text": "The Tailcat relay needs its own worktree.", "expect": ["Tailcat", "worktree"] },
+        { "text": "Try the OpenCode agent in the App Mac session.", "expect": ["OpenCode", "App Mac"] },
+        { "text": "The Batch Runner in KoeCode runs the tasks in order.", "expect": ["Batch Runner", "KoeCode"] },
+        { "text": "Remove the worktree of the Tauri project when you finish.", "expect": ["worktree", "Tauri"] },
+        { "text": "Koe, check the Stripe Tax settings for Think Big Labs.", "expect": ["Koe", "Stripe Tax", "Think Big Labs"] },
+        { "text": "Bump the watchOS version from Xcode.", "expect": ["watchOS", "Xcode"] },
+        { "text": "Claude Code and Codex both run inside KoeCode.", "expect": ["Claude Code", "Codex", "KoeCode"] }
+      ],
+      "control": [
+        "Tomorrow morning we will go over the budget for the project.",
+        "The train leaves early and arrives before lunch.",
+        "Please send me the report before Friday.",
+        "It is very hot today so I would rather stay home and read.",
+        "The tests failed because a configuration file was missing.",
+        "When the meeting is over, give me a call."
+      ]
+    }
+  ]
+}

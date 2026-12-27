@@ -1,0 +1,5 @@
+{
+  "type": "rpc_result",
+  "id": "r-terminal.resize",
+  "result": {}
+}

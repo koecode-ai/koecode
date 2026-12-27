@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/panel-layout.json",
+  "title": "Panel layout",
+  "description": "The panels of a session's window, as each app saves them per session and per device: a tree of splits whose leaves show the session's tabs, and the leaf with the focus. A reader normalizes what it reads (README.md); a layout of another version is not read.",
+  "type": "object",
+  "properties": {
+    "version": { "const": 1 },
+    "root": { "$ref": "#/$defs/node" },
+    "focus": {
+      "description": "The id of the leaf where a tab picked in the tab bar opens.",
+      "$ref": "#/$defs/leafID"
+    }
+  },
+  "required": ["version", "root", "focus"],
+  "additionalProperties": false,
+  "$defs": {
+    "leafID": {
+      "description": "A leaf's id within its layout: a new leaf takes the highest id plus one.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "tab": {
+      "description": "A tab of the session, by its raw name.",
+      "enum": ["agent", "files", "tasks", "shell", "git", "web", "plan", "sessions", "context", "mcp", "knowledge"]
+    },
+    "node": {
+      "oneOf": [{ "$ref": "#/$defs/split" }, { "$ref": "#/$defs/leaf" }]
+    },
+    "split": {
+      "description": "Panels side by side (horizontal, left to right) or stacked (vertical, top to bottom).",
+      "type": "object",
+      "properties": {
+        "type": { "const": "split" },
+        "axis": { "enum": ["horizontal", "vertical"] },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node" },
+          "minItems": 2
+        },
+        "sizes": {
+          "description": "Each child's share of the split, in order: fractions that add up to 1. Minimum sizes in points are the views', never the layout's.",
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "minItems": 2
+        }
+      },
+      "required": ["type", "axis", "children", "sizes"],
+      "additionalProperties": false
+    },
+    "leaf": {
+      "description": "A panel: a group of tabs and the one it shows.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "leaf" },
+        "id": { "$ref": "#/$defs/leafID" },
+        "tabs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tab" },
+          "minItems": 1
+        },
+        "active": { "$ref": "#/$defs/tab" }
+      },
+      "required": ["type", "id", "tabs", "active"],
+      "additionalProperties": false
+    }
+  }
+}

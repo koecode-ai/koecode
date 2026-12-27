@@ -1,0 +1,260 @@
+{
+  "hooks": {
+    "Elicitation": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'{{engine}}' 'hook' '--url' 'http://127.0.0.1:1/hook/0123456789abcdef'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'{{engine}}' 'hook' '--url' 'http://127.0.0.1:1/hook/0123456789abcdef'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:1/hook/0123456789abcdef",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__koecode__open_webview",
+      "mcp__koecode__list_tasks",
+      "mcp__koecode__create_task",
+      "mcp__koecode__update_task",
+      "mcp__koecode__delete_task",
+      "mcp__koecode__list_sessions",
+      "mcp__koecode__list_agents",
+      "mcp__koecode__open_session",
+      "mcp__koecode__list_recipients",
+      "mcp__koecode__withdraw_message",
+      "mcp__koecode__end_voice_mode",
+      "mcp__koecode__webview_console_logs",
+      "mcp__koecode__webview_screenshot",
+      "mcp__koecode__get_sessions_overview",
+      "mcp__koecode__get_session_history",
+      "mcp__koecode__list_projects",
+      "mcp__koecode__list_plans",
+      "mcp__koecode__get_plan",
+      "mcp__koecode__plan_status",
+      "mcp__koecode__plan_templates",
+      "mcp__koecode__list_processes",
+      "mcp__koecode__get_process_output",
+      "mcp__koecode__list_mcp_servers",
+      "mcp__koecode__list_global_mcp_servers",
+      "mcp__koecode__get_editor_state",
+      "mcp__koecode__list_decisions",
+      "mcp__koecode__app_guide",
+      "mcp__koecode__post_decision",
+      "mcp__koecode__post_user_action",
+      "mcp__koecode__pause_koe",
+      "mcp__koecode__inform_user"
+    ],
+    "ask": [
+      "mcp__koecode__define_mcp_server",
+      "mcp__koecode__remove_mcp_server",
+      "mcp__koecode__set_mcp_server_enabled",
+      "mcp__koecode__define_global_mcp_server",
+      "mcp__koecode__remove_global_mcp_server"
+    ]
+  },
+  "statusLine": {
+    "command": "'{{engine}}' 'statusline' '--url' 'http://127.0.0.1:1/hook/0123456789abcdef/status'",
+    "type": "command"
+  }
+}

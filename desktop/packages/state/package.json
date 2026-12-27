@@ -1,0 +1,24 @@
+{
+  "name": "@koe/state",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The state of the desktop app: one store per engine with its pure reducers, the lists a screen holds, the state of every engine combined and the dispatcher of the user's actions.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@koe/koewire-client": "*",
+    "@koecode/koewire": "file:../../../protocol/clients/typescript/koewire"
+  },
+  "devDependencies": {
+    "@koe/testing": "*",
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

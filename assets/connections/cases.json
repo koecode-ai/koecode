@@ -1,0 +1,930 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "link-wifi",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 530, "round": 1, "op": "open", "candidate": "c"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "c"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "t"},
+        {"ms": 600, "round": 1, "op": "win", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "claim", "candidate": "c"}
+      ]
+    },
+    {
+      "id": "link-cellular",
+      "input": {
+        "mode": "link",
+        "network": "cellular",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 530, "round": 1, "op": "open", "candidate": "c"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "c"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "t"},
+        {"ms": 600, "round": 1, "op": "win", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "claim", "candidate": "c"}
+      ]
+    },
+    {
+      "id": "reconnect-wifi",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 530, "round": 1, "op": "open", "candidate": "c"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "c"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "t"},
+        {"ms": 600, "round": 1, "op": "win", "candidate": "c"}
+      ]
+    },
+    {
+      "id": "reconnect-cellular",
+      "input": {
+        "mode": "reconnect",
+        "network": "cellular",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 530, "round": 1, "op": "open", "candidate": "c"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "c"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 600, "round": 1, "op": "cancel", "candidate": "t"},
+        {"ms": 600, "round": 1, "op": "win", "candidate": "c"}
+      ]
+    },
+    {
+      "id": "sole-failure",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 100, "round": 1, "op": "welcome", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 100, "round": 1, "op": "win", "candidate": "t"},
+        {"ms": 100, "round": 1, "op": "claim", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "pending",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 300, "round": 1, "op": "fail", "candidate": "b"},
+          {"ms": 420, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 530, "round": 1, "op": "welcome", "candidate": "c"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "fail", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 530, "round": 1, "op": "close", "candidate": "t"},
+        {"ms": 530, "round": 1, "op": "win", "candidate": "c"}
+      ]
+    },
+    {
+      "id": "early-exhaustion",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 300, "round": 1, "op": "fail", "candidate": "b"},
+          {"ms": 390, "round": 1, "op": "welcome", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "fail", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 390, "round": 1, "op": "win", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "link-tunnel",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [],
+        "app": null,
+        "tunnel": true,
+        "until": 11500,
+        "events": [
+          {"ms": 11000, "round": 1, "op": "open", "candidate": "t"},
+          {"ms": 11001, "round": 1, "op": "welcome", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 11001, "round": 1, "op": "win", "candidate": "t"},
+        {"ms": 11001, "round": 1, "op": "claim", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "reconnect-tunnel",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [],
+        "app": null,
+        "tunnel": true,
+        "until": 11500,
+        "events": [
+          {"ms": 11000, "round": 1, "op": "open", "candidate": "t"},
+          {"ms": 11001, "round": 1, "op": "welcome", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 11001, "round": 1, "op": "win", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "direct-only",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 550, "round": 1, "op": "welcome", "candidate": "b"},
+          {"ms": 550, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "c"},
+        {"ms": 550, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 550, "round": 1, "op": "cancel", "candidate": "c"},
+        {"ms": 550, "round": 1, "op": "win", "candidate": "b"},
+        {"ms": 550, "round": 1, "op": "close", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "empty",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [],
+        "app": null,
+        "tunnel": false,
+        "until": 20000,
+        "events": []
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "idle"}
+      ]
+    },
+    {
+      "id": "early-win",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443},
+          {"id": "c", "host": "192.0.2.1", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 60, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 60, "round": 1, "op": "win", "candidate": "a"},
+        {"ms": 60, "round": 1, "op": "claim", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "ports",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio", "port": 9443},
+          {"id": "b", "host": "studio", "port": 7443}
+        ],
+        "app": {"id": "u", "host": "studio", "port": 8443},
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 540, "round": 1, "op": "welcome", "candidate": "u"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 500, "round": 1, "op": "start", "candidate": "u"},
+        {"ms": 540, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 540, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 540, "round": 1, "op": "cancel", "candidate": "t"},
+        {"ms": 540, "round": 1, "op": "win", "candidate": "u"}
+      ]
+    },
+    {
+      "id": "duplicate-dns",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.test", "port": 9443}
+        ],
+        "app": {"id": "u", "host": "STUDIO.test", "port": 9443},
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 350, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 350, "round": 1, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "duplicate-ip",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "2001:db8::1", "port": 9443}
+        ],
+        "app": {"id": "u", "host": "2001:db8:0:0:0:0:0:1", "port": 9443},
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 350, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 350, "round": 1, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "no-welcome",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 30, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 750, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 750, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 750, "round": 1, "op": "win", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "inclusive",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 30, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 750, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 750, "round": 1, "op": "close", "candidate": "t"},
+        {"ms": 750, "round": 1, "op": "win", "candidate": "a"},
+        {"ms": 750, "round": 1, "op": "claim", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "outside",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 30, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 751, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 750, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 750, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 750, "round": 1, "op": "win", "candidate": "t"},
+        {"ms": 750, "round": 1, "op": "claim", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "held-exhaustion",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 620, "round": 1, "op": "fail", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 620, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 620, "round": 1, "op": "win", "candidate": "t"}
+      ]
+    },
+    {
+      "id": "held-loss",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 620, "round": 1, "op": "drop", "candidate": "t"},
+          {"ms": 800, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 620, "round": 1, "op": "drop", "candidate": "t"},
+        {"ms": 620, "round": 1, "op": "close", "candidate": "t"},
+        {"ms": 800, "round": 1, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "silent-tunnel",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [],
+        "app": null,
+        "tunnel": true,
+        "until": 21100,
+        "events": [
+          {"ms": 11000, "round": 1, "op": "open", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 21000, "round": 1, "op": "timeout", "candidate": "t"},
+        {"ms": 21000, "round": 1, "op": "close", "candidate": "t"},
+        {"ms": 21000, "round": 1, "op": "wait", "delay": 500}
+      ]
+    },
+    {
+      "id": "wrong-direct",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 80, "round": 1, "op": "pin", "candidate": "a"},
+          {"ms": 300, "round": 1, "op": "welcome", "candidate": "b"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "pin", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "win", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "claim", "candidate": "b"}
+      ]
+    },
+    {
+      "id": "wrong-tunnel",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 410, "round": 1, "op": "pin", "candidate": "t"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 410, "round": 1, "op": "pin", "candidate": "t"},
+        {"ms": 600, "round": 1, "op": "win", "candidate": "a"},
+        {"ms": 600, "round": 1, "op": "claim", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "wrong-only",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 20000,
+        "events": [
+          {"ms": 60, "round": 1, "op": "pin", "candidate": "a"},
+          {"ms": 120, "round": 1, "op": "pin", "candidate": "t"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 60, "round": 1, "op": "pin", "candidate": "a"},
+        {"ms": 60, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 120, "round": 1, "op": "pin", "candidate": "t"},
+        {"ms": 120, "round": 1, "op": "untrusted"}
+      ]
+    },
+    {
+      "id": "terminal",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 20000,
+        "events": [
+          {"ms": 280, "round": 1, "op": "open", "candidate": "b"},
+          {"ms": 300, "round": 1, "op": "revoked", "candidate": "b"},
+          {"ms": 320, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 300, "round": 1, "op": "revoked", "candidate": "b"},
+        {"ms": 300, "round": 1, "op": "close", "candidate": "b"},
+        {"ms": 320, "round": 1, "op": "close", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "change-held",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 30, "round": 1, "op": "open", "candidate": "a"},
+          {"ms": 600, "round": 1, "op": "welcome", "candidate": "t"},
+          {"ms": 650, "round": 1, "op": "change"},
+          {"ms": 690, "round": 2, "op": "welcome", "candidate": "a"},
+          {"ms": 720, "round": 1, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 400, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 650, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 650, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 650, "round": 1, "op": "close", "candidate": "t"},
+        {"ms": 650, "round": 1, "op": "restart"},
+        {"ms": 650, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 690, "round": 2, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "change-race",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443},
+          {"id": "b", "host": "studio", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 290, "round": 1, "op": "change"},
+          {"ms": 320, "round": 2, "op": "welcome", "candidate": "a"},
+          {"ms": 340, "round": 1, "op": "welcome", "candidate": "a"},
+          {"ms": 360, "round": 1, "op": "fail", "candidate": "b"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 250, "round": 1, "op": "start", "candidate": "b"},
+        {"ms": 290, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 290, "round": 1, "op": "cancel", "candidate": "b"},
+        {"ms": 290, "round": 1, "op": "restart"},
+        {"ms": 290, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 320, "round": 2, "op": "win", "candidate": "a"},
+        {"ms": 340, "round": 1, "op": "close", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "change-open",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "welcome", "candidate": "a"},
+          {"ms": 100, "round": 1, "op": "change"},
+          {"ms": 150, "round": 2, "op": "welcome", "candidate": "a"},
+          {"ms": 170, "round": 1, "op": "drop", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "win", "candidate": "a"},
+        {"ms": 100, "round": 1, "op": "close", "candidate": "a"},
+        {"ms": 100, "round": 1, "op": "restart"},
+        {"ms": 100, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 150, "round": 2, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "change-wait",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 50, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 100, "round": 1, "op": "change"},
+          {"ms": 150, "round": 2, "op": "fail", "candidate": "a"},
+          {"ms": 700, "round": 3, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "wait", "delay": 500},
+        {"ms": 100, "round": 1, "op": "cancelWait"},
+        {"ms": 100, "round": 1, "op": "restart"},
+        {"ms": 100, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 150, "round": 2, "op": "fail", "candidate": "a"},
+        {"ms": 150, "round": 2, "op": "wait", "delay": 500},
+        {"ms": 650, "round": 3, "op": "start", "candidate": "a"},
+        {"ms": 700, "round": 3, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "disconnect",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 20000,
+        "events": [
+          {"ms": 50, "round": 1, "op": "stop"},
+          {"ms": 80, "round": 1, "op": "open", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "cancel", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "stop"},
+        {"ms": 80, "round": 1, "op": "close", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "disconnect-wait",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 20000,
+        "events": [
+          {"ms": 50, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 80, "round": 1, "op": "stop"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "wait", "delay": 500},
+        {"ms": 80, "round": 1, "op": "cancelWait"},
+        {"ms": 80, "round": 1, "op": "stop"}
+      ]
+    },
+    {
+      "id": "retry-reset",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 37000,
+        "events": [
+          {"ms": 10, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 520, "round": 2, "op": "fail", "candidate": "a"},
+          {"ms": 1530, "round": 3, "op": "fail", "candidate": "a"},
+          {"ms": 3540, "round": 4, "op": "fail", "candidate": "a"},
+          {"ms": 7550, "round": 5, "op": "fail", "candidate": "a"},
+          {"ms": 15560, "round": 6, "op": "fail", "candidate": "a"},
+          {"ms": 25570, "round": 7, "op": "fail", "candidate": "a"},
+          {"ms": 35580, "round": 8, "op": "welcome", "candidate": "a"},
+          {"ms": 35590, "round": 8, "op": "drop", "candidate": "a"},
+          {"ms": 36100, "round": 9, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 10, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 10, "round": 1, "op": "wait", "delay": 500},
+        {"ms": 510, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 520, "round": 2, "op": "fail", "candidate": "a"},
+        {"ms": 520, "round": 2, "op": "wait", "delay": 1000},
+        {"ms": 1520, "round": 3, "op": "start", "candidate": "a"},
+        {"ms": 1530, "round": 3, "op": "fail", "candidate": "a"},
+        {"ms": 1530, "round": 3, "op": "wait", "delay": 2000},
+        {"ms": 3530, "round": 4, "op": "start", "candidate": "a"},
+        {"ms": 3540, "round": 4, "op": "fail", "candidate": "a"},
+        {"ms": 3540, "round": 4, "op": "wait", "delay": 4000},
+        {"ms": 7540, "round": 5, "op": "start", "candidate": "a"},
+        {"ms": 7550, "round": 5, "op": "fail", "candidate": "a"},
+        {"ms": 7550, "round": 5, "op": "wait", "delay": 8000},
+        {"ms": 15550, "round": 6, "op": "start", "candidate": "a"},
+        {"ms": 15560, "round": 6, "op": "fail", "candidate": "a"},
+        {"ms": 15560, "round": 6, "op": "wait", "delay": 10000},
+        {"ms": 25560, "round": 7, "op": "start", "candidate": "a"},
+        {"ms": 25570, "round": 7, "op": "fail", "candidate": "a"},
+        {"ms": 25570, "round": 7, "op": "wait", "delay": 10000},
+        {"ms": 35570, "round": 8, "op": "start", "candidate": "a"},
+        {"ms": 35580, "round": 8, "op": "win", "candidate": "a"},
+        {"ms": 35590, "round": 8, "op": "drop", "candidate": "a"},
+        {"ms": 35590, "round": 8, "op": "close", "candidate": "a"},
+        {"ms": 35590, "round": 8, "op": "wait", "delay": 500},
+        {"ms": 36090, "round": 9, "op": "start", "candidate": "a"},
+        {"ms": 36100, "round": 9, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "retry-round",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 1200,
+        "events": [
+          {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 100, "round": 1, "op": "fail", "candidate": "t"},
+          {"ms": 620, "round": 2, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 80, "round": 1, "op": "start", "candidate": "t"},
+        {"ms": 100, "round": 1, "op": "fail", "candidate": "t"},
+        {"ms": 100, "round": 1, "op": "wait", "delay": 500},
+        {"ms": 600, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 620, "round": 2, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "manual",
+      "input": {
+        "mode": "reconnect",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": false,
+        "until": 1200,
+        "events": [
+          {"ms": 10, "round": 1, "op": "fail", "candidate": "a"},
+          {"ms": 410, "round": 1, "op": "retry"},
+          {"ms": 520, "round": 2, "op": "fail", "candidate": "a"},
+          {"ms": 1030, "round": 3, "op": "welcome", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 10, "round": 1, "op": "fail", "candidate": "a"},
+        {"ms": 10, "round": 1, "op": "wait", "delay": 500},
+        {"ms": 410, "round": 1, "op": "cancelWait"},
+        {"ms": 410, "round": 1, "op": "restart"},
+        {"ms": 410, "round": 2, "op": "start", "candidate": "a"},
+        {"ms": 520, "round": 2, "op": "fail", "candidate": "a"},
+        {"ms": 520, "round": 2, "op": "wait", "delay": 500},
+        {"ms": 1020, "round": 3, "op": "start", "candidate": "a"},
+        {"ms": 1030, "round": 3, "op": "win", "candidate": "a"}
+      ]
+    },
+    {
+      "id": "lost-claim",
+      "input": {
+        "mode": "link",
+        "network": "wifi",
+        "direct": [
+          {"id": "a", "host": "studio.local", "port": 9443}
+        ],
+        "app": null,
+        "tunnel": true,
+        "until": 20000,
+        "events": [
+          {"ms": 20, "round": 1, "op": "authenticated", "candidate": "a"},
+          {"ms": 50, "round": 1, "op": "drop", "candidate": "a"}
+        ]
+      },
+      "expected": [
+        {"ms": 0, "round": 1, "op": "start", "candidate": "a"},
+        {"ms": 20, "round": 1, "op": "win", "candidate": "a"},
+        {"ms": 20, "round": 1, "op": "claim", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "drop", "candidate": "a"},
+        {"ms": 50, "round": 1, "op": "close", "candidate": "a"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/messages/auth_status.json",
+  "title": "auth_status",
+  "description": "First frame of every connection, sent by the engine right after the TLS handshake (or the Unix socket accept). The client answers `hello` when its versions overlap `protocol_version` and `min_protocol_version`; otherwise it closes and asks the user to update. A first frame that is not a `hello` gets `close` with `protocol_incompatible`.",
+  "type": "object",
+  "x-kind": "control",
+  "x-direction": "s2c",
+  "x-area": "connection",
+  "properties": {
+    "authenticated": {
+      "type": "boolean",
+      "description": "The client certificate (or the local peer) is trusted."
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "pairing_required",
+        "no_certificate",
+        "session_process"
+      ],
+      "description": "Only when `authenticated` is false. `pairing_required`: unknown certificate; the client sends `hello` and then `pairing.claim`. `no_certificate`: the engine closes the connection. `session_process`: a local process of one of the engine's sessions; it goes on with `hello` in the session role. Readers keep values they do not know."
+    },
+    "protocol_version": {
+      "type": "integer",
+      "description": "Highest protocol the engine speaks (5)."
+    },
+    "min_protocol_version": {
+      "type": "integer",
+      "description": "Lowest protocol the engine speaks (5)."
+    },
+    "app_version": {
+      "type": "string",
+      "description": "Engine version."
+    },
+    "hostname": {
+      "type": "string",
+      "description": "The engine machine's host name."
+    },
+    "engine": {
+      "$ref": "../defs/EngineInfo.json",
+      "description": "The engine's identity."
+    }
+  },
+  "required": [
+    "authenticated",
+    "protocol_version",
+    "min_protocol_version",
+    "app_version"
+  ]
+}
