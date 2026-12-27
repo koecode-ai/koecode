@@ -139,6 +139,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
 
+      # The API 35 image needs room for a 6 GiB userdata partition even on
+      # a smaller AVD. Keep the default NDK for Gradle and release the others.
+      - name: Make room for emulator userdata
+        if: runner.environment == 'github-hosted'
+        run: |
+          for ndk in "$ANDROID_HOME"/ndk/*; do
+            if [[ -d "$ndk" && "$ndk" != "$ANDROID_NDK_HOME" ]]; then
+              sdkmanager --uninstall "ndk;${ndk##*/}"
+            fi
+          done
+
       # Hardware acceleration for the emulator on GitHub's Linux runners. An own runner has it already: its user is in
       # the kvm group, and it has no sudo.
       - name: Enable KVM

@@ -119,8 +119,9 @@ class LoopbackProxy private constructor(
 
     val isRunning: Boolean get() = synchronized(lock) { !stopped }
 
+    private val acceptThread = thread(isDaemon = true, name = "loopback-proxy-accept") { acceptLoop() }
+
     init {
-        thread(isDaemon = true, name = "loopback-proxy-accept") { acceptLoop() }
         logger.log("proxy_started", "engine_id" to tunnels.engineId, "port" to port)
     }
 
@@ -131,8 +132,14 @@ class LoopbackProxy private constructor(
             stopped = true
             connections.toList().also { connections.clear() }
         }
-        runCatching { server.close() }
-        closing.forEach { it.close("proxy_stopped") }
+        // The JVM can keep the port listening until the blocked accept returns.
+        // Wait outside lock so an accept racing stop can discard its socket.
+        try {
+            server.close()
+            acceptThread.join()
+        } finally {
+            closing.forEach { it.close("proxy_stopped") }
+        }
         logger.log("proxy_stopped", "engine_id" to tunnels.engineId, "port" to port)
     }
 

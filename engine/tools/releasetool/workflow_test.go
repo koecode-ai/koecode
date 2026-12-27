@@ -31,6 +31,10 @@ type workflow struct {
 	Permissions map[string]string
 	Env         map[string]string
 	Jobs        map[string]struct {
+		Strategy struct {
+			FailFast *bool `yaml:"fail-fast"`
+			Matrix   struct{ Checks []string }
+		}
 		Needs                 needs
 		If, Environment, Uses string
 		RunsOn                string `yaml:"runs-on"`
@@ -237,5 +241,32 @@ func TestReleaseTestsRunOnGitHub(t *testing.T) {
 	}
 	if mac := ci.Jobs["macos"]; mac.If != "${{ inputs.github-runners || !vars.KOECODE_RUNNER_LINUX }}" || mac.RunsOn != "macos-latest" {
 		t.Errorf("macos runs on %s if %s", mac.RunsOn, mac.If)
+	}
+}
+
+// A failed group must leave the other checks running. Only the group
+// building release binaries has a Linux artifact to upload.
+func TestLinuxChecksCoverEveryStepOnce(t *testing.T) {
+	ci, _ := readWorkflow(t, "engine-ci.yml")
+	job := ci.Jobs["linux"]
+	if fast := job.Strategy.FailFast; fast == nil || *fast {
+		t.Error("one failed group cancels the other checks")
+	}
+	checks := strings.Fields(strings.Join(job.Strategy.Matrix.Checks, " "))
+	slices.Sort(checks)
+	if strings.Join(checks, " ") != "1 2 3 4 5 6 7" {
+		t.Errorf("Linux checks: %v", checks)
+	}
+	var runs, uploads int
+	for _, step := range job.Steps {
+		if step.Run == "scripts/ci.sh ${{ matrix.checks }}" {
+			runs++
+		}
+		if strings.HasPrefix(step.Uses, "actions/upload-artifact@") && step.If == "contains(matrix.checks, '6')" {
+			uploads++
+		}
+	}
+	if runs != 1 || uploads != 1 {
+		t.Errorf("want one check command and one upload limited to step 6, got %d and %d", runs, uploads)
 	}
 }

@@ -190,17 +190,27 @@ type AskedRequest struct {
 
 // Prompting reports whether a tool's prompt is, or may be, on the agent's
 // screen: a request is open, or a call that has not asked yet started
-// since the agent was last at rest. The agent shows a call's permission or
-// question after its PreToolUse, whose answer it waits for, and before
-// its PermissionRequest.
+// since the agent was last at rest. A prompt can appear between PreToolUse
+// and PermissionRequest.
 func (r *Requests) Prompting() bool {
+	return r.prompting(false)
+}
+
+// ExplainsBlocked also counts answered calls until they end or the agent
+// returns to rest. A terminal report can lag behind the hook and its
+// answer even though the prompt no longer blocks typing.
+func (r *Requests) ExplainsBlocked() bool {
+	return r.prompting(true)
+}
+
+func (r *Requests) prompting(includeAnswered bool) bool {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.open.Len() > 0 {
 		return true
 	}
 	for _, c := range r.calls {
-		if !c.paired && !c.settled {
+		if !c.settled && (includeAnswered || !c.paired) {
 			return true
 		}
 	}

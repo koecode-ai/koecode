@@ -71,6 +71,7 @@ class PreviewProxiesTest {
         val lease = proxies().open("a")
         override.pending.single()(true)
         val proxy = (lease.state.value as PreviewRoute.Ready).proxy
+        assertTrue(accepts(proxy.port))
         lease.close()
         assertEquals(PreviewRoute.Stopped, lease.state.value)
         assertFalse(proxy.isRunning)
@@ -112,6 +113,7 @@ class PreviewProxiesTest {
         val proxies = proxies()
         proxies.pageOpened()
         val refusing = override.sets.single().second
+        assertRefused(refusing)
         val lease = proxies.open("a")
         proxies.pageClosed()
         assertEquals(0, override.clears)

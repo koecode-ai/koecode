@@ -25,6 +25,8 @@ internal class RefusingListener private constructor(private val server: ServerSo
     @Volatile var refused = 0
         private set
 
+    private val acceptThread = thread(name = "preview-refusal", isDaemon = true) { refuseAll() }
+
     private fun refuseAll() {
         while (!server.isClosed) {
             val socket = runCatching { server.accept() }.getOrNull() ?: break
@@ -38,7 +40,9 @@ internal class RefusingListener private constructor(private val server: ServerSo
     }
 
     override fun close() {
-        runCatching { server.close() }
+        // A pending accept can keep the port bound beyond ServerSocket.close().
+        server.close()
+        acceptThread.join()
     }
 
     companion object {
@@ -47,9 +51,7 @@ internal class RefusingListener private constructor(private val server: ServerSo
         fun start(): RefusingListener {
             val server = ServerSocket()
             server.bind(InetSocketAddress(InetAddress.getByName(HOST), 0), BACKLOG)
-            val listener = RefusingListener(server)
-            thread(name = "preview-refusal", isDaemon = true) { listener.refuseAll() }
-            return listener
+            return RefusingListener(server)
         }
 
         private const val BACKLOG = 16

@@ -29,8 +29,8 @@ import (
 //   - nothing after an Escape while a subagent runs in the background: it
 //     stays working;
 //   - blocked, kind permission or question, for a tool's permission or an
-//     AskUserQuestion: after the call's PreToolUse and before its
-//     PermissionRequest, which the hooks report;
+//     AskUserQuestion: after the call's PreToolUse and before or
+//     after its PermissionRequest;
 //   - blocked, kind permission, «trust this folder», for the folder-trust
 //     dialog, before any hook (clear, then idle, once accepted, before
 //     SessionStart);
@@ -120,7 +120,7 @@ func (s *session) blockedBy(r term.ProgramStatus) (provider.Dialog, bool) {
 		// Before SessionStart: the folder-trust dialog, which SessionStart
 		// ends (dialogs.go).
 		return provider.DialogFolderTrust, false
-	case s.Requests.Prompting(), s.elicitation.Load():
+	case s.Requests.ExplainsBlocked(), s.elicitation.Load():
 		// A tool's prompt, or an MCP server's elicitation: their hooks
 		// report them.
 		return provider.DialogNone, false

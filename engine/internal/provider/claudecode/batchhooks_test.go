@@ -228,3 +228,24 @@ func TestRecordedManualCompactTypedByEngineEndsItsTurn(t *testing.T) {
 		t.Fatalf("turn ends = %d (last at %d, compaction's end at %d), want the prompt's and the /compact's after it", ends, lastEnd, compactEnd)
 	}
 }
+
+// The terminal's blocked report can arrive after the engine answered the
+// hook. Until the CLI returns to rest the call still explains that report.
+func TestBlockedAfterPermissionAnswer(t *testing.T) {
+	s, _ := hookSession(t)
+	defer s.Queue.Close()
+	s.dialogs.sessionStarted()
+	s.OnHook(hooktest.Parse(t, `{"session_id":"a","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"},"tool_use_id":"T1"}`))
+	s.OnHook(hooktest.Parse(t, `{"session_id":"a","hook_event_name":"PermissionRequest","tool_name":"Bash","tool_input":{"command":"ls"}}`))
+	s.Requests.Typing("T1")
+	s.Requests.Answered("T1")
+	report := term.ProgramStatus{State: term.StatusBlocked, Kind: "permission"}
+	s.Requests.Shown()
+	if d, held := s.blockedBy(report); d != provider.DialogNone || held {
+		t.Fatalf("answered permission reported as dialog %v, held %v", d, held)
+	}
+	s.Requests.Settle()
+	if _, held := s.blockedBy(report); !held {
+		t.Fatal("a previous call masked a held message at rest")
+	}
+}

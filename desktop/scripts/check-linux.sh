@@ -75,6 +75,7 @@ docker build --platform "linux/$arch" --build-arg "BASE=$base" -t "$image" "$des
 # The CI workflow's paths list them too, but for the apps' code: a change there does not run the desktop's CI.
 READS_OUTSIDE=(
 	.gitignore
+	.github/workflows/desktop.yml # commonTables.test.ts checks both path filters.
 	android/app android/core apple
 	assets/guide
 	assets/agents
