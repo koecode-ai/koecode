@@ -42,7 +42,22 @@ const STATE_KEYS: Readonly<Partial<Record<string, TextKey>>> = {
 };
 
 /** Where a step is; a status this app does not know, as the engine names it. */
-export function stepStateText(t: Translate, state: StepState): string {
+export function stepStateText(t: Translate, state: StepState, reason?: PlanStep["readyReason"]): string {
+  if (state === "ready") {
+    switch (reason) {
+      case "preparing": return t("plan_step_ready_preparing");
+      case "busy": return t("plan_step_ready_busy");
+      case "project": return t("plan_step_ready_project");
+      case "total": return t("plan_step_ready_total");
+      case "load": return t("plan_step_ready_load");
+      case "disk": return t("plan_step_ready_disk");
+      case "network": return t("plan_step_ready_network");
+      case "quota": return t("plan_step_ready_quota");
+      case "service": return t("plan_step_ready_service");
+      case "credentials": return t("plan_step_ready_credentials");
+      case "unavailable": return t("plan_step_ready_unavailable");
+    }
+  }
   const key = STATE_KEYS[state];
   return key === undefined ? state : t(key);
 }
@@ -130,12 +145,12 @@ export function stepRowText(t: Translate, node: StepNode): StepRowText {
     return count === undefined || count.total === 0 ? says(...waits(false)) : says({ text: t("thread_plan_progress", count.done, count.total) }, ...waits(true));
   }
   if (rowClass === "split" && count !== undefined && step.stop === undefined && !isSettled(step)) {
-    return says({ text: t("plan_pieces_progress", count.done, count.total) }, ...(state === "paused" ? [{ text: midLine(stepStateText(t, state)) }] : []));
+    return says({ text: t("plan_pieces_progress", count.done, count.total) }, ...(state === "paused" ? [{ text: midLine(stepStateText(t, state, step.readyReason)) }] : []));
   }
   const outcome = reviewOutcome(step);
   if (outcome !== undefined) return says(...reviewPieces(t, outcome), ...waits(true));
   if (waitsFor !== undefined) return says(...waits(false));
-  return { pieces: [{ text: stepStateText(t, state) }], repeatsIcon: DRAWN.has(state) };
+  return { pieces: [{ text: stepStateText(t, state, step.readyReason) }], repeatsIcon: DRAWN.has(state) && step.readyReason === undefined };
 }
 
 /** The time of a row: what it took, how long it has been going, or how long ago it stopped. */
@@ -166,7 +181,7 @@ export function stepBadge(t: Translate, node: StepNode): { readonly text: string
   const outcome = reviewOutcome(step);
   if (outcome?.outdated === true) return { text: t("plan_review_outdated"), tint: plain };
   if (outcome?.passed === false) return { text: t("plan_review_not_passed"), tint: "red" };
-  return { text: stepStateText(t, state), tint: state === "done" ? "green" : state === "working" || state === "underway" ? "blue" : plain };
+  return { text: stepStateText(t, state, step.readyReason), tint: state === "done" ? "green" : state === "working" || state === "underway" ? "blue" : plain };
 }
 
 /** A step's model as it is shown: «Default» when its agent runs its own and has not said which. */

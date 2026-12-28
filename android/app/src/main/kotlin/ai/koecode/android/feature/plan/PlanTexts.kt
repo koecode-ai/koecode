@@ -16,6 +16,7 @@ import ai.koecode.koewire.PlanFindingKind
 import ai.koecode.koewire.PlanRunInfo
 import ai.koecode.koewire.PlanSpend
 import ai.koecode.koewire.PlanStep
+import ai.koecode.koewire.PlanReadyReason
 import ai.koecode.koewire.PlanStepStatus
 import ai.koecode.koewire.PlanStepVerdict
 import ai.koecode.koewire.PlanStop
@@ -191,7 +192,7 @@ class PlanTexts(
         return when {
             outcome?.outdated == true -> string(R.string.plan_review_outdated)
             outcome?.passed == false -> reviewResult(outcome)
-            else -> state(node.state)
+            else -> state(node.state, node.step.readyReason)
         }
     }
 
@@ -437,10 +438,25 @@ class PlanTexts(
         is StepType.Other -> type.name
     }
 
-    fun state(state: StepState): String = when (state) {
+    fun state(state: StepState, reason: PlanReadyReason? = null): String = when (state) {
         StepState.Done -> string(R.string.plan_step_status_done)
         StepState.Skipped -> string(R.string.plan_step_status_skipped)
-        StepState.Ready -> string(R.string.plan_step_status_ready)
+        StepState.Ready -> string(
+            when (reason) {
+                PlanReadyReason.Preparing -> R.string.plan_step_ready_preparing
+                PlanReadyReason.Busy -> R.string.plan_step_ready_busy
+                PlanReadyReason.Project -> R.string.plan_step_ready_project
+                PlanReadyReason.Total -> R.string.plan_step_ready_total
+                PlanReadyReason.Load -> R.string.plan_step_ready_load
+                PlanReadyReason.Disk -> R.string.plan_step_ready_disk
+                PlanReadyReason.Network -> R.string.plan_step_ready_network
+                PlanReadyReason.Quota -> R.string.plan_step_ready_quota
+                PlanReadyReason.Service -> R.string.plan_step_ready_service
+                PlanReadyReason.Credentials -> R.string.plan_step_ready_credentials
+                PlanReadyReason.Unavailable -> R.string.plan_step_ready_unavailable
+                is PlanReadyReason.Unknown, null -> R.string.plan_step_status_ready
+            },
+        )
         StepState.Pending -> string(R.string.plan_step_status_pending)
         StepState.Working, StepState.Underway -> string(R.string.plan_step_status_running)
         StepState.Paused -> string(R.string.plan_status_paused)
@@ -503,7 +519,7 @@ class PlanTexts(
         }
         if (node.rowClass == StepRowClass.Split && step.stop == null && !step.isSettled && progress != null) {
             val pieces = formatCount(R.plurals.plan_pieces_progress, progress.total, progress.done, progress.total)
-            val paused = if (node.state == StepState.Paused) listOf(midLine(state(node.state))) else emptyList()
+            val paused = if (node.state == StepState.Paused) listOf(midLine(state(node.state, node.step.readyReason))) else emptyList()
             return StepRowText((listOf(pieces) + paused).map { StepRowText.Piece(it) })
         }
         step.reviewOutcome?.let { outcome ->
@@ -518,7 +534,7 @@ class PlanTexts(
         }
         val waits = waits(node, midLine = false)
         if (waits.isNotEmpty()) return StepRowText(waits)
-        return StepRowText(listOf(StepRowText.Piece(state(node.state))), repeatsIcon = node.state in DRAWN)
+        return StepRowText(listOf(StepRowText.Piece(state(node.state, node.step.readyReason))), repeatsIcon = node.state in DRAWN && node.step.readyReason == null)
     }
 
     private fun waits(node: StepTree.Node, midLine: Boolean): List<StepRowText.Piece> {

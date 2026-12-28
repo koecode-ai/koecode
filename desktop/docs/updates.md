@@ -11,7 +11,15 @@ before updating the feed. A matching version number alone cannot authorize
 installation. The updater checks the package signature against the embedded
 public key and requires a signed version.
 
-The desktop package carries the engine. Update both through the app.
+For version 3.0.0 and build 30005, publish packages with 3.0.0-30005 in their
+names and sign with --app-version 3.0.0+30005. The feed announces that same
+signed value. Packaged apps compare SemVer precedence first and numeric builds
+on ties. Development builds without a number use Tauri's default comparison.
+
+The desktop package carries the engine. Its JSON version report includes the
+build used to refresh the service copy on Windows and AppImage. When the local
+engine reports an older build or lacks a build at the same version, the app
+requests an idle restart. The Debian package replaces the engine in place.
 Keep loopback test endpoints confined to test builds.
 
 The updater's key is not the one of Windows' own signature. The

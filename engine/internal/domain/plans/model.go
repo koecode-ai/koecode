@@ -47,8 +47,10 @@ func OpenRank(s koewire.PlanStatus) int {
 const recordVersion = 1
 
 type Record struct {
-	Version int          `json:"version"`
-	Plan    koewire.Plan `json:"plan"`
+	// Immutable scheduling snapshot, shared by readers and never persisted.
+	readyReasons map[string]koewire.PlanReadyReason
+	Version      int          `json:"version"`
+	Plan         koewire.Plan `json:"plan"`
 	// StepsPrivate keeps the execution state that never travels on the wire.
 	StepsPrivate map[string]StepPrivate `json:"steps_private,omitempty"`
 	// DiskPausedAt is the mark of a pause for lack of disk: when it began,

@@ -1,9 +1,9 @@
 # Releasing KoeCode
 
-From the repository root, edit only `release.json`. Advance the patch of each changed piece, including desktop apps whose
-bundled engine changed. A desktop app always builds its own engine from the
+From the repository root, edit only `release.json`. Reserve a new shared integer build for
+every published app build and every store upload, including retries. Desktop
+apps can keep their patch when the bundled engine or app changes. A desktop app always builds its own engine from the
 same checkout with the app version. KoeWire determines mobile compatibility.
-Reserve a new shared integer build for every store upload, including retries.
 Run `scripts/release sync`, review the generated changes, then
 `scripts/release check`. Commit them together. Never edit generated versions.
 
@@ -12,7 +12,7 @@ to tracked engine files. Apple development builds show the commit count.
 Only release builds and rehearsals explicitly set `KOE_VERSION` or
 `KOE_ENGINE_VERSION` and the Apple build override `KOE_BUILD_NUMBER`.
 
-Name the tag `v` and the highest version among the pieces that change, `v3.0.1`. If a release of another piece already
+Name the tag `v` and the highest version among the pieces that change, `v3.0.1`. If a previous build already
 took that name, add a number: `v3.0.1-2`.
 
 ## Rehearse
@@ -76,8 +76,9 @@ debug symbols, which are worth [keeping](#read-a-crash-report).
 
 Publish later with `--from ~/KoeCode-3.0.1`: it takes from GitHub those same builds, which `builds.json` names, even if
 the workflow has run again. Without it, `publish` refuses to choose when the tag has several builds of a piece. If
-something has to be fixed, advance the patch and the build number and use a new tag: an app already installed only
-updates to a higher version.
+a desktop build needs a fix, increase the build number and use a new tag, for example v3.0.0-2.
+Mac, Windows and Linux accept a newer build of the same version. Publish only those pieces
+when the standalone engine and mobile apps are unchanged.
 
 ## Make a Mac disk image outside a release
 
@@ -165,18 +166,18 @@ minutes from a cache. The rest never changes under its name. `scripts/test_relea
 | `https://get.koecode.ai/models/NOTICE.txt` | The models' licences, uploaded apart | Untouched | People |
 | `https://get.koecode.ai/desktop/windows/latest.json` | The Windows app's feed | Overwritten | The Windows app |
 | `https://get.koecode.ai/desktop/windows/KoeCode-windows-x64.exe` | The link to download the last installer | Overwritten | People, and the website |
-| `https://get.koecode.ai/desktop/windows/KoeCode_VERSION_x64-setup.exe`<br>`https://get.koecode.ai/desktop/windows/KoeCode_VERSION_x64-setup.exe.sig` | Each version's installer and its update signature | New, immutable | The feed |
+| `https://get.koecode.ai/desktop/windows/KoeCode_VERSION-BUILD_x64-setup.exe`<br>`https://get.koecode.ai/desktop/windows/KoeCode_VERSION-BUILD_x64-setup.exe.sig` | Each build's installer and its update signature | New, immutable | The feed |
 | `https://get.koecode.ai/desktop/windows/windows.json` | The SHA-256 of the last publication | Overwritten | People |
 | `https://get.koecode.ai/desktop/linux/latest.json` | The Linux app's feed | Overwritten | The Linux app |
 | `https://get.koecode.ai/desktop/linux/KoeCode-linux-x64.deb`<br>`https://get.koecode.ai/desktop/linux/KoeCode-linux-x64.AppImage` | The links to download the last packages | Overwritten | People, and the website |
-| `https://get.koecode.ai/desktop/linux/koecode_VERSION_amd64.deb`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION_amd64.deb.sig`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION_amd64.AppImage`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION_amd64.AppImage.sig` | Each version's packages and their update signatures | New, immutable | The feed |
+| `https://get.koecode.ai/desktop/linux/koecode_VERSION-BUILD_amd64.deb`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION-BUILD_amd64.deb.sig`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION-BUILD_amd64.AppImage`<br>`https://get.koecode.ai/desktop/linux/koecode_VERSION-BUILD_amd64.AppImage.sig` | Each build's packages and their update signatures | New, immutable | The feed |
 | `https://get.koecode.ai/desktop/linux/linux.json` | The SHA-256 of the last publication | Overwritten | People |
 | `https://get.koecode.ai/desktop/mac/appcast.xml` | Sparkle feed from 3.0 onward | Overwritten | The Mac app |
 | `https://get.koecode.ai/desktop/mac/KoeCode.dmg` | The link to download the last disk image | Overwritten | People, the website and the Mac app's button |
-| `https://get.koecode.ai/desktop/mac/KoeCode-VERSION.zip` | Each version's update | New, immutable | The feed |
-| `https://get.koecode.ai/desktop/mac/KoeCode-VERSION.dmg` | Each version's disk image | New, immutable | People |
+| `https://get.koecode.ai/desktop/mac/KoeCode-VERSION-BUILD.zip` | Each build's update | New, immutable | The feed |
+| `https://get.koecode.ai/desktop/mac/KoeCode-VERSION-BUILD.dmg` | Each build's disk image | New, immutable | People |
 | `https://get.koecode.ai/desktop/mac/mac.json` | The SHA-256 of the last publication | Overwritten | People |
-| `https://koecode.ai/downloads/appcast.xml` | Copy of the 3.0.0 feed | Once | Mac 2.1 |
+| `https://koecode.ai/downloads/appcast.xml` | Copy of the 3.0.0 feed | Each 3.0.0 build | Mac 2.1 |
 
 The iPhone and Android apps update from their stores.
 

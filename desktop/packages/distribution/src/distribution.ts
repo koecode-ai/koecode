@@ -64,7 +64,7 @@ export interface DistributionApi {
   /** Hears every change of how the engine runs. The function returned stops it. */
   onEngineService(listener: (service: EngineService) => void): () => void;
   /** The version of the engine the app carries, or null when it cannot be read. */
-  bundledEngineVersion(): Promise<string | null>;
+  bundledEngineVersion(): Promise<{ version: string; build?: number } | null>;
   linger(): Promise<Linger>;
   setLinger(enabled: boolean): Promise<Change<Linger>>;
   autostart(): Promise<Autostart>;
@@ -187,9 +187,10 @@ export class TauriDistribution implements DistributionApi {
     };
   }
 
-  async bundledEngineVersion(): Promise<string | null> {
+  async bundledEngineVersion(): Promise<{ version: string; build?: number } | null> {
     try {
-      return text(await this.call("bundled_engine_version")) ?? null;
+      const { version, build } = record(await this.call("bundled_engine_version"));
+      return typeof version === "string" ? { version, ...(typeof build === "number" ? { build } : {}) } : null;
     } catch {
       return null;
     }

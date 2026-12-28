@@ -154,7 +154,8 @@ func authStatus(t *testing.T, c *testclient.Client) (*koewire.AuthStatus, testcl
 }
 
 func TestLocalClientIsAuthenticated(t *testing.T) {
-	f := newFixture(t, nil)
+	build := int64(30005)
+	f := newFixture(t, func(cfg *server.Config) { cfg.EngineBuild = &build })
 
 	// On Windows the local address is a pipe, not a file: its DACL is
 	// platform's to check (TestLocalPipeDACL).
@@ -183,7 +184,10 @@ func TestLocalClientIsAuthenticated(t *testing.T) {
 	if !r.Binary {
 		t.Error("auth_status was not a binary frame")
 	}
-	if st.Engine == nil || st.Engine.EngineID != f.id.EngineID() || st.Engine.EngineName != "test-engine" {
+	if st.Engine == nil || st.Engine.EngineBuild == nil || *st.Engine.EngineBuild != build {
+		t.Fatalf("missing build in %+v", st.Engine)
+	}
+	if st.Engine.EngineID != f.id.EngineID() || st.Engine.EngineName != "test-engine" {
 		t.Errorf("engine %+v, want id %s", st.Engine, f.id.EngineID())
 	}
 	if st.ProtocolVersion != koewire.ProtocolVersion || st.MinProtocolVersion != koewire.MinProtocolVersion || st.AppVersion != "0.0.0-test" {

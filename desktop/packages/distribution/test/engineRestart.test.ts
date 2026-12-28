@@ -12,11 +12,11 @@ import { restartOlderOwnEngine } from "../src/index";
 const RESTART = RpcMethods.EngineRestartWhenIdle.name;
 
 /** The engine of this computer at `version`, connected over its socket on Linux (role `desktop_app`). */
-async function ownEngine(version: string, o: { engineId?: string } = {}): Promise<{ rig: StoreRig; setVersion(v: string): void }> {
+async function ownEngine(version: string, o: { engineId?: string; build?: number } = {}): Promise<{ rig: StoreRig; setVersion(v: string): void }> {
   const host = new FakeHost(o.engineId ?? OWN_ENGINE_ID);
   let current = version;
   host.handlers.set(RpcMethods.EngineInfo.name, () =>
-    resultFields(RpcMethods.EngineInfo, { engine: { ...FakeEngine.defaultEngineInfo("own"), engineVersion: current }, capabilities: [] }),
+    resultFields(RpcMethods.EngineInfo, { engine: { ...FakeEngine.defaultEngineInfo("own"), engineVersion: current, ...(o.build ? { engineBuild: o.build } : {}) }, capabilities: [] }),
   );
   host.handlers.set(RESTART, () => resultFields(RpcMethods.EngineRestartWhenIdle, { outcome: "scheduled" }));
   const rig = await storeRig(host, { connect: false });
@@ -26,10 +26,19 @@ async function ownEngine(version: string, o: { engineId?: string } = {}): Promis
 }
 
 function watch(rig: StoreRig, bundle: string | null, canCall: CanCall = (e, m) => rig.client.canCall(e, m)): () => void {
-  return restartOlderOwnEngine({ client: rig.client, dispatcher: rig.dispatcher, canCall }, () => Promise.resolve(bundle));
+  return restartOlderOwnEngine({ client: rig.client, dispatcher: rig.dispatcher, canCall }, () => Promise.resolve(bundle ? { version: bundle } : null));
 }
 
 describe("restartOlderOwnEngine", () => {
+  it.each([undefined, 30004, 30005, 30006])("checks a running build of %s at the same version", async (build) => {
+    const { rig } = await ownEngine("3.0.0", build ? { build } : {});
+    const stop = restartOlderOwnEngine({ ...rig, canCall: (e, m) => rig.client.canCall(e, m) },
+      async () => ({ version: "3.0.0", build: 30005 }));
+    await settle();
+    expect(rig.host.callsOf(RESTART)).toHaveLength((build ?? 0) < 30005 ? 1 : 0);
+    stop();
+  });
+
   it("asks an older engine to restart when idle, without force, once per pair of versions", async () => {
     const { rig, setVersion } = await ownEngine("1.2.0");
     const stop = watch(rig, "1.3.0");
@@ -108,7 +117,7 @@ describe("restartOlderOwnEngine", () => {
         return rig.dispatcher.request(target, method as never, params);
       },
     } as unknown as StoreRig["dispatcher"];
-    const stop = restartOlderOwnEngine({ client: rig.client, dispatcher, canCall: (e, m) => rig.client.canCall(e, m) }, () => Promise.resolve("1.3.0"));
+    const stop = restartOlderOwnEngine({ client: rig.client, dispatcher, canCall: (e, m) => rig.client.canCall(e, m) }, () => Promise.resolve({ version: "1.3.0" }));
     await settle();
     expect(rig.host.callsOf(RESTART)).toHaveLength(0);
     rig.link.drop();

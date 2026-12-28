@@ -25,7 +25,11 @@ check_version() {
     local plist=$1/Info.plist
     if [[ $piece == mac ]]; then
         plist="$1/Contents/Info.plist"
-        [[ $("$1/Contents/Helpers/koecode" version) == "koecode v$version "* ]] || return 1
+        "$1/Contents/Helpers/koecode" version --json | python3 -c '
+import json, sys
+report = json.load(sys.stdin)
+sys.exit(report["version"] != sys.argv[1] or report.get("build") != int(sys.argv[2]))
+' "v$version" "$build" || return 1
     fi
     [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist") == "$version" ]] || return 1
     [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist") == "$build" ]] || return 1

@@ -889,7 +889,7 @@ public class SharedAudioCapture {
             return
         }
 
-        Logger.audioCapture.debug("Route change: \(reason.rawValue) (\(self.routeChangeReasonName(reason)))")
+        Logger.audioCapture.notice("Route change: \(reason.rawValue) (\(self.routeChangeReasonName(reason)))")
 
         switch reason {
         case .newDeviceAvailable:
@@ -958,7 +958,8 @@ public class SharedAudioCapture {
             return
         }
 
-        Logger.audioCapture.debug("Interruption: \(type.rawValue)")
+        let reasonCode = reasonValue.map { String($0) } ?? "unknown"
+        Logger.audioCapture.notice("Interruption: \(type.rawValue) reason=\(reasonCode, privacy: .public) app=\(UIApplication.shared.applicationState.rawValue)")
 
         switch type {
         case .began:
@@ -985,7 +986,16 @@ public class SharedAudioCapture {
         }
     }
 
+    func logCaptureProgress(_ event: String) {
+        let state = routeController.state.description
+        let progress = tapPipeline.captureProgress
+        let status = "route=\(state) running=\(audioEngine?.isRunning == true) paused=\(isPaused) muted=\(inputMuted)"
+        let dataAvailable = UIApplication.shared.isProtectedDataAvailable
+        Logger.audioCapture.notice("Voice \(event, privacy: .public) \(status, privacy: .public) dataAvailable=\(dataAvailable) \(progress, privacy: .public)")
+    }
+
     private func handleBecameActive() {
+        if routeController.state.isFrozen { logCaptureProgress("before recovery") }
         // iOS does not guarantee `.ended` (it may never come if the app was suspended during the
         // interruption): the table recovers a stuck suspension on return to the foreground.
         if routeController.send(.appBecameActive) {
@@ -1016,7 +1026,7 @@ public class SharedAudioCapture {
     }
 
     private func handleEngineConfigurationChange() async {
-        Logger.audioCapture.debug("Engine configuration changed")
+        Logger.audioCapture.notice("Engine configuration changed running=\(self.audioEngine?.isRunning == true)")
 
         // If the temporary TTS engine died with the route change, stop it so that its completions
         // fire. It is not part of the capture's life cycle, so the FSM is not involved.
@@ -1490,7 +1500,7 @@ public class SharedAudioCapture {
                 tapPipeline.beginLiveFeed()
 
                 onSpeechStart?()
-                Logger.audioCapture.debug("Speech started (Silero VAD)")
+                Logger.audioCapture.notice("Speech started (Silero VAD)")
 
             case .gracePeriod:
                 // Speech resumed during grace period — cancel timer, back to speaking
@@ -1668,6 +1678,11 @@ public class SharedAudioCapture {
 
         // Discard transcriptions that are only punctuation (noise/echo artifacts)
         let textWithoutPunctuation = finalText.trimmingCharacters(in: .punctuationCharacters.union(.whitespacesAndNewlines))
+        #if os(iOS)
+        if UIApplication.shared.applicationState != .active {
+            Logger.audioCapture.notice("Background transcription usable=\(!textWithoutPunctuation.isEmpty) dataAvailable=\(UIApplication.shared.isProtectedDataAvailable)")
+        }
+        #endif
         if textWithoutPunctuation.isEmpty {
             let durationStr = String(format: "%.2f", duration)
             Logger.audioCapture.debug("Speech discarded (punctuation only, \(durationStr)s): '\(finalText)'")
@@ -2262,6 +2277,9 @@ public class SharedAudioCapture {
 
     public func resumeProcessing() {
         isPaused = false
+        #if os(iOS)
+        if UIApplication.shared.applicationState != .active { logCaptureProgress("resumed") }
+        #endif
         Logger.audioCapture.debug("Processing resumed")
     }
 

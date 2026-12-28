@@ -425,3 +425,38 @@ func TestRegisterPlanStart(t *testing.T) {
 		t.Fatalf("a client's start is the user's, with no session: %v %v", run.StartedBy, run.Owner)
 	}
 }
+
+func TestReadyStepAgentLimit(t *testing.T) {
+	for _, tc := range []struct {
+		settings plans.Settings
+		want     koewire.PlanReadyReason
+	}{
+		{plans.Settings{AgentsPerProject: 1}, koewire.PlanReadyReasonProject},
+		{plans.Settings{AgentsTotal: 1}, koewire.PlanReadyReasonTotal},
+	} {
+		t.Run(string(tc.want), func(t *testing.T) {
+			f := newBuildFixture(t, tc.settings)
+			newRepo(t, f.root, "app", "web")
+			rec := f.launchableSteps(t, "Parallel", "app", "web")
+			f.start(t, rec.Plan.ID)
+			r := f.get(t, rec.Plan.ID)
+			wantReadyReason(t, &r, tc.want)
+		})
+	}
+}
+
+func wantReadyReason(t *testing.T, r *plans.Record, want koewire.PlanReadyReason) {
+	t.Helper()
+	waiting := 0
+	for _, s := range plans.Board(r).Steps {
+		if s.ReadyReason != nil {
+			waiting++
+			if *s.ReadyReason != want {
+				t.Errorf("step %d waits for %s", s.Number, *s.ReadyReason)
+			}
+		}
+	}
+	if waiting != 1 {
+		t.Fatalf("want one waiting step, got %d", waiting)
+	}
+}

@@ -88,21 +88,15 @@ check_version() {
 		die "the version must be semver (1.2.3, 1.2.3-beta.1): $1"
 }
 
-# check_engine <binary> <version> <arch> <where>: `koecode version` says that version, for linux/<arch>. It runs
-# with a throwaway HOME, so it reads no engine's data.
+# The binary report reads no user state. Check the packaged copy as well as the original.
 check_engine() {
-	local bin="$1" want="$2" arch="$3" where="$4" home out line
-	[ -x "$bin" ] || die "no engine in $where ($bin)"
-	home="$(mktemp -d)"
-	# All its output, then the first line: through `head -n 1` the engine could die of SIGPIPE writing its second
-	# line, and pipefail would take that for an engine that does not run.
-	out="$(HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_DATA_HOME="$home/.local/share" \
-		XDG_STATE_HOME="$home/.local/state" "$bin" version)" || die "the engine in $where does not run"
-	line="${out%%$'\n'*}"
-	rm -rf "$home"
-	[[ "$line" == "koecode $want (linux/$arch, "* ]] ||
-		die "the engine in $where says «$line», not koecode $want for linux/$arch"
-	echo "package: $where: $line"
+	local bin="$1" want="$2" arch="$3" where="$4" os=linux
+	if [[ $arch == windows ]]; then os=windows; arch=amd64; fi
+	"$bin" version --json | node -e '
+		const { version, build, os, arch } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+		if (version !== process.argv[1] || build !== Number(process.env.KOE_BUILD_NUMBER) ||
+		    os !== process.argv[2] || arch !== process.argv[3]) process.exit(1);
+	' "$want" "$os" "$arch" || die "wrong engine in $where (expected $want build $KOE_BUILD_NUMBER for $os/$arch)"
 }
 
 # check_copyright <root> <where>
@@ -170,6 +164,8 @@ inside() {
 		export TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
 		echo "package: using a temporary signing key"
 	fi
+	KOE_BUILD_NUMBER="$(node -p "require('../release.json').build")"
+	export KOE_BUILD_NUMBER
 	KOE_ENGINE_VERSION="$engine_version" scripts/build-engine.sh "$triple"
 
 	local config=(--config "{\"version\":\"$version\"}")
@@ -188,7 +184,7 @@ inside() {
 	fi
 	if [[ $arch == windows ]]; then
 		local sidecar="src-tauri/binaries/koecode-$triple.exe"
-		[[ $("$sidecar" version) == "koecode $engine_version "* ]] || die "wrong engine"
+		check_engine "$sidecar" "$engine_version" windows "the sidecar"
 		npx tauri build --ci --no-bundle "${config[@]}"
 		cp "$CARGO_TARGET_DIR/release/koecode-desktop.exe" "$sidecar" "$out/"
 		return
@@ -296,7 +292,7 @@ docker build --platform "linux/$arch" -t "$image" "$desktop/scripts/package"
 # as they are on disk. The CI workflow's paths list those folders too.
 sources() {
 	local f
-	git -C "$root" ls-files -z --cached --others --exclude-standard -- desktop engine protocol apple/Shared/Monaco/Resources apple/Shared/FileExplorer/Resources/FileIcons apple/Shared/Assets.xcassets/Guide apple/Shared/Assets.xcassets/koecode-icon.imageset assets/guide assets/agents assets/signed assets/pro assets/mobile-apps assets/project-icons assets/home assets/panel-layout assets/texts |
+	git -C "$root" ls-files -z --cached --others --exclude-standard -- release.json desktop engine protocol apple/Shared/Monaco/Resources apple/Shared/FileExplorer/Resources/FileIcons apple/Shared/Assets.xcassets/Guide apple/Shared/Assets.xcassets/koecode-icon.imageset assets/guide assets/agents assets/signed assets/pro assets/mobile-apps assets/project-icons assets/home assets/panel-layout assets/texts |
 		while IFS= read -r -d '' f; do
 			if [ -f "$root/$f" ]; then printf '%s\0' "$f"; fi
 		done

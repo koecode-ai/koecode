@@ -48,7 +48,17 @@ final class EngineAgentDouble: EngineAgentRegistering, @unchecked Sendable {
     var unregisterCalls: Int { lock.withLock { _unregisterCalls } }
     var openLoginItemsCalls: Int { lock.withLock { _openLoginItemsCalls } }
     var startCalls: Int { lock.withLock { _startCalls } }
-    func startIfNeeded() async throws { lock.withLock { _startCalls += 1 } }
+    private var _startPID: pid_t?
+    var startPID: pid_t? {
+        get { lock.withLock { _startPID } }
+        set { lock.withLock { _startPID = newValue } }
+    }
+    func startIfNeeded() async throws -> pid_t? {
+        lock.withLock {
+            _startCalls += 1
+            return _startPID
+        }
+    }
     var restartCalls: Int { lock.withLock { _restartCalls } }
 
     /// What `restartRunningEngine()` does besides counting (a test playing launchd restarts

@@ -433,6 +433,7 @@ func (e *engine) openServer(st *starting) error {
 		EngineName:    e.name,
 		Names:         e.names,
 		EngineVersion: version,
+		EngineBuild:   engineBuild(),
 		Machine:       engineMachine(platform.ReadHasBattery, e.log),
 		Hostname:      st.hostname,
 		SessionOf:     sessionOf,

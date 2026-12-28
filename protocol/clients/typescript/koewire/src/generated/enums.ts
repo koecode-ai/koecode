@@ -2187,6 +2187,55 @@ export const PlanOwnerKind = enumeration<PlanOwnerKind>()(
 );
 
 /**
+ * The def PlanReadyReason. A value this version does not know is kept as it came (an `UnknownEnumValue`).
+ *
+ * Why a ready step waits. Project and total are agent limits, preparing and busy refer to its working copy, load to the engine machine and disk to temporary disk pressure. Other values describe the agent hold. Readers fall back to the ready label for unknown values.
+ */
+export type PlanReadyReason =
+  | "preparing"
+  | "busy"
+  | "project"
+  | "total"
+  | "load"
+  | "disk"
+  | "network"
+  | "quota"
+  | "service"
+  | "credentials"
+  | "unavailable"
+  | UnknownEnumValue<"PlanReadyReason">;
+
+/** The values of {@link PlanReadyReason}, its codec, and one constant per value. */
+export const PlanReadyReason = enumeration<PlanReadyReason>()(
+  [
+    "preparing",
+    "busy",
+    "project",
+    "total",
+    "load",
+    "disk",
+    "network",
+    "quota",
+    "service",
+    "credentials",
+    "unavailable",
+  ],
+  {
+    Preparing: "preparing",
+    Busy: "busy",
+    Project: "project",
+    Total: "total",
+    Load: "load",
+    Disk: "disk",
+    Network: "network",
+    Quota: "quota",
+    Service: "service",
+    Credentials: "credentials",
+    Unavailable: "unavailable",
+  },
+);
+
+/**
  * The def PlanStatus. A value this version does not know is kept as it came (an `UnknownEnumValue`).
  *
  * Where a plan is in its lifecycle. Open plans are `drafting`, `running`, `paused` and `needs_attention`; launched ones (`running`, `paused`, `needs_attention`) hold their folders.

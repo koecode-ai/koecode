@@ -207,7 +207,7 @@ function StepFacts({ engineId, plan, tree, node }: { engineId: string; plan: Pla
   const addedBy = addedByText(t, step, tree);
   return (
     <div className="koe-plan-step-facts">
-      <Pill tint={badge.tint} data-step-badge="">
+      <Pill tint={badge.tint} data-step-badge="" data-ready-reason={step.readyReason}>
         {badge.text}
       </Pill>
       {spent !== undefined ? (

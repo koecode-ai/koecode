@@ -467,6 +467,7 @@ Every frame is `{type, seq?, ...fields}`; the pages list the fields. Only events
 | [PlanLane](defs/PlanLane.md) | object | A working copy of its own inside a plan's workspace: the worktree of a step with `workspace`. |
 | [PlanModelOption](defs/PlanModelOption.md) | object | A model an agent accepts, for its plans' agents (`PlanStep.model`) and its sessions (`CatalogAgent.models`), or an effort level (`CatalogAgent.efforts`). |
 | [PlanOwnerKind](defs/PlanOwnerKind.md) | string enum | Who owns a launched plan (`PlanRunInfo.owner`): the one its events are for. |
+| [PlanReadyReason](defs/PlanReadyReason.md) | string enum | Why a ready step waits. |
 | [PlanRunInfo](defs/PlanRunInfo.md) | object | Set when a plan is started: its branch and worktrees. |
 | [PlanSpend](defs/PlanSpend.md) | object | What the agents of a plan made of steps spent so far, added up over its steps. |
 | [PlanStatus](defs/PlanStatus.md) | string enum | Where a plan is in its lifecycle. |

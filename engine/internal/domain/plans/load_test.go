@@ -12,6 +12,7 @@ import (
 
 	"koecode.ai/engine/internal/domain/plans"
 	"koecode.ai/engine/internal/platform"
+	"koecode.ai/engine/internal/wire/koewire"
 )
 
 // fakeLoad is a machine load the test sets.
@@ -69,6 +70,12 @@ func TestLoadGuard(t *testing.T) {
 		f.runs.Pump(rec.Plan.ID)
 		f.runs.Wait()
 	}
+	current := f.get(t, rec.Plan.ID)
+	step := plans.Board(&current).Steps[0]
+	detail, ok := plans.BoardStep(&current, step.ID)
+	if !ok || step.ReadyReason == nil || *step.ReadyReason != koewire.PlanReadyReasonLoad || detail.ReadyReason == nil || *detail.ReadyReason != *step.ReadyReason {
+		t.Fatalf("missing load reason on board or detail: %+v", step)
+	}
 	// Under the stop threshold but not the resume one: it still waits.
 	load.set(2.5, 1.0, 100)
 	pump(11 * time.Second)
@@ -81,9 +88,13 @@ func TestLoadGuard(t *testing.T) {
 	if len(f.running()) != 0 {
 		t.Fatal("an agent started with the ports nearly used up")
 	}
+	f.upserts(t)
 	before := len(f.eventKinds())
 	for range 6 {
 		pump(31 * time.Minute)
+	}
+	if got := f.upserts(t); len(got) != 0 {
+		t.Fatalf("unchanged wait republished %d times", len(got))
 	}
 	if got := f.eventKinds(); len(got) != before || f.countEvents(plans.RunLoadWait) != 1 {
 		t.Fatalf("a wait of hours brought events: %v", got)
@@ -93,6 +104,10 @@ func TestLoadGuard(t *testing.T) {
 	pump(11 * time.Second)
 	if len(f.running()) != 1 {
 		t.Fatalf("%d agents run once the load dropped", len(f.running()))
+	}
+	current = f.get(t, rec.Plan.ID)
+	if plans.Board(&current).Steps[0].ReadyReason != nil {
+		t.Fatal("running step still waiting")
 	}
 	if f.countEvents(plans.RunLoadResumed) != 1 {
 		t.Fatalf("events %v", f.eventKinds())

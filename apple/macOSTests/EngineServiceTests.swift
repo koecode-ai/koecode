@@ -153,6 +153,25 @@ final class EngineServiceTests: XCTestCase {
         XCTAssertEqual(service.launchedPIDs.count, 2)
     }
 
+    func testStartDemandDuringCleanAgentExit() async throws {
+        let harness = try harnessFolders()
+        let agent = EngineAgentDouble(status: .enabled)
+        // A separate harness keeps the old PID alive without a listener on the
+        // socket being reopened, just as between listener close and process exit.
+        let old = try harnessFolders()
+        try old.start()
+        agent.startPID = old.pid
+        let service = makeService(on: harness, agent: agent, timing: fastServiceTiming)
+        let opening = Task { try await service.engine() }
+        try await waitUntil(5, "initial demand") { agent.startCalls == 1 }
+        XCTAssertEqual(try old.stop(), .exited(0))
+        try await waitUntil(5, "new demand after exit") { agent.startCalls == 2 }
+        try harness.start()
+        _ = try await opening.value
+        XCTAssertEqual(agent.startCalls, 2)
+        XCTAssertEqual(agent.restartCalls, 0)
+    }
+
     func testCleanAgentExitRequestsLaunchAndRetryCanRecover() async throws {
         let harness = try harnessFolders()
         try harness.start()

@@ -58,5 +58,5 @@ if [ "$triple" != "$host" ] || [ "$goos" != darwin ]; then
 	env+=(CGO_ENABLED=0)
 fi
 
-(cd "$daemon" && env "${env[@]}" go build -trimpath -ldflags "-X main.version=$version" -o "$out" ./cmd/koecode)
+(cd "$daemon" && env "${env[@]}" go build -trimpath -ldflags "-X main.version=$version -X main.appBuild=${KOE_BUILD_NUMBER:-}" -o "$out" ./cmd/koecode)
 echo "$out"

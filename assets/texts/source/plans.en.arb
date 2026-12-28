@@ -689,6 +689,50 @@
       "what": {"type": "string"}
     }
   },
+  "plan_step_ready_busy": "Copy in use. Starts automatically",
+  "@plan_step_ready_busy": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_credentials": "Agent needs sign-in",
+  "@plan_step_ready_credentials": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_disk": "Waiting for disk space. Starts automatically",
+  "@plan_step_ready_disk": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_load": "The computer is under heavy load. Starts automatically",
+  "@plan_step_ready_load": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_network": "Agent offline. Starts automatically",
+  "@plan_step_ready_network": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_preparing": "Preparing copy. Starts automatically",
+  "@plan_step_ready_preparing": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_project": "Project agent limit. Starts automatically",
+  "@plan_step_ready_project": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_quota": "Agent out of quota. Starts automatically",
+  "@plan_step_ready_quota": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_service": "Service unavailable. Starts automatically",
+  "@plan_step_ready_service": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_total": "Overall agent limit. Starts automatically",
+  "@plan_step_ready_total": {
+    "description": "Why a ready step is waiting."
+  },
+  "plan_step_ready_unavailable": "Agent unavailable",
+  "@plan_step_ready_unavailable": {
+    "description": "Why a ready step is waiting."
+  },
   "plan_step_relaunched": "Its agent was cut off and launched again once",
   "plan_step_request_changes": "Request changes",
   "@plan_step_request_changes": {

@@ -28,7 +28,7 @@ mod update_plugin;
 use std::sync::{Arc, OnceLock};
 
 pub use autostart::{Autostart, AutostartChange, AutostartControl};
-pub use engine_copy::{engine_version, ensure_stable_copy, parse_version_output, CopyOutcome};
+pub use engine_copy::{engine_version, ensure_stable_copy, CopyOutcome, EngineVersion};
 pub use host::{Host, Package};
 pub use linger::{Linger, LingerChange, LingerControl, LingerUnavailable};
 pub use runner::{Invocation, RunOutput, Runner, SystemRunner};

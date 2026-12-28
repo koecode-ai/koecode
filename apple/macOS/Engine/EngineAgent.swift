@@ -24,7 +24,7 @@ nonisolated protocol EngineAgentRegistering: AnyObject, Sendable {
     func register() throws
     func unregister() async throws
     func openSystemSettingsLoginItems()
-    func startIfNeeded() async throws
+    func startIfNeeded() async throws -> pid_t?
     /// Stops the engine launchd runs and starts it again from the plist's binary (the
     /// bundle's): how an engine that shares no protocol line with the app gets replaced.
     func restartRunningEngine() async throws
@@ -65,7 +65,7 @@ nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Se
         let description: String
     }
 
-    func startIfNeeded() async throws {
+    func startIfNeeded() async throws -> pid_t? {
         try await kickstart(replacing: false)
     }
 
@@ -73,16 +73,17 @@ nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Se
     /// binary its plist names, without waiting for `KeepAlive` (an engine stopped with
     /// SIGTERM exits 0, which `SuccessfulExit: false` would not restart).
     func restartRunningEngine() async throws {
-        try await kickstart(replacing: true)
+        _ = try await kickstart(replacing: true)
     }
 
-    private func kickstart(replacing: Bool) async throws {
+    private func kickstart(replacing: Bool) async throws -> pid_t? {
+        let output = Pipe()
         let target = "gui/\(getuid())/\(Self.label)"
         let status: Int32 = try await withCheckedThrowingContinuation { continuation in
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/bin/launchctl")
-            process.arguments = replacing ? ["kickstart", "-k", target] : ["kickstart", target]
-            process.standardOutput = FileHandle.nullDevice
+            process.arguments = replacing ? ["kickstart", "-k", target] : ["kickstart", "-p", target]
+            process.standardOutput = output
             process.standardError = FileHandle.nullDevice
             process.terminationHandler = { continuation.resume(returning: $0.terminationStatus) }
             do {
@@ -92,6 +93,11 @@ nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Se
             }
         }
         guard status == 0 else { throw RestartFailure(description: "launchctl kickstart exited \(status)") }
+        // -p reports the PID even when the job was already running.
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        guard let pid = pid_t(String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)),
+              pid > 0 else { return nil }
+        return pid
     }
 }
 
@@ -104,7 +110,7 @@ nonisolated final class AbsentEngineAgent: EngineAgentRegistering {
     func register() throws { throw Failure.notAvailable }
     func unregister() async throws {}
     func openSystemSettingsLoginItems() {}
-    func startIfNeeded() async throws { throw Failure.notAvailable }
+    func startIfNeeded() async throws -> pid_t? { throw Failure.notAvailable }
     func restartRunningEngine() async throws { throw Failure.notAvailable }
 }
 

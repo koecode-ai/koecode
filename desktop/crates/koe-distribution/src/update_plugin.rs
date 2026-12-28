@@ -66,6 +66,29 @@ pub(crate) fn update_error(error: &Error) -> UpdateError {
     }
 }
 
+fn updater_plugin(build: Option<u64>) -> tauri_plugin_updater::Builder {
+    let builder = tauri_plugin_updater::Builder::new();
+    let Some(build) = build else { return builder };
+    builder.default_version_comparator(move |current, release| {
+        match release.version.cmp_precedence(&current) {
+            std::cmp::Ordering::Equal => release
+                .version
+                .build
+                .as_str()
+                .parse::<u64>()
+                .is_ok_and(|n| n > build),
+            ordering => ordering.is_gt(),
+        }
+    })
+}
+
+fn display_version(version: &str) -> String {
+    match version.split_once('+') {
+        Some((version, build)) => format!("{version} ({build})"),
+        None => version.to_owned(),
+    }
+}
+
 /// The new version the last check found, and its package once it is downloaded.
 #[derive(Clone)]
 struct Pending {
@@ -116,7 +139,13 @@ impl Updates {
         let mut started = self.started.lock().unwrap();
         if !*started {
             // Not in the plugin's setup: Tauri holds its list of plugins while it sets them up.
-            if let Err(error) = app.plugin(tauri_plugin_updater::Builder::new().build()) {
+            if let Err(error) = app.plugin(
+                updater_plugin(
+                    option_env!("KOE_BUILD_NUMBER")
+                        .map(|n| n.parse().expect("invalid release build")),
+                )
+                .build(),
+            ) {
                 eprintln!("koe-distribution: the updater could not start: {error}");
                 status.enabled = false;
                 status.off = Some(UpdatesOff::UpdaterFailed);
@@ -140,7 +169,7 @@ impl Updates {
         match found {
             Ok(Some(update)) => {
                 let outcome = CheckOutcome::Available {
-                    version: update.version.clone(),
+                    version: display_version(&update.version),
                     current: update.current_version.clone(),
                     notes: update.body.clone().filter(|notes| !notes.trim().is_empty()),
                 };
@@ -254,6 +283,63 @@ async fn download<R: Runtime>(app: &AppHandle<R>, update: &Update) -> Result<Vec
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Signed with a throwaway Tauri CLI key and --app-version 3.0.0+30005.
+    // restore_update uses the same release selection as check and requires a signed version.
+    #[cfg(feature = "test-updates")]
+    #[test]
+    fn signed_build_upgrades_legacy_and_numbered_apps() {
+        use serde_json::json;
+        use tauri::test::{mock_builder, mock_context, noop_assets};
+        let dir = tempfile::tempdir().unwrap();
+        let executable = dir.path().join("app.AppImage");
+        let mut package = [0; 64];
+        package[..4].copy_from_slice(b"\x7fELF");
+        for build in [None, Some(30004), Some(30005), Some(30006)] {
+            let mut context = mock_context(noop_assets());
+            context.package_info_mut().version = "3.0.0".parse().unwrap();
+            context.config_mut().plugins.0.insert("updater".into(), json!({
+                "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERGQTQzNDgzRkE4M0NGQjYKUldTMno0UDZnelNrM3hEQzJKZlNQU2tLSEIwL25mVStXOW5DSU5hRUFMaG5pU0hrQ0dneWF6M0UK",
+                "requireSignedVersion": true,
+                "endpoints": ["https://example.invalid/latest.json"]
+            }));
+            let app = mock_builder()
+                .plugin(updater_plugin(build).build())
+                .build(context)
+                .unwrap();
+            let updater = app
+                .updater_builder()
+                .target("test")
+                .executable_path(&executable)
+                .build()
+                .unwrap();
+            let offered = |version: &str| {
+                updater.restore_update(json!({
+                "version": version,
+                "platforms": {"test": {"url": "https://example.invalid/package", "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMno0UDZnelNrMzVVMVl4dHhQRGI3T0UvOTVEMGh3K051MFA5OXRka2N6YXZtTXppM1R6M3V5TVNNdzBDY2h0VFhxZGl6TDc3RU53MWJHKzBMMVdXRmsyUlluNUNGSGdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDczMzczCWZpbGU6cGFja2FnZQl2ZXJzaW9uOjMuMC4wKzMwMDA1CllXdkxmMUl4M0NnSnMyWDZrdUZNZ3BSajNHRlVpSUFUR3hzN2RnSm1kUDIzYW5XS1RHbXJFZi9rNC9jR0UwUWtBZDlqYVNVNnl2bDNGYmNmNW9aQ0NBPT0K"}}
+            })).unwrap()
+            };
+            assert!(offered("2.9.9+99999").is_none());
+            assert!(offered("3.0.0").is_none());
+            assert!(offered("3.0.1+1").is_some());
+            let update = offered("3.0.0+30005");
+            assert_eq!(update.is_some(), build.unwrap_or_default() < 30005);
+            if let Some(update) = update {
+                update.verify(&package).unwrap();
+                #[cfg(target_os = "linux")]
+                {
+                    std::fs::write(&executable, b"old image").unwrap();
+                    update.install(package).unwrap();
+                    assert_eq!(std::fs::read(&executable).unwrap(), package);
+                }
+                assert_eq!(display_version(&update.version), "3.0.0 (30005)");
+            }
+            assert!(matches!(
+                offered("3.0.0+30007").unwrap().verify(&package),
+                Err(Error::SignedVersionMismatch { .. })
+            ));
+        }
+    }
 
     #[test]
     fn errors_are_told_as_the_user_understands_them() {

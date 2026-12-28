@@ -91,7 +91,7 @@ final class EngineService {
     @ObservationIgnored var voiceHandoff: MacVoiceHandoff?
 
     /// The bundle's engine version (`koecode version`), read once per run.
-    @ObservationIgnored private var bundleVersionProbe: Task<String?, Never>?
+    @ObservationIgnored private var bundleVersionProbe: Task<EngineVersions.Binary?, Never>?
     /// The (engine, bundle) version pairs `restart_when_idle` went out for: once per pair in
     /// each run of the app, so a reconnection to the same engine does not ask again.
     @ObservationIgnored private var restartRequestedFor: Set<VersionPair> = []
@@ -243,6 +243,9 @@ final class EngineService {
         guard !isShutDown, state.isConnected, let client else { throw EngineRPCError.notConnected }
         stoppingForGood = true
         let child = runMode == .child ? self.child : nil
+        // The listener closes before sessions finish. Remember the process while
+        // LOCAL_PEERPID is still available, before asking it to shut down.
+        let peer = child == nil ? await EngineSocketProbe.peerPIDOffMain(configuration.socketPath) : nil
         Logger.engine.info("Stopping the engine and its sessions («Quit and stop the sessions»)")
         do {
             _ = try await client.call(RPCMethods.EngineShutdown.self, .init(), timeout: .seconds(10))
@@ -259,7 +262,12 @@ final class EngineService {
             return
         }
         let deadline = ContinuousClock.now + timeout
-        while ContinuousClock.now < deadline, await EngineSocketProbe.acceptsOffMain(configuration.socketPath) {
+        while ContinuousClock.now < deadline && !Task.isCancelled {
+            if let peer {
+                if Darwin.kill(peer, 0) == -1 && errno == ESRCH { return }
+            } else if !(await EngineSocketProbe.acceptsOffMain(configuration.socketPath)) {
+                return
+            }
             try? await Task.sleep(for: configuration.timing.readyPollInterval)
         }
     }
@@ -367,19 +375,25 @@ final class EngineService {
     /// throttle can hold a relaunch for 10 s).
     private func bringUpAgent() async throws -> EngineClient {
         showStarting(.agent)
-        // SuccessfulExit:false leaves a cleanly stopped agent down. A plain kickstart
-        // also handles Retry without replacing a process already returning on its own.
-        if !(await EngineSocketProbe.acceptsOffMain(configuration.socketPath)) {
-            try checkNotShutDown()
-            try? await configuration.agent.startIfNeeded()
-        }
         let deadline = ContinuousClock.now + configuration.timing.readyTimeout
+        var requested = false
+        var requestedPID: pid_t?
         while true {
             try checkNotShutDown()
             let inTime = ContinuousClock.now < deadline
             if await EngineSocketProbe.acceptsOffMain(configuration.socketPath) {
                 try checkNotShutDown()
                 if let client = try await connect(mode: .agent, child: nil, retry: inTime) { return client }
+            } else if !requested {
+                try checkNotShutDown()
+                requested = true
+                requestedPID = try? await configuration.agent.startIfNeeded()
+            } else if let pid = requestedPID, Darwin.kill(pid, 0) == -1, errno == ESRCH {
+                // launchd can satisfy kickstart with the process still shutting down.
+                // SuccessfulExit:false leaves it down. Renew demand once after it exits.
+                try checkNotShutDown()
+                requestedPID = nil
+                _ = try? await configuration.agent.startIfNeeded()
             }
             guard inTime else {
                 await client?.disconnect()
@@ -520,7 +534,7 @@ final class EngineService {
     }
 
     private static func runInfo(mode: EngineRunMode, _ info: EngineConnectionInfo) -> EngineRunInfo {
-        EngineRunInfo(mode: mode, engineVersion: info.engineAppVersion,
+        EngineRunInfo(mode: mode, engineVersion: info.engineAppVersion, engineBuild: info.engine.engineBuild,
                       engineProtocol: EngineProtocolRange(min: Int(info.authStatus.minProtocolVersion),
                                                           max: Int(info.authStatus.protocolVersion)),
                       engineID: info.engineID, bootID: info.bootID)
@@ -529,8 +543,8 @@ final class EngineService {
     // MARK: Versions
 
     private nonisolated struct VersionPair: Hashable {
-        let engine: String
-        let bundle: String
+        let engine: EngineVersions.Binary
+        let bundle: EngineVersions.Binary
     }
 
     /// Raised inside a bring-up when the engine is older than the app's protocol and has not
@@ -615,12 +629,10 @@ final class EngineService {
         Darwin.kill(pid, SIGKILL)
     }
 
-    /// The bundle's engine version: injected, or the first line of `<binary> version`, read
-    /// once per run off the main actor.
-    func bundleEngineVersion() async -> String? {
+    func bundleEngineVersion() async -> EngineVersions.Binary? {
         switch configuration.bundleVersion {
         case .fixed(let version):
-            return version
+            return .init(version: version, build: nil)
         case .probe:
             let probe = bundleVersionProbe ?? {
                 let binary = configuration.binary
@@ -637,15 +649,16 @@ final class EngineService {
 
     /// An engine older than the bundle's binary is asked, without `force`, to
     /// restart once idle (launchd or this service then runs the bundle's binary); once per
-    /// (engine, bundle) pair in each run, nothing when the versions are equal.
+    /// (engine, bundle) pair in each run, including both build numbers.
     private func restartIfOlderThanBundle(_ info: EngineRunInfo, client: EngineClient) {
         if restartWaitBootID != info.bootID { restartWaitsForIdle = false }
         Task { [weak self] in
             guard let self, let bundle = await self.bundleEngineVersion(), !self.isShutDown,
-                  EngineVersions.isEngine(info.engineVersion, olderThan: bundle) else { return }
-            let pair = VersionPair(engine: info.engineVersion, bundle: bundle)
+                  EngineVersions.isEngine(info.engineVersion, olderThan: bundle.version,
+                                          runningBuild: info.engineBuild, bundleBuild: bundle.build) else { return }
+            let pair = VersionPair(engine: .init(version: info.engineVersion, build: info.engineBuild), bundle: bundle)
             guard self.restartRequestedFor.insert(pair).inserted else { return }
-            Logger.engine.info("Engine \(info.engineVersion, privacy: .public) is older than the bundle's \(bundle, privacy: .public): restart when idle")
+            Logger.engine.info("Engine \(info.engineVersion, privacy: .public) is older than the bundle's \(bundle.version, privacy: .public): restart when idle")
             do {
                 let result = try await client.call(RPCMethods.EngineRestartWhenIdle.self, .init(), timeout: .seconds(10))
                 if result.outcome == .scheduled { self.restartWaits(bootID: info.bootID) }

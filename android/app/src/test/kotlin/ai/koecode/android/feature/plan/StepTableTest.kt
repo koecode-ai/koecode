@@ -7,6 +7,7 @@ import ai.koecode.koewire.Plan
 import ai.koecode.koewire.PlanApproval
 import ai.koecode.koewire.PlanFindingCounts
 import ai.koecode.koewire.PlanOwnerKind
+import ai.koecode.koewire.PlanReadyReason
 import ai.koecode.koewire.PlanRunInfo
 import ai.koecode.koewire.PlanStatus
 import ai.koecode.koewire.PlanStep
@@ -28,6 +29,12 @@ import org.junit.Test
 /** What each row of the plan's table says and draws, over a long invented plan ([LongPlan]) and over the cases it has not. */
 class StepTableTest {
     private val texts = TestPlanTexts.spanish
+
+    @Test
+    fun readyReason() {
+        assertEquals("El equipo va muy cargado. Empezará solo", texts.state(StepState.Ready, PlanReadyReason.Load))
+        assertEquals(texts.state(StepState.Ready), texts.state(StepState.Ready, PlanReadyReason.Unknown("later")))
+    }
 
     private fun long(moment: LongPlan.Moment = LongPlan.Moment.Running, status: PlanStatus? = null, owner: PlanOwnerKind? = PlanOwnerKind.User): Plan {
         val plan = LongPlan.plan("p", moment, NOW)

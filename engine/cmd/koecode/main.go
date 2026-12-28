@@ -8,11 +8,13 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"runtime"
+	"strconv"
 
 	"koecode.ai/engine/internal/identity"
 	"koecode.ai/engine/internal/platform"
@@ -23,6 +25,17 @@ import (
 
 // version is set at build time with -ldflags "-X main.version=…".
 var version = "dev"
+
+// Only engines packaged with an app receive a build number.
+var appBuild string
+
+func engineBuild() *int64 {
+	n, err := strconv.ParseInt(appBuild, 10, 64)
+	if err != nil || n <= 0 {
+		return nil
+	}
+	return &n
+}
 
 // command is one subcommand of the binary.
 type command struct {
@@ -194,8 +207,20 @@ func usage(w io.Writer) {
 func versionCommand(env *cliEnv, args []string) int {
 	var o localFlags
 	fs := newLocalFlagSet(env, "version", &o)
+	asJSON := fs.Bool("json", false, "Report binary version and optional app build without reading user data")
 	if fs.Parse(args) != nil || !noArgs(env, fs) {
 		return 2
+	}
+	if *asJSON {
+		if err := json.NewEncoder(env.stdout).Encode(struct {
+			Version string `json:"version"`
+			OS      string `json:"os"`
+			Arch    string `json:"arch"`
+			Build   *int64 `json:"build,omitempty"`
+		}{version, runtime.GOOS, runtime.GOARCH, engineBuild()}); err != nil {
+			return failWith(env, err)
+		}
+		return 0
 	}
 	fmt.Fprintf(env.stdout, "koecode %s (%s/%s, protocol %d (min %d))\n", version, runtime.GOOS, runtime.GOARCH, koewire.ProtocolVersion, koewire.MinProtocolVersion)
 	dirs, err := dataDirs(o.dataDir, false)

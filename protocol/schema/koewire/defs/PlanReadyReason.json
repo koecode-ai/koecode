@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://koecode.ai/schema/p5/defs/PlanReadyReason.json",
+  "title": "PlanReadyReason",
+  "description": "Why a ready step waits. Project and total are agent limits, preparing and busy refer to its working copy, load to the engine machine and disk to temporary disk pressure. Other values describe the agent hold. Readers fall back to the ready label for unknown values.",
+  "type": "string",
+  "enum": [
+    "preparing",
+    "busy",
+    "project",
+    "total",
+    "load",
+    "disk",
+    "network",
+    "quota",
+    "service",
+    "credentials",
+    "unavailable"
+  ]
+}

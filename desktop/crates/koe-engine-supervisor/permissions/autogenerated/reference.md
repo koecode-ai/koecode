@@ -6,6 +6,7 @@ The state of the app's own engine and asking for it to be adopted or started.
 
 - `allow-status`
 - `allow-ensure`
+- `allow-wait-for-stop`
 
 ## Permission Table
 
@@ -64,6 +65,32 @@ Enables the status command without any pre-configured scope.
 <td>
 
 Denies the status command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`koe-engine-supervisor:allow-wait-for-stop`
+
+</td>
+<td>
+
+Enables the wait_for_stop command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`koe-engine-supervisor:deny-wait-for-stop`
+
+</td>
+<td>
+
+Denies the wait_for_stop command without any pre-configured scope.
 
 </td>
 </tr>

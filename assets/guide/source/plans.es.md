@@ -42,6 +42,8 @@ Un plan de Koe no te pide nada con tarjetas: sus pasos parados dicen **Espera a 
 
 **Pasos** es la tabla del plan. Cada paso lleva su número, su tipo (**Contrato**, **Construcción**, **Revisión**, **Corrección**…), su agente y su modelo, su estado y su tiempo: lo que tardó, o lo que lleva. Una revisión dice también si pasa y cuánto encontró.
 
+Si un paso está listo y espera, su estado dice por qué. Ábrelo para leer el texto completo. Empezará solo cuando estén disponibles su copia, un agente o los recursos del equipo que ejecuta el motor. Si el plan se pausa o un agente necesita que inicies sesión, sigue el aviso del plan.
+
 El agente y el modelo se ven desde antes de lanzar el plan: en gris, los previstos, que cambian si cambias los ajustes; en color normal, los que ya hicieron el paso. **Predeterminado** es que nadie eligió modelo y el agente usa el suyo.
 
 - **Plegar y desplegar.** Los bloques empiezan plegados y dicen cuántos de sus pasos están hechos. Pulsa un bloque por su flecha ![](sf:chevron.right) para ver sus pasos, o **Desplegar todo** para verlos todos.

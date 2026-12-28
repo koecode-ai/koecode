@@ -5,6 +5,8 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -17,6 +19,22 @@ func runCLI(args ...string) (code int, stdout, stderr string) {
 	env := &cliEnv{hooks: testHooks, stdin: strings.NewReader(""), stdout: &out, stderr: &errb}
 	code = dispatch(env, args)
 	return code, out.String(), errb.String()
+}
+
+func TestVersionJSON(t *testing.T) {
+	defer func(old string) { appBuild = old }(appBuild)
+	for _, build := range []string{"", "30005"} {
+		appBuild = build
+		code, out, _ := runCLI("version", "--json")
+		var report struct {
+			Version, OS, Arch string
+			Build             json.Number
+		}
+		if code != 0 || json.Unmarshal([]byte(out), &report) != nil || report.Version != "dev" ||
+			report.OS != runtime.GOOS || report.Arch != runtime.GOARCH || report.Build.String() != build {
+			t.Fatalf("build %q: %d %q", build, code, out)
+		}
+	}
 }
 
 func TestVersion(t *testing.T) {

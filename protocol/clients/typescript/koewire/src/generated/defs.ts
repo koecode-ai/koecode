@@ -5,7 +5,7 @@
 
 import { C, type Codec, struct } from "../convert";
 import { KoeValue } from "../value";
-import { AgentAutoKind, AgentLogin, AgentOrigin, AgentProvider, AgentSettingsField, AlertFamily, AlertReason, AlertReplyKind, AnnouncementState, ApnsEnvironment, AutonomyLogKind, AutonomyLogOutcome, ChatItemKind, ChatPeerKind, ChatPermissionOutcome, ChatPlanEntryPriority, ChatPlanEntryStatus, ChatStatusCode, ChatToolKind, ChatToolState, ChatUserDelivery, ClientKind, DecisionAnswerKind, DecisionCloserKind, DecisionKind, DecisionStatus, DecisionUrgency, DeviceCapability, DeviceRoute, DirectAddressKind, EngineColor, EngineKind, EngineUpdateErrorKind, EngineUpdateRollbackReason, KnowledgeAuthor, KnowledgeKind, KnowledgeScope, KoeAgentState, LegacyImportArea, MachineKind, McpApproval, McpContentType, McpServerOrigin, McpTransport, PermissionMode, PermissionOptionKind, PlanApproval, PlanCheckLevel, PlanFindingKind, PlanHoldCause, PlanOwnerKind, PlanStatus, PlanStepKind, PlanStepMode, PlanStepStatus, PlanStopAnswer, PlanStopReason, ProcessWarningCode, ProjectProcessState, ProviderCapability, PushProvider, QuestionRoute, QueueEntryKind, QueueSenderKind, QueueWaiting, RelayKind, RemoteState, RpcErrorCode, SessionActivity, SessionBlockReason, SessionKind, SessionKoeFootprint, SessionRole, SessionState, SessionStatus, SessionWaitKind, TaskPriority, TaskStatus, TcpState, ToolApproval, TurnOrigin, UsageSource, WaitSignal } from "./enums";
+import { AgentAutoKind, AgentLogin, AgentOrigin, AgentProvider, AgentSettingsField, AlertFamily, AlertReason, AlertReplyKind, AnnouncementState, ApnsEnvironment, AutonomyLogKind, AutonomyLogOutcome, ChatItemKind, ChatPeerKind, ChatPermissionOutcome, ChatPlanEntryPriority, ChatPlanEntryStatus, ChatStatusCode, ChatToolKind, ChatToolState, ChatUserDelivery, ClientKind, DecisionAnswerKind, DecisionCloserKind, DecisionKind, DecisionStatus, DecisionUrgency, DeviceCapability, DeviceRoute, DirectAddressKind, EngineColor, EngineKind, EngineUpdateErrorKind, EngineUpdateRollbackReason, KnowledgeAuthor, KnowledgeKind, KnowledgeScope, KoeAgentState, LegacyImportArea, MachineKind, McpApproval, McpContentType, McpServerOrigin, McpTransport, PermissionMode, PermissionOptionKind, PlanApproval, PlanCheckLevel, PlanFindingKind, PlanHoldCause, PlanOwnerKind, PlanReadyReason, PlanStatus, PlanStepKind, PlanStepMode, PlanStepStatus, PlanStopAnswer, PlanStopReason, ProcessWarningCode, ProjectProcessState, ProviderCapability, PushProvider, QuestionRoute, QueueEntryKind, QueueSenderKind, QueueWaiting, RelayKind, RemoteState, RpcErrorCode, SessionActivity, SessionBlockReason, SessionKind, SessionKoeFootprint, SessionRole, SessionState, SessionStatus, SessionWaitKind, TaskPriority, TaskStatus, TcpState, ToolApproval, TurnOrigin, UsageSource, WaitSignal } from "./enums";
 
 /**
  * The def AgentConfig.
@@ -1822,6 +1822,10 @@ export interface EngineInfo {
    */
   readonly machine?: MachineKind;
   /**
+   * Build number of an app-bundled engine, when available.
+   */
+  readonly engineBuild?: number;
+  /**
    * Engine version.
    * (required)
    */
@@ -1837,6 +1841,7 @@ export const EngineInfo: Codec<EngineInfo> = struct<EngineInfo>(() => [
   ["os", "os", true, C.string],
   ["arch", "arch", true, C.string],
   ["machine", "machine", false, MachineKind],
+  ["engine_build", "engineBuild", false, C.int],
   ["engine_version", "engineVersion", true, C.string],
 ]);
 
@@ -3403,6 +3408,10 @@ export interface PlanStep {
    */
   readonly hasContract?: boolean;
   /**
+   * Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting.
+   */
+  readonly readyReason?: PlanReadyReason;
+  /**
    * Derived when sent: always present in what the engine sends, never stored.
    */
   readonly status?: PlanStepStatus;
@@ -3449,6 +3458,7 @@ export const PlanStep: Codec<PlanStep> = struct<PlanStep>(() => [
   ["handoff", "handoff", false, PlanHandoff],
   ["verdict", "verdict", false, PlanStepVerdict],
   ["has_contract", "hasContract", false, C.bool],
+  ["ready_reason", "readyReason", false, PlanReadyReason],
   ["status", "status", false, PlanStepStatus],
   ["added_by", "addedBy", false, C.string],
 ]);

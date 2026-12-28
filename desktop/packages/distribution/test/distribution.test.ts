@@ -48,7 +48,7 @@ describe("TauriDistribution", () => {
   it("calls the plugin's commands with their arguments", async () => {
     const fake = ipc({
       "plugin:koe-distribution|engine_service": { mode: "service" },
-      "plugin:koe-distribution|bundled_engine_version": "1.3.0",
+      "plugin:koe-distribution|bundled_engine_version": { version: "1.3.0" },
       "plugin:koe-distribution|linger": { enabled: false },
       "plugin:koe-distribution|set_linger": { linger: { enabled: false }, error: "Access denied" },
       "plugin:koe-distribution|autostart": { enabled: false, available: true },
@@ -56,7 +56,7 @@ describe("TauriDistribution", () => {
     });
     const api = new TauriDistribution(fake);
     expect(await api.engineService()).toEqual({ mode: "service" });
-    expect(await api.bundledEngineVersion()).toBe("1.3.0");
+    expect(await api.bundledEngineVersion()).toEqual({ version: "1.3.0" });
     expect(await api.linger()).toEqual({ enabled: false });
     // A refused change says why, with the state read back.
     expect(await api.setLinger(true)).toEqual({ state: { enabled: false }, error: "Access denied" });

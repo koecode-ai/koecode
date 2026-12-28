@@ -14,7 +14,7 @@ import { isEngineOlderThan } from "./engineVersions";
  */
 export function restartOlderOwnEngine(
   app: Pick<AppContext, "client" | "dispatcher" | "canCall">,
-  bundledVersion: () => Promise<string | null>,
+  bundledVersion: () => Promise<{ version: string; build?: number } | null>,
   log: ConnectionLogger = () => {},
 ): () => void {
   const asked = new Set<string>();
@@ -27,12 +27,13 @@ export function restartOlderOwnEngine(
     const info = await app.dispatcher.request(OWN_ENGINE_ID, RpcMethods.EngineInfo, {});
     if (stopped || info.kind !== "done") return;
     const running = info.value.engine.engineVersion;
-    if (!isEngineOlderThan(running, bundle)) return;
+    const build = info.value.engine.engineBuild;
+    if (!isEngineOlderThan(running, bundle.version, build, bundle.build)) return;
     if (!app.canCall(OWN_ENGINE_ID, RpcMethods.EngineRestartWhenIdle.name)) return;
-    const pair = `${running}\u0000${bundle}`;
+    const pair = JSON.stringify([running, build, bundle]);
     if (asked.has(pair)) return;
     asked.add(pair);
-    log("own_engine_restart_when_idle", { engine: running, bundle });
+    log("own_engine_restart_when_idle", { engine: running, bundle: bundle.version });
     const result = await app.dispatcher.request(OWN_ENGINE_ID, RpcMethods.EngineRestartWhenIdle, {});
     if (result.kind === "done") return;
     log("own_engine_restart_when_idle_failed", { result: result.kind, ...(result.kind === "failed" ? { error: result.error.kind } : {}) });

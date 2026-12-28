@@ -246,7 +246,7 @@ private fun StepHeading(node: StepTree.Node, tree: StepTree, texts: PlanTexts, a
             itemVerticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(top = 4.dp),
         ) {
-            StatusChip(texts.badge(node), badgeColor(node))
+            StatusChip(texts.badge(node), badgeColor(node), maxLines = if (node.step.readyReason == null) 1 else Int.MAX_VALUE)
             val spent = times.spent?.let(texts::planElapsed) ?: node.step.skippedAt?.let { texts.skipped(it) }
             if (spent != null) Fact(Icons.Outlined.Schedule, spent)
             times.waiting?.let {

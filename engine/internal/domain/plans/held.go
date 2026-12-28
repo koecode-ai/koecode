@@ -322,10 +322,10 @@ func (rs *RunService) holdUnavailable(j *runJob, err error) koewire.Text {
 // showHold: the plan waits for agent, held (the unit unitID of it failed on
 // it, or its next launch is on it). Its state shows the hold, and it hears
 // of it once per episode. The caller holds rs.mu.
-func (rs *RunService) showHold(planID, unitID, agent string) {
+func (rs *RunService) showHold(planID, unitID, agent string) koewire.PlanHoldCause {
 	h := rs.held.agents[agent]
 	if h == nil {
-		return
+		return ""
 	}
 	h.plans[planID] = true
 	hold := rs.holdInfo(agent, h)
@@ -356,6 +356,7 @@ func (rs *RunService) showHold(planID, unitID, agent string) {
 		h.told[planID] = true
 		rs.emit((stepModel{}).about(RunEvent{Kind: RunHeld, PlanID: planID, Reason: h.reason.Text, Until: h.until, Hold: &hold}, unitID))
 	}
+	return hold.Cause
 }
 
 // equalPtr says a and b are both nil, or point to equal values.

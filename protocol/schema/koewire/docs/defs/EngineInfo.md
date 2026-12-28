@@ -20,4 +20,5 @@ Object. Schema: [`defs/EngineInfo.json`](../../defs/EngineInfo.json).
 | `os` | string | yes | `darwin`, `linux` or `windows`. |
 | `arch` | string | yes | `arm64` or `amd64`. |
 | `machine` | [MachineKind](../defs/MachineKind.md) | no | The kind of computer the engine runs on, so a client draws it as a laptop or a desktop. Absent: the engine could not read it from its system; a client then draws a desktop. |
+| `engine_build` | integer | no | Build number of an app-bundled engine, when available. |
 | `engine_version` | string | yes | Engine version. |

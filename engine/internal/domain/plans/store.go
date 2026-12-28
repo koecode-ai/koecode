@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -50,8 +51,9 @@ type Config struct {
 // safe for concurrent use; its changes apply, and their events are
 // published, in the order they arrive.
 type Store struct {
-	cfg  Config
-	docs Documents
+	readyReasons map[string]map[string]koewire.PlanReadyReason
+	cfg          Config
+	docs         Documents
 
 	mu    sync.Mutex
 	plans map[string]*jsonfile.File[Record]
@@ -191,7 +193,9 @@ func (s *Store) Get(planID string) (Record, error) {
 	if f == nil {
 		return Record{}, errPlanNotFound()
 	}
-	return f.Snapshot(), nil
+	r := f.Snapshot()
+	r.readyReasons = s.readyReasons[r.Plan.ID]
+	return r, nil
 }
 
 // List is a copy of the project's plans, newest first.
@@ -240,7 +244,9 @@ func (s *Store) filter(keep func(*Record) bool) []Record {
 		var ok bool
 		f.View(func(r *Record) { ok = keep(r) })
 		if ok {
-			out = append(out, f.Snapshot())
+			r := f.Snapshot()
+			r.readyReasons = s.readyReasons[r.Plan.ID]
+			out = append(out, r)
 		}
 	}
 	s.mu.Unlock()
@@ -343,6 +349,11 @@ func (s *Store) Update(planID string, fn func(*Record) error) (Record, error) {
 		return Record{}, err
 	}
 	s.writeDocument(&rec)
+	before.readyReasons = s.readyReasons[planID]
+	if !launchedPlan(&rec) {
+		delete(s.readyReasons, planID)
+	}
+	rec.readyReasons = s.readyReasons[planID]
 	s.publishUpsert(&rec, changedSteps(&before, &rec, s.launches(&rec)))
 	s.runningChanged(&before, &rec)
 	return jsonfile.Clone(rec), nil
@@ -373,6 +384,7 @@ func (s *Store) DeleteIf(planID string, check func(*Record) error) (Record, erro
 	}
 	delete(s.plans, planID)
 	delete(s.told, planID)
+	delete(s.readyReasons, planID)
 	if err := s.docs.DeletePlanFolder(planID); err != nil {
 		s.cfg.Log.Warn("plan documents not removed", "plan", planID, "err", err)
 	}
@@ -391,6 +403,7 @@ func (s *Store) publishUpsert(r *Record, steps []string) {
 	if s.cfg.Publisher == nil {
 		return
 	}
+	r.readyReasons = s.readyReasons[r.Plan.ID]
 	p := jsonfile.Clone(r.Plan)
 	up := &koewire.PlanUpsert{ProjectID: r.Plan.ProjectID, Plan: p}
 	if steps != nil {
@@ -425,4 +438,33 @@ func (s *Store) latest(planID string, saved Record) Record {
 		return rec
 	}
 	return saved
+}
+
+// setReadyReasons takes ownership of next. A scheduling pass changes no
+// document or timestamp. Send only rows whose visible reason changed.
+func (s *Store) setReadyReasons(id string, next map[string]koewire.PlanReadyReason) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	old := s.readyReasons[id]
+	if maps.Equal(old, next) || s.plans[id] == nil {
+		return
+	}
+	r := s.plans[id].Snapshot()
+	if !launchedPlan(&r) {
+		return
+	}
+	if s.readyReasons == nil {
+		s.readyReasons = make(map[string]map[string]koewire.PlanReadyReason)
+	}
+	s.readyReasons[id] = next
+	status := StepStatuses(&r.Plan)
+	var changed []string
+	for _, step := range r.Plan.Steps {
+		if status[step.ID] == koewire.PlanStepStatusReady && old[step.ID] != next[step.ID] {
+			changed = append(changed, step.ID)
+		}
+	}
+	if len(changed) > 0 {
+		s.publishUpsert(&r, changed)
+	}
 }

@@ -10,12 +10,15 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DESKTOP_ROOT } from "../check-plugins.ts";
 import { telemetryApp } from "../telemetry-app.ts";
 
+let repository = "";
 let root = "";
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "koe-telemetry-"));
+  repository = mkdtempSync(join(tmpdir(), "koe-telemetry-"));
+  root = join(repository, "desktop");
+  mkdirSync(root);
 });
 afterEach(() => {
-  rmSync(root, { recursive: true, force: true });
+  rmSync(repository, { recursive: true, force: true });
 });
 
 const localFile = (id: string): void => writeFileSync(join(root, ".env.local"), `KOECODE_TELEMETRYDECK_APP_ID_DESKTOP=${id}\n`);
@@ -34,6 +37,7 @@ describe("the TelemetryDeck app of a build", () => {
     for (const script of ["package.sh", "telemetry-app.ts"]) cpSync(join(DESKTOP_ROOT, "scripts", script), join(root, "scripts", script));
     symlinkSync(join(DESKTOP_ROOT, "node_modules"), join(root, "node_modules"));
     writeFileSync(join(root, "src-tauri/tauri.conf.json"), JSON.stringify({ plugins: { updater: { pubkey: "a key" } } }));
+    cpSync(join(DESKTOP_ROOT, "../release.json"), join(repository, "release.json"));
     writeFileSync(join(root, "bin/npm"), "#!/bin/sh\n", { mode: 0o755 });
     // The first thing the build compiles: it stops there.
     writeFileSync(join(root, "scripts/build-engine.sh"), "#!/bin/sh\necho compiling\nexit 1\n", { mode: 0o755 });

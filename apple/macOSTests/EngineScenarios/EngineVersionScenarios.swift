@@ -199,14 +199,15 @@ extension EngineScenarios {
     func testTheSameVersionAsksNothing() async throws {
         let harness = try serviceHarness()
         let rpcs = VersionRPCLog()
-        // `.probe`: the bundle's version is the first line of the harness binary's
+        // `.probe`: the bundle's version is reported by the harness binary's
         // `koecode version`, the same binary the engine runs.
         let service = makeService(on: harness, rpcObserver: rpcs.observer)
 
         _ = try await service.engine()
         guard let info = connectedRun(service) else { return XCTFail("not connected: \(service.state)") }
         let bundle = await service.bundleEngineVersion()
-        XCTAssertEqual(bundle, info.engineVersion)
+        XCTAssertEqual(bundle?.version, info.engineVersion)
+        XCTAssertEqual(bundle?.build, info.engineBuild)
 
         try await Task.sleep(for: .seconds(1.5))
         XCTAssertTrue(rpcs.restarts.isEmpty, "\(rpcs.methods)")

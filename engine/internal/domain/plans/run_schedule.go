@@ -96,6 +96,7 @@ func (rs *RunService) schedule(planID string) {
 	adm := rs.admit(&rec)
 	defer adm.load.done()
 	rs.steps.schedule(&rec, adm)
+	rs.svc.store.setReadyReasons(planID, adm.reasons)
 	if adm.paused() {
 		return
 	}
@@ -112,8 +113,10 @@ func (rs *RunService) schedule(planID string) {
 // agent slots left, of the machine's load and of the disk (the last two
 // read once, when the first agent is about to start). Under rs.mu.
 type admission struct {
-	busy  map[string]bool
-	slots int
+	busy    map[string]bool
+	slots   int
+	limit   koewire.PlanReadyReason
+	reasons map[string]koewire.PlanReadyReason
 	// An agent starts only when its build fits on the disk (disk.go): one
 	// that does not waits for the agents on that disk, or pauses the plan
 	// when none works there.
@@ -131,12 +134,19 @@ func (rs *RunService) admit(rec *Record) *admission {
 		busy[j.worktree] = true
 	}
 	project := rec.Plan.ProjectID
+	total := rs.cfg.Settings.MaxAgentsTotal() - rs.agentsWorking("")
+	local := rs.cfg.Settings.MaxAgentsPerProject() - rs.agentsWorking(project)
+	limit := koewire.PlanReadyReasonProject
+	if total < local {
+		limit = koewire.PlanReadyReasonTotal
+	}
 	return &admission{
-		busy: busy,
-		slots: min(rs.cfg.Settings.MaxAgentsTotal()-rs.agentsWorking(""),
-			rs.cfg.Settings.MaxAgentsPerProject()-rs.agentsWorking(project)),
-		disk: diskCheck{rs: rs, rec: rec},
-		load: loadCheck{rs: rs, planID: rec.Plan.ID},
+		busy:    busy,
+		slots:   min(total, local),
+		limit:   limit,
+		reasons: make(map[string]koewire.PlanReadyReason),
+		disk:    diskCheck{rs: rs, rec: rec},
+		load:    loadCheck{rs: rs, planID: rec.Plan.ID},
 	}
 }
 

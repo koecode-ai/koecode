@@ -97,11 +97,25 @@ extension L10n {
 
     /// Where a step is: «paused» for one that had started in a paused plan, which starts and
     /// closes nothing until it is resumed. "" for a status the engine did not derive.
-    static func planStepState(_ state: PlanStepRowState) -> String {
+    static func planStepState(_ state: PlanStepRowState, reason: PlanReadyReason? = nil) -> String {
         switch state {
         case .done: planStepStatusDone
         case .skipped: planStepStatusSkipped
-        case .ready: planStepStatusReady
+        case .ready:
+            switch reason {
+            case .preparing: planStepReadyPreparing
+            case .busy: planStepReadyBusy
+            case .project: planStepReadyProject
+            case .total: planStepReadyTotal
+            case .load: planStepReadyLoad
+            case .disk: planStepReadyDisk
+            case .network: planStepReadyNetwork
+            case .quota: planStepReadyQuota
+            case .service: planStepReadyService
+            case .credentials: planStepReadyCredentials
+            case .unavailable: planStepReadyUnavailable
+            case .unknown, nil: planStepStatusReady
+            }
         case .pending: planStepStatusPending
         case .working, .underway: planStepStatusRunning
         case .paused: planStatus(.paused)
@@ -256,7 +270,7 @@ extension L10n {
         if let outcome = node.step.reviewOutcome, !outcome.passed || outcome.outdated {
             return outcome.outdated ? planReviewOutdated : planReviewResult(outcome)
         }
-        return planStepState(node.state)
+        return planStepState(node.state, reason: node.step.readyReason)
     }
 
     static func planStepTab(_ tab: PlanStepTab, contract: PlanContract?) -> String {

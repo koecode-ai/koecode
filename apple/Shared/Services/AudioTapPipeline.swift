@@ -103,6 +103,14 @@ nonisolated final class AudioTapPipeline: @unchecked Sendable {
     private var lastTapCallbackTime = Date()
     private var lastAudibleCallbackTime = Date()
     private var silenceSignaled = false
+    private var tapCount = 0
+    private var audibleCount = 0
+
+    /// Cumulative counts survive a clock reset or a fresh utterance between scene changes.
+    var captureProgress: String {
+        let input = watchdogLock.withLock { "taps=\(tapCount) nonzero=\(audibleCount)" }
+        return input + " " + openUtteranceLog.progress
+    }
 
     // MARK: - VAD consumer
 
@@ -328,6 +336,7 @@ nonisolated final class AudioTapPipeline: @unchecked Sendable {
         // watchdog distinguishes "tap dead" from "tap alive but silent"
         watchdogLock.lock()
         lastTapCallbackTime = Date()
+        tapCount += 1
         watchdogLock.unlock()
         guard buffer.frameLength > 0, let copy = Self.copy(buffer) else { return }
         queue.async { self.process(copy) }
@@ -369,6 +378,7 @@ nonisolated final class AudioTapPipeline: @unchecked Sendable {
             if rms > 0 {
                 watchdogLock.lock()
                 lastAudibleCallbackTime = now
+                audibleCount += 1
                 if silenceSignaled {
                     silenceSignaled = false
                     audibleAgain = true
@@ -491,6 +501,12 @@ nonisolated final class OpenUtteranceLog: @unchecked Sendable {
     private var began = Date()
     private var reported = Date()
     private var waiting = 0
+    private var submitted = 0
+    private var completed = 0
+
+    var progress: String {
+        lock.withLock { "vadSubmitted=\(submitted) vadCompleted=\(completed) waiting=\(waiting)" }
+    }
     private var lastEvaluation: Date?
     private var detectorIsOpen = false
     private var modelState: VadState?
@@ -509,6 +525,7 @@ nonisolated final class OpenUtteranceLog: @unchecked Sendable {
         let finite = samples.filter(\.isFinite)
         let level = sqrt(finite.reduce(0) { $0 + $1 * $1 } / Float(max(finite.count, 1)))
         lock.withLock {
+            submitted += 1
             waiting += 1
             window.quietest = min(window.quietest, level)
             window.loudest = max(window.loudest, level)
@@ -524,6 +541,7 @@ nonisolated final class OpenUtteranceLog: @unchecked Sendable {
     func evaluated(_ result: VadStreamResult, at now: Date) {
         lock.withLock {
             window.probabilities.append(result.probability)
+            completed += 1
             lastEvaluation = now
             detectorIsOpen = result.state.triggered
             modelState = result.state.modelState

@@ -497,6 +497,8 @@ final class PlanStepsTests: XCTestCase {
         // An unanswered question is done again by a fresh agent: its button does not say it goes on as it is.
         XCTAssertNotEqual(L10n.planStepPlainAnswer(.retryUnanswered), L10n.planStepPlainAnswer(.goOn))
         XCTAssertNotEqual(L10n.planStepPlainAnswer(.retryUnanswered), L10n.planStepPlainAnswer(.retry))
+        XCTAssertEqual(L10n.planStepState(.ready, reason: .load), L10n.planStepReadyLoad)
+        XCTAssertEqual(L10n.planStepState(.ready, reason: .unknown("later")), L10n.planStepStatusReady)
         for state in [PlanStepRowState.pending, .ready, .working, .underway, .paused, .stopped, .done, .skipped] {
             XCTAssertFalse(L10n.planStepState(state).hasPrefix("plan_"), "\(state)")
         }

@@ -27,7 +27,7 @@ export function quitChoices(client: ClientStore): QuitChoice[] {
   return mayStop ? ["quit", "quit_and_stop_sessions"] : ["quit"];
 }
 
-/** How long the engine may take to close after it accepted `engine.shutdown` (its own limit is 9 s). */
+/** How long the whole shutdown request may take (its own limit is 9 s). */
 export const ENGINE_STOP_TIMEOUT_MS = 15_000;
 
 export interface QuitOptions {
@@ -37,6 +37,7 @@ export interface QuitOptions {
   readonly exit: () => void | Promise<void>;
   /** {@link ENGINE_STOP_TIMEOUT_MS} unless said. */
   readonly stopTimeoutMs?: number;
+  readonly waitForStop?: () => Promise<boolean>;
 }
 
 /** How a quit ended. */
@@ -59,7 +60,7 @@ export async function quit(options: Pick<QuitOptions, "exit">): Promise<QuitResu
 
 /**
  * «Salir y detener las sesiones»: calls `engine.shutdown` on the engine of this computer, waits until its
- * connection closes (the engine went) and then closes the app. When it is not offered ({@link quitChoices})
+ * connection closes and the state lock is released and then closes the app. When it is not offered ({@link quitChoices})
  * or the engine refuses, nothing is closed and the answer says why: the user can still «Salir».
  */
 export async function quitAndStopSessions(options: QuitOptions): Promise<QuitResult> {
@@ -79,20 +80,22 @@ export async function quitAndStopSessions(options: QuitOptions): Promise<QuitRes
     if (own.status.value !== "connected") resolve(true);
   });
   try {
+    // Bound the request too: a wedged engine may neither reply nor disconnect.
+    const timedOut = new Promise<false>((resolve) => {
+      timer = setTimeout(() => resolve(false), options.stopTimeoutMs ?? ENGINE_STOP_TIMEOUT_MS);
+    });
     const request = dispatcher.request(OWN_ENGINE_ID, RpcMethods.EngineShutdown, {});
     // The engine may go without answering: its closing is the answer then.
-    const result = await Promise.race([request, closed.then(() => "closed" as const)]);
+    const result = await Promise.race([request, closed.then(() => "closed" as const), timedOut]);
+    if (result === false) return { kind: "not_stopped", result: { kind: "still_connected" } };
     if (result !== "closed") {
       // A connection lost on the way is the engine going before its answer arrived.
       const accepted = result.kind === "done" || (result.kind === "failed" && result.error.kind === "disconnected" && result.error.inFlight);
       if (!accepted) return { kind: "not_stopped", result };
     }
 
-    const timedOut = new Promise<boolean>((resolve) => {
-      timer = setTimeout(() => resolve(false), options.stopTimeoutMs ?? ENGINE_STOP_TIMEOUT_MS);
-    });
-    // Only the user can decide to exit with the engine still connected.
-    const engineStopped = await Promise.race([closed, timedOut]);
+    const stopped = closed.then(() => options.waitForStop?.() ?? true).catch(() => false);
+    const engineStopped = await Promise.race([stopped, timedOut]);
     if (!engineStopped) return { kind: "not_stopped", result: { kind: "still_connected" } };
     await options.exit();
     return { kind: "quit", engineStopped };

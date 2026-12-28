@@ -3008,6 +3008,9 @@ public struct EngineInfo: Sendable, Equatable, Codable, KoeValueConvertible {
     /// The kind of computer the engine runs on, so a client draws it as a laptop or a desktop. Absent: the engine could not read it from its system; a client then draws a desktop.
     public var machine: MachineKind?
 
+    /// Build number of an app-bundled engine, when available.
+    public var engineBuild: Int64?
+
     /// Engine version.
     /// (required)
     public var engineVersion: String
@@ -3020,6 +3023,7 @@ public struct EngineInfo: Sendable, Equatable, Codable, KoeValueConvertible {
         os: String,
         arch: String,
         machine: MachineKind? = nil,
+        engineBuild: Int64? = nil,
         engineVersion: String
     ) {
         self.engineID = engineID
@@ -3029,6 +3033,7 @@ public struct EngineInfo: Sendable, Equatable, Codable, KoeValueConvertible {
         self.os = os
         self.arch = arch
         self.machine = machine
+        self.engineBuild = engineBuild
         self.engineVersion = engineVersion
     }
 
@@ -3045,6 +3050,7 @@ public struct EngineInfo: Sendable, Equatable, Codable, KoeValueConvertible {
         m["os"] = KoeValue.string(self.os)
         m["arch"] = KoeValue.string(self.arch)
         if let v = self.machine { m["machine"] = KoeValue.string(v.rawValue) }
+        if let v = self.engineBuild { m["engine_build"] = KoeValue.int(v) }
         m["engine_version"] = KoeValue.string(self.engineVersion)
         return .map(m)
     }
@@ -3057,6 +3063,7 @@ public struct EngineInfo: Sendable, Equatable, Codable, KoeValueConvertible {
         case os = "os"
         case arch = "arch"
         case machine = "machine"
+        case engineBuild = "engine_build"
         case engineVersion = "engine_version"
     }
 }
@@ -3070,6 +3077,7 @@ extension EngineInfo: KoeFieldsReadable {
         self.os = try reader.req("os", KC.string)
         self.arch = try reader.req("arch", KC.string)
         self.machine = try reader.opt("machine", KC.enumeration(MachineKind.self))
+        self.engineBuild = try reader.opt("engine_build", KC.int)
         self.engineVersion = try reader.req("engine_version", KC.string)
     }
 }
@@ -5566,6 +5574,9 @@ public struct PlanStep: Sendable, Equatable, Codable, KoeValueConvertible {
     /// It has a contract. Derived when sent: always present in what the engine sends, never stored.
     public var hasContract: Bool?
 
+    /// Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting.
+    public var readyReason: PlanReadyReason?
+
     /// Derived when sent: always present in what the engine sends, never stored.
     public var status: PlanStepStatus?
 
@@ -5608,6 +5619,7 @@ public struct PlanStep: Sendable, Equatable, Codable, KoeValueConvertible {
         handoff: PlanHandoff? = nil,
         verdict: PlanStepVerdict? = nil,
         hasContract: Bool? = nil,
+        readyReason: PlanReadyReason? = nil,
         status: PlanStepStatus? = nil,
         addedBy: String? = nil
     ) {
@@ -5645,6 +5657,7 @@ public struct PlanStep: Sendable, Equatable, Codable, KoeValueConvertible {
         self.handoff = handoff
         self.verdict = verdict
         self.hasContract = hasContract
+        self.readyReason = readyReason
         self.status = status
         self.addedBy = addedBy
     }
@@ -5689,6 +5702,7 @@ public struct PlanStep: Sendable, Equatable, Codable, KoeValueConvertible {
         if let v = self.handoff { m["handoff"] = v.toValue() }
         if let v = self.verdict { m["verdict"] = v.toValue() }
         if let v = self.hasContract { m["has_contract"] = KoeValue.bool(v) }
+        if let v = self.readyReason { m["ready_reason"] = KoeValue.string(v.rawValue) }
         if let v = self.status { m["status"] = KoeValue.string(v.rawValue) }
         if let v = self.addedBy { m["added_by"] = KoeValue.string(v) }
         return .map(m)
@@ -5729,6 +5743,7 @@ public struct PlanStep: Sendable, Equatable, Codable, KoeValueConvertible {
         case handoff = "handoff"
         case verdict = "verdict"
         case hasContract = "has_contract"
+        case readyReason = "ready_reason"
         case status = "status"
         case addedBy = "added_by"
     }
@@ -5770,6 +5785,7 @@ extension PlanStep: KoeFieldsReadable {
         self.handoff = try reader.opt("handoff", KC.object(PlanHandoff.self))
         self.verdict = try reader.opt("verdict", KC.object(PlanStepVerdict.self))
         self.hasContract = try reader.opt("has_contract", KC.bool)
+        self.readyReason = try reader.opt("ready_reason", KC.enumeration(PlanReadyReason.self))
         self.status = try reader.opt("status", KC.enumeration(PlanStepStatus.self))
         self.addedBy = try reader.opt("added_by", KC.string)
     }

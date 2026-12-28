@@ -40,6 +40,23 @@ extension EngineScenarios {
         XCTAssertEqual(service.launchedPIDs.count, 1)
     }
 
+    func testStopForGoodDoesNotWaitForeverForAnUnreapedAgent() async throws {
+        let harness = try serviceHarness()
+        try harness.start()
+        var timing = stopTiming
+        timing.stopTimeout = .milliseconds(300)
+        let service = makeService(on: harness, agent: EngineAgentDouble(status: .enabled), timing: timing)
+        _ = try await service.engine()
+        // The harness reaps its child only in waitForExit. The PID remains
+        // present even after the socket has closed and the engine has exited.
+        let start = ContinuousClock.now
+        try await service.stopForGood()
+        let elapsed = ContinuousClock.now - start
+        XCTAssertGreaterThanOrEqual(elapsed, timing.stopTimeout)
+        XCTAssertLessThan(elapsed, .seconds(5))
+        XCTAssertEqual(try harness.waitForExit(), .exited(0))
+    }
+
     /// An adopted engine (one a previous run left behind): once it is gone nothing brings up
     /// another, though no child of this run watched it.
     func testStopForGoodOnAnAdoptedEngineLaunchesNoOther() async throws {
@@ -49,7 +66,7 @@ extension EngineScenarios {
         _ = try await service.engine()
 
         try await service.stopForGood()
-        try await serviceWaitUntil(10, "the adopted engine gone") { Darwin.kill(pid, 0) != 0 }
+        XCTAssertEqual(Darwin.kill(pid, 0), -1, "quit must wait past listener close until the engine exits")
         try await Task.sleep(for: .milliseconds(500))
         XCTAssertEqual(service.launchedPIDs, [])
         XCTAssertFalse(EngineSocketProbe.accepts(harness.socketPath))

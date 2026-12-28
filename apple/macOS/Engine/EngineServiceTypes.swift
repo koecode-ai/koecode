@@ -30,6 +30,7 @@ nonisolated struct EngineRunInfo: Sendable, Equatable {
     let mode: EngineRunMode
     /// `auth_status.app_version`.
     let engineVersion: String
+    var engineBuild: Int64? = nil
     /// The engine's protocol range, from `auth_status`.
     let engineProtocol: EngineProtocolRange
     let engineID: String

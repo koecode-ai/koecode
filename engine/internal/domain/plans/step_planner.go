@@ -283,25 +283,47 @@ func (sp *stepPlanner) schedule(rec *Record, adm *admission) {
 	}
 	for _, s := range work.launch {
 		wt := run.ComponentWorktrees[copyUnit(p, t, s)]
-		if wt == "" || !idle(s) || !adm.free(wt) {
-			// Its copy is being made (provideLanes), is busy, or its
-			// agent is at work.
+		wait := func(reason koewire.PlanReadyReason) {
+			if s.StartedAt == nil {
+				adm.reasons[s.ID] = reason
+			}
+		}
+		if wt == "" {
+			wait(koewire.PlanReadyReasonPreparing)
+			continue
+		}
+		if !idle(s) || !adm.free(wt) {
+			wait(koewire.PlanReadyReasonBusy)
 			continue
 		}
 		if !adm.slot() {
-			break
+			wait(adm.limit)
+			continue
 		}
 		if agent := stepAgent(s, sp.run.planAgent(rec.Plan.ProjectID)); sp.run.waitsFor(agent) {
-			sp.run.showHold(planID, s.ID, agent)
+			switch sp.run.showHold(planID, s.ID, agent) {
+			case koewire.PlanHoldCauseNetwork:
+				wait(koewire.PlanReadyReasonNetwork)
+			case koewire.PlanHoldCauseUsageLimit:
+				wait(koewire.PlanReadyReasonQuota)
+			case koewire.PlanHoldCauseService:
+				wait(koewire.PlanReadyReasonService)
+			case koewire.PlanHoldCauseCredentials:
+				wait(koewire.PlanReadyReasonCredentials)
+			default:
+				wait(koewire.PlanReadyReasonUnavailable)
+			}
 			continue
 		}
 		if adm.overloaded() {
+			wait(koewire.PlanReadyReasonLoad)
 			continue
 		}
 		if !adm.fits(wt, stepRole(s)) {
 			if adm.paused() {
 				return
 			}
+			wait(koewire.PlanReadyReasonDisk)
 			continue
 		}
 		adm.take(wt)

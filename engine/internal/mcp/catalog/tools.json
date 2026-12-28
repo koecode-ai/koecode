@@ -828,7 +828,7 @@
   },
   {
     "name": "plan_status",
-    "description": "A plan's short status: owner; its steps per status; the stopped steps with their question or reason, and the running ones; what each review found (whether it passed, the criteria met and its findings by kind) and whether the plan is unreviewed; what its agents spent so far; a held agent or disk wait; and its last 10 events, the routine ones too. Without `plan`, one line per launched plan of the project (of the engine, for Koe).",
+    "description": "A plan's short status: owner; its steps per status; the stopped steps with their question or reason, and the running ones; what each review found (whether it passed, the criteria met and its findings by kind) and whether the plan is unreviewed; what its agents spent so far; a held agent, high machine load or a disk wait; and its last 10 events, the routine ones too. Without `plan`, one line per launched plan of the project (of the engine, for Koe).",
     "permission": {
       "read_only": true,
       "koe_allowed": true

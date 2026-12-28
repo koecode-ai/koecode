@@ -5,4 +5,5 @@ description = "The state of the app's own engine and asking for it to be adopted
 permissions = [
     "allow-status",
     "allow-ensure",
+    "allow-wait-for-stop",
 ]

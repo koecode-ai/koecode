@@ -10,6 +10,8 @@ unexpected arguments: extra
 Usage of version:
   -data-dir string
     	engine data directory (overrides the default)
+  -json
+    	Report binary version and optional app build without reading user data
   -socket string
     	path of the engine's local socket (on Windows, or the name of its pipe)
 --- exit 2
@@ -21,6 +23,8 @@ flag provided but not defined: -nope
 Usage of version:
   -data-dir string
     	engine data directory (overrides the default)
+  -json
+    	Report binary version and optional app build without reading user data
   -socket string
     	path of the engine's local socket (on Windows, or the name of its pipe)
 --- exit 2

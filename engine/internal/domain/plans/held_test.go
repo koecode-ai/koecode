@@ -420,3 +420,13 @@ func TestNetworkBackLeavesOtherHolds(t *testing.T) {
 		})
 	}
 }
+
+func TestReadyStepWaitsForHeldAgent(t *testing.T) {
+	f, _ := newTwoProjectsFixture(t, plans.Settings{}, func(cfg *plans.RunConfig) { cfg.Catalog = testCatalog() })
+	first := f.start(t, f.agentsPlanOf(t, projA, "First", "").Plan.ID)
+	f.exit(t, f.stepAgentOf(t, workSteps(first)[0].ID).ID, agentExit(t, claudeLimit, f.clock(), provider.ExternalUsageLimit))
+	f.runs.Wait()
+	second := f.start(t, f.agentsPlanOf(t, projB, "Second", "").Plan.ID)
+	r := f.get(t, second.Plan.ID)
+	wantReadyReason(t, &r, koewire.PlanReadyReasonQuota)
+}

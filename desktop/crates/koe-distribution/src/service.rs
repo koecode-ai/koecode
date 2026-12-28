@@ -301,15 +301,16 @@ impl ServiceLauncher {
         state: EngineService,
     ) -> Result<Box<dyn LaunchedEngine>, LaunchError> {
         let mut state = state;
-        if answers(&config.socket) {
-            self.set(state);
-            return Ok(Box::new(Kept));
-        }
+        // An adopted engine may restart into this path as soon as the app connects.
         let mut config = config.clone();
         if self.host.copies_engine() && config.data_dir.is_none() {
             if let Ok(stable) = self.stable_exe(&config) {
                 config.binary = stable;
             }
+        }
+        if answers(&config.socket) {
+            self.set(state);
+            return Ok(Box::new(Kept));
         }
         state.exe = Some(config.binary.display().to_string());
         self.set(state);
@@ -403,12 +404,16 @@ impl EngineLauncher for ServiceLauncher {
             exe: Some(exe.display().to_string()),
         });
         let kept = before.active && before.pid != 0 && before.pid == after.pid;
-        if kept {
+        if kept && answers(&config.socket) {
             return Ok(Box::new(Kept));
         }
         Ok(Box::new(ServiceEngine {
             pid: (after.pid != 0).then_some(after.pid),
             runner: Arc::clone(&self.runner),
+            // The installer can keep a supervisor whose engine already closed its
+            // socket (on Windows the pipe PID is then unavailable).
+            renew: (kept || (before.active && after.pid == 0))
+                .then(|| self.install_invocation(&exe, config)),
             windows_exe: self.host.windows.then_some(exe),
         }))
     }
@@ -453,6 +458,23 @@ struct ServiceEngine {
     runner: Arc<dyn Runner>,
     /// On Windows, the engine's binary that says how its task is.
     windows_exe: Option<PathBuf>,
+    renew: Option<Invocation>,
+}
+
+impl ServiceEngine {
+    // The old instance satisfied the first request while shutting down. Only
+    // renew it once, after a confirmed stop, within the original deadline.
+    fn stopped(&mut self, reason: String) -> Option<String> {
+        let Some(install) = self.renew.take() else {
+            return Some(reason);
+        };
+        self.pid = None;
+        match self.runner.run(&install) {
+            Ok(output) if output.success => None,
+            Ok(output) => Some(output.detail()),
+            Err(error) => Some(error.to_string()),
+        }
+    }
 }
 
 impl LaunchedEngine for ServiceEngine {
@@ -462,12 +484,13 @@ impl LaunchedEngine for ServiceEngine {
 
     fn exited(&mut self) -> Option<String> {
         if let Some(exe) = &self.windows_exe {
-            return (task_status(self.runner.as_ref(), exe) == Some(STATUS_STOPPED)).then(|| {
-                format!(
-                    "the scheduled task is stopped; see «{} service status» and the engine's logs",
-                    exe.display()
-                )
-            });
+            if task_status(self.runner.as_ref(), exe) != Some(STATUS_STOPPED) {
+                return None;
+            }
+            return self.stopped(format!(
+                "the scheduled task is stopped; see «{} service status» and the engine's logs",
+                exe.display()
+            ));
         }
         let output = self
             .runner
@@ -475,7 +498,10 @@ impl LaunchedEngine for ServiceEngine {
             .ok()?;
         let state = output.stdout.trim().to_owned();
         match state.as_str() {
-            "active" | "activating" | "reloading" => None,
+            "active" | "activating" | "reloading" | "deactivating" => None,
+            "inactive" => {
+                self.stopped("the unit is inactive; see «journalctl --user -u koecode»".into())
+            }
             _ => Some(format!(
                 "the unit is {state}; see «journalctl --user -u koecode»"
             )),

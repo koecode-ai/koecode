@@ -338,7 +338,7 @@ const STATE_ICONS: Readonly<Partial<Record<string, { readonly icon: IconName; re
  */
 function StepStateIcon({ node, size = 14, named = false }: { node: StepNode; size?: number; named?: boolean }) {
   const t = useText();
-  const said = stepStateText(t, node.state);
+  const said = stepStateText(t, node.state, node.step.readyReason);
   // A split step is at work in its pieces: until it is done, its icon says only that it is not.
   const openSplit = node.rowClass === "split" && node.waitsFor === undefined && !isSettled(node.step);
   const { icon, tint }: { icon: IconName; tint?: Tint } = (openSplit ? undefined : STATE_ICONS[node.state]) ?? { icon: "circle" };

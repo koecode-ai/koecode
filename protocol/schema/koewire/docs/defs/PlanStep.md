@@ -47,5 +47,6 @@ Object. Schema: [`defs/PlanStep.json`](../../defs/PlanStep.json).
 | `handoff` | [PlanHandoff](../defs/PlanHandoff.md) | no | What its agent left for whoever comes next. Only in `plan.step`. Absent: its agent has not closed it. |
 | `verdict` | [PlanStepVerdict](../defs/PlanStepVerdict.md) | no | What its agent found, in a `review` step. Only in `plan.step`. Absent: its agent has not closed it, or a step of another kind. |
 | `has_contract` | boolean | no | It has a contract. Derived when sent: always present in what the engine sends, never stored. |
+| `ready_reason` | [PlanReadyReason](../defs/PlanReadyReason.md) | no | Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting. |
 | `status` | [PlanStepStatus](../defs/PlanStepStatus.md) | no | Derived when sent: always present in what the engine sends, never stored. |
 | `added_by` | string (uuid) | no | The step whose agent added it while the plan ran: a planner, which adds steps behind it, or a step that split its work into steps inside it. Absent: whoever planned it, or the engine (`auto`). Lower-case UUID string. |

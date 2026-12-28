@@ -30,7 +30,7 @@ function fakeApi(initial: EngineService, bundle: string | null = "1.3.0", linger
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    bundledEngineVersion: () => Promise.resolve(bundle),
+    bundledEngineVersion: () => Promise.resolve(bundle ? { version: bundle } : null),
     linger: () => Promise.resolve(linger),
     setLinger: (enabled) => Promise.resolve({ state: { enabled } }),
     autostart: () => Promise.resolve({ enabled: false, available: true }),

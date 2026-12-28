@@ -3476,6 +3476,81 @@ public sealed class PlanOwnerKind(public val rawValue: kotlin.String) {
 }
 
 /**
+ * The def PlanReadyReason. A value this version does not know is kept as `Unknown`.
+ *
+ * Why a ready step waits. Project and total are agent limits, preparing and busy refer to its working copy, load to the engine machine and disk to temporary disk pressure. Other values describe the agent hold. Readers fall back to the ready label for unknown values.
+ */
+@Serializable(with = PlanReadyReason.Serializer::class)
+public sealed class PlanReadyReason(public val rawValue: kotlin.String) {
+    public data object Preparing : PlanReadyReason("preparing")
+
+    public data object Busy : PlanReadyReason("busy")
+
+    public data object Project : PlanReadyReason("project")
+
+    public data object Total : PlanReadyReason("total")
+
+    public data object Load : PlanReadyReason("load")
+
+    public data object Disk : PlanReadyReason("disk")
+
+    public data object Network : PlanReadyReason("network")
+
+    public data object Quota : PlanReadyReason("quota")
+
+    public data object Service : PlanReadyReason("service")
+
+    public data object Credentials : PlanReadyReason("credentials")
+
+    public data object Unavailable : PlanReadyReason("unavailable")
+
+    /** A value this version does not know. */
+    public data class Unknown(val raw: kotlin.String) : PlanReadyReason(raw)
+
+    /** Whether the value is one the schema lists. */
+    public val isKnown: kotlin.Boolean get() = this !is Unknown
+
+    override fun toString(): kotlin.String = rawValue
+
+    public companion object {
+        /** The values the schema lists. */
+        public val knownCases: kotlin.collections.List<PlanReadyReason> by lazy {
+            listOf(
+                Preparing,
+                Busy,
+                Project,
+                Total,
+                Load,
+                Disk,
+                Network,
+                Quota,
+                Service,
+                Credentials,
+                Unavailable,
+            )
+        }
+
+        /** The value of a raw string; one the schema does not list is [Unknown]. */
+        public fun of(raw: kotlin.String): PlanReadyReason = when (raw) {
+            "preparing" -> Preparing
+            "busy" -> Busy
+            "project" -> Project
+            "total" -> Total
+            "load" -> Load
+            "disk" -> Disk
+            "network" -> Network
+            "quota" -> Quota
+            "service" -> Service
+            "credentials" -> Credentials
+            "unavailable" -> Unavailable
+            else -> Unknown(raw)
+        }
+    }
+
+    internal object Serializer : KoeStringEnumSerializer<PlanReadyReason>("ai.koecode.koewire.PlanReadyReason", { of(it) }, { it.rawValue })
+}
+
+/**
  * The def PlanStatus. A value this version does not know is kept as `Unknown`.
  *
  * Where a plan is in its lifecycle. Open plans are `drafting`, `running`, `paused` and `needs_attention`; launched ones (`running`, `paused`, `needs_attention`) hold their folders.

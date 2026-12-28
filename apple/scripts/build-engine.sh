@@ -43,7 +43,11 @@ go_bin="$(find_go)" ||
 export PATH="$(dirname "$go_bin"):/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
 version="${KOE_VERSION:-$("$daemon/scripts/version.sh")}"
-ldflags="-s -w -X main.version=$version"
+build="${KOE_BUILD_NUMBER:-}"
+if [[ "$CONFIGURATION" == Release && -z "$build" ]]; then
+	build="$CURRENT_PROJECT_VERSION"
+fi
+ldflags="-s -w -X main.version=$version -X main.appBuild=$build"
 tags=()
 if [[ "$CONFIGURATION" == Release ]]; then
 	if [[ -n "${KOE_BUILD_TAGS:-}${KOE_EXTRA_LDFLAGS:-}" ]]; then

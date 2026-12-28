@@ -256,6 +256,11 @@ describe("what a row says", () => {
     planStep({ number: 7, status: "skipped" }),
   ];
 
+  it("shows why a ready step waits", async () => {
+    const { m } = await mount(launched([planStep({ number: 1, status: "ready", readyReason: "load" })]));
+    expect(says(m, 1)).toBe("El equipo va muy cargado. Empezará solo");
+  });
+
   it("an indicator turns only in the rows of the steps an agent works on", async () => {
     const { m } = await mount(launched(working));
     expect(all(m.container, ".koe-plan .koe-ui-spinner").map((spinner) => spinner.closest("[data-step]")?.getAttribute("data-step"))).toEqual(["1", "4"]);

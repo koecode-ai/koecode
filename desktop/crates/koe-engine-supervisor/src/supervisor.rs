@@ -130,6 +130,34 @@ impl Supervisor {
         self.config.as_ref().ok()
     }
 
+    /// After transport close the engine still owns its state while stopping sessions.
+    pub fn wait_for_stop(&self, timeout: Duration) -> bool {
+        use std::fs::{File, TryLockError};
+
+        let Some(config) = self.config() else {
+            return false;
+        };
+        let Ok(lock) = File::options()
+            .read(true)
+            .write(true)
+            .open(config.state_dir.join("engine.lock"))
+        else {
+            return false;
+        };
+        let deadline = Instant::now() + timeout;
+        loop {
+            match lock.try_lock() {
+                Ok(()) => return true,
+                Err(TryLockError::Error(_)) => return false,
+                Err(TryLockError::WouldBlock) => {}
+            }
+            if Instant::now() >= deadline {
+                return false;
+            }
+            std::thread::sleep(self.options.poll_interval);
+        }
+    }
+
     /// The state now.
     pub fn status(&self) -> Status {
         self.status.lock().unwrap().clone()

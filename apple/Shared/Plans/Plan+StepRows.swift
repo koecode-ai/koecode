@@ -118,7 +118,7 @@ extension PlanStepTree.Node {
         let waits = waits(midLine: false)
         if !waits.isEmpty { return PlanStepRowText(pieces: waits) }
         let drawn: [PlanStepRowState] = [.done, .skipped, .ready, .pending, .working]
-        return PlanStepRowText(pieces: [.init(text: L10n.planStepState(state))], repeatsIcon: drawn.contains(state))
+        return PlanStepRowText(pieces: [.init(text: L10n.planStepState(state, reason: step.readyReason))], repeatsIcon: drawn.contains(state) && step.readyReason == nil)
     }
 
     private func waits(midLine: Bool) -> [PlanStepRowText.Piece] {

@@ -100,8 +100,8 @@ fn engine_service() -> EngineService {
 }
 
 #[tauri::command]
-async fn bundled_engine_version() -> Result<Option<String>, String> {
-    static VERSION: OnceLock<Option<String>> = OnceLock::new();
+async fn bundled_engine_version() -> Result<Option<crate::EngineVersion>, String> {
+    static VERSION: OnceLock<Option<crate::EngineVersion>> = OnceLock::new();
     if let Some(version) = VERSION.get() {
         return Ok(version.clone());
     }

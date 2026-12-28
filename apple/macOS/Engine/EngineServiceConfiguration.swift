@@ -38,7 +38,7 @@ nonisolated struct EngineServiceConfiguration: Sendable {
 
     /// Where the bundle's engine version comes from.
     nonisolated enum BundleVersion: Sendable, Equatable {
-        /// The first line of `<binary> version` (`koecode <version> (…)`).
+        /// The binary reports its version and build as JSON.
         case probe
         case fixed(String)
     }

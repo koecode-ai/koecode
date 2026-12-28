@@ -3704,6 +3704,78 @@ public enum PlanOwnerKind: Sendable, Hashable, Codable, RawRepresentable, Custom
     }
 }
 
+/// The def PlanReadyReason. A value this version does not know is kept as `.unknown`.
+///
+/// Why a ready step waits. Project and total are agent limits, preparing and busy refer to its working copy, load to the engine machine and disk to temporary disk pressure. Other values describe the agent hold. Readers fall back to the ready label for unknown values.
+public enum PlanReadyReason: Sendable, Hashable, Codable, RawRepresentable, CustomStringConvertible {
+    case preparing
+    case busy
+    case project
+    case total
+    case load
+    case disk
+    case network
+    case quota
+    case service
+    case credentials
+    case unavailable
+    case unknown(String)
+
+    /// The values the schema lists.
+    public static let knownCases: [PlanReadyReason] = [.preparing, .busy, .project, .total, .load, .disk, .network, .quota, .service, .credentials, .unavailable]
+
+    public init(rawValue: String) {
+        switch rawValue {
+        case "preparing": self = .preparing
+        case "busy": self = .busy
+        case "project": self = .project
+        case "total": self = .total
+        case "load": self = .load
+        case "disk": self = .disk
+        case "network": self = .network
+        case "quota": self = .quota
+        case "service": self = .service
+        case "credentials": self = .credentials
+        case "unavailable": self = .unavailable
+        default: self = .unknown(rawValue)
+        }
+    }
+
+    public var rawValue: String {
+        switch self {
+        case .preparing: return "preparing"
+        case .busy: return "busy"
+        case .project: return "project"
+        case .total: return "total"
+        case .load: return "load"
+        case .disk: return "disk"
+        case .network: return "network"
+        case .quota: return "quota"
+        case .service: return "service"
+        case .credentials: return "credentials"
+        case .unavailable: return "unavailable"
+        case .unknown(let raw): return raw
+        }
+    }
+
+    /// Whether the value is one the schema lists.
+    public var isKnown: Bool {
+        if case .unknown = self { return false }
+        return true
+    }
+
+    public var description: String { rawValue }
+
+    public init(from decoder: Decoder) throws {
+        self.init(rawValue: try decoder.singleValueContainer().decode(String.self))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(rawValue)
+    }
+}
+
 /// The def PlanStatus. A value this version does not know is kept as `.unknown`.
 ///
 /// Where a plan is in its lifecycle. Open plans are `drafting`, `running`, `paused` and `needs_attention`; launched ones (`running`, `paused`, `needs_attention`) hold their folders.

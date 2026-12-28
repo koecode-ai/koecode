@@ -69,17 +69,19 @@ describe("the signature of a package", () => {
 describe.skipIf(process.platform === "win32")("package.sh with a signing key", () => {
   /** Runs the build with stand-ins for its tools: Tauri leaves packages signed by `signer`. */
   function build(trusted: Key, signer: Key, env: Record<string, string> = {}): { output: string; status: number | null; left: string[] } {
+    const desktop = join(root, "desktop");
+    writeFileSync(join(root, "release.json"), JSON.stringify({ build: 30005 }));
     const files: Record<string, string> = {
       "src-tauri/tauri.conf.json": JSON.stringify({ plugins: { updater: { pubkey: trusted.pubkey } } }),
       "packages/distribution/linux/copyright": "licenses",
       "tree/usr/share/doc/koecode/copyright": "licenses",
-      "engine": `#!/bin/sh\necho 'koecode 1.2.3 (linux/amd64, test)'\n`,
+      "engine": `#!/bin/sh\necho '{"version":"1.2.3","build":30005,"os":"linux","arch":"amd64"}'\n`,
       "scripts/build-engine.sh": `#!/bin/sh\nmkdir -p src-tauri/binaries\ncp engine "src-tauri/binaries/koecode-$1"\n`,
       "bin/npm": "#!/bin/sh\n",
-      "bin/npx": `#!/bin/sh\nmkdir -p "$CARGO_TARGET_DIR/release"\ncp -R '${root}/bundle' "$CARGO_TARGET_DIR/release/"\n`,
-      "bin/dpkg-deb": `#!/bin/sh\ncp -R '${root}/tree' "$3"\n`,
+      "bin/npx": `#!/bin/sh\nmkdir -p "$CARGO_TARGET_DIR/release"\ncp -R '${desktop}/bundle' "$CARGO_TARGET_DIR/release/"\n`,
+      "bin/dpkg-deb": `#!/bin/sh\ncp -R '${desktop}/tree' "$3"\n`,
     };
-    const appImage = `#!/bin/sh\ncp -R '${root}/tree' squashfs-root\n`;
+    const appImage = `#!/bin/sh\ncp -R '${desktop}/tree' squashfs-root\n`;
     for (const [name, content] of [
       ["deb/koecode_1.2.3_amd64.deb", "deb"],
       ["appimage/koecode_1.2.3_amd64.AppImage", appImage],
@@ -88,23 +90,24 @@ describe.skipIf(process.platform === "win32")("package.sh with a signing key", (
       files[`bundle/${name}.sig`] = signed(signer, content);
     }
     for (const [name, content] of Object.entries(files)) {
-      mkdirSync(join(root, name, ".."), { recursive: true });
-      writeFileSync(join(root, name), content, { mode: 0o755 });
+      mkdirSync(join(desktop, name, ".."), { recursive: true });
+      writeFileSync(join(desktop, name), content, { mode: 0o755 });
     }
-    mkdirSync(join(root, "tree/usr/bin"), { recursive: true });
-    cpSync(join(root, "engine"), join(root, "tree/usr/bin/koecode"));
-    for (const script of ["package.sh", "verify-signature.ts"]) cpSync(join(DESKTOP_ROOT, "scripts", script), join(root, "scripts", script));
-    mkdirSync(join(root, "out/packages"), { recursive: true });
-    const run = spawnSync("bash", [join(root, "scripts/package.sh"), "--inside", "amd64", "1.2.3", "1.2.3"], {
+    mkdirSync(join(desktop, "tree/usr/bin"), { recursive: true });
+    cpSync(join(desktop, "engine"), join(desktop, "tree/usr/bin/koecode"));
+    for (const script of ["package.sh", "verify-signature.ts"]) cpSync(join(DESKTOP_ROOT, "scripts", script), join(desktop, "scripts", script));
+    mkdirSync(join(desktop, "out/packages"), { recursive: true });
+    const run = spawnSync("bash", [join(desktop, "scripts/package.sh"), "--inside", "amd64", "1.2.3", "1.2.3"], {
       encoding: "utf8",
       env: {
-        PATH: `${join(root, "bin")}:${process.env["PATH"] ?? ""}`,
-        KOE_PACKAGE_OUT: join(root, "out/packages"),
+        PATH: `${join(desktop, "bin")}:${process.env["PATH"] ?? ""}`,
+        KOE_PACKAGE_OUT: join(desktop, "out/packages"),
         TAURI_SIGNING_PRIVATE_KEY: "stand-in",
         ...env,
       },
     });
-    return { output: run.stdout + run.stderr, status: run.status, left: readdirSync(join(root, "out/packages")).sort() };
+    const left = readdirSync(join(desktop, "out/packages")).sort();
+    return { output: run.stdout + run.stderr, status: run.status, left };
   }
 
   const packages = ["koecode_1.2.3_amd64.AppImage", "koecode_1.2.3_amd64.AppImage.sig", "koecode_1.2.3_amd64.deb", "koecode_1.2.3_amd64.deb.sig"];

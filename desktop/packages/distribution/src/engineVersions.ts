@@ -15,16 +15,16 @@ export function compareVersions(a: string, b: string): number | null {
 
 /**
  * Whether the running engine should restart into the one the app carries (the Mac's `EngineVersions.isEngine`):
- * equal versions, no; two plain dotted versions (`2.3.0`, `v2.3.1`), by their numbers; anything that does not
+ * equal versions compare builds; two plain dotted versions (`2.3.0`, `v2.3.1`), by their numbers; anything that does not
  * order (`dev`, a `git describe` suffix) and differs, yes, since what the unit runs is always the app's engine.
  */
-export function isEngineOlderThan(engine: string, bundle: string): boolean {
+export function isEngineOlderThan(engine: string, bundle: string, runningBuild = 0, bundleBuild = 0): boolean {
   const e = engine.trim();
   const b = bundle.trim();
-  if (e === b) return false;
+  if (e === b) return runningBuild < bundleBuild;
   if (SUFFIX.test(e) || SUFFIX.test(b)) return true;
   const order = compareVersions(e, b);
-  return order === null || order < 0;
+  return order === null || order < 0 || (order === 0 && runningBuild < bundleBuild);
 }
 
 /** A pre-release or build suffix (`-beta.1`, `-4-gabc`, `+meta`). */

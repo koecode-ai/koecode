@@ -42,6 +42,8 @@ A plan of Koe's asks you for nothing with cards: its stopped steps say **Waits f
 
 **Steps** is the plan's table. Each step has its number, its type (**Contract**, **Build**, **Review**, **Correction**…), its agent and its model, its status and its time: what it took, or how long it has been going. A review also says whether it passes and how much it found.
 
+If a ready step is waiting, its status tells you why. Open the step to read the full text. It starts automatically when its copy, an agent or resources on the computer running the engine become available. If the plan pauses or an agent needs you to sign in, follow the plan’s notice.
+
 The agent and the model are there before you start the plan: in gray, the planned ones, which change if you change the settings; in the normal colour, the ones that already did the step. **Default** means nobody chose a model and the agent uses its own.
 
 - **Folding and unfolding.** Blocks start folded and say how many of their steps are done. Tap a block's arrow ![](sf:chevron.right) to see its steps, or **Unfold all** to see them all.

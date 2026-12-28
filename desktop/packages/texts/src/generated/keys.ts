@@ -3375,6 +3375,28 @@ export interface TextArguments {
   readonly "plan_step_open": readonly [];
   /** Planned: {what} */
   readonly "plan_step_planned": readonly [what: TextArgument];
+  /** Copy in use. Starts automatically */
+  readonly "plan_step_ready_busy": readonly [];
+  /** Agent needs sign-in */
+  readonly "plan_step_ready_credentials": readonly [];
+  /** Waiting for disk space. Starts automatically */
+  readonly "plan_step_ready_disk": readonly [];
+  /** The computer is under heavy load. Starts automatically */
+  readonly "plan_step_ready_load": readonly [];
+  /** Agent offline. Starts automatically */
+  readonly "plan_step_ready_network": readonly [];
+  /** Preparing copy. Starts automatically */
+  readonly "plan_step_ready_preparing": readonly [];
+  /** Project agent limit. Starts automatically */
+  readonly "plan_step_ready_project": readonly [];
+  /** Agent out of quota. Starts automatically */
+  readonly "plan_step_ready_quota": readonly [];
+  /** Service unavailable. Starts automatically */
+  readonly "plan_step_ready_service": readonly [];
+  /** Overall agent limit. Starts automatically */
+  readonly "plan_step_ready_total": readonly [];
+  /** Agent unavailable */
+  readonly "plan_step_ready_unavailable": readonly [];
   /** Its agent was cut off and launched again once */
   readonly "plan_step_relaunched": readonly [];
   /** Request changes */

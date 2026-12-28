@@ -89,6 +89,7 @@ type Config struct {
 	Names *enginename.Names
 	// EngineVersion is the engine's version (auth_status.app_version).
 	EngineVersion string
+	EngineBuild   *int64
 	// Machine is the kind of computer the engine runs on
 	// (EngineInfo.machine), read once when it starts; nil when the system
 	// does not say.
@@ -272,6 +273,7 @@ func New(cfg Config) (*Server, error) {
 		Arch:          runtime.GOARCH,
 		Machine:       cfg.Machine,
 		EngineVersion: cfg.EngineVersion,
+		EngineBuild:   cfg.EngineBuild,
 	}
 	tr, err := transport.New(transport.Config{
 		Identity:                cfg.Identity,

@@ -50,6 +50,15 @@ final class PlanStepTableTests: XCTestCase {
         withExtendedLifetime(host) { wait(for: [measured], timeout: 2) }
     }
 
+    func testReadyStatusCanMeasureBeforeTheFirstColumnWidthArrives() {
+        let initial = PlanStepWidths().fitting(700, layout: .medium)
+        XCTAssertNil(initial.statusFrame)
+        let label = Text(L10n.planStepState(.ready, reason: .load)).font(.callout).fixedSize()
+        let width = NSHostingView(rootView: label).fittingSize.width + 24
+        let measured = PlanStepWidths(status: width).fitting(700, layout: .medium)
+        XCTAssertEqual(measured.statusFrame, width)
+    }
+
     func testLongStatusKeepsItsWidthWhenTheModelMustTruncate() {
         let label = Text("No pasa · 2 bloqueantes · 1 nota").font(.callout).fixedSize()
         let status = NSHostingView(rootView: label).fittingSize.width + 24

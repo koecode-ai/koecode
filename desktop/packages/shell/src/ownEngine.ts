@@ -54,6 +54,8 @@ export interface EngineSupervisor {
   status(): Promise<OwnEngineStatus>;
   /** Adopts the engine that answers on the socket, or starts the one the app carries; the status it ends with. */
   ensure(): Promise<OwnEngineStatus>;
+  /** After transport close, wait for the local engine to release its state. */
+  waitForStop?(): Promise<boolean>;
   /** Hears every change of the status. The function returned stops it. */
   onChange(listener: (status: OwnEngineStatus) => void): () => void;
 }
@@ -111,6 +113,10 @@ export class TauriEngineSupervisor implements EngineSupervisor {
 
   ensure(): Promise<OwnEngineStatus> {
     return this.command("ensure");
+  }
+
+  async waitForStop(): Promise<boolean> {
+    return (await this.ipc.invoke(`plugin:${SUPERVISOR_PLUGIN}|wait_for_stop`)) === true;
   }
 
   onChange(listener: (status: OwnEngineStatus) => void): () => void {

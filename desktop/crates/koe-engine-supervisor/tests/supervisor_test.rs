@@ -485,6 +485,18 @@ fn an_engine_that_ends_before_listening_is_an_error_that_points_at_its_log() {
 }
 
 #[test]
+fn quit_waits_for_the_engine_lock_even_when_the_socket_is_gone() {
+    let home = Home::new();
+    let config = home.config();
+    let lock = std::fs::File::create(config.state_dir.join("engine.lock")).unwrap();
+    lock.lock().unwrap();
+    let supervisor = home.supervisor(config);
+    assert!(!supervisor.wait_for_stop(Duration::from_millis(50)));
+    drop(lock);
+    assert!(supervisor.wait_for_stop(Duration::ZERO));
+}
+
+#[test]
 fn an_engine_that_never_listens_is_a_timeout_and_keeps_running() {
     let home = Home::new();
     let mut config = home.config();

@@ -251,7 +251,7 @@ type runHost interface {
 	// waitsFor says no job may be launched on agent now; showHold shows
 	// in the plan's state that it waits for it, told once per episode.
 	waitsFor(agent string) bool
-	showHold(planID, unitID, agent string)
+	showHold(planID, unitID, agent string) koewire.PlanHoldCause
 	// holdExternal and holdUnavailable hold the agent of j, which ended
 	// (exit, for reason) or could not be launched (err) through no fault
 	// of its own: nothing of it may be counted against its plan.

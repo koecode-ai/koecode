@@ -137,6 +137,7 @@ func normalizeSteps(p *koewire.Plan) {
 	p.Steps = preorder(p.Steps)
 	for i := range p.Steps {
 		s := &p.Steps[i]
+		s.ReadyReason = nil
 		s.Status, s.HasContract, s.Metrics = nil, nil, storedMetrics(s.Metrics)
 		if s.Stop != nil {
 			s.Stop.Approval, s.Stop.Answers = nil, nil
@@ -186,6 +187,9 @@ func senderOf(r *Record, launch launchOf) stepSender {
 // What it derives goes in copies: the plan keeps the step as it is saved.
 func (v stepSender) full(s koewire.PlanStep) koewire.PlanStep {
 	status := v.status[s.ID]
+	if reason, ok := v.rec.readyReasons[s.ID]; ok && status == koewire.PlanStepStatusReady && launchedPlan(v.rec) {
+		s.ReadyReason = &reason
+	}
 	s.HasContract, s.Status, s.Metrics = new(s.Contract != nil), &status, v.metrics(&s)
 	if v.launch != nil && v.tree.toLaunch(&v.rec.Plan, &s) {
 		s.Launch = new(v.launch(&s))

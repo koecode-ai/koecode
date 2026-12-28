@@ -24,9 +24,13 @@ afterEach(() => {
 
 /** One half in a machine of its own, sharing only the packages' folder. */
 function half(machine: string, option: string, env: Record<string, string> = {}) {
+  writeFileSync(join(root, "release.json"), JSON.stringify({ build: 30005 }));
   const files: Record<string, string> = {
     "src-tauri/tauri.conf.json": JSON.stringify({ plugins: { updater: { pubkey: "a key" } } }),
-    "scripts/build-engine.sh": `#!/bin/sh\nmkdir -p src-tauri/binaries\nprintf '#!/bin/sh\\necho "koecode %s (test)"\\n' "$KOE_ENGINE_VERSION" >src-tauri/binaries/koecode-$1.exe\nchmod +x src-tauri/binaries/*\n`,
+    "scripts/build-engine.sh": `#!/bin/sh\nmkdir -p src-tauri/binaries\ncat >src-tauri/binaries/koecode-$1.exe <<EOF
+#!/bin/sh
+echo '{"version":"$KOE_ENGINE_VERSION","build":$KOE_BUILD_NUMBER,"os":"windows","arch":"amd64"}'
+EOF\nchmod +x src-tauri/binaries/*\n`,
     "bin/npm": "#!/bin/sh\n",
     // Tauri: `build` compiles the app; `bundle` makes an installer of the app and the engine it finds.
     "bin/npx": `#!/bin/sh
@@ -62,7 +66,7 @@ describe.skipIf(process.platform === "win32")("the Windows build in two halves",
     const bundle = half("sign", "--windows-bundle", { KOE_WINDOWS_SIGN_CONFIG: SIGN });
     expect({ status: bundle.status, output: bundle.output }).toMatchObject({ status: 0 });
     expect(bundle.read("calls")).toMatch(/^tauri bundle [^\n]*signCommand[^\n]*\n$/);
-    expect(bundle.read(`packages/${INSTALLER}`)).toContain("koecode 1.2.3");
+    expect(bundle.read(`packages/${INSTALLER}`)).toContain('"version":"1.2.3","build":30005');
   });
 
   it("makes no installer without a command to sign it", () => {

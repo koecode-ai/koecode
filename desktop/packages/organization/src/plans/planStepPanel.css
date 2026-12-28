@@ -13,6 +13,7 @@
 .koe-plan-step-panel-title { margin: 0; font-size: var(--koe-text-title3); font-weight: var(--koe-weight-semibold); -webkit-user-select: text; user-select: text; }
 .koe-plan-step-path { color: var(--koe-text-secondary); }
 .koe-plan-step-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--koe-space-3) var(--koe-space-6); padding-top: var(--koe-space-1); color: var(--koe-text-secondary); }
+.koe-plan-step-facts > [data-ready-reason] { white-space: normal; }
 .koe-plan-step-facts > .koe-plan-waits { color: var(--koe-system-orange); }
 .koe-plan-step-box { display: flex; align-items: baseline; gap: var(--koe-space-4); padding: var(--koe-space-5); border-radius: var(--koe-radius-md); background: color-mix(in srgb, var(--koe-text) 5%, transparent); }
 .koe-plan-step-box > .koe-icon { flex: none; align-self: flex-start; margin-top: 2px; color: var(--koe-text-secondary); }

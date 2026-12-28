@@ -13,7 +13,7 @@ tauri = ["dep:tauri", "dep:tauri-plugin", "dep:tauri-plugin-updater", "koe-engin
 # A build for the package tests: its updater may also take `http` (the local manifest server), with the test
 # configuration src-tauri/tauri.test-updates.conf.json and a test key (scripts/package.sh, KOE_UPDATER_TEST_PUBKEY).
 # Normal builds never enable it.
-test-updates = []
+test-updates = ["tauri?/test"]
 
 [dependencies]
 koe-engine-supervisor = { path = "../koe-engine-supervisor" }

@@ -151,6 +151,10 @@
       "type": "boolean",
       "description": "It has a contract. Derived when sent: always present in what the engine sends, never stored."
     },
+    "ready_reason": {
+      "$ref": "../defs/PlanReadyReason.json",
+      "description": "Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting."
+    },
     "status": {
       "$ref": "../defs/PlanStepStatus.json",
       "description": "Derived when sent: always present in what the engine sends, never stored."

@@ -218,14 +218,29 @@ def fetch(piece, tag, version, build, folder, run_id=None, known={}, newest=Fals
     return origin | {"artifacts": artifacts}
 
 
-def updater_signatures(piece, version, files, out, key, password, pubkey):
+def published_file(name):
+    keys = json.loads(sp.check_output(["aws", "s3api", "list-objects-v2", "--bucket", bucket(), "--prefix", name,
+                                      "--query", "Contents[].Key", "--output", "json"]))
+    if name in (keys or []):
+        return sp.check_output(["aws", "s3", "cp", f"s3://{bucket()}/{name}", "-"])
+    return None
+
+
+def updater_signatures(piece, version, build, files, out, rehearsal, key, password, pubkey):
     """Leaves in out the desktop app's packages, signed for its updater, with their feed."""
     # The key comes from the file alone.
     env = {k: v for k, v in os.environ.items() if not k.startswith("TAURI_")}
     env["TAURI_SIGNING_PRIVATE_KEY_PASSWORD"] = password
     with tempfile.TemporaryDirectory() as tmp:
-        packages = [Path(shutil.copy2(file, tmp)) for file in files]
+        packages = [Path(shutil.copy2(file, Path(tmp) / file.name.replace(version, f"{version}-{build}"))) for file in files]
+        version = f"{version}+{build}"
         for package in packages:
+            # Tauri timestamps signatures. On retry, verify and reuse any already uploaded.
+            if not rehearsal:
+                signature = published_file(f"{destination(piece)}/{package.name}.sig")
+                if signature is not None:
+                    Path(f"{package}.sig").write_bytes(signature)
+                    continue
             run("npx", "--no-install", "tauri", "signer", "sign", "-f", key, "--app-version", version, package,
                 cwd="desktop", env=env, stdout=sp.DEVNULL)
         run("node", "desktop/scripts/verify-signature.ts", pubkey, *packages)
@@ -276,33 +291,52 @@ def check_apple(piece, version, prepared):
             run("xcrun", "stapler", "validate", path, stdout=sp.DEVNULL)
 
 
-def check_newer(piece, version):
-    """Refuses a desktop app that is not newer than the one its feed announces: nobody would get it."""
-    name = f"{destination(piece)}/latest.json"
-    found = sp.check_output(["aws", "s3api", "list-objects-v2", "--bucket", bucket(), "--prefix", name,
-                             "--query", "Contents[].Key", "--output", "text"], text=True).split()
-    if name not in found:
+def check_newer(piece, version, build):
+    """Compare the public feed before signing. Old Tauri feeds had no build."""
+    feed = "appcast.xml" if piece == "mac" else "latest.json"
+    name = f"{destination(piece)}/{feed}"
+    data = published_file(name)
+    if data is None:
         return
-    published = json.loads(sp.check_output(["aws", "s3", "cp", f"s3://{bucket()}/{name}", "-"]))["version"]
-    if number(version) <= number(published):
-        raise ValueError(f"{piece} {version} is not newer than {published}, already published")
+    if piece == "mac":
+        published, previous = max(sparkle_version(item) for item in ElementTree.fromstring(data).findall("channel/item"))
+    else:
+        plain, _, metadata = json.loads(data)["version"].partition("+")
+        published, previous = number(plain), int(metadata or 0)
+    if (number(version), int(build)) <= (published, previous):
+        old = ".".join(map(str, published))
+        raise ValueError(f"{piece} {version} build {build} is not newer than {old} build {previous}, already published")
 
 
 def number(version):
     return [int(part) for part in version.split(".")]
 
 
-def appcast(version, out):
+SPARKLE = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
+
+
+def sparkle_version(item):
+    version = item.findtext(SPARKLE + "shortVersionString")
+    build = item.findtext(SPARKLE + "version")
+    if not version or not build:
+        raise ValueError("the Mac appcast needs both a version and a build")
+    return number(version), int(build)
+
+
+def appcast(version, build, out):
     """Writes the Mac app's update feed, signed with the key the app in the archive trusts."""
-    archive = out / f"KoeCode-{version}.zip"
+    archive = out / f"KoeCode-{version}-{build}.zip"
     run(Path(os.environ["GENERATE_APPCAST"]).expanduser(), "--download-url-prefix", MAC_DOWNLOADS, out)
     info = mac_info(archive)
     if not base64.b64decode(info.get("SUPublicEDKey", "")):
         raise ValueError("the Mac app has no public key for its updates")
-    entry = ElementTree.parse(out / "appcast.xml").find("channel/item/enclosure")
+    item = ElementTree.parse(out / "appcast.xml").find("channel/item")
+    if item is None or sparkle_version(item) != (number(version), int(build)):
+        raise ValueError("unexpected Mac appcast version or build")
+    entry = item.find("enclosure")
     if entry is None or entry.get("url") != MAC_DOWNLOADS + archive.name:
         raise ValueError("the Mac appcast must link to the versioned ZIP on get.koecode.ai")
-    signature = entry.get("{http://www.andymatuschak.org/xml-namespaces/sparkle}edSignature", "")
+    signature = entry.get(SPARKLE + "edSignature", "")
     run("node", "apple/scripts/verify-ed25519.mjs", info["SUPublicEDKey"], signature, archive)
 
 
@@ -311,7 +345,7 @@ def finish(piece, version, build, prepared, out, rehearsal, key):
     out.mkdir(parents=True)
     files = sorted(p for p in prepared.iterdir() if p.is_file())
     if piece in ("linux", "windows"):
-        updater_signatures(piece, version, files, out, *key)
+        updater_signatures(piece, version, build, files, out, rehearsal, *key)
     elif piece == "engine":
         for file in files:
             file.chmod(0o755)
@@ -324,10 +358,11 @@ def finish(piece, version, build, prepared, out, rehearsal, key):
         return
     elif piece == "mac":
         archive, image = (prepared / f"KoeCode-{version}{suffix}" for suffix in (".zip", ".dmg"))
-        shutil.copy2(archive, out)
+        label = f"{version}-{build}"
+        shutil.copy2(archive, out / f"KoeCode-{label}.zip")
         if not rehearsal:
-            appcast(version, out)
-        shutil.copy2(image, out)
+            appcast(version, build, out)
+        shutil.copy2(image, out / f"KoeCode-{label}.dmg")
         shutil.copy2(image, out / "KoeCode.dmg")
     else:
         for file in files:
@@ -350,11 +385,13 @@ def upload(piece, version, prepared, out):
     # The feed goes last: it announces the others.
     for file in sorted(out.iterdir(), key=lambda p: (p.name in ("latest.json", "appcast.xml"), p.name)):
         key = f"{destination(piece)}/{file.name}"
-        if piece == "mac" and file.name in (f"KoeCode-{version}.zip", f"KoeCode-{version}.dmg"):
+        if file.name.startswith((f"KoeCode-{version}-", f"KoeCode_{version}-", f"koecode_{version}-")):
             # A retry after a partial upload may reuse identical bytes, never replace a release.
             try:
                 run("aws", "s3api", "put-object", "--bucket", bucket(), "--key", key, "--body", file,
-                    "--if-none-match", "*", "--content-type", mac_type(file), "--cache-control", "max-age=31536000, immutable")
+                    "--if-none-match", "*", "--content-type",
+                    mac_type(file) if piece == "mac" else "application/octet-stream",
+                    "--cache-control", "max-age=31536000, immutable")
             except sp.CalledProcessError:
                 with tempfile.TemporaryDirectory() as tmp:
                     existing = Path(tmp) / file.name
@@ -466,8 +503,8 @@ def publish(pieces, tag, versions, build, output, rehearsal, run_id=None, tried=
         if missing:
             raise ValueError(f"set {', '.join(sorted(missing))} in {SETTINGS_FILE} or in the environment")
         for piece in pieces:
-            if piece in ("linux", "windows"):
-                check_newer(piece, versions[piece])
+            if piece != "engine":
+                check_newer(piece, versions[piece], build)
     prepared, ready = output / "github", output / "ready"
     origins = bring_all(pieces, tag, versions, build, prepared, run_id=run_id, known=known, newest=rehearsal)
     if not rehearsal:

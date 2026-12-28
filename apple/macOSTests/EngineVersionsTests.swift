@@ -42,13 +42,13 @@ final class EngineVersionsTests: XCTestCase {
         XCTAssertTrue(EngineVersions.isEngine("2.3.0", olderThan: "2.3.0-dirty"))
     }
 
-    func testTheFirstLineOfKoecodeVersionGivesTheVersion() {
-        XCTAssertEqual(EngineVersions.parseVersionOutput("koecode dev (darwin/arm64, protocol 5 (min 5))\nengine_id: none\n"),
-                       "dev")
-        XCTAssertEqual(EngineVersions.parseVersionOutput("koecode 2.3.0-4-gabc123 (darwin/arm64)"), "2.3.0-4-gabc123")
-        XCTAssertNil(EngineVersions.parseVersionOutput(""))
-        XCTAssertNil(EngineVersions.parseVersionOutput("usage: koecode …"))
-        XCTAssertNil(EngineVersions.parseVersionOutput("koecode"))
+    func testBuildBreaksVersionTiesIncludingLegacyEngines() {
+        for build: Int64? in [nil, 30004, 30005, 30006] {
+            XCTAssertEqual(EngineVersions.isEngine("v3.0.0", olderThan: "3.0.0", runningBuild: build,
+                                                   bundleBuild: 30005), (build ?? 0) < 30005)
+        }
+        XCTAssertFalse(EngineVersions.isEngine("3.0.1", olderThan: "3.0.0", bundleBuild: 30005))
+        XCTAssertTrue(EngineVersions.isEngine("3.0.0", olderThan: "3.0.0", bundleBuild: 30005))
     }
 
     func testProbingABinaryThatIsNotThereGivesNothing() {
@@ -67,6 +67,6 @@ final class EngineVersionsTests: XCTestCase {
                 agent: EngineAgentDouble()))
         }
         let version = await service.bundleEngineVersion()
-        XCTAssertEqual(version, "9.9.9")
+        XCTAssertEqual(version?.version, "9.9.9")
     }
 }

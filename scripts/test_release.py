@@ -97,7 +97,8 @@ class ReleaseTest(unittest.TestCase):
             (bundle / "Contents/Info.plist").write_bytes(plistlib.dumps({
                 "CFBundleExecutable": bundle.stem, "CFBundleVersion": str(config["build"]),
                 "CFBundleShortVersionString": versions(config)["mac"]}))
-        executable(app / "Contents/Helpers/koecode", f'echo "koecode v{versions(config)["mac"]} test"\n')
+        report = json.dumps(dict(version="v" + versions(config)["mac"], build=config["build"]))
+        executable(app / "Contents/Helpers/koecode", f"echo '{report}'\n")
         return archive
 
     def apple_release(self, root, *modes, telemetry="an-id", export={}, **changed):
@@ -367,9 +368,10 @@ class PublishTest(unittest.TestCase):
         (cls.keys / "sparkle.pem").write_text(cls.sparkle["private"])
         executable(cls.keys / "generate_appcast", f"""node -e '
             const [out] = process.argv.slice(-1), fs = require("node:fs"), {{ sign }} = require("node:crypto");
-            const signature = sign(null, fs.readFileSync(out + "/KoeCode-3.0.0.zip"), fs.readFileSync("{cls.keys}/sparkle.pem")).toString("base64");
+            const signature = sign(null, fs.readFileSync(out + "/KoeCode-3.0.0-30.zip"), fs.readFileSync("{cls.keys}/sparkle.pem")).toString("base64");
             fs.writeFileSync(out + "/appcast.xml", `<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
-                <channel><item><enclosure url="${{process.argv[2]}}KoeCode-3.0.0.zip" sparkle:edSignature="${{signature}}"/></item></channel></rss>`)' -- "$@"
+                <channel><item><sparkle:shortVersionString>3.0.0</sparkle:shortVersionString><sparkle:version>30</sparkle:version>
+                <enclosure url="${{process.argv[2]}}KoeCode-3.0.0-30.zip" sparkle:edSignature="${{signature}}"/></item></channel></rss>`)' -- "$@"
 """)
 
     def setUp(self):
@@ -493,10 +495,19 @@ class PublishTest(unittest.TestCase):
         def output(command, **options):
             if command[0] != "aws":
                 return real_output(command, **options)
-            piece = {"desktop/linux/latest.json": "linux", "desktop/windows/latest.json": "windows"}[
-                command[6] if command[1] == "s3api" else command[3].removeprefix("s3://bucket/")]
+            path = command[6] if command[1] == "s3api" else command[3].removeprefix("s3://bucket/")
+            if path.endswith(".sig"):
+                if command[1] == "s3api":
+                    return json.dumps([path] if path in published else [])
+                return published[path]
+            piece = {"desktop/mac/appcast.xml": "mac", "desktop/linux/latest.json": "linux", "desktop/windows/latest.json": "windows"}[path]
             if command[1] == "s3api":
-                return f"{command[6]}\n" if piece in published else "None\n"
+                return json.dumps([path] if piece in published else [])
+            if piece == "mac":
+                version, build = published[piece].split("+")
+                return (f'<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item>'
+                        f'<sparkle:shortVersionString>{version}</sparkle:shortVersionString>'
+                        f'<sparkle:version>{build}</sparkle:version></item></channel></rss>').encode()
             return json.dumps({"version": published[piece]}).encode()
 
         (self.root / "engine.key").write_text("key")
@@ -523,25 +534,37 @@ class PublishTest(unittest.TestCase):
             self.assertIn(text, shown)
         self.assertNotIn(NAMES["ios"][0], shown, "GitHub sends it to its store")
         self.assertEqual(self.uploads, [
-            "engine", "desktop/mac/KoeCode-3.0.0.dmg", "desktop/mac/KoeCode-3.0.0.zip", "desktop/mac/KoeCode.dmg", "desktop/mac/mac.json",
+            "engine", "desktop/mac/KoeCode-3.0.0-30.dmg", "desktop/mac/KoeCode-3.0.0-30.zip", "desktop/mac/KoeCode.dmg", "desktop/mac/mac.json",
             "desktop/mac/appcast.xml", "downloads/appcast.xml", "desktop/linux/KoeCode-linux-x64.AppImage", "desktop/linux/KoeCode-linux-x64.deb",
-            "desktop/linux/koecode_3.0.0_amd64.AppImage", "desktop/linux/koecode_3.0.0_amd64.AppImage.sig",
-            "desktop/linux/koecode_3.0.0_amd64.deb", "desktop/linux/koecode_3.0.0_amd64.deb.sig", "desktop/linux/linux.json", "desktop/linux/latest.json",
-            "desktop/windows/KoeCode-windows-x64.exe", "desktop/windows/KoeCode_3.0.0_x64-setup.exe",
-            "desktop/windows/KoeCode_3.0.0_x64-setup.exe.sig", "desktop/windows/windows.json", "desktop/windows/latest.json"])
+            "desktop/linux/koecode_3.0.0-30_amd64.AppImage", "desktop/linux/koecode_3.0.0-30_amd64.AppImage.sig",
+            "desktop/linux/koecode_3.0.0-30_amd64.deb", "desktop/linux/koecode_3.0.0-30_amd64.deb.sig", "desktop/linux/linux.json", "desktop/linux/latest.json",
+            "desktop/windows/KoeCode-windows-x64.exe", "desktop/windows/KoeCode_3.0.0-30_x64-setup.exe",
+            "desktop/windows/KoeCode_3.0.0-30_x64-setup.exe.sig", "desktop/windows/windows.json", "desktop/windows/latest.json"])
         self.assertEqual(self.checked, [
             ("codesign", "koecode-darwin-universal"), ("codesign", "KoeCode.app"), ("codesign", "KoeCode-3.0.0.dmg"),
             ("validate", "KoeCode.app"), ("validate", "KoeCode-3.0.0.dmg")])
         feed = json.loads((self.output / "ready/windows/latest.json").read_text())
-        name = NAMES["windows"][0]
+        name = "KoeCode_3.0.0-30_x64-setup.exe"
+        self.assertEqual(feed["version"], "3.0.0+30")
         self.assertEqual(feed["platforms"]["windows-x86_64"], {
             "url": f"https://get.koecode.ai/desktop/windows/{name}",
             "signature": (self.output / f"ready/windows/{name}.sig").read_text()})
 
+    def test_retry_reuses_a_verified_timestamped_signature(self):
+        self.publish("windows")
+        name = "KoeCode_3.0.0-30_x64-setup.exe.sig"
+        signature = (self.output / "ready/windows" / name).read_bytes()
+        path = f"desktop/windows/{name}"
+        self.publish("windows", published={path: signature})
+        self.assertEqual((self.output / "ready/windows" / name).read_bytes(), signature)
+        with self.assertRaises(sp.CalledProcessError):
+            self.publish("windows", published={path: b"bad"})
+        self.assertEqual(self.uploads, [])
+
     def test_retry_after_a_partial_mac_upload_requires_identical_files(self):
         out = self.root / "ready"
         out.mkdir()
-        (out / "KoeCode-3.0.1.zip").write_bytes(b"release")
+        (out / "KoeCode-3.0.1-31.zip").write_bytes(b"release")
         (out / "appcast.xml").touch()
         for contents in (b"release", b"different"):
             uploaded = []
@@ -549,7 +572,7 @@ class PublishTest(unittest.TestCase):
             def run(*command):
                 if command[1] == "s3api":
                     raise sp.CalledProcessError(1, command)
-                if command[3] == "s3://bucket/desktop/mac/KoeCode-3.0.1.zip":
+                if command[3] == "s3://bucket/desktop/mac/KoeCode-3.0.1-31.zip":
                     command[4].write_bytes(contents)
                 else:
                     uploaded.append(command[4])
@@ -600,7 +623,7 @@ class PublishTest(unittest.TestCase):
         guide = (ROOT / "docs/release.md").read_text().split("## Every public address\n")[1].split("\n## ")[0]
         written = {url for row in guide.splitlines() if row.startswith("| `") for url in re.findall(r"`([^`]+)`", row.split("|")[1])}
         self.assertEqual({url for url in written if "/desktop/" in url or "/downloads/" in url},
-                         {url.replace("3.0.0", "VERSION") for url in served if not url.endswith("/engine")})
+                         {url.replace("3.0.0-30", "VERSION-BUILD") for url in served if not url.endswith("/engine")})
 
     def test_only_the_pieces_asked_for_are_published(self):
         # Nothing else is needed for them: neither its settings nor its build.
@@ -624,7 +647,7 @@ class PublishTest(unittest.TestCase):
                 self.publish(tried=tried)
                 for piece in ("mac", "linux", "windows"):
                     for file in NAMES[piece]:
-                        self.assertEqual((self.output / "ready" / piece / file).read_bytes(), (tried / piece / file).read_bytes())
+                        self.assertEqual((self.output / "ready" / piece / file.replace("3.0.0", "3.0.0-30")).read_bytes(), (tried / piece / file).read_bytes())
                 self.publish("windows", download=True)
                 self.assertEqual((self.output / "windows" / name).read_bytes(), b"another", "a download brings the last one")
         ids = json.loads((tried / "builds.json").read_text())["artifacts"]
@@ -696,8 +719,9 @@ class PublishTest(unittest.TestCase):
         for check in (("codesign", "koecode-darwin-universal"), ("codesign", "KoeCode.app"), ("codesign", "KoeCode-3.0.0.dmg"),
                       ("validate", "KoeCode.app"), ("validate", "KoeCode-3.0.0.dmg")):
             refused(f"{check} fails", "returned non-zero", badly_signed=check, answer=AssertionError)
-        for piece, version in (("linux", "3.0.0"), ("windows", "3.0.10")):
-            refused(f"{piece} {version} is out", f"{piece} 3.0.0 is not newer than {version}", published={piece: version})
+        for piece, version in (("linux", "3.0.0+30"), ("windows", "3.0.0+31"), ("windows", "3.0.10"),
+                               ("mac", "3.0.0+30"), ("mac", "3.0.1+1")):
+            refused(f"{piece} {version} is out", f"{piece} 3.0.0 build 30 is not newer", published={piece: version})
         for facts in ({"path": ".github/workflows/other.yml"}, {"head_branch": "v3.0.0-rehearsal.1"}, {"head_sha": "0" * 40},
                       {"status": "in_progress"}, {"event": "push"}):
             self.run_facts = facts
@@ -738,6 +762,14 @@ class PublishTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "looks for its updates in https://koecode.ai/downloads/appcast.xml"):
             self.publish("mac", answer=AssertionError)
         self.assertEqual(self.uploads, [])
+
+    def test_same_version_replaces_legacy_and_older_builds(self):
+        self.publish("mac", "windows", "linux", published={"mac": "3.0.0+29", "windows": "3.0.0", "linux": "3.0.0+9"})
+        for piece in ("windows", "linux"):
+            feed = json.loads((self.output / "ready" / piece / "latest.json").read_text())
+            self.assertEqual(feed["version"], "3.0.0+30")
+            for platform in feed["platforms"].values():
+                self.assertIn("3.0.0-30", platform["url"])
 
     def test_an_older_desktop_app_is_replaced(self):
         self.publish("linux", "windows", published={"linux": "2.10.0", "windows": "2.9.0"})

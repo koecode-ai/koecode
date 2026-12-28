@@ -176,14 +176,14 @@ private fun ButtonLabel(icon: ImageVector, text: String) {
 
 /** A status in its colour: the colour's tint behind its text, which [modifier] marks. */
 @Composable
-internal fun StatusChip(text: String, color: Color, modifier: Modifier = Modifier) {
+internal fun StatusChip(text: String, color: Color, modifier: Modifier = Modifier, maxLines: Int = 1) {
     Surface(color = color.copy(alpha = 0.14f), shape = RoundedCornerShape(8.dp)) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Medium,
             color = color,
-            maxLines = 1,
+            maxLines = maxLines,
             modifier = modifier.padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }

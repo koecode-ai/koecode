@@ -102,7 +102,10 @@ fn the_same_active_unit_is_adopted_without_a_restart() {
     let pid = system.pid();
     let launcher = ServiceLauncher::new(host, system.clone());
 
-    let handle = launcher.launch(&machine.config(&engine)).unwrap();
+    let _engine = machine.engine_answering();
+    let handle = launcher
+        .launch(&machine.config_with_socket(&engine))
+        .unwrap();
     assert!(handle.adopted());
     assert_eq!(system.pid(), pid, "the engine was not restarted");
     assert_eq!(launcher.status().mode, EngineMode::Service);
@@ -239,9 +242,11 @@ fn without_systemd_the_engine_is_a_separate_process_and_the_status_says_why() {
 }
 
 #[test]
-fn without_systemd_an_engine_that_answers_is_kept() {
+fn without_systemd_an_engine_that_answers_is_kept_and_its_copy_updated() {
     let machine = Machine::new();
-    let (host, engine) = deb(&machine);
+    let (host, engine, _) = appimage(&machine, "3.0.0 30005");
+    let stable = machine.home().join(".local/lib/koecode/koecode");
+    fake_engine(&stable, "3.0.0 30004");
     let system = FakeSystem::with(&machine.home(), |s| s.systemd = false);
     let _engine = machine.engine_answering();
     let launcher = ServiceLauncher::new(host, system);
@@ -250,6 +255,10 @@ fn without_systemd_an_engine_that_answers_is_kept() {
         .unwrap();
     assert!(handle.adopted());
     assert_eq!(launcher.status().reason, Some(ProcessReason::NoSystemd));
+    assert_eq!(
+        std::fs::read(stable).unwrap(),
+        std::fs::read(engine).unwrap()
+    );
 }
 
 #[test]
@@ -324,6 +333,24 @@ fn the_appimage_unit_runs_the_stable_copy_never_the_mount() {
     let unit = std::fs::read_to_string(system.unit_path()).unwrap();
     assert!(!unit.contains(&mount.display().to_string()), "{unit}");
     assert!(unit.contains(&stable.display().to_string()));
+}
+
+#[test]
+fn a_new_build_replaces_the_stable_copy_at_the_same_version() {
+    let machine = Machine::new();
+    let system = FakeSystem::new(&machine.home());
+    let (host, engine, _) = appimage(&machine, "3.0.0");
+    let stable = machine.home().join(".local/lib/koecode/koecode");
+    for build in ["3.0.0", "3.0.0 30005", "3.0.0 30006"] {
+        fake_engine(&engine, build);
+        ServiceLauncher::new(host.clone(), system.clone())
+            .launch(&machine.config(&engine))
+            .unwrap();
+        assert_eq!(
+            std::fs::read(&stable).unwrap(),
+            std::fs::read(&engine).unwrap()
+        );
+    }
 }
 
 #[test]
@@ -509,17 +536,59 @@ fn on_windows_the_task_runs_the_stable_copy_never_the_apps_file() {
 #[test]
 fn on_windows_the_same_running_task_is_adopted_with_its_engine() {
     let machine = Machine::new();
-    let (host, engine, stable) = windows(&machine, "1.2.0");
-    fake_engine(&stable, "1.2.0");
+    let (host, engine, stable) = windows(&machine, "3.0.0 30005");
+    fake_engine(&stable, "3.0.0 30004");
     let system = FakeSystem::new(&machine.home());
     system.install_unit(&stable, true, true);
     let pid = system.pid();
     let launcher = ServiceLauncher::new(host, system.clone());
 
-    let handle = launcher.launch(&machine.config(&engine)).unwrap();
+    let _engine = machine.engine_answering();
+    let handle = launcher
+        .launch(&machine.config_with_socket(&engine))
+        .unwrap();
     assert!(handle.adopted(), "the pipe is served by the same engine");
+    assert_eq!(
+        std::fs::read(stable).unwrap(),
+        std::fs::read(engine).unwrap()
+    );
     assert_eq!(system.pid(), pid);
     assert_eq!(system.installs().len(), 1);
+}
+
+#[test]
+fn reopening_while_the_service_exits_renews_demand_only_once() {
+    for win in [false, true] {
+        let machine = Machine::new();
+        let (host, engine, stable) = if win {
+            let paths = windows(&machine, "1.2.0");
+            fake_engine(&paths.2, "1.2.0");
+            paths
+        } else {
+            let (host, engine) = deb(&machine);
+            let stable = std::fs::canonicalize(&engine).unwrap();
+            (host, engine, stable)
+        };
+        let system = FakeSystem::new(&machine.home());
+        system.install_unit(&stable, true, true);
+        if win {
+            // The scheduled task still runs but its pipe has already closed.
+            system.unit.lock().unwrap().pid = 0;
+        }
+        let old = system.pid();
+        let launcher = ServiceLauncher::new(host, system.clone());
+        let mut handle = launcher.launch(&machine.config(&engine)).unwrap();
+        assert!(!handle.adopted());
+        assert_eq!(handle.exited(), None);
+        assert_eq!(system.installs().len(), 1);
+        system.unit.lock().unwrap().active_state = "inactive".to_owned();
+        assert_eq!(handle.exited(), None);
+        assert_ne!(system.pid(), old);
+        assert_ne!(handle.pid(), Some(old));
+        system.unit.lock().unwrap().active_state = "inactive".to_owned();
+        assert!(handle.exited().is_some());
+        assert_eq!(system.installs().len(), 2);
+    }
 }
 
 #[test]

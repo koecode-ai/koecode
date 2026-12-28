@@ -217,6 +217,7 @@ public class iOSServices {
             self.timer?.cancel()
             self.timer = nil
             self.apply(self.backgroundRule.expire())
+            self.logBackgroundVoice("task expired")
             self.endAssertion()
         }
     }
@@ -515,6 +516,9 @@ public class iOSServices {
             let session = self.appState.observedSession(for: id)
             if session.imageDraft.handleDictation(text, session: session, isVoice: isVoice, drafts: self.chatDrafts,
                                                    annotation: self.annotationService, dispatcher: self.actionDispatcher) { return }
+            if isVoice && self.backgroundRule.inBackground {
+                Logger.iOSServices.notice("Background voice prompt connected=\(focused.isConnected)")
+            }
             focused.sendPrompt(text, isVoice: isVoice)
         }
     }
@@ -762,6 +766,7 @@ public class iOSServices {
             guard !backgroundRule.inBackground else { return }
             prepareBackgroundTask()
             apply(backgroundRule.scene(inBackground: true, start: assertion == .invalid ? nil : .now))
+            logBackgroundVoice(assertion == .invalid ? "background denied" : "background")
             if let deadline = backgroundRule.deadline {
                 timer = Task { [weak self] in
                     do { try await Task.sleep(until: deadline, clock: .continuous) }
@@ -774,14 +779,22 @@ public class iOSServices {
             timer?.cancel()
             timer = nil
             apply(backgroundRule.tick(.now))
+            if backgroundRule.inBackground { logBackgroundVoice("foreground") }
             let action = backgroundRule.scene(inBackground: false)
             if connects { apply(action) }
         }
         releaseTaskIfIdle()
     }
 
+    private func logBackgroundVoice(_ event: String) {
+        guard appState.isVoiceModeActive else { return }
+        let status = "\(event) held=\(backgroundRule.holdsConnections) connected=\(hostConnection?.isConnected == true)"
+        shared.voiceManager.audioCapture.logCaptureProgress(status)
+    }
+
     private func checkDeadline() {
         apply(backgroundRule.tick(.now))
+        logBackgroundVoice("grace ended")
         releaseTaskIfIdle()
     }
 

@@ -242,6 +242,7 @@ func TestDiskFirstBuildsStartOneAtATime(t *testing.T) {
 	if rec.Plan.Status != koewire.PlanStatusRunning {
 		t.Fatalf("plan %s while it waits for disk, want running", rec.Plan.Status)
 	}
+	wantReadyReason(t, &rec, koewire.PlanReadyReasonDisk)
 	d := rec.Plan.Run.Disk
 	if d == nil || d.Waiting == nil || !*d.Waiting || d.NeedBytes != nil || d.MinFreeBytes != 20*gb || d.FreeBytes != 100*gb {
 		t.Fatalf("plan disk %+v, want waiting, with no need, 100 GB free and 20 kept", d)

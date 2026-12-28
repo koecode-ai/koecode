@@ -233,14 +233,20 @@ impl Runner for FakeSystem {
                 FakeSystem::ok("")
             }
             ("id", ["-un"]) => FakeSystem::ok("ana\n"),
-            (binary, ["version"]) => {
+            (binary, ["version", "--json"]) => {
                 let text = std::fs::read_to_string(binary)
                     .map_err(|_| io::Error::from(io::ErrorKind::NotFound))?;
                 match text.strip_prefix("fake-engine ") {
-                    Some(version) => FakeSystem::ok(format!(
-                        "koecode {} (linux/arm64, protocol 5 (min 5))\nengine_id: none yet\n",
-                        version.trim()
-                    )),
+                    Some(version) => {
+                        let mut parts = version.split_whitespace();
+                        FakeSystem::ok(
+                            serde_json::json!({
+                                "version": parts.next(),
+                                "build": parts.next().map(|n| n.parse::<i64>().unwrap())
+                            })
+                            .to_string(),
+                        )
+                    }
                     None => FakeSystem::ok(""),
                 }
             }

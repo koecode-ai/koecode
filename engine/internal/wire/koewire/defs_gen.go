@@ -2626,6 +2626,9 @@ type EngineInfo struct {
 	// The kind of computer the engine runs on, so a client draws it as a laptop or a desktop. Absent: the engine could not read it from its system; a client then draws a desktop.
 	Machine *MachineKind `msgpack:"machine,omitempty" json:"machine,omitempty"`
 
+	// Build number of an app-bundled engine, when available.
+	EngineBuild *int64 `msgpack:"engine_build,omitempty" json:"engine_build,omitempty"`
+
 	// Engine version.
 	// (required)
 	EngineVersion string `msgpack:"engine_version" json:"engine_version"`
@@ -2653,6 +2656,9 @@ func (x *EngineInfo) decode(d *decoder, m map[string]any) error {
 	if err := opt[MachineKind](d, m, "machine", convEnum[MachineKind], &x.Machine); err != nil {
 		return err
 	}
+	if err := opt[int64](d, m, "engine_build", convInt, &x.EngineBuild); err != nil {
+		return err
+	}
 	if err := req[string](d, m, "engine_version", convString, &x.EngineVersion); err != nil {
 		return err
 	}
@@ -2660,7 +2666,7 @@ func (x *EngineInfo) decode(d *decoder, m map[string]any) error {
 }
 
 func (x *EngineInfo) toMap() map[string]any {
-	m := make(map[string]any, 10)
+	m := make(map[string]any, 11)
 	m["engine_id"] = x.EngineID
 	m["engine_name"] = x.EngineName
 	if x.EngineColor != nil {
@@ -2671,6 +2677,9 @@ func (x *EngineInfo) toMap() map[string]any {
 	m["arch"] = x.Arch
 	if x.Machine != nil {
 		m["machine"] = string(*x.Machine)
+	}
+	if x.EngineBuild != nil {
+		m["engine_build"] = *x.EngineBuild
 	}
 	m["engine_version"] = x.EngineVersion
 	return m
@@ -4770,6 +4779,9 @@ type PlanStep struct {
 	// It has a contract. Derived when sent: always present in what the engine sends, never stored.
 	HasContract *bool `msgpack:"has_contract,omitempty" json:"has_contract,omitempty"`
 
+	// Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting.
+	ReadyReason *PlanReadyReason `msgpack:"ready_reason,omitempty" json:"ready_reason,omitempty"`
+
 	// Derived when sent: always present in what the engine sends, never stored.
 	Status *PlanStepStatus `msgpack:"status,omitempty" json:"status,omitempty"`
 
@@ -4881,6 +4893,9 @@ func (x *PlanStep) decode(d *decoder, m map[string]any) error {
 	if err := opt[bool](d, m, "has_contract", convBool, &x.HasContract); err != nil {
 		return err
 	}
+	if err := opt[PlanReadyReason](d, m, "ready_reason", convEnum[PlanReadyReason], &x.ReadyReason); err != nil {
+		return err
+	}
 	if err := opt[PlanStepStatus](d, m, "status", convEnum[PlanStepStatus], &x.Status); err != nil {
 		return err
 	}
@@ -4891,7 +4906,7 @@ func (x *PlanStep) decode(d *decoder, m map[string]any) error {
 }
 
 func (x *PlanStep) toMap() map[string]any {
-	m := make(map[string]any, 38)
+	m := make(map[string]any, 39)
 	m["id"] = x.ID
 	m["number"] = x.Number
 	if x.ParentID != nil {
@@ -4973,6 +4988,9 @@ func (x *PlanStep) toMap() map[string]any {
 	}
 	if x.HasContract != nil {
 		m["has_contract"] = *x.HasContract
+	}
+	if x.ReadyReason != nil {
+		m["ready_reason"] = string(*x.ReadyReason)
 	}
 	if x.Status != nil {
 		m["status"] = string(*x.Status)
@@ -9637,6 +9655,34 @@ const (
 func (e PlanOwnerKind) Known() bool {
 	switch e {
 	case PlanOwnerKindSession, PlanOwnerKindKoe, PlanOwnerKindUser:
+		return true
+	}
+	return false
+}
+
+// PlanReadyReason is the def PlanReadyReason. Readers keep values they do not know.
+//
+// Why a ready step waits. Project and total are agent limits, preparing and busy refer to its working copy, load to the engine machine and disk to temporary disk pressure. Other values describe the agent hold. Readers fall back to the ready label for unknown values.
+type PlanReadyReason string
+
+const (
+	PlanReadyReasonPreparing   PlanReadyReason = "preparing"
+	PlanReadyReasonBusy        PlanReadyReason = "busy"
+	PlanReadyReasonProject     PlanReadyReason = "project"
+	PlanReadyReasonTotal       PlanReadyReason = "total"
+	PlanReadyReasonLoad        PlanReadyReason = "load"
+	PlanReadyReasonDisk        PlanReadyReason = "disk"
+	PlanReadyReasonNetwork     PlanReadyReason = "network"
+	PlanReadyReasonQuota       PlanReadyReason = "quota"
+	PlanReadyReasonService     PlanReadyReason = "service"
+	PlanReadyReasonCredentials PlanReadyReason = "credentials"
+	PlanReadyReasonUnavailable PlanReadyReason = "unavailable"
+)
+
+// Known reports whether e is one of the values the schema lists.
+func (e PlanReadyReason) Known() bool {
+	switch e {
+	case PlanReadyReasonPreparing, PlanReadyReasonBusy, PlanReadyReasonProject, PlanReadyReasonTotal, PlanReadyReasonLoad, PlanReadyReasonDisk, PlanReadyReasonNetwork, PlanReadyReasonQuota, PlanReadyReasonService, PlanReadyReasonCredentials, PlanReadyReasonUnavailable:
 		return true
 	}
 	return false

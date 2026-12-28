@@ -26,21 +26,23 @@ nonisolated enum EngineVersions {
         app.max < engine.min ? .appOlder : .engineOlder
     }
 
-    /// Whether the running engine should restart into the bundle's binary. Equal versions:
-    /// no. Two plain dotted versions (`2.3.0`, `v2.3.1`): by their numbers. Anything that does
+    /// Whether the running engine should restart into the bundle's binary. Equal versions compare builds.
+    /// Two plain dotted versions (`2.3.0`, `v2.3.1`): by their numbers. Anything that does
     /// not order (`dev`, a `git describe` suffix) and differs: yes, since what launchd runs is
     /// always the bundle's binary.
-    static func isEngine(_ engine: String, olderThan bundle: String) -> Bool {
+    static func isEngine(_ engine: String, olderThan bundle: String, runningBuild: Int64? = nil,
+                         bundleBuild: Int64? = nil) -> Bool {
+        let olderBuild = (runningBuild ?? 0) < (bundleBuild ?? 0)
         let engine = engine.trimmingCharacters(in: .whitespaces)
         let bundle = bundle.trimmingCharacters(in: .whitespaces)
-        guard engine != bundle else { return false }
+        guard engine != bundle else { return olderBuild }
         guard let e = numbers(engine), let b = numbers(bundle) else { return true }
         for index in 0..<max(e.count, b.count) {
             let x = index < e.count ? e[index] : 0
             let y = index < b.count ? b[index] : 0
             if x != y { return x < y }
         }
-        return false
+        return olderBuild
     }
 
     /// `2.3.0` or `v2.3.0` as its numbers; nil for anything else.
@@ -57,22 +59,15 @@ nonisolated enum EngineVersions {
         return numbers
     }
 
-    /// The version in the first line of `koecode version`: `koecode <version> (…)`.
-    static func parseVersionOutput(_ output: String) -> String? {
-        guard let line = output.split(whereSeparator: \.isNewline).first else { return nil }
-        let words = line.split(separator: " ", omittingEmptySubsequences: true)
-        guard words.count >= 2, words[0] == "koecode" else { return nil }
-        return String(words[1])
+    struct Binary: Decodable, Hashable, Sendable {
+        let version: String
+        let build: Int64?
     }
 
-    /// Runs `<binary> version` with the child's environment and reads its version; nil when
-    /// it cannot run or does not say. The first line comes before anything that can fail
-    /// (`engine_id` needs `$HOME`), so it is read whatever the exit status. Blocking: call it
-    /// off the main actor.
-    static func probeBundleVersion(binary: URL, environment: [String: String]) -> String? {
+    static func probeBundleVersion(binary: URL, environment: [String: String]) -> Binary? {
         let process = Process()
         process.executableURL = binary
-        process.arguments = ["version"]
+        process.arguments = ["version", "--json"]
         process.environment = environment
         let output = Pipe()
         process.standardOutput = output
@@ -86,11 +81,12 @@ nonisolated enum EngineVersions {
         }
         let data = output.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        return parseVersionOutput(String(decoding: data, as: UTF8.self))
+        guard process.terminationStatus == 0 else { return nil }
+        return try? JSONDecoder().decode(Binary.self, from: data)
     }
 
     @concurrent
-    static func probeBundleVersionOffMain(binary: URL, environment: [String: String]) async -> String? {
+    static func probeBundleVersionOffMain(binary: URL, environment: [String: String]) async -> Binary? {
         probeBundleVersion(binary: binary, environment: environment)
     }
 

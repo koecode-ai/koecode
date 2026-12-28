@@ -116,7 +116,7 @@ function signature(sigFile: string, name: string, version: string): string {
   const signedFile = fields.get("file");
   if (signedFile !== undefined && signedFile !== name) throw new ManifestError(`${sigFile}: signs ${signedFile}, not ${name}`);
   const signedVersion = fields.get("version");
-  if (signedVersion !== undefined && signedVersion !== version) {
+  if ((signedVersion !== undefined || version.includes("+")) && signedVersion !== version) {
     throw new ManifestError(`${sigFile}: signs version ${signedVersion}, not ${version}`);
   }
   return text;
@@ -142,7 +142,9 @@ export function writeManifest(options: ManifestOptions, now: Date = new Date()):
     version = versions[0] as string;
   }
   if (!SEMVER.test(version)) throw new ManifestError(`the version must be semver (1.2.3, 1.2.3-beta.1): ${version}`);
-  const packages = all.filter((found) => found.version === version);
+  // Published names use VERSION-BUILD. The feed and trusted comment use SemVer metadata.
+  const label = version.replace(/\+(\d+)$/, "-$1");
+  const packages = all.filter((found) => found.version === label || found.version === version);
   if (packages.length === 0) throw new ManifestError(`no package of version ${version} in ${options.dirs.join(", ")}`);
   let pubDate = rfc3339(now);
   if (options.pubDate !== undefined) {

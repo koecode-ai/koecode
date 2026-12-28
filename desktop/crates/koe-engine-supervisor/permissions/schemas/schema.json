@@ -319,10 +319,22 @@
           "markdownDescription": "Denies the status command without any pre-configured scope."
         },
         {
-          "description": "The state of the app's own engine and asking for it to be adopted or started.\n#### This default permission set includes:\n\n- `allow-status`\n- `allow-ensure`",
+          "description": "Enables the wait_for_stop command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-wait-for-stop",
+          "markdownDescription": "Enables the wait_for_stop command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the wait_for_stop command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-wait-for-stop",
+          "markdownDescription": "Denies the wait_for_stop command without any pre-configured scope."
+        },
+        {
+          "description": "The state of the app's own engine and asking for it to be adopted or started.\n#### This default permission set includes:\n\n- `allow-status`\n- `allow-ensure`\n- `allow-wait-for-stop`",
           "type": "string",
           "const": "default",
-          "markdownDescription": "The state of the app's own engine and asking for it to be adopted or started.\n#### This default permission set includes:\n\n- `allow-status`\n- `allow-ensure`"
+          "markdownDescription": "The state of the app's own engine and asking for it to be adopted or started.\n#### This default permission set includes:\n\n- `allow-status`\n- `allow-ensure`\n- `allow-wait-for-stop`"
         }
       ]
     }

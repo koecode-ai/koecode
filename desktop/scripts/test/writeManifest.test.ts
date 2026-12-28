@@ -34,6 +34,18 @@ function packages(arch: "amd64" | "arm64", version: string, options: { unsigned?
 }
 
 describe("write-manifest", () => {
+  it("requires the signed build even when the file name uses a dash", () => {
+    const name = "KoeCode_3.0.0-30005_x64-setup.exe";
+    const options = { dirs: [root], baseUrl: "https://get.example.org/", version: "3.0.0+30005" };
+    writeFileSync(join(root, name), "installer");
+    for (const version of [null, "3.0.0", "3.0.0+30004"]) {
+      writeFileSync(join(root, name + ".sig"), sig(name, version));
+      expect(() => writeManifest(options)).toThrow(/signs version/);
+    }
+    writeFileSync(join(root, name + ".sig"), sig(name, options.version));
+    expect(writeManifest(options).version).toBe(options.version);
+  });
+
   it("uses the NSIS installer name and the Windows updater target", () => {
     const name = "KoeCode_3.0.1_x64-setup.exe";
     writeFileSync(join(root, name), "installer");

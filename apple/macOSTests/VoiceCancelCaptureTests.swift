@@ -176,6 +176,20 @@ final class VoiceCancelCaptureTests: XCTestCase {
             permission ? .processPermissionTranscription(text: "new") : .sendToAgent(text: "new")))
     }
 
+    func testDetectorProgressSurvivesUtterancesAndDistinguishesBlockedInferenceFromQueuedAudio() {
+        let log = OpenUtteranceLog()
+        log.queued([0])
+        log.dequeued()
+        log.queued([0])
+        XCTAssertEqual(log.progress, "vadSubmitted=2 vadCompleted=0 waiting=1")
+
+        let model = VadState(hiddenState: [0], cellState: [0])
+        let state = VadStreamState(modelState: model, triggered: true)
+        log.evaluated(VadStreamResult(state: state, event: nil, probability: 1), at: Date())
+        log.begin(at: Date())
+        XCTAssertEqual(log.progress, "vadSubmitted=2 vadCompleted=1 waiting=1")
+    }
+
     func testTheOpenUtteranceLogTellsWhyAnUtteranceDoesNotEnd() throws {
         let start = Date(timeIntervalSince1970: 0)
         func result(_ probability: Float, open: Bool = true, cell: Float = 0) -> VadStreamResult {

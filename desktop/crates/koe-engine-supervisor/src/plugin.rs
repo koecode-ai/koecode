@@ -3,6 +3,7 @@
 //! | Command (`plugin:koe-engine-supervisor\|…`) | Answer |
 //! |---|---|
 //! | `status` | the [`Status`]: `{ state: 'adopted' \| 'started' \| 'starting' \| 'error', reason?: { kind, message }, pid?, socket? }` |
+//! | `wait_for_stop` | whether the engine released its state after shutdown |
 //! | `ensure` | adopts or starts the engine, and answers the [`Status`] it ends with |
 //!
 //! Every change of the status is also the event [`STATUS_EVENT`], with the same payload.
@@ -32,7 +33,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
 /// `src-tauri/src/lib.rs`.
 pub fn init_with<R: Runtime>(launcher: Arc<dyn EngineLauncher>) -> TauriPlugin<R> {
     Builder::new(PLUGIN_NAME)
-        .invoke_handler(tauri::generate_handler![status, ensure])
+        .invoke_handler(tauri::generate_handler![status, ensure, wait_for_stop])
         .setup(move |app, _api| {
             let supervisor = Arc::new(Supervisor::new(EngineConfig::from_env(), launcher));
             let handle = app.clone();
@@ -48,6 +49,16 @@ pub fn init_with<R: Runtime>(launcher: Arc<dyn EngineLauncher>) -> TauriPlugin<R
 #[tauri::command]
 fn status(supervisor: State<'_, Arc<Supervisor>>) -> Status {
     supervisor.status()
+}
+
+#[tauri::command]
+async fn wait_for_stop(supervisor: State<'_, Arc<Supervisor>>) -> Result<bool, String> {
+    let supervisor = Arc::clone(&supervisor);
+    tauri::async_runtime::spawn_blocking(move || {
+        supervisor.wait_for_stop(std::time::Duration::from_secs(15))
+    })
+    .await
+    .map_err(|e| e.to_string())
 }
 
 #[tauri::command]

@@ -5092,6 +5092,39 @@ nonisolated public enum L10n {
         String(format: String(localized: "plan_step_planned"), what)
     }
 
+    /// Copy in use. Starts automatically
+    public static let planStepReadyBusy = String(localized: "plan_step_ready_busy")
+
+    /// Agent needs sign-in
+    public static let planStepReadyCredentials = String(localized: "plan_step_ready_credentials")
+
+    /// Waiting for disk space. Starts automatically
+    public static let planStepReadyDisk = String(localized: "plan_step_ready_disk")
+
+    /// The computer is under heavy load. Starts automatically
+    public static let planStepReadyLoad = String(localized: "plan_step_ready_load")
+
+    /// Agent offline. Starts automatically
+    public static let planStepReadyNetwork = String(localized: "plan_step_ready_network")
+
+    /// Preparing copy. Starts automatically
+    public static let planStepReadyPreparing = String(localized: "plan_step_ready_preparing")
+
+    /// Project agent limit. Starts automatically
+    public static let planStepReadyProject = String(localized: "plan_step_ready_project")
+
+    /// Agent out of quota. Starts automatically
+    public static let planStepReadyQuota = String(localized: "plan_step_ready_quota")
+
+    /// Service unavailable. Starts automatically
+    public static let planStepReadyService = String(localized: "plan_step_ready_service")
+
+    /// Overall agent limit. Starts automatically
+    public static let planStepReadyTotal = String(localized: "plan_step_ready_total")
+
+    /// Agent unavailable
+    public static let planStepReadyUnavailable = String(localized: "plan_step_ready_unavailable")
+
     /// Its agent was cut off and launched again once
     public static let planStepRelaunched = String(localized: "plan_step_relaunched")
 

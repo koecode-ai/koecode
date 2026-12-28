@@ -16,21 +16,22 @@ use std::path::{Path, PathBuf};
 
 use crate::runner::{Invocation, Runner};
 
-/// The version in the first line of `koecode version`: `koecode <version> (…)`.
-pub fn parse_version_output(output: &str) -> Option<String> {
-    let line = output.lines().next()?;
-    let mut words = line.split_whitespace();
-    if words.next()? != "koecode" {
-        return None;
-    }
-    words.next().map(str::to_owned)
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct EngineVersion {
+    pub version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub build: Option<i64>,
 }
 
-/// The version of the engine at `binary` (`<binary> version`), or `None` when it cannot run or does not say. The
-/// first line comes before anything that can fail, so it is read whatever the exit status.
-pub fn engine_version(runner: &dyn Runner, binary: &Path) -> Option<String> {
-    let output = runner.run(&Invocation::new(binary).arg("version")).ok()?;
-    parse_version_output(&output.stdout)
+/// Legacy copies do not support JSON. Replace them on the first launch.
+pub fn engine_version(runner: &dyn Runner, binary: &Path) -> Option<EngineVersion> {
+    let output = runner
+        .run(&Invocation::new(binary).args(["version", "--json"]))
+        .ok()?;
+    if !output.success {
+        return None;
+    }
+    serde_json::from_str(&output.stdout).ok()
 }
 
 /// What [`ensure_stable_copy`] did.
@@ -72,7 +73,7 @@ pub fn ensure_stable_copy(
     };
     if let Some(previous) = &previous {
         // A source whose version cannot be read is copied: the copy must be the app's engine.
-        if engine_version(runner, source).as_deref() == Some(previous.as_str()) {
+        if engine_version(runner, source).as_ref() == Some(previous) {
             return Ok(CopyOutcome::Current);
         }
     }
@@ -80,7 +81,9 @@ pub fn ensure_stable_copy(
         path: target.to_path_buf(),
         source,
     })?;
-    Ok(CopyOutcome::Copied { previous })
+    Ok(CopyOutcome::Copied {
+        previous: previous.map(|v| v.version),
+    })
 }
 
 /// Copies `source` to a new file next to `target`, executable and on disk, and renames it over `target`. A
@@ -174,24 +177,12 @@ fn create_private_dir(dir: &Path) -> io::Result<()> {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests {
     use super::*;
 
-    #[test]
-    fn the_version_is_the_second_word_of_the_first_line() {
-        assert_eq!(
-            parse_version_output("koecode 0.9.1 (linux/arm64, protocol 5 (min 5))\nengine_id x\n"),
-            Some("0.9.1".to_owned())
-        );
-        assert_eq!(parse_version_output("koecode\n"), None);
-        assert_eq!(parse_version_output("other 1.0\n"), None);
-        assert_eq!(parse_version_output(""), None);
-    }
-
     /// Windows refuses a rename over a program that runs: the running copy is renamed aside, the new one takes its
     /// place, and the retired one is removed by a later start once nothing runs it.
-    #[cfg(windows)]
     #[test]
     fn a_running_copy_is_renamed_aside_and_replaced() {
         use crate::runner::RunOutput;
@@ -210,7 +201,7 @@ mod tests {
                 Ok(RunOutput {
                     success: true,
                     code: Some(0),
-                    stdout: format!("koecode {version} (windows/amd64)\n"),
+                    stdout: serde_json::json!({"version": version}).to_string(),
                     stderr: String::new(),
                 })
             }

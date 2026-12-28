@@ -143,6 +143,10 @@ struct PlanStepWidths: PreferenceKey, Equatable {
 
     static let defaultValue = PlanStepWidths()
 
+    // Let the status lay out at its intrinsic width on the first pass.
+    // A zero frame can suppress the measurement on iPad.
+    var statusFrame: CGFloat? { status > 0 ? status : nil }
+
     static func reduce(value: inout PlanStepWidths, nextValue: () -> PlanStepWidths) {
         let next = nextValue()
         value.model = max(value.model, next.model)
@@ -176,7 +180,7 @@ private struct PlanStepCell: ViewModifier {
                     }
                 }
             }
-            .frame(width: widths[keyPath: column], alignment: .leading)
+            .frame(width: column == \.status ? widths.statusFrame : widths.model, alignment: .leading)
     }
 
     private func measurement(_ width: CGFloat) -> PlanStepWidths {
@@ -555,7 +559,7 @@ struct PlanStepStateIcon: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(L10n.planStepState(node.state))
+        .accessibilityLabel(L10n.planStepState(node.state, reason: node.step.readyReason))
     }
 
     /// A split step is at work in its pieces: until it is done its icon says only that it is not.

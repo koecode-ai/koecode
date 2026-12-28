@@ -2414,13 +2414,17 @@ public data class EngineInfo(
      */
     @SerialName("machine") val machine: MachineKind? = null,
     /**
+     * Build number of an app-bundled engine, when available.
+     */
+    @SerialName("engine_build") val engineBuild: Long? = null,
+    /**
      * Engine version.
      * (required)
      */
     @SerialName("engine_version") val engineVersion: String,
 ) : KoeValueConvertible {
     override fun toValue(): KoeValue {
-        val m = LinkedHashMap<String, KoeValue>(16)
+        val m = LinkedHashMap<String, KoeValue>(18)
         m["engine_id"] = KoeValue.Str(this.engineId)
         m["engine_name"] = KoeValue.Str(this.engineName)
         this.engineColor?.let { v -> m["engine_color"] = KoeValue.Str(v.rawValue) }
@@ -2428,6 +2432,7 @@ public data class EngineInfo(
         m["os"] = KoeValue.Str(this.os)
         m["arch"] = KoeValue.Str(this.arch)
         this.machine?.let { v -> m["machine"] = KoeValue.Str(v.rawValue) }
+        this.engineBuild?.let { v -> m["engine_build"] = KoeValue.Int(v) }
         m["engine_version"] = KoeValue.Str(this.engineVersion)
         return KoeValue.Obj(m)
     }
@@ -2443,6 +2448,7 @@ public data class EngineInfo(
             os = r.req("os", KC.string),
             arch = r.req("arch", KC.string),
             machine = r.opt("machine", KC.enumeration { MachineKind.of(it) }),
+            engineBuild = r.opt("engine_build", KC.int),
             engineVersion = r.req("engine_version", KC.string),
         )
     }
@@ -4502,6 +4508,10 @@ public data class PlanStep(
      */
     @SerialName("has_contract") val hasContract: Boolean? = null,
     /**
+     * Why this ready step is waiting at the last scheduling pass. Absent when unknown or no longer waiting.
+     */
+    @SerialName("ready_reason") val readyReason: PlanReadyReason? = null,
+    /**
      * Derived when sent: always present in what the engine sends, never stored.
      */
     @SerialName("status") val status: PlanStepStatus? = null,
@@ -4512,7 +4522,7 @@ public data class PlanStep(
     @SerialName("added_by") val addedBy: String? = null,
 ) : KoeValueConvertible {
     override fun toValue(): KoeValue {
-        val m = LinkedHashMap<String, KoeValue>(72)
+        val m = LinkedHashMap<String, KoeValue>(74)
         m["id"] = KoeValue.Str(this.id)
         m["number"] = KoeValue.Int(this.number)
         this.parentId?.let { v -> m["parent_id"] = KoeValue.Str(v) }
@@ -4547,6 +4557,7 @@ public data class PlanStep(
         this.handoff?.let { v -> m["handoff"] = v.toValue() }
         this.verdict?.let { v -> m["verdict"] = v.toValue() }
         this.hasContract?.let { v -> m["has_contract"] = KoeValue.Bool(v) }
+        this.readyReason?.let { v -> m["ready_reason"] = KoeValue.Str(v.rawValue) }
         this.status?.let { v -> m["status"] = KoeValue.Str(v.rawValue) }
         this.addedBy?.let { v -> m["added_by"] = KoeValue.Str(v) }
         return KoeValue.Obj(m)
@@ -4590,6 +4601,7 @@ public data class PlanStep(
             handoff = r.opt("handoff", KC.obj { PlanHandoff.read(it) }),
             verdict = r.opt("verdict", KC.obj { PlanStepVerdict.read(it) }),
             hasContract = r.opt("has_contract", KC.bool),
+            readyReason = r.opt("ready_reason", KC.enumeration { PlanReadyReason.of(it) }),
             status = r.opt("status", KC.enumeration { PlanStepStatus.of(it) }),
             addedBy = r.opt("added_by", KC.string),
         )

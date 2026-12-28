@@ -124,7 +124,7 @@ export async function bootHarness(world: SampleWorld, language: Language, os: Ha
     invoke: async (command, args) => {
       switch (command) {
         case "plugin:koe-distribution|bundled_engine_version":
-          return "0.4.0";
+          return { version: "0.4.0" };
         case "plugin:koe-distribution|engine_service":
           return { mode: "service", manager: os === "windows" ? "scheduled_task" : "systemd" };
         case "plugin:koe-distribution|linger":

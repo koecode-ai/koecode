@@ -230,7 +230,7 @@ struct PlanStepDetailView: View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             PlanWrappingLine(spacing: 12) {
                 PlanBadge(text: L10n.planStepBadge(node), tint: node.badgeTint)
-                    .lineLimit(1)
+                    .lineLimit(node.step.readyReason == nil ? 1 : nil)
                 times(node, at: context.date)
                 if node.type == .review, let round = node.step.metrics?.round {
                     Label(L10n.planStepRound(round: Int(round)), systemImage: PlanStepType.fix.icon)

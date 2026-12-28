@@ -320,6 +320,7 @@ export class App {
     if (choice === null) return null;
     if (choice === "quit_and_stop_sessions") this.log("quit_engine_requested", {});
     const result = await quitWith(choice, {
+      waitForStop: () => this.supervisor?.waitForStop?.() ?? Promise.resolve(true),
       client: this.client,
       dispatcher: this.dispatcher,
       exit: () => {

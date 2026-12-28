@@ -103,6 +103,33 @@ describe("quit", () => {
     expect(deps.exits()).toBe(1);
   });
 
+  it("waits for the local state lock after the connection closes", async () => {
+    const rig = await ownEngine("linux");
+    const deps = app(rig);
+    const gate = new Gate();
+    const done = quitAndStopSessions({ ...deps, waitForStop: async () => {
+      await gate.opened;
+      return true;
+    } });
+    await settle();
+    rig.link.drop();
+    await settle();
+    expect(deps.exits()).toBe(0);
+    gate.open();
+    expect(await done).toEqual({ kind: "quit", engineStopped: true });
+  });
+
+  it("bounds shutdown even if Windows never receives an answer or a disconnect", async () => {
+    vi.useFakeTimers();
+    const rig = await ownEngine("windows");
+    rig.host.gates.set(SHUTDOWN, new Gate());
+    const deps = app(rig);
+    const done = quitAndStopSessions(deps);
+    await vi.advanceTimersByTimeAsync(ENGINE_STOP_TIMEOUT_MS);
+    expect(await done).toEqual({ kind: "not_stopped", result: { kind: "still_connected" } });
+    expect(deps.exits()).toBe(0);
+  });
+
   it("an engine that accepted and does not close in time leaves the app open", async () => {
     vi.useFakeTimers();
     const rig = await ownEngine("linux");
