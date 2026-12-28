@@ -16,11 +16,14 @@ STAND_INS = r"""
 function Get-AuthenticodeSignature($LiteralPath) {
     $text = Get-Content -Raw -LiteralPath $LiteralPath
     $subject = if ($text -match 'other') { 'CN=Think Big Labs, O=Somebody Else' }
+        elseif ($text -match 'microsoft') { 'CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US' }
         else { 'CN=THINK BIG LABS S.L., O=THINK BIG LABS S.L., L=Madrid, C=ES' }
+    $certificate = [pscustomobject]@{ Subject = $subject }
+    $certificate | Add-Member ScriptMethod GetNameInfo { $this.Subject -replace '^CN=([^,]+),.*', '$1' }
     [pscustomobject]@{
         Status = if ($text -match 'unsigned') { 'NotSigned' } else { 'Valid' }
         StatusMessage = 'as the file says'
-        SignerCertificate = [pscustomobject]@{ Subject = $subject }
+        SignerCertificate = $certificate
         TimeStamperCertificate = if ($text -match 'untimed') { $null } else { 'yes' }
     }
 }
@@ -76,14 +79,15 @@ class WindowsSigningTest(unittest.TestCase):
 
     def test_an_installer_is_checked_with_all_it_carries_and_leaves(self):
         carried = ("$PLUGINSDIR/System.dll", "koecode.exe")
-        left = ("koecode-desktop.exe", "koecode.exe", "uninstall.exe", "conpty.dll", "OpenConsole.exe")
+        console = ("conpty.dll", "OpenConsole.exe")  # Microsoft's own, with its signature
+        left = ("koecode-desktop.exe", "koecode.exe", "uninstall.exe", *console)
 
-        def check(bad=None, missing=None):
+        def check(bad=None, missing=None, content="unsigned"):
             for folder, names in (("carried", carried), ("left", left)):
                 shutil.rmtree(self.root / folder, ignore_errors=True)
                 for name in names:
                     if name != missing:
-                        self.file(f"{folder}/{name}", "unsigned" if name == bad else "signed")
+                        self.file(f"{folder}/{name}", content if name == bad else "microsoft" if name in console else "signed")
             (self.root / "carried/uninstall.exe").write_text("unsigned")  # 7z's copy, not the real one
             (self.root / "tmp").mkdir(exist_ok=True)
             return self.pwsh(INSTALLER, self.file("setup.exe", "unsigned" if bad == "setup.exe" else "signed"),
@@ -96,6 +100,10 @@ class WindowsSigningTest(unittest.TestCase):
                 status, output = check(bad=name)
                 self.assertEqual(status, 1, output)
                 self.assertRegex(output, "::error::.*" + name.split("/")[-1].replace(".", r"\."))
+        for name in console:
+            status, output = check(bad=name, content="signed")
+            self.assertEqual(status, 1, output)
+            self.assertRegex(output, "::error::.*" + name.replace(".", r"\.") + ": expected Microsoft Corporation")
         for name in ("$PLUGINSDIR/System.dll", *left[2:]):
             self.assertEqual(check(missing=name)[0], 1)
 
