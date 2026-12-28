@@ -75,7 +75,8 @@ class WindowsSigningTest(unittest.TestCase):
         self.assertEqual(self.pwsh(SIGNING, "sign", "a.exe")[0], 1, "without setup")
 
     def test_an_installer_is_checked_with_all_it_carries_and_leaves(self):
-        carried, left = ("$PLUGINSDIR/System.dll", "koecode.exe"), ("koecode-desktop.exe", "koecode.exe", "uninstall.exe")
+        carried = ("$PLUGINSDIR/System.dll", "koecode.exe")
+        left = ("koecode-desktop.exe", "koecode.exe", "uninstall.exe", "conpty.dll", "OpenConsole.exe")
 
         def check(bad=None, missing=None):
             for folder, names in (("carried", carried), ("left", left)):
@@ -95,7 +96,7 @@ class WindowsSigningTest(unittest.TestCase):
                 status, output = check(bad=name)
                 self.assertEqual(status, 1, output)
                 self.assertRegex(output, "::error::.*" + name.split("/")[-1].replace(".", r"\."))
-        for name in ("$PLUGINSDIR/System.dll", "uninstall.exe"):
+        for name in ("$PLUGINSDIR/System.dll", *left[2:]):
             self.assertEqual(check(missing=name)[0], 1)
 
 

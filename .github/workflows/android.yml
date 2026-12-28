@@ -168,6 +168,13 @@ jobs:
           echo "FIRST_ENGINE_ARG=${host_args[0]}" >> "$GITHUB_ENV"
           echo "SECOND_ENGINE_ARG=${host_args[1]}" >> "$GITHUB_ENV"
 
+      # Built before the emulator starts, and with Gradle's processes gone: compiling beside it leaves GitHub's runner
+      # without room and the job hangs until its time limit.
+      - name: Build the app and its tests
+        run: |
+          ./gradlew --console=plain -Pkoewire.buildDir="$KOECODE_BUILD_DIR/koewire" assembleDebug assembleDebugAndroidTest
+          ./gradlew --stop
+
       # The same system image and device as the local AVD koecode-f1 (android-35, google_apis, pixel_7), in the
       # runner's architecture. Without a profile the action's device has a small screen, where the first run's welcome
       # does not fit.
