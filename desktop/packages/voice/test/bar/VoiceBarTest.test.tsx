@@ -388,15 +388,17 @@ describe("voice's parts of the chat bar", () => {
 describe("what the user is saying, as a provisional message", () => {
   const message = (container: Element) => q(container, ".koe-voice-provisional");
 
-  it("while the user speaks: nothing until words are recognized, then a pale user bubble with them alone, in its session only", () => {
+  it("while the user speaks: the meter gives way to words in the same bubble, in its session only", () => {
     const r = rig();
     const { container } = render(wrap(<ProvisionalMessageView viewModel={r.viewModel} sessionRef={S1} />));
     expect(message(container)).toBeNull();
-    // Heard but no word yet: the waves of «Finalizar» say it, nothing here (the Mac's).
     act(() => r.voiceUi.set(on({ state: VoiceState.Capturing, level: 0.8 })));
-    expect(message(container)).toBeNull();
+    const preview = message(container)!;
+    expect(q(preview, ".koe-voice-meter")?.dataset["active"]).toBe("true");
     act(() => r.voiceUi.set(on({ state: VoiceState.Capturing, level: 0.8, partial: "abre el fichero" })));
     const bubble = message(container)!;
+    expect(bubble).toBe(preview);
+    expect(q(bubble, ".koe-voice-meter")).toBeNull();
     expect(bubble.dataset["kind"]).toBe("user");
     expect(bubble.dataset["provisional"]).toBe("speaking");
     expect(q(bubble, ".koe-voice-provisional-text")!.textContent).toBe("abre el fichero");

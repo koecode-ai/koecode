@@ -384,6 +384,9 @@ func serviceRun(env *cliEnv, args []string) int {
 		spec.Mode = service.ModeApp
 	}
 	err = service.Supervise(ctx, spec)
+	if embedded && err == nil {
+		platform.FinishConsoleRemoval(filepath.Dir(bin))
+	}
 	if err != nil {
 		fmt.Fprintf(logFile, "%s service run: %v\n", time.Now().Format(time.RFC3339), err)
 		return failWith(env, err)

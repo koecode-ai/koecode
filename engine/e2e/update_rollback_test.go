@@ -22,6 +22,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -313,7 +314,17 @@ func TestUpdateRollbackGood(t *testing.T) {
 	if v := rs.in.version(t); v != updVersionB {
 		t.Errorf("koecode version says %s", v)
 	}
-	if names := rs.in.binDir(t); !slices.Equal(names, []string{exeName}) {
+	want := []string{exeName}
+	if runtime.GOOS == "windows" {
+		// With the ConPTY directory beside the binary, selfcmd gives
+		// the agent a separate PATH directory containing only the CLI.
+		want = []string{"agent-path", "agent-path.lock", exeName}
+		entries, err := os.ReadDir(filepath.Join(filepath.Dir(rs.in.exe), "agent-path"))
+		if err != nil || len(entries) != 1 || entries[0].Name() != exeName {
+			t.Fatalf("agent PATH after update: %v (%v)", entries, err)
+		}
+	}
+	if names := rs.in.binDir(t); !slices.Equal(names, want) {
 		t.Errorf("after confirming, the bin folder holds %v", names)
 	}
 	h := rs.sup.history()

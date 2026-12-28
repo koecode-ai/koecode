@@ -94,6 +94,7 @@ for t in "${targets[@]}"; do
 		built+=(koecode-darwin-universal)
 		;;
 	windows)
+		go run ./tools/conpty
 		build windows amd64 0 koecode-windows-amd64.exe
 		build windows arm64 0 koecode-windows-arm64.exe
 		;;

@@ -55,6 +55,9 @@ after it hold every change. In detail:
   - `clear()`: wipes the screen, the scrollback and the alternate screen before the engine resends its
     buffer.
   - The default colours are the app's: background `#1a1a1e`, text and cursor `#e5e5e5`.
+- **`TerminalBuffer.java`** (changed): allocate history rows on demand when the width changes.
+- **`TerminalRow.java`** (changed): index single-width text after complex characters from the end of the row.
+- **`TerminalEmulator.java`** (changed): write simple printable ASCII runs together within a row.
 - **`TerminalView.java`** (changed):
   - before the first layout, `onDraw` paints the colour scheme's background instead of black;
   - an emulator wider than the view (the size another device fixed) scrolls

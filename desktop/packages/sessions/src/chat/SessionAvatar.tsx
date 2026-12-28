@@ -44,7 +44,7 @@ export function SessionAvatar({ engine, session, project, menu, open, setOpen }:
     <span className="koe-session-avatar" data-phase={value.state} data-color={color}
       style={connected ? { color: `var(--koe-system-${color})` } : undefined} aria-hidden="true">
       <svg width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth={stroke}>
-        <circle cx="50%" cy="50%" r={face / 2} fill="var(--koe-avatar-face)" stroke="none" />
+        {koe && <circle cx="50%" cy="50%" r={face / 2} fill="var(--koe-avatar-face)" stroke="none" />}
         {attempting && <circle {...ring} opacity=".18" />}
         <circle {...ring} pathLength="100" strokeDasharray={attempting ? "38 62" : undefined} strokeLinecap="round" />
       </svg>

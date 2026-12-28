@@ -12,3 +12,7 @@ coverage.*
 
 # Test helpers built by hand (go build ./internal/testutil/fake...)
 /fake*
+
+# Verified NuGet payloads prepared by tools/conpty
+/internal/platform/conpty/*/conpty.dll
+/internal/platform/conpty/*/OpenConsole.exe

@@ -18,6 +18,7 @@ import (
 
 	"koecode.ai/engine/internal/doctor"
 	"koecode.ai/engine/internal/identity"
+	"koecode.ai/engine/internal/platform"
 	"koecode.ai/engine/internal/service"
 )
 
@@ -79,6 +80,11 @@ func doctorCommand(env *cliEnv, args []string) int {
 	wg.Go(func() { results = doctor.Run(ctx, cfg) })
 	wg.Go(func() { svcLine = serviceLine(ctx, sys, svc, doc) })
 	wg.Wait()
+	if path, err := platform.ConsoleRuntime(); err != nil {
+		results = append(results, doctor.Result{Name: "ConPTY", Status: doctor.Fail, Detail: err.Error(), Fix: "Reinstall the Windows engine."})
+	} else if path != "" {
+		results = append(results, doctor.Result{Name: "ConPTY", Status: doctor.OK, Detail: path})
+	}
 
 	for _, r := range append(results, svcLine) {
 		printDoctorLine(env.stdout, r)

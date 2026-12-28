@@ -12,24 +12,28 @@ import { QUIT_CHOICE_TEXTS } from "../quit";
 export function QuitDialog() {
   const app = useApp();
   const t = useText();
-  const choices = useStateValue(app.quitPrompt);
-  if (choices === null) return null;
+  const prompt = useStateValue(app.quitPrompt);
+  if (prompt === null) return null;
+  const stopping = prompt === "stopping";
+  const choices = typeof prompt === "string" ? (["quit"] as const) : prompt;
   const others = choices.filter((choice) => choice !== "quit");
   return (
     <Dialog
       open
       className="koe-quit"
       role="alertdialog"
-      title={t("quit_confirm_title")}
+      title={prompt === "failed" ? t("quit_stop_failed") : stopping ? t("quit_and_stop_sessions") : t("quit_confirm_title")}
       primary={choices.includes("quit") ? { label: t(QUIT_CHOICE_TEXTS.quit), onAction: () => void app.answerQuit("quit") } : undefined}
-      cancel={{ onAction: () => void app.answerQuit(null) }}
+      cancel={stopping ? undefined : { onAction: () => void app.answerQuit(null) }}
       footerStart={others.map((choice) => (
         <Button key={choice} data-choice={choice} onClick={() => void app.answerQuit(choice)}>
           {t(QUIT_CHOICE_TEXTS[choice])}
         </Button>
       ))}
     >
-      <p className="koe-quit-message">{t("quit_engine_message")}</p>
+      {stopping ? <p role="status">{t("plan_control_busy")}</p> : prompt !== "failed" && (
+        <p className="koe-quit-message">{t("quit_engine_message")}</p>
+      )}
     </Dialog>
   );
 }

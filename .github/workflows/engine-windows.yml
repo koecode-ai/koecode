@@ -37,6 +37,9 @@ jobs:
         with:
           go-version-file: engine/go.mod
 
+      - name: Verify and prepare ConPTY
+        run: go run ./tools/conpty
+
       - name: go vet
         run: go vet ./...
 

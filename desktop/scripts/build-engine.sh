@@ -42,7 +42,10 @@ case "$triple" in
 *) die "unsupported system in $triple (the engine runs on macOS, Linux and Windows)" ;;
 esac
 exe=""
-[ "$goos" = windows ] && exe=".exe"
+if [ "$goos" = windows ]; then
+	exe=".exe"
+	go -C "$daemon" run ./tools/conpty "$goarch"
+fi
 
 version="${KOE_ENGINE_VERSION:-$("$daemon/scripts/version.sh")}"
 out="$desktop/src-tauri/binaries/koecode-$triple$exe"

@@ -6,6 +6,7 @@
       "endpoints": ["https://get.koecode.ai/desktop/windows/latest.json"]
     }
   },
+  "bundle": { "windows": { "nsis": { "installerHooks": "./conpty.nsh" } } },
   "productName": "KoeCode",
   "app": {
     "windows": [

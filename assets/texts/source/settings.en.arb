@@ -19,7 +19,6 @@
   "appearance": "Appearance",
   "auto_activate_voice": "Activate voice mode automatically",
   "auto_update_check": "Check for updates automatically",
-  "behavior": "Behavior",
   "content_language": "en",
   "content_overlay_debug_hud": "Overlay performance HUD",
   "content_overlay_frame_rate": "Frame rate",

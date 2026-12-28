@@ -29,6 +29,63 @@ public class RemoteTerminalSessionTest {
     private static final int ROWS = 12;
 
     @Test
+    public void simpleSuffixTracksUnicodeEditsAndRowReuse() {
+        TerminalRow row = new TerminalRow(12, TextStyle.NORMAL);
+        row.setChar(0, '界', 1);
+        row.setChar(2, 'e', 2);
+        row.setChar(2, 0x301, 2);
+        row.setChar(3, 0x1f50e, 3);
+        assertEquals(-1, row.simpleIndex(4));
+        assertEquals(5, row.simpleIndex(5));
+        row.setChar(5, 'x', 4);
+        row.setChar(1, 'a', 5);
+        row.setChar(6, 'y', 6);
+        assertEquals(" ae\u0301🔎xy", new String(row.mText, 0, row.findStartOfColumn(7)));
+        assertEquals(4, row.getStyle(5));
+        assertEquals(6, row.getStyle(6));
+        row.clear(TextStyle.NORMAL);
+        assertEquals(0, row.simpleIndex(0));
+        assertEquals(11, row.simpleIndex(11));
+    }
+
+    @Test
+    public void printableRunsMatchSeparateBytesAcrossModesAndMargins() {
+        for (String text : new String[]{
+                "\033[32mplain text\033[3b\033[0m more text spanning the right margin!",
+                "wide 界 and combining e\u0301\rreplace",
+                "abcdef\r\033[4hinsert\033[4l overwrite",
+                "\033(0lqqqk\033(B normal\033[?7l\033[39Gend",
+                "\033]2;title\007\033[?69h\033[4;16s\033[4Gmargin wrapping text"
+        }) {
+            Fixture one = new Fixture();
+            Fixture all = new Fixture();
+            byte[] data = text.getBytes(StandardCharsets.UTF_8);
+            for (byte b : data) one.session.append(new byte[]{b});
+            all.session.append(data);
+            assertEquals(one.emulator().getCursorCol(), all.emulator().getCursorCol());
+            assertEquals(one.emulator().getCursorRow(), all.emulator().getCursorRow());
+            for (int y = 0; y < ROWS; y++) {
+                assertEquals(one.line(y), all.line(y));
+                for (int x = 0; x < COLUMNS; x++)
+                    assertEquals(one.emulator().getScreen().getStyleAt(y, x), all.emulator().getScreen().getStyleAt(y, x));
+            }
+        }
+    }
+
+    @Test
+    public void firstMeasurementOnlyAllocatesVisibleRows() {
+        Fixture f = new Fixture();
+        f.session.updateSize(42, 31, 10, 20);
+        TerminalBuffer screen = f.emulator().getScreen();
+        assertEquals(31, Arrays.stream(screen.mLines).filter(row -> row != null).count());
+        for (int i = 0; i < 50; i++)
+            f.session.append(("line " + i + "\r\n").getBytes(StandardCharsets.UTF_8));
+        assertEquals(20, screen.getActiveTranscriptRows());
+        assertTrue(screen.getTranscriptText().startsWith("line 0\nline 1\n"));
+        assertEquals("line 49", f.line(29));
+    }
+
+    @Test
     public void ptyOutputPaintsTextAndColours() throws IOException {
         Fixture f = new Fixture();
         f.session.append(capture());

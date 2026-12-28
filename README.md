@@ -39,7 +39,7 @@ Keep the whole checkout together. Install the Go version in
 
 | Component | Requirements and command |
 |---|---|
-| [Engine](engine/) | Go · `go build -o koecode ./cmd/koecode` |
+| [Engine](engine/) | Go · On Windows first run `go run ./tools/conpty` · `go build -o koecode ./cmd/koecode` |
 | [Mac, iPhone, iPad and Watch](apple/) | Xcode 26.1+ · open `KoeCode.xcodeproj` and build the macOS or iOS scheme |
 | [Android](android/) | JDK 17 and Android SDK 37 · `./gradlew :app:assembleDebug` |
 | [Windows and Linux](desktop/) | Node 22+, Rust and Tauri prerequisites · `npm ci && scripts/build-engine.sh && npx tauri build --debug --no-bundle` in Bash |

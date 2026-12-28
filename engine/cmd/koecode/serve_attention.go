@@ -79,6 +79,10 @@ func (e *engine) attentionChanged(ev session.Event) {
 		e.userWroteToKoe(patch.SessionID)
 	}
 	switch ev.Frame.(type) {
+	case *koewire.SessionQueueChanged:
+		// A plan notice can start or stop waiting for the editor without
+		// any change to the plan or the recipient's availability.
+		e.alerts.Reconcile()
 	case *koewire.SessionUpsert, *koewire.SessionPatch, *koewire.SessionRemoved,
 		*koewire.PlanUpsert, *koewire.PlanRemoved,
 		*koewire.DecisionUpsert, *koewire.DecisionRemoved:
@@ -130,8 +134,7 @@ func (e *engine) openEscalations() []alerts.Escalation {
 
 // plansForAlerts is the plans' source of the alerts (alerts.Deps.Plans):
 // what the plans have for the user (RunService.UserItems), derived from
-// their state. A plan of a session or of Koe is not here: it blocks the
-// session that answers for it, and that block is its alert.
+// their state. This includes news the recipient cannot take yet.
 func (e *engine) plansForAlerts() []alerts.PlanItem {
 	if e.runs == nil {
 		return nil

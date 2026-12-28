@@ -6950,9 +6950,6 @@ nonisolated public enum L10n {
     /// Check for updates automatically
     public static let autoUpdateCheck = String(localized: "auto_update_check")
 
-    /// Behavior
-    public static let behavior = String(localized: "behavior")
-
     /// en
     public static let contentLanguage = String(localized: "content_language")
 

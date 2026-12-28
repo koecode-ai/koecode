@@ -6,7 +6,7 @@
 #
 #   windows-signing.ps1 setup            gets Microsoft's signing client and leaves signtool ready
 #   windows-signing.ps1 sign <file>...   signs and timestamps (also Tauri's signCommand, one file at a time)
-#   windows-signing.ps1 verify <file>... fails unless every file is validly signed by us and timestamped
+#   windows-signing.ps1 verify <file>... fails unless every file is validly signed by its publisher (our signatures must be timestamped)
 #
 # setup reads SIGNING_ENDPOINT, SIGNING_ACCOUNT and SIGNING_PROFILE, and hands signtool's folder and the
 # client's paths to the next steps of a GitHub job. The client signs as whoever `az` is logged in as.
@@ -60,7 +60,14 @@ function Install-Client {
     Write-Output "signtool of Windows SDK $($sdk.Name), signing client $clientVersion"
 }
 
+function Test-ConPTY([string]$File) {
+    return [IO.Path]::GetFileName($File) -in 'conpty.dll', 'OpenConsole.exe'
+}
+
 function Add-Signature {
+    foreach ($file in $Files) {
+        if (Test-ConPTY $file) { throw "Cannot replace Microsoft's signature on $file" }
+    }
     if (-not $env:KOECODE_SIGN_DLIB -or -not $env:KOECODE_SIGN_METADATA) { throw 'run setup first' }
     # The certificate lasts three days. The timestamp is what keeps the signature valid after them.
     signtool sign /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 `
@@ -73,6 +80,12 @@ function Get-Problem([string]$File) {
     if (-not (Test-Path -LiteralPath $File -PathType Leaf)) { return 'there is no such file' }
     $signature = Get-AuthenticodeSignature -LiteralPath $File
     if ($signature.Status -ne 'Valid') { return "$($signature.Status): $($signature.StatusMessage)" }
+    if (Test-ConPTY $File) {
+        if ($signature.SignerCertificate.GetNameInfo('SimpleName', $false) -ne 'Microsoft Corporation') {
+            return "expected Microsoft Corporation, got $($signature.SignerCertificate.Subject)"
+        }
+        return
+    }
     if ($signature.SignerCertificate.Subject -notmatch "(^|, )O=`"?$organization\b") {
         return "signed by $($signature.SignerCertificate.Subject)"
     }
@@ -86,6 +99,8 @@ function Test-Signatures {
         if ($problem) {
             Write-Output "::error::${file}: $problem"
             $failed++
+        } elseif (Test-ConPTY $file) {
+            Write-Output "${file}: signed by Microsoft Corporation"
         } else {
             Write-Output "${file}: signed by $organization and timestamped"
         }

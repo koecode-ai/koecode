@@ -102,6 +102,11 @@ func (e *engine) start(st *starting, ub *updateBoot, stderr io.Writer) error {
 	if err := e.startFault(); err != nil {
 		return err
 	}
+	if path, err := platform.ConsoleRuntime(); err != nil {
+		return fmt.Errorf("cannot load bundled ConPTY: %w", err)
+	} else if path != "" {
+		e.log.Info("using bundled ConPTY", "path", path)
+	}
 	phases := []func(*starting) error{
 		// Build and wire.
 		e.openHost, e.openServer, e.registerDomains, e.openMessages, e.buildPlans, e.buildWake, e.registerTools,

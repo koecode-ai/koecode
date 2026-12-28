@@ -197,6 +197,13 @@ jobs:
           $binaries = 'engine/dist/koecode-windows-amd64.exe', 'engine/dist/koecode-windows-arm64.exe'
           scripts/windows-signing.ps1 sign @binaries
           scripts/windows-signing.ps1 verify @binaries
+          # ConPTY ships inside the signed executable. Verify the actual
+          # installed pair as well as both native inputs checked at build time.
+          & $binaries[0] --prepare-conpty
+          if ($LASTEXITCODE) { throw 'ConPTY could not be installed' }
+          $pair = @(Get-ChildItem engine/dist/koecode-conpty-* -Directory)
+          if ($pair.Count -ne 1) { throw 'expected a single ConPTY runtime' }
+          scripts/windows-signing.ps1 verify (Join-Path $pair[0] 'conpty.dll') (Join-Path $pair[0] 'OpenConsole.exe')
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

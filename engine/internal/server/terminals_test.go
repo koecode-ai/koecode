@@ -14,8 +14,10 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -528,19 +530,16 @@ func TestTerminalSubscribedCarriesTheDump(t *testing.T) {
 	}
 }
 
-// startStubborn has the shell start a program that outlives the
-// terminal's hangup, so that closing the shell waits for the kill at the
-// end of its grace: on Unix in the background, ignoring SIGHUP and
-// SIGTERM; on Windows in a console of its own (Start-Process), which the
-// hangup (CTRL_CLOSE_EVENT to the processes of the shell's console) does
-// not reach, in the shell's job all the same. It returns once the program
-// runs.
+// On Unix replace the shell itself. With a background job the shell can
+// exit on SIGHUP and macOS can close the PTY while the job is still alive.
+// On Windows a separate console avoids CTRL_CLOSE_EVENT but stays in the
+// shell's job. The PID file is written after the signal handlers are set.
 func startStubborn(t *testing.T, c *termClient, id string) {
 	t.Helper()
 	dir := t.TempDir()
 	pid := filepath.Join(dir, "pid")
 	exe := fakecli.Write(t, filepath.Join(dir, "stubborn"), fakecli.Spec{IgnoreStop: true, Pid: pid, HoldMS: int(time.Hour / time.Millisecond)})
-	typeIn(t, c.KoeWire, id, "shell", testshell.Line("'"+exe+"' &", "Start-Process -WindowStyle Hidden '"+exe+"'")+"\r")
+	typeIn(t, c.KoeWire, id, "shell", testshell.Line("exec '"+exe+"'", "Start-Process -WindowStyle Hidden '"+exe+"'")+"\r")
 	testutil.Eventually(t, "the stubborn program running", 20*time.Second, func() bool {
 		b, err := os.ReadFile(pid)
 		return err == nil && bytes.HasSuffix(b, []byte("\n"))
@@ -548,7 +547,7 @@ func startStubborn(t *testing.T, c *termClient, id string) {
 }
 
 // TestTerminalReopenedRightAfterClose: a shell reopened right after
-// terminal.close, before the old one is gone (a program it started outlives
+// terminal.close, before the old one is gone (its program outlives
 // the hangup, so closing it waits for the kill), is a new shell: the calls
 // after the close wait for it, in order.
 func TestTerminalReopenedRightAfterClose(t *testing.T) {
@@ -603,7 +602,6 @@ func TestTerminalCloseDoesNotHoldTheReader(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	start := time.Now()
 	sendCall(t, a.KoeWire, "close", koewire.MethodTerminalClose, &koewire.TerminalCloseParams{SessionID: id, Slot: "shell"})
 	sendCall(t, a.KoeWire, "ping", koewire.MethodEnginePing, &koewire.EnginePingParams{})
 	for answered := 0; answered < 2; answered++ {
@@ -612,14 +610,14 @@ func TestTerminalCloseDoesNotHoldTheReader(t *testing.T) {
 			t.Fatalf("%s: %+v", m.ID, m.Error)
 		}
 	}
-	if took := time.Since(start); took > time.Second {
-		t.Fatalf("the answers took %v: the reader waited for the shell to end", took)
-	}
 	if old.Ended() {
-		t.Fatal("the shell ended at once: the test does not exercise a slow close")
+		t.Fatal("the reader did not return both replies during the slow close")
 	}
 	select {
 	case <-old.Done():
+		if runtime.GOOS != "windows" && old.ExitCode() != -int(syscall.SIGKILL) {
+			t.Fatalf("exit status %d, want -SIGKILL", old.ExitCode())
+		}
 	case <-time.After(10 * time.Second):
 		t.Fatal("the closed shell never ended")
 	}

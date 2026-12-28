@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright © 2026 Think Big Labs S.L.
 
+import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 import XCTest
@@ -10,6 +11,41 @@ import XCTest
 /// leaves the keyboard in the field; with Shift it is the text view's, a line break.
 @MainActor
 final class ChatBarInputTests: XCTestCase {
+    func testVoiceKeepsTheSingleLineBarHeight() throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let session = UUID()
+        let drafts = ChatDrafts<UUID>()
+        let video = LiveVideoSourceManager()
+        let actions = ChatBarActions(send: { _ in false }, toggleVoice: {}, startVoiceRecording: {}, dispatch: { _ in })
+        for floats in [true, false] {
+            for size in [UIContentSizeCategory.large, .accessibilityMedium] {
+                func height(_ voice: Bool, _ text: String) -> CGFloat {
+                    let state = AppState()
+                    state.activeSessionId = session
+                    state.voiceFSMState = voice ? .listeningReady : .inactive
+                    drafts.setDraft(text, for: session)
+                    let bar = ChatBar(content: .field, appState: state, session: nil, drafts: drafts,
+                                      isConnected: true, actions: actions, floats: floats)
+                    let host = UIHostingController(rootView: bar.environment(video))
+                    host.traitOverrides.preferredContentSizeCategory = size
+                    let window = UIWindow(windowScene: scene)
+                    window.frame = CGRect(x: 0, y: 0, width: floats ? 375 : 834, height: 300)
+                    host.safeAreaRegions = []
+                    window.rootViewController = host
+                    window.isHidden = false
+                    defer { window.isHidden = true }
+                    window.layoutIfNeeded()
+                    return host.sizeThatFits(in: window.bounds.size).height
+                }
+                let voice = height(true, "")
+                for draft in ["", "Hello"] {
+                    XCTAssertEqual(height(false, draft), voice, "floating: \(floats), size: \(size)")
+                }
+                XCTAssertGreaterThan(height(false, "Hello\nworld"), voice)
+            }
+        }
+    }
+
     func testFilesClipboardDistinguishesPhotoFromDocumentIconAndCells() throws {
         let board = UIPasteboard.withUniqueName()
         defer { UIPasteboard.remove(withName: board.name) }

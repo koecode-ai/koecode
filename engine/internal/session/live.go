@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"koecode.ai/engine/internal/host"
@@ -34,7 +35,8 @@ type liveSession struct {
 	// deliverMu keeps one DeliverMessage to the session at a time: the
 	// first opens its turn before the next looks. Another session's
 	// delivery never waits for it.
-	deliverMu sync.Mutex
+	deliverMu   sync.Mutex
+	watchingBox atomic.Bool // one output watcher while the editor holds input
 	// A terminal may refuse a prompt while typing. The first of a
 	// successful write and an early acknowledgement publishes its row.
 	pendingRows sync.Map // message id -> func() (sync.OnceFunc)

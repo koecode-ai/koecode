@@ -1,3 +1,4 @@
+// Modified by KoeCode: keep unused history rows lazy during reflow.
 package com.termux.terminal;
 
 import java.util.Arrays;
@@ -234,7 +235,9 @@ public final class TerminalBuffer {
             // Copy away old state and update new:
             TerminalRow[] oldLines = mLines;
             mLines = new TerminalRow[newTotalRows];
-            for (int i = 0; i < newTotalRows; i++)
+            // As in the constructor, only visible rows need a backing store.
+            // scrollDownOneLine allocates each new row as reflow reaches it.
+            for (int i = 0; i < newRows; i++)
                 mLines[i] = new TerminalRow(newColumns, currentStyle);
 
             final int oldActiveTranscriptRows = mActiveTranscriptRows;

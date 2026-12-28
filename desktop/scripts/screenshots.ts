@@ -523,7 +523,15 @@ interface Sample {
 /** The colours of `png` (taken at `scale`) at the CSS points of `references`. */
 async function sampleColors(page: import("playwright").Page, png: Buffer, scale: number, references: readonly ColorReference[]): Promise<Sample[]> {
   const points = references.map((entry) => ({ x: Math.round(checkedPoint(entry).x * scale), y: Math.round(checkedPoint(entry).y * scale) }));
-  const values = await page.evaluate(
+  const values = await samplePixels(page, png, points);
+  return references.map((reference, i) => {
+    const actual = values[i] ?? null;
+    return { reference, actual, difference: actual === null ? Number.POSITIVE_INFINITY : channelDifference(reference.hex, actual) };
+  });
+}
+
+export async function samplePixels(page: import("playwright").Page, png: Buffer, points: readonly { x: number; y: number }[]) {
+  return page.evaluate(
     async ({ png, points }) => {
       const image = new Image();
       image.src = `data:image/png;base64,${png}`;
@@ -541,10 +549,6 @@ async function sampleColors(page: import("playwright").Page, png: Buffer, scale:
     },
     { png: png.toString("base64"), points },
   );
-  return references.map((reference, i) => {
-    const actual = values[i] ?? null;
-    return { reference, actual, difference: actual === null ? Number.POSITIVE_INFINITY : channelDifference(reference.hex, actual) };
-  });
 }
 
 /** The colour table as checked: one line per point, the ones off by more than the tolerance marked. */

@@ -24,6 +24,7 @@ var ErrConsoleClosed = errors.New("platform: the console was closed")
 // Its I/O is synchronous, as ConPTY's: a reader blocks in its Read until
 // output comes, or until the console is hung up and the read gets EOF.
 type Console struct {
+	api *consoleAPI
 	in  *os.File // the write end of the console's input
 	out *os.File // the read end of its output
 
@@ -35,6 +36,10 @@ type Console struct {
 
 // NewConsole makes a pseudoconsole of cols×rows.
 func NewConsole(cols, rows uint16) (*Console, error) {
+	api, err := loadConsole()
+	if err != nil {
+		return nil, err
+	}
 	inR, inW, err := unbufferedPipe()
 	if err != nil {
 		return nil, err
@@ -46,7 +51,7 @@ func NewConsole(cols, rows uint16) (*Console, error) {
 		return nil, err
 	}
 	var h windows.Handle
-	err = windows.CreatePseudoConsole(windows.Coord{X: int16(cols), Y: int16(rows)}, inR, outW, 0, &h)
+	err = api.create(cols, rows, inR, outW, &h)
 	// The console keeps its own copies of its ends of the pipes.
 	windows.CloseHandle(inR)
 	windows.CloseHandle(outW)
@@ -56,6 +61,7 @@ func NewConsole(cols, rows uint16) (*Console, error) {
 		return nil, err
 	}
 	return &Console{
+		api:  api,
 		in:   os.NewFile(uintptr(inW), "conpty-in"),
 		out:  os.NewFile(uintptr(outR), "conpty-out"),
 		h:    h,
@@ -114,7 +120,7 @@ func (c *Console) Resize(cols, rows uint16) error {
 	if c.h == 0 {
 		return ErrConsoleClosed
 	}
-	if err := windows.ResizePseudoConsole(c.h, windows.Coord{X: int16(cols), Y: int16(rows)}); err != nil {
+	if err := c.api.resize(c.h, cols, rows); err != nil {
 		return err
 	}
 	c.cols, c.rows = cols, rows
@@ -136,7 +142,7 @@ func (c *Console) Hangup() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.h != 0 {
-		windows.ClosePseudoConsole(c.h)
+		c.api.close.Call(uintptr(c.h))
 		c.h = 0
 	}
 }

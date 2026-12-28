@@ -380,6 +380,30 @@ class SessionListModelTest {
     }
 
     @Test
+    fun `list updates only render changed previews and forget removed sessions`() {
+        val formatted = mutableListOf<String>()
+        val projection = SessionListProjection { text ->
+            formatted.add(text)
+            messageOneLine(text)
+        }
+        fun engine(id: String, text: String): EngineView {
+            val chat = SessionChat().upsertAll(listOf(ChatEntry.Assistant("a", "s", 1, 2, text)))
+            return TestFixtures.engine(id, sessions = listOf(TestFixtures.session("s")), chats = mapOf("s" to chat))
+        }
+        val first = engine("e1", "  ")
+        val second = engine("e2", "**Old**")
+        projection.project(ClientState(listOf(first, second)), null, emptySet())
+        formatted.clear()
+        val updated = projection.project(ClientState(listOf(first, engine("e2", "**New**"))), "e2", emptySet())
+        assertEquals(listOf("**New**"), formatted)
+        assertEquals("New", updated.projects.single().sessions.single().lastMessage)
+        projection.project(ClientState(), null, emptySet())
+        formatted.clear()
+        projection.project(ClientState(listOf(first)), null, emptySet())
+        assertEquals(listOf("  "), formatted)
+    }
+
+    @Test
     fun `the preview drops markdown marks`() {
         assertEquals(
             "Listo: el test pasa. a() devuelve 2 func a() int Fin",

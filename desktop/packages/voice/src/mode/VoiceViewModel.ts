@@ -27,27 +27,23 @@ export function showsControls(ui: VoiceUiState): boolean {
 }
 
 /**
- * What the user is saying, for the provisional message of theirs at the end of the chat (the Mac's
- * `ProvisionalUserBubble`): the words recognized so far, and `transcribing` while the utterance is being finished (its
- * label says «Transcribiendo…»). While no word is recognized nothing shows: the waves of the bar's «Finalizar» already
- * say the user is heard. On the desktop Parakeet gives words only for a long dictation's decoded part.
+ * The provisional message in the chat or above the bar. Empty text shows the level meter
+ * during capture. Offline Parakeet can finish the whole utterance without a partial.
  */
 export interface Spoken {
   readonly text: string;
   readonly transcribing: boolean;
 }
 
-/**
- * What the user is saying in `ref`'s session while they have the floor and some of it is recognized; null otherwise,
- * and always null with «Mostrar la transcripción mientras hablo» off (`behavior`): then nothing of it shows until it is
- * sent.
- */
 export function spoken(ui: VoiceUiState, ref: SessionRef, behavior: VoiceBehavior): Spoken | null {
   if (!behavior.showLiveTranscript) return null;
   if (!showsControls(ui) || !voiceIn(ui, ref)) return null;
   if (ui.state !== VoiceState.Capturing && ui.state !== VoiceState.Transcribing) return null;
-  if (ui.partial === null || ui.partial.trim() === "") return null;
-  return { text: ui.partial, transcribing: ui.state === VoiceState.Transcribing };
+  const transcribing = ui.state === VoiceState.Transcribing;
+  const text = ui.partial?.trim() ?? "";
+  // A recognizer can return just punctuation for noise.
+  if (!/[^\s\p{P}]/u.test(text)) return transcribing ? null : { text: "", transcribing };
+  return { text, transcribing };
 }
 
 /** The user can speak now (the iPhone's `canSpeak`): the meter moves. */

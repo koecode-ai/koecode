@@ -8,8 +8,10 @@ import (
 	"strings"
 	"time"
 
+	"koecode.ai/engine/internal/host"
 	"koecode.ai/engine/internal/ids"
 	"koecode.ai/engine/internal/provider"
+	"koecode.ai/engine/internal/term"
 )
 
 // InputHolds is what keeps the engine from sending a session input on its
@@ -207,12 +209,48 @@ func (m *Manager) CanTakeInput(id string) InputHolds {
 	if r, ok := l.ps.(provider.InputReader); ok && !ctx.LeftInBox {
 		if text, known := r.InputText(); known {
 			unsent = text != ""
+			if unsent && l.watchingBox.CompareAndSwap(false, true) {
+				go l.watchDraft(r)
+			}
 		}
 	}
 	if unsent {
 		h |= HoldInputBox
 	}
 	return h
+}
+
+// A redraw can clear a draft after the last key and its typing window.
+// Subscribe before reading again so even a redraw during setup wakes the
+// gate. The change signal only asks waiters to recheck all input holds.
+func (l *liveSession) watchDraft(r provider.InputReader) {
+	cleared := false
+	defer func() {
+		l.watchingBox.Store(false)
+		if cleared {
+			l.m.inputChanged(l.id)
+		}
+	}()
+	t := l.m.procs.Get(host.SessionOwner(l.id), string(term.SlotAgent))
+	if t == nil {
+		return
+	}
+	output := make(chan struct{}, 1)
+	stop := t.NotifyOutput(output)
+	defer stop()
+	for {
+		if text, known := r.InputText(); known && text == "" {
+			cleared = true
+			return
+		}
+		select {
+		case <-output:
+		case <-l.stopped:
+			return
+		case <-t.Done():
+			return
+		}
+	}
 }
 
 // unsentLine reports whether a client typed a line into session id's agent

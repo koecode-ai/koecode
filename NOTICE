@@ -34,6 +34,9 @@ Every source file of the engine names its licence in an SPDX line.
 Third-party components
 ----------------------
 
+- The Windows engine embeds Microsoft.Windows.Console.ConPTY (conpty.dll
+  and OpenConsole.exe), copyright Microsoft Corporation, under the MIT
+  License (engine/internal/platform/conpty/LICENSE).
 - The engine binary links Go modules and the Go standard library under
   permissive licences; engine/THIRD_PARTY_LICENSES lists each with its
   licence text (engine/scripts/third-party-licenses.sh regenerates it).

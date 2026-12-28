@@ -128,8 +128,9 @@ span.koe-session-title[data-island] { pointer-events: none; }
 
 /* The title's island: two parts pressed apart inside it, as Xcode's scheme and destination, «›» between them. A part
    lights up under the pointer, and the one whose menu is open is marked, pressed. */
-.koe-session-islands .koe-session-title-menu[data-island] { display: flex; align-items: center; gap: 0; min-width: 0; padding: 2px; }
+.koe-session-islands .koe-session-title-menu[data-island] { isolation: isolate; display: flex; align-items: center; gap: 0; min-width: 0; padding: 2px; }
 .koe-session-title-part {
+  position: relative;
   display: flex; align-items: center; gap: var(--koe-space-3); box-sizing: border-box; min-width: 0; height: 100%;
   margin: 0; padding: 0 var(--koe-space-4); border: none; border-radius: var(--koe-island-part-radius);
   background: transparent; color: var(--koe-text); font: inherit; white-space: nowrap; cursor: default;
@@ -137,11 +138,21 @@ span.koe-session-title[data-island] { pointer-events: none; }
 .koe-session-title-part > .koe-badge-frame, .koe-session-title-part > .koe-session-title-fox { flex: none; }
 .koe-session-title-part[data-part="project"] { flex: 0 1 auto; }
 .koe-session-title-part[data-part="session"] { flex: 0 2 auto; }
-.koe-session-title-part:hover { background: var(--koe-island-hover); }
-.koe-session-title-part:active, .koe-session-title-part[aria-expanded="true"] { background: var(--koe-island-checked); }
+/* Paint one continuous highlight behind the label and its passive avatar.
+   During connection the avatar is a separate button with its own feedback. */
+.koe-session-title-part::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.koe-session-title-part:hover::before { background: var(--koe-island-hover); }
+.koe-session-title-part:active::before, .koe-session-title-part[aria-expanded="true"]::before { background: var(--koe-island-checked); }
 .koe-session-title-part:focus-visible { outline: 2px solid var(--koe-accent); outline-offset: -2px; }
 .koe-session-title-menu > .koe-session-title-separator { margin: 0 var(--koe-space-1); }
-:root[data-window-os="windows"] .koe-session-title-part[aria-expanded="true"] { box-shadow: var(--koe-island-part-open-shadow); }
+:root[data-window-os="windows"] .koe-session-title-part[aria-expanded="true"]::before { box-shadow: var(--koe-island-part-open-shadow); }
 
 /* Settings' island (window/SettingsIsland.tsx): the back button, an island as the title's, and the breadcrumbs with the
    gear, the places over the one shown in grey and the one shown in bold. What does not fit is cut from the start, so

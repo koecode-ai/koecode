@@ -282,6 +282,16 @@ func TestInstallPS1(t *testing.T) {
 				t.Errorf("Path after a second install = %q (kind %d)", p, kind)
 			}
 			names := in.binDirNames(t)
+			dirs, err := filepath.Glob(filepath.Join(in.binDir(), "koecode-conpty-*"))
+			if err != nil || len(dirs) != 1 {
+				t.Fatalf("ConPTY directories: %v (%v)", dirs, err)
+			}
+			for _, name := range []string{"conpty.dll", "OpenConsole.exe"} {
+				if _, err := os.Stat(filepath.Join(dirs[0], name)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			names = slices.DeleteFunc(names, func(name string) bool { return name == filepath.Base(dirs[0]) })
 			slices.Sort(names)
 			if len(names) > 2 || names[len(names)-1] != "koecode.exe" || len(names) == 2 && !strings.HasPrefix(names[0], ".koecode.exe.update-old-") {
 				t.Errorf("bin folder holds %v, want koecode.exe and at most the running binary's second name", names)

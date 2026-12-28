@@ -1,3 +1,4 @@
+// Modified by KoeCode: write runs of printable ASCII together.
 package com.termux.terminal;
 
 import android.util.Base64;
@@ -495,8 +496,28 @@ public final class TerminalEmulator {
      * @param length the number of bytes in the array to process
      */
     public void append(byte[] buffer, int length) {
-        for (int i = 0; i < length; i++)
-            processByte(buffer[i]);
+        for (int i = 0; i < length;) {
+            if (i + 1 < length && buffer[i] >= 32 && buffer[i] < 127 && mUtf8ToFollow == 0 && mEscapeState == ESC_NONE
+                    && !mInsertMode && !(mUseLineDrawingUsesG0 ? mUseLineDrawingG0 : mUseLineDrawingG1)
+                    && mCursorCol < mRightMargin - 1) {
+                // Leave the last column to emitCodePoint, which owns wrapping and scrolling.
+                TerminalRow row = mScreen.allocateFullLineIfNecessary(mScreen.externalToInternalRow(mCursorRow));
+                int index = row.simpleIndex(mCursorCol);
+                if (index >= 0) {
+                    int count = Math.min(length - i, mRightMargin - 1 - mCursorCol);
+                    long style = getStyle();
+                    int end = i + count;
+                    do {
+                        row.mText[index++] = (char) buffer[i++];
+                        row.mStyle[mCursorCol++] = style;
+                    } while (i < end && buffer[i] >= 32 && buffer[i] < 127);
+                    mLastEmittedCodePoint = buffer[i - 1];
+                    mAboutToAutoWrap = false;
+                    continue;
+                }
+            }
+            processByte(buffer[i++]);
+        }
     }
 
     private void processByte(byte byteToProcess) {

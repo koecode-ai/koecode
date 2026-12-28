@@ -17,6 +17,7 @@ import (
 	"koecode.ai/engine/internal/provenance"
 	"koecode.ai/engine/internal/provider"
 	"koecode.ai/engine/internal/provider/builtin"
+	"koecode.ai/engine/internal/session"
 	"koecode.ai/engine/internal/term"
 	"koecode.ai/engine/internal/wire/koewire"
 )
@@ -161,6 +162,11 @@ func (e *engine) buildPlanServices(st *starting, runners provider.PrintRunners, 
 		SetPlanNeeds: e.mgr.SetPlanNeeds,
 		Available:    e.sessionAvailable,
 		QueueHolds:   e.queueHoldsPlan,
+		DraftHoldsNotice: func(id, planID string) bool {
+			return e.messages != nil && e.messages.Holds(id, func(m messages.Entry) bool {
+				return !m.InFlight && m.Origin.Kind == provenance.KindPlan && slices.Contains(m.Refs, planID)
+			}) && e.mgr.CanTakeInput(id).Has(session.HoldInputBox)
+		},
 		Escalated: func(planID string) bool {
 			return e.decisions != nil && e.decisions.OpenOnPlan(planID)
 		},

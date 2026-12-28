@@ -182,14 +182,13 @@ export const CHAT_BAR_SCREENS: readonly ScreenEntry[] = [
       await voice(ctx, { state: VoiceState.Capturing, level: 0.7, partial: HEARD }, '.koe-chat-list .koe-voice-provisional[data-provisional="speaking"]');
     },
   },
-  // Voice, the user speaking with no word recognized yet: no provisional message; «Finalizar»'s waves say it.
+  // Before the first word the bubble shows the microphone level.
   {
     name: "chat-bar-voice-no-words",
     sample: idle,
     open: async (ctx) => {
       await chat(ctx);
-      await voice(ctx, { state: VoiceState.Capturing, level: 0.7 }, `${BAR}[data-shows="voice"]`);
-      if (document.querySelector(".koe-voice-provisional") !== null) throw new Error("the provisional message shows with no word recognized");
+      await voice(ctx, { state: VoiceState.Capturing, level: 0.7 }, ".koe-chat-list .koe-voice-provisional .koe-voice-meter");
     },
   },
   // Voice, the user speaking with «Mostrar la transcripción mientras hablo» off: no provisional message, only voice's row.

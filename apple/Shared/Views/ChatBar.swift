@@ -74,6 +74,8 @@ struct ChatBar: View {
     #if os(macOS)
     @State private var fieldHeight: CGFloat = ChatBarTextView.minimumHeight
     #else
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    private var lineHeight: CGFloat { ChatBarTextView.lineHeight(for: dynamicTypeSize) }
     @Environment(LiveVideoSourceManager.self) private var liveVideoSourceManager
     #endif
 
@@ -108,9 +110,10 @@ struct ChatBar: View {
     /// button as high beside it.
     private var rowHeight: CGFloat {
         #if os(iOS)
-        if floats { return Metrics.phoneRowHeight }
-        #endif
+        return max(floats ? Metrics.phoneRowHeight : Metrics.rowHeight, lineHeight)
+        #else
         return Metrics.rowHeight
+        #endif
     }
 
     private var voiceControlSize: CGFloat {
@@ -388,21 +391,21 @@ struct ChatBar: View {
             HStack(alignment: .bottom, spacing: 8) {
                 if !isConnected {
                     offlineGlyph
-                        .frame(height: 22)
+                        .frame(height: lineHeight)
                 }
                 if let target {
                     ChatPhotoMenu(draft: target).id(sessionId)
-                        .frame(width: 22, height: Metrics.lineHeight)
+                        .frame(width: 22, height: lineHeight)
                 }
                 textField
                     .overlay(alignment: .topLeading) {
-                        imageOverlay(inset: (rowHeight - Metrics.lineHeight) / 2)
+                        imageOverlay(inset: (rowHeight - lineHeight) / 2)
                     }
             }
             // Messages' inset: the text reaches as close to the end as it starts; one line of body
             // text centred in the row. Send is never inside it: it takes the voice button's place.
             .padding(.horizontal, 12)
-            .padding(.vertical, (rowHeight - Metrics.lineHeight) / 2)
+            .padding(.vertical, (rowHeight - lineHeight) / 2)
         }
         .frame(minHeight: rowHeight)
         // A capsule at one line, a rounded rectangle as it grows.
@@ -430,12 +433,12 @@ struct ChatBar: View {
     private var textField: some View {
         ZStack(alignment: .topLeading) {
             ChatBarTextView(text: textBinding, accessibilityLabel: fieldHint, onSubmit: send,
-                            lineHeight: Metrics.lineHeight, imageDraft: target)
+                            lineHeight: lineHeight, imageDraft: target)
             if text.isEmpty {
                 Text(fieldHint)
                     .foregroundStyle(Color(uiColor: .placeholderText))
                     .lineLimit(1)
-                    .frame(minHeight: Metrics.lineHeight)
+                    .frame(minHeight: lineHeight)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
@@ -749,8 +752,6 @@ struct ChatBar: View {
         static let badgeSize: CGFloat = 11
         #else
         static let rowHeight: CGFloat = 36
-        /// One line of body text, centred in the row.
-        static let lineHeight: CGFloat = 22
         static let voiceControlSize: CGFloat = 36
         /// The iPhone's field and voice button: 48, a glyph of 20.
         static let phoneRowHeight: CGFloat = 48

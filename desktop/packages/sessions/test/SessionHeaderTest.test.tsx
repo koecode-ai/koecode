@@ -102,6 +102,8 @@ describe("SessionHeaderTest", () => {
     expect(all(title(m) as HTMLElement, "button").map((button) => button.dataset.part)).toEqual(["project", "session"]);
     expect(part(m, "project")?.querySelector(".koe-session-title-project")?.textContent).toBe("koecode app");
     expect(title(m)?.querySelector(".koe-session-avatar .koe-badge-frame")).not.toBeNull();
+    // A project image or symbol can have transparent areas. Only Koe needs a disc behind the artwork.
+    expect(title(m)?.querySelector(".koe-session-avatar > svg > circle[fill]")).toBeNull();
     expect(part(m, "project")?.nextElementSibling?.classList.contains("koe-session-title-separator")).toBe(true);
     expect(part(m, "session")?.querySelector(".koe-session-title-name")?.textContent).toBe("app main");
     expect(part(m, "session")?.querySelector(".koe-session-title-chevron")).not.toBeNull();

@@ -19,8 +19,8 @@
  * - What the user is saying (slot `session.chatTail`, and floating above the bar away from the chat), as on the Mac: a
  *   provisional message of the user's, a pale tint of their bubble with a thin border, holding the words recognized so
  *   far, with «Transcribiendo…» where the time goes while the utterance is finished; the text sent then lands as the
- *   user's message in the same place. While no word is recognized nothing shows: the waves of «Finalizar» already say
- *   the user is heard (`spoken`). An utterance that is not sent (noise, a voice command, a cancel) fades out.
+ *   user's message in the same place. The meter shows until the first words arrive.
+ *   An utterance that is not sent (noise, a voice command, a cancel) fades out.
  */
 import { barVoice, barWave, problemText, shownChats, stopHandlers, useHeld } from "@koe/sessions";
 import { Button, Icon, IconButton, type IconName, Notice, type NoticeTone, Progress, Spinner, useApp, useStateValue } from "@koe/shell";
@@ -349,9 +349,9 @@ export function ProvisionalMessageView({ viewModel, sessionRef, floating = false
   const element = useRef<HTMLDivElement>(null);
   const transcribing = now?.transcribing === true;
   useLayoutEffect(() => {
-    // The chat goes down to it when it appears, as when the user sends, and again when «Transcribiendo…» shows under it.
+    // The chat goes down to it when it appears and as the words and transcription label grow the bubble.
     if (on && !floating) element.current?.scrollIntoView?.({ block: "end" });
-  }, [on, floating, transcribing]);
+  }, [on, floating, transcribing, now?.text]);
   const shown = now ?? (leaving ? last : null);
   if (shown === null) return null;
 
@@ -364,7 +364,13 @@ export function ProvisionalMessageView({ viewModel, sessionRef, floating = false
       data-provisional={!on ? "leaving" : shown.transcribing ? "transcribing" : "speaking"}
     >
       <div className="koe-chat-bubble">
-        <span className="koe-chat-plain koe-voice-provisional-text">{shown.text.trim()}</span>
+        {shown.text ? (
+          <span className="koe-chat-plain koe-voice-provisional-text">{shown.text}</span>
+        ) : (
+          <span role="img" aria-label={t("content_overlay_status_speaking")}>
+            <VoiceMeter level={viewModel.level} active={on} />
+          </span>
+        )}
       </div>
       {shown.transcribing && (
         <div className="koe-chat-footer">

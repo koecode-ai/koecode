@@ -10,7 +10,7 @@ package plans
 // session or Koe answers for blocks that session instead (RecomputeNeeds),
 // and its alert is that block's. News (a plan completed) is
 // the user's when it is for the user, and also when the session it is for
-// cannot take it now (stopped or gone; for Koe, not available): derived
+// cannot take it now (stopped, gone, unavailable or held by a draft): derived
 // from the state, it goes once that session can take it again.
 
 // UserItem is one thing a plan has for the user: a need (Need) or news
@@ -41,7 +41,8 @@ func (rs *RunService) userItems(rec *Record) []UserItem {
 		}
 	}
 	for i := range pn.Info {
-		if to := rs.recipient(pn.Info[i].To); to == "" || !rs.available(to) {
+		if to := rs.recipient(pn.Info[i].To); to == "" || !rs.available(to) ||
+			(rs.cfg.DraftHoldsNotice != nil && rs.cfg.DraftHoldsNotice(to, rec.Plan.ID)) {
 			out = append(out, UserItem{Plan: rec, Info: &pn.Info[i]})
 		}
 	}

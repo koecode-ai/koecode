@@ -1,3 +1,4 @@
+// Modified by KoeCode: keep direct indexing for the simple suffix of a Unicode row.
 package com.termux.terminal;
 
 import java.util.Arrays;
@@ -47,8 +48,13 @@ public final class TerminalRow {
     boolean mLineWrap;
     /** The style bits of each cell in the row. See {@link TextStyle}. */
     final long[] mStyle;
-    /** If this row might contain chars with width != 1, used for deactivating fast path */
-    boolean mHasNonOneWidthOrSurrogateChars;
+    /** From here to the right edge, each cell occupies exactly one UTF-16 code unit. */
+    private int mSimpleFrom;
+
+    /** Count back from the end so earlier wide or combining characters need no scan. */
+    int simpleIndex(int column) {
+        return column < mSimpleFrom ? -1 : mSpaceUsed - (mColumns - column);
+    }
 
     /** Construct a blank row (containing only whitespace, ' ') with a specified style. */
     public TerminalRow(int columns, long style) {
@@ -60,7 +66,6 @@ public final class TerminalRow {
 
     /** NOTE: The sourceX2 is exclusive. */
     public void copyInterval(TerminalRow line, int sourceX1, int sourceX2, int destinationX) {
-        mHasNonOneWidthOrSurrogateChars |= line.mHasNonOneWidthOrSurrogateChars;
         final int x1 = line.findStartOfColumn(sourceX1);
         final int x2 = line.findStartOfColumn(sourceX2);
         boolean startingFromSecondHalfOfWideChar = (sourceX1 > 0 && line.wideDisplayCharacterStartingAt(sourceX1 - 1));
@@ -145,7 +150,7 @@ public final class TerminalRow {
         Arrays.fill(mText, ' ');
         Arrays.fill(mStyle, style);
         mSpaceUsed = (short) mColumns;
-        mHasNonOneWidthOrSurrogateChars = false;
+        mSimpleFrom = 0;
     }
 
     // https://github.com/steven676/Android-Terminal-Emulator/commit/9a47042620bec87617f0b4f5d50568535668fe26
@@ -157,14 +162,16 @@ public final class TerminalRow {
 
         final int newCodePointDisplayWidth = WcWidth.width(codePoint);
 
-        // Fast path when we don't have any chars with width != 1
-        if (!mHasNonOneWidthOrSurrogateChars) {
-            if (codePoint >= Character.MIN_SUPPLEMENTARY_CODE_POINT || newCodePointDisplayWidth != 1) {
-                mHasNonOneWidthOrSurrogateChars = true;
-            } else {
-                mText[columnToSet] = (char) codePoint;
+        if (codePoint < Character.MIN_SUPPLEMENTARY_CODE_POINT && newCodePointDisplayWidth == 1) {
+            int index = simpleIndex(columnToSet);
+            if (index >= 0) {
+                mText[index] = (char) codePoint;
                 return;
             }
+        } else {
+            // Combining marks belong to the base cell. Keep both cells of a wide glyph
+            // on the general path, even if a later overwrite makes them simple again.
+            mSimpleFrom = Math.max(mSimpleFrom, columnToSet + Math.max(1, newCodePointDisplayWidth));
         }
 
         final boolean newIsCombining = newCodePointDisplayWidth <= 0;

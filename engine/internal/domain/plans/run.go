@@ -93,6 +93,9 @@ type RunConfig struct {
 	// session's delivery queue, also one queued before a restart (nil:
 	// none).
 	QueueHolds func(sessionID, planID string) bool
+	// DraftHoldsNotice reports a completion notice still queued behind a
+	// draft. A later draft must not resurface news already delivered.
+	DraftHoldsNotice func(sessionID, planID string) bool
 	// Escalated reports whether one of Koe's escalations about plan planID
 	// is open (nil: none).
 	Escalated func(planID string) bool

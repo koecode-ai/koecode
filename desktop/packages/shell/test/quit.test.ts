@@ -2,7 +2,7 @@
  * Quitting with the engine of this computer: «Salir» always, «Salir y detener las sesiones»
  * only with `canCall('own', 'engine.shutdown')`, and then the app closes when the engine has.
  */
-import { OWN_ENGINE_ID } from "@koe/koewire-client";
+import { CallError, OWN_ENGINE_ID } from "@koe/koewire-client";
 import type { DesktopOs } from "@koe/state";
 import { FakeHost, Gate, type StoreRig, settle, storeRig } from "@koe/testing";
 import { createTexts } from "@koe/texts";
@@ -103,7 +103,7 @@ describe("quit", () => {
     expect(deps.exits()).toBe(1);
   });
 
-  it("an engine that accepted and does not close in time is left, and the app closes", async () => {
+  it("an engine that accepted and does not close in time leaves the app open", async () => {
     vi.useFakeTimers();
     const rig = await ownEngine("linux");
     const deps = app(rig);
@@ -113,8 +113,20 @@ describe("quit", () => {
     await vi.advanceTimersByTimeAsync(ENGINE_STOP_TIMEOUT_MS - 1);
     expect(deps.exits()).toBe(0);
     await vi.advanceTimersByTimeAsync(1);
-    expect(result).toEqual({ kind: "quit", engineStopped: false });
-    expect(deps.exits()).toBe(1);
+    expect(result?.kind).toBe("not_stopped");
+    expect(deps.exits()).toBe(0);
+  });
+
+  it("reports a shutdown that never left without waiting for the engine to disconnect", async () => {
+    vi.useFakeTimers();
+    const rig = await ownEngine("windows");
+    rig.host.handlers.set(SHUTDOWN, () => { throw CallError.disconnected(SHUTDOWN, null); });
+    const deps = app(rig);
+    let result: QuitResult | undefined;
+    void quitAndStopSessions(deps).then((r) => (result = r));
+    await settle();
+    expect(result?.kind).toBe("not_stopped");
+    expect(deps.exits()).toBe(0);
   });
 
   it("where it is not offered, nothing is sent and the app stays open", async () => {

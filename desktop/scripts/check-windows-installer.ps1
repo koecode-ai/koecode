@@ -31,7 +31,7 @@ $installed = Join-Path $work 'installed'
 $setup = Start-Process -FilePath $Installer -ArgumentList "/S /D=$installed" -Wait -PassThru
 if ($setup.ExitCode -ne 0) { throw "the installer ended with $($setup.ExitCode)" }
 $left = Get-Executable $installed
-foreach ($name in 'koecode-desktop.exe', 'koecode.exe', 'uninstall.exe') {
+foreach ($name in 'koecode-desktop.exe', 'koecode.exe', 'uninstall.exe', 'conpty.dll', 'OpenConsole.exe') {
     if ($name -notin $left.Name) { throw "the installer left no $name" }
 }
 

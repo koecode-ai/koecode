@@ -44,7 +44,7 @@ export type QuitResult =
   /** The app is closing. `engineStopped`: its engine was asked to stop and closed (false: it went on). */
   | { readonly kind: "quit"; readonly engineStopped: boolean }
   /** `quit_and_stop_sessions` could not be done and the app stays open: `result` is how `engine.shutdown` ended. */
-  | { readonly kind: "not_stopped"; readonly result: Exclude<ActionResult<unknown>, { kind: "done" }> };
+  | { readonly kind: "not_stopped"; readonly result: Exclude<ActionResult<unknown>, { kind: "done" }> | { kind: "still_connected" } };
 
 /** Quits as `choice` says. */
 export function quitWith(choice: QuitChoice, options: QuitOptions): Promise<QuitResult> {
@@ -84,15 +84,16 @@ export async function quitAndStopSessions(options: QuitOptions): Promise<QuitRes
     const result = await Promise.race([request, closed.then(() => "closed" as const)]);
     if (result !== "closed") {
       // A connection lost on the way is the engine going before its answer arrived.
-      const accepted = result.kind === "done" || (result.kind === "failed" && result.error.kind === "disconnected");
+      const accepted = result.kind === "done" || (result.kind === "failed" && result.error.kind === "disconnected" && result.error.inFlight);
       if (!accepted) return { kind: "not_stopped", result };
     }
 
     const timedOut = new Promise<boolean>((resolve) => {
       timer = setTimeout(() => resolve(false), options.stopTimeoutMs ?? ENGINE_STOP_TIMEOUT_MS);
     });
-    // An engine that accepted and does not close in time is left to finish by itself.
+    // Only the user can decide to exit with the engine still connected.
     const engineStopped = await Promise.race([closed, timedOut]);
+    if (!engineStopped) return { kind: "not_stopped", result: { kind: "still_connected" } };
     await options.exit();
     return { kind: "quit", engineStopped };
   } finally {

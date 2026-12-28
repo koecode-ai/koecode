@@ -53,13 +53,16 @@ Xcode builds nothing.
 
 ## 7. Windows signing
 
-Everything KoeCode ships on Windows is signed with
+KoeCode signs its own Windows files with
 [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/how-to-signing-integrations).
 The [action](../../.github/actions/windows-signing/action.yml) logs in
 through OIDC as a managed identity, with no stored password, and
 [one script](../../scripts/windows-signing.ps1) signs and checks. The
 engine and the desktop app share both. A run fails if a file is not
-validly signed by Think Big Labs or has no timestamp.
+validly signed by Think Big Labs or has no timestamp. The two ConPTY
+images keep their Microsoft signatures. Native builds check them before
+embedding, and the installed app check requires both files signed by
+Microsoft Corporation. Cross builds verify the same pinned bytes.
 
 ## 8. The stores
 

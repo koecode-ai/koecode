@@ -21,6 +21,8 @@ const NOTHING_HIDDEN: ReadonlySet<SessionTabId> = new Set();
 /** Notifications that go nowhere: until `@koe/platform` gives the system's, and in tests that do not look at them. */
 export const NO_NOTIFICATIONS: Notifications = Object.freeze({ show: () => {}, withdraw: () => {} });
 
+type QuitPrompt = readonly QuitChoice[] | "stopping" | "failed" | null;
+
 type HiddenEngines = readonly { readonly id: EngineId; readonly name: string }[];
 
 export interface AppOptions {
@@ -86,7 +88,7 @@ export class App {
   readonly unsaved = new UnsavedFiles();
 
   private readonly exit: () => void | Promise<void>;
-  private readonly quitQuestion = new StateValue<readonly QuitChoice[] | null>(null);
+  private readonly quitQuestion = new StateValue<QuitPrompt>(null);
   private readonly shortcutsShown = new StateValue(false);
   private readonly panelsMeasured = new StateValue<PanelSize | null>(null);
   private stops: (() => void)[] | null = null;
@@ -281,8 +283,8 @@ export class App {
     this.panelsMeasured.set(size);
   }
 
-  /** The ways of quitting being asked (the window shows the question), or null. */
-  get quitPrompt(): ReadonlyState<readonly QuitChoice[] | null> {
+  /** The choices, shutdown progress or failure shown in the quit dialog. */
+  get quitPrompt(): ReadonlyState<QuitPrompt> {
     return this.quitQuestion;
   }
 
@@ -302,6 +304,7 @@ export class App {
   }
 
   private askHowToQuit(): Promise<QuitResult | null> {
+    if (this.quitQuestion.value === "stopping") return Promise.resolve(null);
     const choices = quitChoices(this.client);
     if (choices.length > 1) {
       this.quitQuestion.set(choices);
@@ -312,10 +315,24 @@ export class App {
 
   /** The answer to the quit question; null: cancelled, the app stays open. */
   async answerQuit(choice: QuitChoice | null): Promise<QuitResult | null> {
-    this.quitQuestion.set(null);
+    if (this.quitQuestion.value === "stopping" && choice !== "quit") return null;
+    this.quitQuestion.set(choice === "quit_and_stop_sessions" ? "stopping" : null);
     if (choice === null) return null;
-    const result = await quitWith(choice, { client: this.client, dispatcher: this.dispatcher, exit: this.exit });
-    if (result.kind === "not_stopped") this.log("quit_engine_not_stopped", { result: result.result.kind });
+    if (choice === "quit_and_stop_sessions") this.log("quit_engine_requested", {});
+    const result = await quitWith(choice, {
+      client: this.client,
+      dispatcher: this.dispatcher,
+      exit: () => {
+        // The user may already have chosen Quit while the request was pending.
+        if (choice === "quit_and_stop_sessions" && this.quitQuestion.value !== "stopping") return;
+        this.quitQuestion.set(null);
+        return this.exit();
+      },
+    });
+    if (result.kind === "not_stopped") {
+      if (this.quitQuestion.value === "stopping") this.quitQuestion.set("failed");
+      this.log("quit_engine_not_stopped", { result: result.result.kind === "failed" ? result.result.error.kind : result.result.kind });
+    }
     return result;
   }
 }

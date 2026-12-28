@@ -99,17 +99,28 @@ sources() {
 		done
 }
 
+# Local runs reuse package caches. Actions jobs must not inherit another
+# job's target or leave it behind. Docker removes anonymous volumes with --rm.
+cache="koecode-desktop-build-cache-$arch:"
+registry="koecode-desktop-cargo-registry-$arch:"
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+	cache=""
+	registry=""
+fi
+
 echo "check-linux: scripts/check.sh $* on $base ($arch)"
 sources | (cd "$root" && COPYFILE_DISABLE=1 tar --no-xattrs --null -T - -cf -) |
 	docker run --rm -i --platform "linux/$arch" \
-		-v "koecode-desktop-build-cache-$arch:/cache" \
-		-v "koecode-desktop-cargo-registry-$arch:/opt/cargo/registry" \
+		-v "${cache}/cache" \
+		-v "${registry}/opt/cargo/registry" \
 		-e "KOECODE_BUILD_DIR=/cache/check-$flavour" \
 		-e npm_config_cache=/cache/npm -e GOMODCACHE=/cache/gomod -e GOCACHE=/cache/gobuild \
 		-e XDG_CACHE_HOME=/cache/xdg -e CARGO_INCREMENTAL=0 -e CARGO_PROFILE_DEV_DEBUG=0 -e CARGO_PROFILE_TEST_DEBUG=0 \
 		"$image" \
 		bash -c 'mkdir -p /work && tar -x -C /work && git init -q -b check-linux /work &&
 			git -C /work add -A && cd /work/desktop &&
-			if [[ $# -gt 0 ]]; then npm ci --no-audit --no-fund || exit 1; fi &&
+			if [[ $# -gt 0 && ! ( $1 == --skip && ",${2// /,}," != *,install,* ) ]]; then
+				npm ci --no-audit --no-fund || exit 1
+			fi &&
 			exec scripts/check.sh "$@"' \
 		check-linux "$@"

@@ -15,6 +15,7 @@ import (
 	"runtime"
 
 	"koecode.ai/engine/internal/identity"
+	"koecode.ai/engine/internal/platform"
 	"koecode.ai/engine/internal/selfcmd"
 	"koecode.ai/engine/internal/tailcatnet"
 	"koecode.ai/engine/internal/wire/koewire"
@@ -141,6 +142,24 @@ func dispatch(env *cliEnv, args []string) int {
 	if len(args) == 0 {
 		usage(env.stderr)
 		return 2
+	}
+	// Private installer operations, also used to validate a staged engine
+	// before replacing the one already installed.
+	if runtime.GOOS == "windows" && len(args) == 1 {
+		switch args[0] {
+		case "--prepare-conpty":
+			if _, err := platform.ConsoleRuntime(); err != nil {
+				fmt.Fprintln(env.stderr, err)
+				return 1
+			}
+			return 0
+		case "--remove-conpty":
+			if err := platform.RemoveConsoleRuntime(); err != nil {
+				fmt.Fprintln(env.stderr, err)
+				return 1
+			}
+			return 0
+		}
 	}
 	name := args[0]
 	switch name {

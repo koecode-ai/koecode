@@ -40,11 +40,13 @@ describe("the updater's configuration", () => {
       const config = json(`src-tauri/tauri.${os}.conf.json`);
       const allowed = ["$schema", "productName", "app"];
       if (os === "windows") {
-        allowed.push("version", "plugins");
+        allowed.push("version", "plugins", "bundle");
         expect(config["version"]).toMatch(/^\d+\.\d+\.\d+$/);
         expect(config["plugins"]).toEqual({
           updater: { endpoints: ["https://get.koecode.ai/desktop/windows/latest.json"] },
         });
+        // Only the installer hook that unpacks ConPTY. Signing and packaging stay in the shared configuration.
+        expect(config["bundle"]).toEqual({ windows: { nsis: { installerHooks: "./conpty.nsh" } } });
       }
       expect(config["app"]).toBeDefined();
       expect(Object.keys(config).filter((key) => !allowed.includes(key))).toEqual([]);

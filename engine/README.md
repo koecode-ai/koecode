@@ -123,7 +123,9 @@ koecode service uninstall           # stop it and remove the service
 address; running it again replaces the service. `koecode service uninstall`
 keeps the engine's data and leaves linger as it was. To remove everything,
 uninstall the service, then delete `~/.local/bin/koecode` and the data
-folders listed under [Data and security](#data-and-security).
+folders listed under [Data and security](#data-and-security). On Windows,
+after uninstalling the standalone service, delete its installation directory
+`%LOCALAPPDATA%\KoeCode\bin` including the ConPTY subdirectories.
 
 Stopping the engine stops the agents of its sessions. The sessions stay
 registered and resume their conversations when they are started again.
@@ -291,7 +293,9 @@ guide is [docs/alerts.md](docs/alerts.md).
 
 You need the Go version in [go.mod](go.mod) (and, on macOS, the Xcode command
 line tools) and a full checkout: the engine uses modules of its sibling
-`assets/` folder. Run these from `engine/`:
+`assets/` folder. From `engine/`, run `go run ./tools/conpty` first on
+Windows to prepare the [terminal runtime](docs/engine.md#windows-terminals).
+Then run:
 
 ```sh
 go build -o koecode ./cmd/koecode     # a binary for this machine

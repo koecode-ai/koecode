@@ -16,6 +16,27 @@ but keeps its record. Reopening it depends on the provider's resume support.
 4. The engine tracks [alerts](alerts.md) independently of the connection
    that triggered them. A second device can answer a pending request.
 
+## Windows terminals
+
+Every session uses the Microsoft ConPTY shipped in the Windows engine.
+Some system hosts discard faint intensity (SGR 2) while retaining bright
+black (SGR 90). This changes the terminal display and makes an editor hint
+indistinguishable from typed text. The screen reader skips faint cells
+when checking Claude Code drafts. It keeps colored text.
+
+The engine publishes the signed DLL, OpenConsole and their MIT notice in
+a directory beside its executable, named by the digest of the image
+manifest. It pins the directory and both files, verifies their hashes
+and loads the DLL by absolute path with system-only dependency lookup.
+Missing or invalid images fail startup and appear in `koecode doctor`.
+Falling back to the system host could misclassify drafts again.
+
+The executable is also the unit of signed update, service copy and
+rollback. A new pair gets a separate directory. A running engine keeps
+its pair for existing and new sessions. Later starts reclaim unused pairs.
+On uninstall, the app supervisor finishes any pending removal after the
+engine exits, so an active session keeps its console.
+
 ## Subscription usage
 
 The subscription meter combines account queries and session events for

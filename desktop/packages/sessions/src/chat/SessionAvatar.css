@@ -1,10 +1,12 @@
+.koe-session-title-menu { --koe-avatar-size: 28px; }
+span.koe-avatar-target + .koe-session-title-part::before { inset-inline-start: calc(-1 * var(--koe-avatar-size)); }
 .koe-session-title-menu .koe-avatar-target {
   display: grid;
   place-items: center;
   flex: none;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: var(--koe-avatar-size);
+  height: var(--koe-avatar-size);
   /* Keep the rotating SVG out of the neighbouring button’s AT-SPI bounds. */
   overflow: hidden;
   padding: 0;

@@ -43,6 +43,9 @@ var platforms = []string{
 // binary is built from, with their licence files in Dir (relative to the
 // module root).
 var vendored = []module{{
+	Path: "Microsoft.Windows.Console.ConPTY",
+	Dir:  "internal/platform/conpty",
+}, {
 	// The Codex protocol schema; its version is in the folder's README.
 	Path: "github.com/openai/codex protocol schema",
 	Dir:  "internal/provider/codex/protocol/schema",

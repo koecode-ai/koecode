@@ -511,8 +511,6 @@ export interface TextArguments {
   readonly "back_to": readonly [place: TextArgument];
   /** Back to {place} (Esc or {shortcut}) */
   readonly "back_to_shortcut": readonly [place: TextArgument, shortcut: TextArgument];
-  /** Behavior */
-  readonly "behavior": readonly [];
   /** agent dialog */
   readonly "block_reason_agent_dialog": readonly [];
   /** the agent exited */

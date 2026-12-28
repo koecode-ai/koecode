@@ -121,7 +121,23 @@ env:
 
 jobs:
   check:
-    name: scripts/check.sh (Linux)
+    name: scripts/check.sh (Linux, ${{ matrix.part }})
+    # Keep the workspace test binaries off the Tauri and tagged engine builds'
+    # disks. Vite, Tauri and release must inspect the same build. New steps
+    # run in the first job unless explicitly split out here.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: app
+            mode: --skip
+            steps: rust,real
+          - part: Rust
+            mode: --only
+            steps: rust
+          - part: real engines
+            mode: --only
+            steps: real
     # GitHub's ubuntu-24.04, or the repository's own Linux runner while KOECODE_RUNNER_LINUX is set.
     # A pull request from a fork always runs on GitHub's.
     runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-24.04' }}
@@ -132,7 +148,7 @@ jobs:
           persist-credentials: false
 
       - name: scripts/check-linux.sh
-        run: desktop/scripts/check-linux.sh
+        run: desktop/scripts/check-linux.sh ${{ matrix.mode }} ${{ matrix.steps }}
 
   package:
     name: Packages (amd64)

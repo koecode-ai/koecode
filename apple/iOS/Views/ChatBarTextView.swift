@@ -19,7 +19,28 @@ struct ChatBarTextView: UIViewRepresentable {
     let accessibilityLabel: String
     let onSubmit: () -> Void
 
-    /// One line of body text: the bar centres it in its row (`ChatBar.Metrics.lineHeight`).
+    // UIKit rounds line fragments independently of UIFont.lineHeight. Measure an empty
+    // field once per text size so the row can use the same height even with voice on.
+    private static var lineHeights: [DynamicTypeSize: CGFloat] = [:]
+
+    static func lineHeight(for size: DynamicTypeSize) -> CGFloat {
+        if let height = lineHeights[size] { return height }
+        let field = makeField(for: size)
+        let height = field.sizeThatFits(CGSize(width: 100, height: CGFloat.greatestFiniteMagnitude)).height
+        lineHeights[size] = height
+        return height
+    }
+
+    private static func makeField(for size: DynamicTypeSize) -> FieldTextView {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        let field = FieldTextView()
+        field.font = .preferredFont(forTextStyle: .body, compatibleWith: traits)
+        field.textContainerInset = .zero
+        field.textContainer.lineFragmentPadding = 0
+        field.isScrollEnabled = false
+        return field
+    }
+
     let lineHeight: CGFloat
     var imageDraft: ChatImageDraft?
 
@@ -28,16 +49,13 @@ struct ChatBarTextView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> FieldTextView {
-        let textView = FieldTextView()
+        let textView = Self.makeField(for: context.environment.dynamicTypeSize)
         textView.draft = imageDraft
         textView.addInteraction(UIDropInteraction(delegate: textView))
         textView.delegate = context.coordinator
-        textView.font = .preferredFont(forTextStyle: .body)
         textView.adjustsFontForContentSizeCategory = true
         textView.textColor = .label
         textView.backgroundColor = .clear
-        textView.textContainer.lineFragmentPadding = 0
-        textView.isScrollEnabled = false
         textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         textView.text = text
         textView.onReturn = { [coordinator = context.coordinator] in coordinator.parent.onSubmit() }
@@ -57,15 +75,10 @@ struct ChatBarTextView: UIViewRepresentable {
     /// As wide as offered; as high as its lines, one at least and `maxVisibleLines` at most, scrolling past them.
     func sizeThatFits(_ proposal: ProposedViewSize, uiView textView: FieldTextView, context: Context) -> CGSize? {
         guard let width = proposal.width, width.isFinite, width > 0 else { return nil }
-        let font = textView.font ?? .preferredFont(forTextStyle: .body)
-        let line = max(lineHeight, font.lineHeight)
-        // One line centered in the row's line.
-        let inset = (line - font.lineHeight) / 2
-        textView.textContainerInset = UIEdgeInsets(top: inset, left: 0, bottom: inset, right: 0)
         let fitting = textView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
-        let maximum = font.lineHeight * CGFloat(ChatComposerRules.maxVisibleLines) + inset * 2
+        let maximum = lineHeight * CGFloat(ChatComposerRules.maxVisibleLines)
         textView.isScrollEnabled = fitting > maximum
-        return CGSize(width: width, height: min(max(fitting, line), maximum))
+        return CGSize(width: width, height: min(max(fitting, lineHeight), maximum))
     }
 
     final class Coordinator: NSObject, UITextViewDelegate {

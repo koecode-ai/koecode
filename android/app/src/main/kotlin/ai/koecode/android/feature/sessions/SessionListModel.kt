@@ -396,7 +396,12 @@ data class SessionListModel(
          * The list of [state], filtered to [engineFilter] when the strip shows and that engine is paired (null: «Todos»).
          * [finished]: the sessions that finished unseen.
          */
-        fun of(state: ClientState, engineFilter: String? = null, finished: Set<SessionRef> = emptySet()): SessionListModel {
+        fun of(
+            state: ClientState,
+            engineFilter: String? = null,
+            finished: Set<SessionRef> = emptySet(),
+            preview: (SessionRef, String) -> String? = { _, text -> messageOneLine(text) },
+        ): SessionListModel {
             if (state.engines.isEmpty()) return SessionListModel(noEngines = true)
             val choices = state.engines.map { EngineChoice(it.engineId, it.name, it.status, it.color, it.notice, it.host.attemptFailed) }
             val targets = state.engines
@@ -410,7 +415,7 @@ data class SessionListModel(
                         agents = AgentOptions.of(engine),
                     )
                 }
-            val parts = state.engines.map { engine -> part(engine) { state.bell(it, finished) } }
+            val parts = state.engines.map { engine -> part(engine, preview) { state.bell(it, finished) } }
             val strip = showsEngineStrip(parts.count { it.listed })
             val filter = engineFilter?.takeIf { strip && state.engine(it) != null }
             val label = strip && filter == null
@@ -448,10 +453,10 @@ data class SessionListModel(
         /** The strip shows with things of more than one engine in the list. */
         internal fun showsEngineStrip(listedEngines: Int): Boolean = listedEngines > 1
 
-        private fun part(engine: EngineView, bell: (SessionRef) -> SessionBell?): EnginePart {
+        private fun part(engine: EngineView, preview: (SessionRef, String) -> String?, bell: (SessionRef) -> SessionBell?): EnginePart {
             val order = SessionOrder.of(engine.state)
             val cards = order.projects.map { (project, sessions) ->
-                val rows = sessions.map { row(engine, it, project, bell) }
+                val rows = sessions.map { row(engine, it, project, preview, bell) }
                 ProjectCard(
                     engineId = engine.engineId,
                     projectId = project.id,
@@ -466,8 +471,8 @@ data class SessionListModel(
                     processes = engine.state.processLists[ProcessScopeRef(project.id)]?.let { ProcessSummary.of(it.processes) } ?: ProcessSummary.None,
                 )
             }
-            val loose = order.loose.map { row(engine, it, null, bell) }
-            val koe = order.koe?.let { row(engine, it, null, bell) }
+            val loose = order.loose.map { row(engine, it, null, preview, bell) }
+            val koe = order.koe?.let { row(engine, it, null, preview, bell) }
             val plansToLoad = if (engine.canDo(EngineAction.ListPlans)) {
                 order.projects.map { PlanScopeRef(it.first.id) }.filter { it !in engine.state.planLists }
             } else {
@@ -476,7 +481,13 @@ data class SessionListModel(
             return EnginePart(engine, cards, loose, koe, plansToLoad)
         }
 
-        private fun row(engine: EngineView, session: Session, project: Project?, bell: (SessionRef) -> SessionBell?): SessionRow {
+        private fun row(
+            engine: EngineView,
+            session: Session,
+            project: Project?,
+            preview: (SessionRef, String) -> String?,
+            bell: (SessionRef) -> SessionBell?,
+        ): SessionRow {
             val online = engine.isConnected
             val isMain = project != null && project.mainSessionId == session.id
             val ref = engine.state.ref(session.id)
@@ -491,7 +502,7 @@ data class SessionListModel(
                 tone = session.tone.withConnection(engine.notice),
                 running = session.isRunning,
                 attention = session.attention,
-                lastMessage = engine.state.chat(session.id).lastMessage?.messageText?.let(::messageOneLine),
+                lastMessage = engine.state.chat(session.id).lastMessage?.messageText?.let { preview(ref, it) },
                 online = online,
                 actions = if (online) actions(session) else emptyList(),
                 agent = SessionAgent.shown(session, engine.state.agentCatalog),
@@ -598,5 +609,26 @@ enum class NoSessionPlaceholder {
             EngineLists.Unreachable in engines -> Unreachable
             else -> Home
         }
+    }
+}
+
+/**
+ * A single list collector sees every client change, even while the user is in a chat or terminal.
+ * Keep just the previous list's inputs so unrelated changes never run Markdown's ICU matchers again.
+ */
+internal class SessionListProjection(private val format: (String) -> String? = ::messageOneLine) {
+    private class Preview(val text: String, val line: String?)
+
+    private var previous: Map<SessionRef, Preview> = emptyMap()
+
+    fun project(state: ClientState, engineFilter: String?, finished: Set<SessionRef>): SessionListModel {
+        val next = HashMap<SessionRef, Preview>()
+        val list = SessionListModel.of(state, engineFilter, finished) { ref, text ->
+            val preview = previous[ref]?.takeIf { it.text == text } ?: Preview(text, format(text))
+            next[ref] = preview
+            preview.line
+        }
+        previous = next
+        return list
     }
 }

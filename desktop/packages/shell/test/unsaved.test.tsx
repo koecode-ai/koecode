@@ -2,6 +2,7 @@
  * Closing the app with unsaved files: the question goes before every other one, names the files, and only its
  * «Salir sin guardar» closes; also when the window's close button quits the app.
  */
+import { Gate } from "@koe/testing";
 import { act, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { type WindowClosing, installCloseQuestion } from "../src/index";
@@ -23,6 +24,42 @@ const quit = async (m: Mounted) => {
 
 /** The window over an engine that cannot be stopped (macOS), so quitting asks nothing else. */
 const alone = async () => mount({ features: [], engines: await twoEngines({ os: "macos" }) });
+
+it("shows pending shutdown once and offers Quit after refusal", async () => {
+  const engines = await twoEngines({ os: "windows" });
+  const host = engines.own.host;
+  const gate = new Gate();
+  host.gates.set("engine.shutdown", gate);
+  host.failing.set("engine.shutdown", "internal");
+  const m = await mount({ features: [], engines });
+  await quit(m);
+  await press(m, "Salir y detener las sesiones");
+  await quit(m);
+  expect(dialog()?.textContent).toContain("Esperando al motor");
+  expect(button("Salir y detener las sesiones")).toBeUndefined();
+  gate.open();
+  await m.settle();
+  expect(dialog()?.textContent).toContain("No se pudo detener el motor");
+  expect(m.exits.count).toBe(0);
+  await press(m, "Salir");
+  expect(host.callsOf("engine.shutdown")).toHaveLength(1);
+  expect(m.exits.count).toBe(1);
+});
+
+it("lets Quit close the app once even if shutdown is still pending", async () => {
+  const engines = await twoEngines({ os: "windows" });
+  const gate = new Gate();
+  engines.own.host.gates.set("engine.shutdown", gate);
+  const m = await mount({ features: [], engines });
+  await quit(m);
+  await press(m, "Salir y detener las sesiones");
+  await press(m, "Salir");
+  expect(m.exits.count).toBe(1);
+  act(() => engines.own.link.drop());
+  gate.open();
+  await m.settle();
+  expect(m.exits.count).toBe(1);
+});
 
 describe("quitting with unsaved files", () => {
   it("nothing unsaved: quits without asking", async () => {

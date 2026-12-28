@@ -43,6 +43,7 @@
 /* What the user is saying: their bubble, pale, with a thin border, and «Transcribiendo…» where the time goes while it
    is finished (the Mac's ProvisionalUserBubble). More specific than the user's own bubble rule, which it overrides. */
 .koe-chat-message.koe-voice-provisional[data-kind="user"] .koe-chat-bubble { box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--koe-accent) 35%, transparent); background: color-mix(in srgb, var(--koe-accent) 12%, var(--koe-content-bg)); color: var(--koe-text); }
+.koe-voice-provisional .koe-voice-meter { color: var(--koe-accent); vertical-align: middle; }
 .koe-voice-provisional { transition: opacity 200ms ease-out; }
 /* Brought into view, it keeps the chat's bottom padding under it, as the last message has. */
 .koe-chat-list .koe-voice-provisional { scroll-margin-bottom: calc(var(--koe-space-6) + var(--koe-chat-bar-notes-h)); }

@@ -264,6 +264,10 @@ func (in *updInstall) binDir(t *testing.T) []string {
 	}
 	var names []string
 	for _, e := range ents {
+		// The engine installs its Windows terminal beside the executable.
+		if runtime.GOOS == "windows" && e.IsDir() && strings.HasPrefix(e.Name(), "koecode-conpty-") {
+			continue
+		}
 		names = append(names, e.Name())
 	}
 	sort.Strings(names)
@@ -372,6 +376,17 @@ func TestUpdateApplies(t *testing.T) {
 	t.Logf("from koecode update to B confirmed: %s (want under 15 s)", time.Since(asked).Round(10*time.Millisecond))
 	if names := in.binDir(t); !slices.Equal(names, []string{exeName}) {
 		t.Errorf("after confirming, the bin folder holds %v", names)
+	}
+	if runtime.GOOS == "windows" {
+		dirs, err := filepath.Glob(filepath.Join(filepath.Dir(in.exe), "koecode-conpty-*"))
+		if err != nil || len(dirs) != 1 {
+			t.Fatalf("ConPTY after signed update: %v (%v)", dirs, err)
+		}
+		for _, file := range []string{"conpty.dll", "OpenConsole.exe"} {
+			if _, err := os.Stat(filepath.Join(dirs[0], file)); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 	// Up to date now, with nothing downloaded again.
 	code, out, _ = in.run(t, "update", "--check")

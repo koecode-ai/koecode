@@ -519,6 +519,7 @@ function Main {
     }
     try {
         if ((Native $staged @('version')) -ne 0) { Fail binary_broken }
+        if ((Native $staged @('--prepare-conpty')) -ne 0) { Fail binary_broken }
         Install-Binary $staged $exe
     } finally {
         Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue

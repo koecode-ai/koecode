@@ -148,13 +148,19 @@ class SessionsViewModel(
     /** The engine chosen in the strip; null for «Todos». Not remembered: every run of the app starts with all of them. */
     val engineFilter: StateFlow<String?> = _engineFilter.asStateFlow()
 
-    // The connection screen, previews and each engine's held lists share one projection.
-    // Keep equal emissions too so a failed preview can retry on the next client event.
-    private val shown = combine(client, _engineFilter, unseenFinishes, SessionListModel::of)
-        .flowOn(modelDispatcher)
-        .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+    private val shown: SharedFlow<SessionListModel>
+    val model: StateFlow<SessionListModel>
 
-    val model: StateFlow<SessionListModel> = shown.stateIn(viewModelScope, SharingStarted.Eagerly, SessionListModel.of(client.value, finished = unseenFinishes.value))
+    init {
+        // Seed the projection before its single collector starts. Keep equal emissions too
+        // so a failed preview can retry on the next client event.
+        val projection = SessionListProjection()
+        val initial = projection.project(client.value, null, unseenFinishes.value)
+        shown = combine(client, _engineFilter, unseenFinishes, projection::project)
+            .flowOn(modelDispatcher)
+            .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+        model = shown.stateIn(viewModelScope, SharingStarted.Eagerly, initial)
+    }
 
     /** What the connection screen shows in place of the list; null while the list shows. */
     val connecting: StateFlow<Connecting?> = combine(shown, network, ::connecting)

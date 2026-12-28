@@ -9,6 +9,14 @@ go build -o koecode ./cmd/koecode
 ./koecode serve
 ```
 
+Before a Windows build or test from source, run `go run ./tools/conpty`
+from the engine directory. The release and desktop scripts do this for
+you. To upgrade [Microsoft.Windows.Console.ConPTY](https://www.nuget.org/packages/Microsoft.Windows.Console.ConPTY/),
+review the NuGet archive and the signatures of both images on Windows,
+update the version and archive digest in [the downloader](../tools/conpty/main.go)
+and the image hashes under [conpty](../internal/platform/conpty/).
+Only the digests and licence belong in Git.
+
 ## Drive it with `koecode client`
 
 In a second terminal run `./koecode client info` and
