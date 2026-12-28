@@ -100,3 +100,10 @@ Each key in `paths.json` is a path from a tool. Its value is the relative path s
 or null for no link. Treat both slashes as separators, skip repeated separators and dot
 components, and require a file at the end. Reject rooted paths, a leading tilde, parent
 components, colons, NUL and blank paths. Match diff paths to locations after normalization.
+
+### KoeCode notices
+
+[notices.json](notices.json) maps the unchanged body of an app peer message to whether it
+offers disclosure. Fold when there are at least four line breaks or more than 280 extended
+grapheme clusters. Preview four lines of formatted text and expand in place. The engine
+identifies the sender, so a quoted tag never turns a user's prompt into a notice.

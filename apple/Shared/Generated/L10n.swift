@@ -7753,6 +7753,9 @@ nonisolated public enum L10n {
     /// Notifications
     public static let settingsNotifications = String(localized: "settings_notifications")
 
+    /// Privacy policy
+    public static let settingsPrivacyPolicy = String(localized: "settings_privacy_policy")
+
     /// Recording
     public static let settingsRecording = String(localized: "settings_recording")
 

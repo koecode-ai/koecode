@@ -532,6 +532,7 @@
   "@settings_notifications": {
     "x-same-text-reason": "The name of the Notifications category of settings."
   },
+  "settings_privacy_policy": "Privacy policy",
   "settings_recording": "Recording",
   "settings_view_engine": "Show settings for",
   "start_at_login": "Start at login",

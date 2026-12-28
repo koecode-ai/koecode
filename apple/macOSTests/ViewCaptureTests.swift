@@ -2271,6 +2271,13 @@ struct ViewCaptureTests {
         }
     }
 
+    @Test func helpSettings() throws {
+        for (appearance, suffix) in Self.appearances {
+            try capture(HelpSettingsView(), size: CGSize(width: 640, height: 560),
+                        name: "mac-help-\(suffix)", appearance: appearance)
+        }
+    }
+
     /// Pro on the Mac, light and dark: Settings › Account signed out (signing in first, then «Get Pro»),
     /// with Pro (the apps with «Remove», «Manage Subscription»), lapsed («Get Pro»), waiting for a
     /// payment, and a sixth sign-in refused with the account's apps; the Add Engine sheet refusing a

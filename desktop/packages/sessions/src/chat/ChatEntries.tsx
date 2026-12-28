@@ -21,7 +21,7 @@ import { openSessionLink } from "../links/sessionLinks";
 import { Markdown, renderPrompt } from "./Markdown";
 import { useCopyMenu } from "./copyMenu";
 import { Thumbnail } from "./Images";
-import { threadDeliveryMark } from "./threadRows";
+import { canFoldNotice, threadDeliveryMark } from "./threadRows";
 
 /**
  * A time of day in the language's short form («9:33», «9:33 AM»), the Apple apps' `.shortened` time: the work thread's
@@ -302,6 +302,25 @@ function SubagentReport({ id, text }: { id: string; text: string }) {
 }
 
 /** A message between sessions: who sent it (or who it went to) and its text, on its side. */
+function AppNotice({ text }: { text: string }) {
+  const { t } = useTexts();
+  const [expanded, setExpanded] = useState(false);
+  const foldable = canFoldNotice(text);
+  const folded = foldable && !expanded;
+  return (
+    <>
+      <div className="koe-chat-notice" data-folded={folded}>
+        <Markdown text={text} inline={folded} />
+      </div>
+      {foldable && (
+        <Button variant="link" size="sm" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {t(expanded ? "peer_message_show_less" : "peer_message_show_more")}
+        </Button>
+      )}
+    </>
+  );
+}
+
 function PeerMessage({ id, peer }: { id: string; peer: ChatPeer }) {
   const { t } = useTexts();
   const name = peerName(peer, t);
@@ -314,9 +333,9 @@ function PeerMessage({ id, peer }: { id: string; peer: ChatPeer }) {
           {/* A message Koe sent on the user's behalf wears Koe's fox, live and in a history rebuilt after a restart alike;
               still, as on the Mac (`.still()`): a chat may show many. */}
           {peer.peerKind === "koe" && <KoeFox still className="koe-chat-peer-fox" />}
-          <span data-field="peer-name">{name}</span>
+          <span data-field="peer-name">{peer.peerKind === "app" ? t(peer.outgoing ? "peer_message_to" : "peer_message_from", name) : name}</span>
         </div>
-        <span className="koe-chat-plain">{peer.text}</span>
+        {peer.peerKind === "app" ? <AppNotice text={peer.text} /> : <span className="koe-chat-plain">{peer.text}</span>}
       </div>
     </div>
   );

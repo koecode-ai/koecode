@@ -24,6 +24,14 @@ final class ChatThreadTests: XCTestCase {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
+    func testNoticeDisclosure() throws {
+        let file = Self.repository.appendingPathComponent("assets/chat-thread/notices.json")
+        let notices = try JSONDecoder().decode([String: Bool].self, from: Data(contentsOf: file))
+        for (text, expected) in notices {
+            XCTAssertEqual(SharedChatBubbleView.canFoldPeerText(text), expected, text)
+        }
+    }
+
     func testLinkedStepAccessibilityAttributes() throws {
         let folder = Self.repository.appendingPathComponent("apple/Shared/Views/Chat")
         let views = try String(contentsOf: folder.appendingPathComponent("ChatThreadViews.swift"), encoding: .utf8)

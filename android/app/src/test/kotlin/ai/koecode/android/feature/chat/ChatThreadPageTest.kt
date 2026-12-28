@@ -32,6 +32,13 @@ import org.junit.Test
 
 /** The chat page's work thread: its blocks, the pending permission's card, the way into Files and the scroll rule. */
 class ChatThreadPageTest {
+    @Test fun appNoticeDisclosure() {
+        val file = File(System.getProperty("koecode.chatThreadPaths")).resolveSibling("notices.json")
+        for ((text, expected) in (KoeJson.read(file.readText()) as KoeValue.Obj).value) {
+            assertEquals(text, (expected as KoeValue.Bool).value, canFoldNotice(text))
+        }
+    }
+
     @Test
     fun sharedScrollSequences() {
         val file = File(System.getProperty("koecode.chatThreadPaths")).resolveSibling("scroll.json")

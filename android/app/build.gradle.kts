@@ -613,6 +613,7 @@ tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.co
 
 val chatThreadPaths = rootProject.file("../assets/chat-thread/paths.json")
 tasks.withType<Test>().configureEach {
+    inputs.file(chatThreadPaths.resolveSibling("notices.json")).withPathSensitivity(PathSensitivity.NONE)
     inputs.file(chatThreadPaths.resolveSibling("scroll.json")).withPathSensitivity(PathSensitivity.NONE)
     inputs.file(chatThreadPaths).withPropertyName("chatThreadPaths").withPathSensitivity(PathSensitivity.NONE)
     systemProperty("koecode.chatThreadPaths", chatThreadPaths.absolutePath)

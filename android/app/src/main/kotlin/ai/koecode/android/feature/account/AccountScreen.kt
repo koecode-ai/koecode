@@ -3,6 +3,7 @@
 
 package ai.koecode.android.feature.account
 
+import ai.koecode.android.feature.common.privacyPolicyAction
 import ai.koecode.android.feature.common.settingsFrame
 import ai.koecode.android.feature.common.settingsScroll
 
@@ -112,6 +113,9 @@ private fun SignIn(view: AccountView, actions: AccountViewModel) {
                         keyboardActions = KeyboardActions(onGo = { if (ready) actions.sendCode(address) }),
                         modifier = Modifier.fillMaxWidth().testTag(AccountTestTags.ADDRESS),
                     )
+                    TextButton(onClick = privacyPolicyAction()) {
+                        Text(stringResource(R.string.settings_privacy_policy), style = MaterialTheme.typography.bodySmall)
+                    }
                     Button(onClick = { actions.sendCode(address) }, enabled = ready, modifier = Modifier.testTag(AccountTestTags.SEND_CODE)) {
                         Text(stringResource(R.string.account_send_code))
                     }

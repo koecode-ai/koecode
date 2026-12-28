@@ -432,8 +432,8 @@ describe("ChatFieldTest", () => {
     const entry = one(chatOf(m, ref), '[data-entry="n1"]');
     expect(entry.dataset.kind).toBe("peer");
     expect(entry.dataset.peerKind).toBe("app");
-    expect(one(entry, '[data-field="peer-name"]').textContent).toBe(es("app_name"));
-    expect(one(entry, ".koe-chat-plain").textContent).toBe(notice);
+    expect(one(entry, '[data-field="peer-name"]').textContent).toBe(es("peer_message_from", es("app_name")));
+    expect(one(entry, ".koe-markdown").textContent).toBe(notice);
     expect(all(chatOf(m, ref), '[data-kind="user"]')).toEqual([]);
   });
 

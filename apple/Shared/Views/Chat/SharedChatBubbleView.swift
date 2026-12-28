@@ -396,9 +396,8 @@ struct SharedChatBubbleView: View, Equatable {
     /// Collapsed peer messages show this many lines.
     private static let peerCollapsedLineLimit = 4
 
-    private var isLongPeerText: Bool {
-        message.text.count > 280
-            || message.text.filter({ $0 == "\n" }).count >= Self.peerCollapsedLineLimit
+    static func canFoldPeerText(_ text: String) -> Bool {
+        text.prefix(281).count > 280 || text.lazy.filter { $0 == "\n" || $0 == "\r\n" }.prefix(peerCollapsedLineLimit).count == peerCollapsedLineLimit
     }
 
     /// A message from or to another Claude Code session: never a user or
@@ -436,7 +435,7 @@ struct SharedChatBubbleView: View, Equatable {
 
                 WholeItemLoad(items: [message.clippedItem].compactMap(\.self))
 
-                if isLongPeerText {
+                if Self.canFoldPeerText(message.text) {
                     Button(isPeerExpanded ? L10n.peerMessageShowLess : L10n.peerMessageShowMore) {
                         chatDisclosure { isPeerExpanded.toggle() }
                     }

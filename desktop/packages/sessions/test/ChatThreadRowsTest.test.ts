@@ -13,6 +13,7 @@ import { type ThreadBlock, type ThreadStep, threadBlocks } from "../src/chat/cha
 import {
   ThreadFormat,
   answeredPermissionRow,
+  canFoldNotice,
   permissionAnswerText,
   stepStateLabel,
   subjectOf,
@@ -438,4 +439,10 @@ it("uses the shared project paths for Files", () => {
     const row = rowOf(call("e", { kind: "edit", diff: diff({ filePath: path }) }));
     expect(row, path).toMatchObject({ file: expected === null ? null : { path: expected } });
   }
+});
+
+it("offers disclosure for long or multiline KoeCode notices", () => {
+  const table = resolve(import.meta.dirname, "../../../../assets/chat-thread/notices.json");
+  const notices = JSON.parse(readFileSync(table, "utf8")) as Record<string, boolean>;
+  for (const [text, expected] of Object.entries(notices)) expect(canFoldNotice(text), text).toBe(expected);
 });

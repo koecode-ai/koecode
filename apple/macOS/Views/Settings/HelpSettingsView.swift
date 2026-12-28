@@ -33,6 +33,7 @@ struct HelpSettingsView: View {
                 SettingsNavigationRow(open: { GuideNavigation.shared.open() }) { Text(L10n.guideOpen) }
                 SettingsNavigationRow(open: { GuideNavigation.shared.open(.whatsNew) }) { Text(L10n.whatsNewMenu) }
                 SettingsNavigationRow(open: { showLicenses = true }) { Text(L10n.settingsLicenses) }
+                PrivacyPolicyLink()
             } header: {
                 Label(L10n.help, systemImage: "questionmark.circle")
             }

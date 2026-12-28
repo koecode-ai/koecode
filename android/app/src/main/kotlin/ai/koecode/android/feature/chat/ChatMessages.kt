@@ -51,6 +51,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.CircularProgressIndicator
@@ -373,6 +377,7 @@ internal fun AgentMarkdown(
     text: String,
     modifier: Modifier = Modifier,
     lazyDocument: Boolean = false,
+    noticePreview: Boolean = false,
     loading: @Composable (Modifier) -> Unit = {},
 ) {
     val type = MaterialTheme.typography
@@ -385,7 +390,13 @@ internal fun AgentMarkdown(
         loading = loading,
         success = { state, components, layout ->
             // Count visible blocks, not the parser's blank-line tokens.
-            if (lazyDocument) {
+            if (noticePreview) {
+                Text(
+                    remember(state.node, state.content) { noticePreviewText(state.node, state.content) },
+                    modifier = layout, style = type.bodyLarge, color = colors.text,
+                    maxLines = 4, overflow = TextOverflow.Ellipsis,
+                )
+            } else if (lazyDocument) {
                 val nodes = remember(state.node) { state.node.children.filter { it.type != MarkdownTokenTypes.EOL } }
                 LazyColumn(layout) {
                     items(nodes.size) { index ->
@@ -432,6 +443,10 @@ internal fun PeerMessage(entry: ChatEntry.Peer, modifier: Modifier) {
         SubagentReportItem(entry.id, peer.text, modifier)
         return
     }
+    if (peer.peerKind == ChatPeerKind.App) {
+        AppNotice(entry, modifier)
+        return
+    }
     val name = chatPeerName(peer)
     Column(
         modifier = modifier.fillMaxWidth().padding(start = if (peer.outgoing) 48.dp else 0.dp, end = if (peer.outgoing) 0.dp else 48.dp),
@@ -461,3 +476,68 @@ internal fun PeerMessage(entry: ChatEntry.Peer, modifier: Modifier) {
     }
 }
 
+
+@Composable
+private fun AppNotice(entry: ChatEntry.Peer, modifier: Modifier) {
+    val peer = entry.peer
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    var expanded by rememberSaveable(entry.id) { mutableStateOf(false) }
+    val foldable = remember(peer.text) { canFoldNotice(peer.text) }
+    Surface(
+        modifier = modifier,
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Filled.ArrowUpward, contentDescription = null, tint = colors.tertiary,
+                    modifier = Modifier.size(16.dp).rotate(if (peer.outgoing) 45f else 225f),
+                )
+                Text(
+                    stringResource(if (peer.outgoing) R.string.peer_message_to else R.string.peer_message_from, chatPeerName(peer)),
+                    modifier = Modifier.padding(start = 4.dp), color = colors.tertiary, style = type.labelMedium,
+                )
+            }
+            AgentMarkdown(peer.text, Modifier.padding(top = 4.dp), noticePreview = foldable && !expanded)
+            if (foldable) {
+                TextButton(onClick = { expanded = !expanded }) {
+                    Text(stringResource(if (expanded) R.string.peer_message_show_less else R.string.peer_message_show_more))
+                }
+            }
+        }
+    }
+}
+
+internal fun canFoldNotice(text: String): Boolean {
+    if (text.asSequence().filter { it == '\n' }.take(4).count() == 4) return true
+    if (text.length <= 280) return false
+    return grapheme.findAll(text).take(281).count() > 280
+}
+
+private val grapheme = Regex("""\X""")
+
+// A single paragraph lets Text truncate at a line boundary. Keep the source's list markers
+// and blank lines, using the existing parse tree for emphasis rather than matching delimiters.
+private fun noticePreviewText(root: ASTNode, text: String) = buildAnnotatedString {
+    var offset = 0
+    fun visit(node: ASTNode) {
+        val width = when (node.type) {
+            MarkdownElementTypes.STRONG -> 2
+            MarkdownElementTypes.EMPH -> 1
+            else -> {
+                node.children.forEach(::visit)
+                return
+            }
+        }
+        append(text, offset, node.startOffset)
+        val style = if (width == 2) SpanStyle(fontWeight = FontWeight.Bold)
+            else SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
+        withStyle(style) { append(text, node.startOffset + width, node.endOffset - width) }
+        offset = node.endOffset
+    }
+    visit(root)
+    append(text, offset, text.length)
+}

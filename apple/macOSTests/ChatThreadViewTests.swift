@@ -67,7 +67,7 @@ final class ChatThreadViewTests: XCTestCase {
                                     diffData: nil, thread: thread, timestamp: Date(timeIntervalSince1970: 1_797_240_780))
     }
 
-    private func host(_ chat: SharedChatView) -> NSView {
+    private func host(_ chat: some View) -> NSView {
         let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 700, height: 600), styleMask: [.titled],
                               backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -150,6 +150,19 @@ final class ChatThreadViewTests: XCTestCase {
             XCTAssertFalse(AccessibilityProbe.contains(text: L10n.startingSession, in: started))
             XCTAssertNil(AccessibilityProbe.button(containing: L10n.viewTerminal, in: started))
         }
+    }
+
+    func testBackgroundActivityFollowsWorkAndReducedMotion() {
+        func indicators(_ view: NSView) -> Int {
+            (view is NSProgressIndicator ? 1 : 0) + view.subviews.reduce(0) { $0 + indicators($1) }
+        }
+        XCTAssertEqual(indicators(host(BackgroundTurnLine.line(reduceMotion: false))), 1)
+        let reduced = host(BackgroundTurnLine.line(reduceMotion: true))
+        XCTAssertEqual(indicators(reduced), 0)
+        XCTAssertTrue(AccessibilityProbe.contains(text: L10n.workingInBackground, in: reduced))
+        let idle = host(SharedChatView(messages: [], isBackgroundTurn: true))
+        XCTAssertEqual(indicators(idle), 0)
+        XCTAssertFalse(AccessibilityProbe.contains(text: L10n.workingInBackground, in: idle))
     }
 
     func testABackgroundTurnShowsItsOwnLineAfterItsSteps() throws {

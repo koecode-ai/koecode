@@ -8,7 +8,7 @@
  * bar shows the field (`shownChats`), and a prompt sent from this window takes the list down to it.
  */
 import type { TabContribution } from "@koe/shell";
-import { Button, Slot, useApp, useClientState } from "@koe/shell";
+import { Button, Slot, Spinner, useApp, useClientState } from "@koe/shell";
 import { type SessionRef, refKey } from "@koe/state";
 import { useText } from "@koe/texts";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -224,7 +224,7 @@ export function ProcessingLine({ background }: { background: boolean }) {
   const t = useText();
   return (
     <div className="koe-chat-processing" data-processing={background ? "background" : "user"} role="status">
-      {!background && (
+      {background ? <Spinner /> : (
         <span className="koe-chat-processing-dots" aria-hidden="true">
           <span />
           <span />

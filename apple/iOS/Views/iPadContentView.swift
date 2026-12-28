@@ -1091,6 +1091,7 @@ struct iOSHelpSettingsView: View {
                 } label: {
                     Text(L10n.settingsLicenses)
                 }
+                PrivacyPolicyLink()
             } header: {
                 Label(L10n.help, systemImage: "questionmark.circle")
             }

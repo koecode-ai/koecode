@@ -3,6 +3,7 @@
 
 package ai.koecode.android.feature.settings
 
+import ai.koecode.android.feature.common.privacyPolicyAction
 import ai.koecode.android.feature.common.settingsFrame
 import ai.koecode.android.feature.common.settingsScroll
 
@@ -48,6 +49,7 @@ fun AboutScreen(onGuide: () -> Unit, onNews: () -> Unit, onLicenses: () -> Unit,
                 HelpLink(R.string.guide_open, SettingsTestTags.GUIDE, onGuide)
                 HelpLink(R.string.whats_new_title, SettingsTestTags.WHATS_NEW, onNews)
                 HelpLink(R.string.settings_licenses, SettingsTestTags.LICENSES, onLicenses)
+                HelpLink(R.string.settings_privacy_policy, SettingsTestTags.PRIVACY_POLICY, privacyPolicyAction())
             }
         }
     }

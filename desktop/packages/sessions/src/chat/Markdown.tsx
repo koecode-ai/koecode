@@ -356,7 +356,7 @@ export function openableHref(href: string | null): string | null {
  * The agent's `text` with its markdown painted. A click on one of its links never moves the window: an `http`/`https`
  * one goes to `openLink`.
  */
-export function Markdown({ text, openLink }: { text: string; openLink?: (url: string) => void }) {
+export function Markdown({ text, openLink, inline = false }: { text: string; inline?: boolean; openLink?: (url: string) => void }) {
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     const link = (event.target as Element | null)?.closest?.("a");
     if (link === null || link === undefined) return;
@@ -366,7 +366,7 @@ export function Markdown({ text, openLink }: { text: string; openLink?: (url: st
   };
   return (
     <div className="koe-markdown" onClick={onClick}>
-      <Blocks blocks={parseMarkdown(text)} prefix="m" />
+      {inline ? renderInline(text) : <Blocks blocks={parseMarkdown(text)} prefix="m" />}
     </div>
   );
 }

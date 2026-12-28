@@ -27,7 +27,8 @@ import {
   useAppContext,
 } from "@koe/shell";
 import type { DesktopOs } from "@koe/state";
-import { useText } from "@koe/texts";
+import { openUrl } from "@koe/platform";
+import { useText, useTexts } from "@koe/texts";
 import { mountDistributionDialogs, openGuideAt, showDialog } from "./dialogs";
 import { homeGuideLinksSlot, homeVoiceSlot } from "./HomeGuide";
 import { Distribution } from "./distribution";
@@ -238,12 +239,14 @@ async function showWhatsNewAtLaunch(app: AppContext): Promise<void> {
 }
 
 function HelpLinks() {
-  const t = useText();
+  const { t, language } = useTexts();
+  const policy = language === "es" ? "https://koecode.ai/privacy-es" : "https://koecode.ai/privacy-en";
   return (
     <FormGroup>
       <FormRow data-action="open-guide" onNavigate={openGuide} label={t("guide_open")} />
       <FormRow data-action="open-news" onNavigate={() => void openWhatsNew()} label={t("whats_new_title")} />
       <FormRow data-action="open-licenses" onNavigate={() => showDialog("licenses")} label={t("settings_licenses")} />
+      <FormRow data-action="open-privacy" onNavigate={() => void openUrl(policy).catch(() => {})} label={t("settings_privacy_policy")} />
     </FormGroup>
   );
 }

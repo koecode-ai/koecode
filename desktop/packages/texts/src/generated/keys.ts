@@ -4191,6 +4191,8 @@ export interface TextArguments {
   readonly "settings_licenses": readonly [];
   /** Notifications */
   readonly "settings_notifications": readonly [];
+  /** Privacy policy */
+  readonly "settings_privacy_policy": readonly [];
   /** Recording */
   readonly "settings_recording": readonly [];
   /** Show settings for */

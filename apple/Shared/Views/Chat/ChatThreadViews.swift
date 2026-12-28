@@ -77,7 +77,7 @@ struct ChatThreadBlockView: View, Equatable {
             ThreadStepsView(steps: steps, footer: section.footer)
         case .meta(let meta):
             if meta.working && isBackgroundTurn {
-                SharedChatBubbleView(message: SharedChatView.backgroundTurnMessage)
+                BackgroundTurnLine()
             } else {
                 ThreadTurnLineView(meta: meta)
             }
@@ -615,5 +615,30 @@ private struct ThreadTurnLineView: View {
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+}
+
+struct BackgroundTurnLine: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Self.line(reduceMotion: reduceMotion)
+    }
+
+    static func line(reduceMotion: Bool) -> some View {
+        HStack(spacing: 6) {
+            if reduceMotion {
+                Image(systemName: "hourglass")
+            } else {
+                ChatToolSpinnerView()
+                    .frame(width: ChatToolSpinnerView.size.width, height: ChatToolSpinnerView.size.height)
+            }
+            Text(L10n.workingInBackground)
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(L10n.workingInBackground))
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

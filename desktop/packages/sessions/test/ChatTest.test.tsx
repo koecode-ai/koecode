@@ -354,9 +354,15 @@ describe("ChatItemsTest", () => {
     // A notice of the app is KoeCode's, not the user's: its own message, read whole with its line breaks.
     expect(at("p5").dataset.kind).toBe("peer");
     expect(at("p5").dataset.peerKind).toBe("app");
-    expect(peer("p5")).toBe(es("app_name"));
+    expect(peer("p5")).toBe(es("peer_message_from", es("app_name")));
     expect(at("p5").querySelector(".koe-chat-bubble")).toBeNull();
-    expect(one(at("p5"), ".koe-chat-plain").textContent).toBe(APP_NOTICE);
+    const disclosure = one(at("p5"), "button");
+    expect(disclosure.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(disclosure);
+    expect(disclosure.getAttribute("aria-expanded")).toBe("true");
+    expect(all(at("p5"), "li").map((item) => item.textContent)).toEqual(["El paso 2 está parado", "El plan terminó"]);
+    fireEvent.click(disclosure);
+    expect(disclosure.getAttribute("aria-expanded")).toBe("false");
     // The user's «[KoeCode]» text stays the user's bubble.
     expect(at("u3").dataset.kind).toBe("user");
     expect(at("u3").dataset.outgoing).toBe("true");

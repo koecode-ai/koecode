@@ -2,11 +2,12 @@
  * The installed app’s settings, help links, update flow and About dialog.
  */
 import { NOTIFICATIONS_SECTION_ID, OWN_ENGINE_SECTION_ID, type AppContext, type FeatureStore, type StoredValue, composeApp, coreFeature } from "@koe/shell";
+import { openUrl } from "@koe/platform";
 import { settle } from "@koe/testing";
 import { type Language, TextsProvider, createTexts } from "@koe/texts";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AUTO_UPDATE_CHECK_KEY,
   AboutView,
@@ -392,7 +393,16 @@ describe("«Acerca de»", () => {
   });
 });
 
+vi.mock("@koe/platform", () => ({ openUrl: vi.fn(async () => {}) }));
+
 describe("Help and About", () => {
+  it.each(["en", "es"] as const)("opens the privacy policy in %s", async (language) => {
+    const links = composeApp([coreFeature, distributionFeature]).settingsSections.find(section => section.id === "distribution.help")!;
+    const container = await show(links.render({}), language);
+    await click(container.querySelector('[data-action="open-privacy"]'));
+    expect(openUrl).toHaveBeenLastCalledWith(`https://koecode.ai/privacy-${language}`);
+  });
+
   it("opens each resource from its settings row", async () => {
     const links = composeApp([coreFeature, distributionFeature]).settingsSections.find(section => section.id === "distribution.help")!;
     const previous = Updates.flow;

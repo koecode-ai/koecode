@@ -233,9 +233,6 @@ struct SharedChatView: View {
     /// Shows the agent's terminal; nil for an agent without one.
     var onViewTerminal: (() -> Void)?
 
-    static let backgroundTurnMessage = ChatMessage(id: "background-turn-indicator",
-                                                   text: L10n.workingInBackground, type: .status)
-
     // Slice only after composing steps and their footers. While reading, keep the first
     // section by identity so an incoming reply cannot evict rows above the viewport.
     private static let pageSize = 20
@@ -352,8 +349,8 @@ struct SharedChatView: View {
                 }
                 // The turn's own line says it works, or that it is the engine's: this one only
                 // stands for a turn that has no line (it waits on a permission).
-                if isBackgroundTurn && !showsTurnLine {
-                    SharedChatBubbleView(message: Self.backgroundTurnMessage)
+                if isThinking && isBackgroundTurn && !showsTurnLine {
+                    BackgroundTurnLine()
                 }
                 if isStarting && !messages.isEmpty {
                     SessionStartingView(onViewTerminal: onViewTerminal)

@@ -119,6 +119,7 @@ button[aria-expanded="true"] .koe-thread-chevron { transform: rotate(90deg); }
 
 /* A message between sessions: teal, with who sent it (SharedChatBubbleView.swift). */
 .koe-chat-peer { padding: var(--koe-space-4) var(--koe-space-6); max-width: 100%; border-radius: var(--koe-radius-peer); border: 1px solid color-mix(in srgb, var(--koe-system-teal) 35%, transparent); background: color-mix(in srgb, var(--koe-system-teal) 8%, transparent); font-size: var(--koe-text-callout); overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.koe-chat-notice[data-folded="true"] .koe-markdown { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; white-space: pre-wrap; overflow: hidden; }
 .koe-chat-peer-fox { flex: none; }
 .koe-chat-peer-name { display: flex; align-items: center; gap: var(--koe-space-2); margin-bottom: var(--koe-space-1); font-size: var(--koe-text-caption); font-weight: var(--koe-weight-semibold); color: var(--koe-system-teal); }
 

@@ -568,5 +568,6 @@ describe("ChatThreadViewsTest, the thought and the end of a turn", () => {
     await emit(m, KoeWire.upsert(web(4, { activity: "working", turnOrigin: "background" })));
     expect(working()).toEqual([]);
     expect(all(chat, ".koe-chat-processing").map((line) => [line.dataset.processing, line.textContent])).toEqual([["background", es("working_in_background")]]);
+    expect(one(chat, '[data-processing="background"] .koe-ui-spinner').getAttribute("aria-hidden")).toBe("true");
   });
 });

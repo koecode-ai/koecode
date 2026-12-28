@@ -690,3 +690,13 @@ export function threadPermissionButtons(t: Translate, options: readonly Permissi
     style: option.kind === "reject_once" || option.kind === "reject_always" ? "reject" : index === 0 ? "primary" : "plain",
   }));
 }
+
+export function canFoldNotice(text: string): boolean {
+  if (text.split("\n", 5).length > 4) return true;
+  if (text.length <= 280) return false;
+  let count = 0;
+  for (const _ of new Intl.Segmenter().segment(text)) {
+    if (++count > 280) return true;
+  }
+  return false;
+}

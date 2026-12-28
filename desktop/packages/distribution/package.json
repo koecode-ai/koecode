@@ -16,6 +16,7 @@
   "dependencies": {
     "@koe/organization": "*",
     "@koe/koewire-client": "*",
+    "@koe/platform": "*",
     "@koe/shell": "*",
     "@koe/state": "*",
     "@koe/texts": "*",

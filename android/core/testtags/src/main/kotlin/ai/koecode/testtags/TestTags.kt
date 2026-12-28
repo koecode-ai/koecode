@@ -14,6 +14,7 @@ object SettingsTestTags {
     const val HOST = "settings_host"
     const val HIDDEN_HOST = "settings_hidden_host"
     const val LICENSES = "settings_licenses"
+    const val PRIVACY_POLICY = "settings_privacy_policy"
     const val AGENTS = "settings_agents"
     const val MCP = "settings_mcp"
     const val NOTIFICATIONS = "settings_notifications"

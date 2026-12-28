@@ -12,6 +12,12 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct GuideSheetTests {
+    @Test func privacyPolicyUsesEnglishOutsideSpanish() {
+        for (language, page) in [("es", "privacy-es"), ("en", "privacy-en"), ("fr", "privacy-en")] {
+            #expect(PrivacyPolicyLink.destination(language: language).absoluteString == "https://koecode.ai/\(page)")
+        }
+    }
+
     private static let size = CGSize(width: 1100, height: 800)
 
     @Test func openingTheGuideShowsThePageAskedForOrTheLastOne() {

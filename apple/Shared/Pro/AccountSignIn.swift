@@ -3,6 +3,16 @@
 
 import SwiftUI
 
+struct PrivacyPolicyLink: View {
+    var body: some View {
+        Link(L10n.settingsPrivacyPolicy, destination: Self.destination(language: BundledMarkdown.language))
+    }
+
+    static func destination(language: String) -> URL {
+        URL(string: language == "es" ? "https://koecode.ai/privacy-es" : "https://koecode.ai/privacy-en")!
+    }
+}
+
 struct AccountSignIn: View {
     @ObservedObject var account: ProAccount
     let hint: String
@@ -27,6 +37,9 @@ struct AccountSignIn: View {
                     .autocorrectionDisabled()
                     .onSubmit(send)
                 Text(hint).font(.callout).foregroundStyle(.secondary)
+                #if os(iOS)
+                PrivacyPolicyLink().font(.footnote)
+                #endif
             }
             HStack {
                 Button(L10n.accountSendCode, action: send)
