@@ -585,6 +585,9 @@ function ErrorItem({ id, message }: { id: string; message: Text }) {
   const { t } = useTexts();
   const text = useEngineText();
   const shown = text(message).trim();
+  if (message.code === "agent_terminal_unavailable") {
+    return <PeerMessage id={id} peer={{ messageId: id, peerKind: "app", outgoing: false, text: shown }} />;
+  }
   return (
     <div className="koe-chat-entry koe-chat-error" data-kind="error" data-entry={id} role="note">
       <Mark name="exclamationmark.triangle" label={t("chat_error")} />

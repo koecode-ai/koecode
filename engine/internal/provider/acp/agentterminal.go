@@ -53,7 +53,7 @@ type cliVersion struct {
 	version agentkit.Version
 }
 
-// terminalFailure is a start in an agent's terminal that failed, with the
+// terminalFailure is a timeout starting an agent's terminal, with the
 // CLI it ran: remembered until the CLI's path or version changes.
 type terminalFailure struct {
 	exe     string
@@ -66,7 +66,7 @@ type terminalFailure struct {
 // terminal only when the agent's entry names a terminal the catalogue was
 // given (CatalogOptions.Terminals), on a system its profile passed on, its
 // CLI is found and declares the profile's minimum version or a newer one
-// (`--version`), and no start in that terminal failed with this same CLI
+// (`--version`), and no start in that terminal timed out with this same CLI
 // (TerminalFailed). Whether the session is interactive (not a plan agent,
 // not a read of its history) is the provider's to tell.
 func (c *Catalog) Terminal(ctx context.Context, id string) (TerminalChoice, bool) {
@@ -92,7 +92,7 @@ func (c *Catalog) Terminal(ctx context.Context, id string) (TerminalChoice, bool
 	if err != nil {
 		return TerminalChoice{}, false
 	}
-	v, err := c.cliVersion(ctx, exe)
+	v, err := c.cliVersion(ctx, id, exe)
 	if err != nil || !v.AtLeast(t.MinVersion) {
 		c.log.Info("acp: the agent runs over ACP, not in its terminal: its CLI's version", "agent", id, "path", exe,
 			"found", v, "minimum", t.MinVersion, "err", err)
@@ -107,7 +107,7 @@ func (c *Catalog) Terminal(ctx context.Context, id string) (TerminalChoice, bool
 	return TerminalChoice{Terminal: t, Exe: exe, Version: v, catalog: c}, true
 }
 
-// TerminalFailed remembers that a start of agent id in its terminal failed
+// TerminalFailed remembers that a start of agent id in its terminal timed out
 // for reason (Options.TerminalFailed): its sessions open over ACP until its
 // CLI's path or version changes.
 func (c *Catalog) TerminalFailed(ctx context.Context, id string, reason koewire.Text) {
@@ -137,7 +137,7 @@ func (c *Catalog) UsageCLI(ctx context.Context, id string, min agentkit.Version)
 	if err != nil {
 		return "", nil, false
 	}
-	v, err := c.cliVersion(ctx, exe)
+	v, err := c.cliVersion(ctx, id, exe)
 	if err != nil || !v.AtLeast(min) {
 		return "", nil, false
 	}
@@ -152,9 +152,13 @@ func (c *Catalog) system() string {
 	return runtime.GOOS
 }
 
-// cliVersion is the version the CLI at exe declares, read once per file
-// (its modification time).
-func (c *Catalog) cliVersion(ctx context.Context, exe string) (agentkit.Version, error) {
+// Let the CLI select its version just as it does for the user's command,
+// including terminal, ACP and usage launches. Copilot can run a newer
+// cached package without changing the launcher on disk.
+func (c *Catalog) cliVersion(ctx context.Context, id, exe string) (agentkit.Version, error) {
+	if id == "copilot" {
+		return c.readVersion(ctx, exe)
+	}
 	fi, err := os.Stat(exe)
 	if err != nil {
 		return "", err
@@ -165,6 +169,17 @@ func (c *Catalog) cliVersion(ctx context.Context, exe string) (agentkit.Version,
 	if ok && known.mod.Equal(fi.ModTime()) {
 		return known.version, nil
 	}
+	v, err := c.readVersion(ctx, exe)
+	if err != nil {
+		return "", err
+	}
+	c.mu.Lock()
+	c.versions[exe] = cliVersion{mod: fi.ModTime(), version: v}
+	c.mu.Unlock()
+	return v, nil
+}
+
+func (c *Catalog) readVersion(ctx context.Context, exe string) (agentkit.Version, error) {
 	read := c.opts.Version
 	if read == nil {
 		read = func(ctx context.Context, exe string) (string, error) {
@@ -181,9 +196,6 @@ func (c *Catalog) cliVersion(ctx context.Context, exe string) (agentkit.Version,
 	if !found {
 		return "", errors.New("acp: no version in the CLI's --version")
 	}
-	c.mu.Lock()
-	c.versions[exe] = cliVersion{mod: fi.ModTime(), version: v}
-	c.mu.Unlock()
 	return v, nil
 }
 
@@ -198,13 +210,15 @@ func interactive(cfg provider.SessionConfig) bool {
 // catalogue chooses it (Options.Terminal) and the session is interactive.
 // When it does not open there, notice is the status line of the ACP
 // session that opens instead, if it says why: the terminal's start failed
-// after it opened (SessionConfig.StartFallback, then remembered with
-// Options.TerminalFailed), or the open failed (a machine's system
+// after it opened (SessionConfig.StartFallback, remembered only for
+// timeouts), or the open failed (a machine's system
 // defaults file that cannot be read). A session nobody chose a terminal
 // for has none.
 func (p *Provider) openTerminal(ctx context.Context, cfg provider.SessionConfig, host provider.Host, a Agent) (provider.Session, *koewire.Text) {
 	if fb := cfg.StartFallback; fb != nil {
-		if p.opts.TerminalFailed != nil {
+		// A quick exit can be specific to the folder or session. Avoid
+		// repeating a full readiness wait on every new session.
+		if p.opts.TerminalFailed != nil && errors.Is(fb, context.DeadlineExceeded) {
 			p.opts.TerminalFailed(ctx, a.ID, fb.Reason)
 		}
 		return nil, &fb.Reason
@@ -234,7 +248,7 @@ func (p *Provider) openTerminal(ctx context.Context, cfg provider.SessionConfig,
 		reason := texts.AgentTerminalUntrusted(a.Name)
 		return nil, &reason
 	}
-	reason := texts.AgentStartFailed(a.Name, err.Error()+"; it runs over ACP")
+	reason := texts.AgentTerminalUnavailable(a.Name)
 	return nil, &reason
 }
 

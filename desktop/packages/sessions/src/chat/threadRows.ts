@@ -173,28 +173,30 @@ function pathOf(call: ToolEntry): string | null {
 
 
 /** The app's name of an option the agent did not name, by its kind: allow once «Permitir», always «Siempre», a reject «Rechazar». */
-export function optionTitle(t: Translate, option: PermissionOption): string {
-  if (option.name !== undefined && option.name.trim() !== "") return option.name;
+export function optionTitle(t: Translate, option: PermissionOption, answered = false): string {
+  if (!answered && option.name !== undefined && option.name.trim() !== "") return option.name;
   switch (option.kind) {
     case "allow_once":
       return t("allow");
     case "allow_always":
       return t("always");
-    default:
+    case "reject_once":
+    case "reject_always":
       return t("deny");
+    default:
+      return option.name || option.kind;
   }
 }
 
 /**
- * The answer an answered permission shows in grey at the end of its step: the option chosen by its name (the agent's,
- * else the app's for its kind), else the button its outcome stands for. Null when the request closed without an answer
- * the engine knows.
+ * Use the localized kind for answers, keeping agent labels for custom options.
+ * When no choice is recorded, use the outcome if known.
  */
 export function permissionAnswerText(t: Translate, permission: PermissionEntry | null): string | null {
   if (permission === null) return null;
   const { optionId, options, outcome } = permission.permission;
   const chosen = optionId === undefined ? undefined : options?.find((option) => option.optionId === optionId);
-  if (chosen !== undefined) return optionTitle(t, chosen);
+  if (chosen !== undefined) return optionTitle(t, chosen, true);
   switch (outcome) {
     case "allowed":
       return t("allow");
@@ -252,6 +254,7 @@ export interface ThreadGroupEntry {
 
 /** Reads and searches in a row: «Leyó 3 archivos y buscó «X»», which opens to the list of the paths (and lines) and of the searches. */
 export interface ThreadGroupRow {
+  readonly acpTitle: string;
   readonly parts: readonly { name: string; object: string }[];
   readonly id: string;
   readonly icon: SymbolName;
@@ -301,6 +304,10 @@ export function threadGroupRow(t: Translate, group: Extract<ThreadStep, { step: 
   });
   return {
     id: group.id,
+    acpTitle: group.calls.map((call) => {
+      const path = pathOf(call);
+      return path === null ? subjectOf(call) : ThreadFormat.fileName(path);
+    }).join(" · "),
     parts,
     icon: group.reads > 0 ? "doc.text" : "magnifyingglass",
     title,

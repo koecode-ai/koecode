@@ -1,6 +1,6 @@
 import type { PromptTap } from "@koe/sessions";
 import { type SessionRef, sameRef } from "@koe/state";
-import type { VoiceAudioSettings } from "../adapter/VoiceAudioTypes";
+import { supportsPartialTranscription, type VoiceAudioSettings } from "../adapter/VoiceAudioTypes";
 import { VoiceState } from "../fsm/VoiceState";
 import { VOICE_BEHAVIOR_DEFAULTS, type VoiceBehavior } from "../settings/VoiceBehavior";
 import { StateValue, type ReadonlyState } from "../state/StateValue";
@@ -28,7 +28,7 @@ export function showsControls(ui: VoiceUiState): boolean {
 
 /**
  * The provisional message in the chat or above the bar. Empty text shows the level meter
- * during capture. Offline Parakeet can finish the whole utterance without a partial.
+ * while waiting for the first words from a recognizer with live transcription.
  */
 export interface Spoken {
   readonly text: string;
@@ -42,7 +42,11 @@ export function spoken(ui: VoiceUiState, ref: SessionRef, behavior: VoiceBehavio
   const transcribing = ui.state === VoiceState.Transcribing;
   const text = ui.partial?.trim() ?? "";
   // A recognizer can return just punctuation for noise.
-  if (!/[^\s\p{P}]/u.test(text)) return transcribing ? null : { text: "", transcribing };
+  if (!/[^\s\p{P}]/u.test(text)) {
+    const recognizer = ui.recognizer?.recognizer;
+    if (transcribing || !recognizer || !supportsPartialTranscription[recognizer]) return null;
+    return { text: "", transcribing };
+  }
   return { text, transcribing };
 }
 

@@ -388,16 +388,14 @@ describe("voice's parts of the chat bar", () => {
 describe("what the user is saying, as a provisional message", () => {
   const message = (container: Element) => q(container, ".koe-voice-provisional");
 
-  it("while the user speaks: the meter gives way to words in the same bubble, in its session only", () => {
+  it("without a selected recognizer only actual words appear, in their session only", () => {
     const r = rig();
     const { container } = render(wrap(<ProvisionalMessageView viewModel={r.viewModel} sessionRef={S1} />));
     expect(message(container)).toBeNull();
     act(() => r.voiceUi.set(on({ state: VoiceState.Capturing, level: 0.8 })));
-    const preview = message(container)!;
-    expect(q(preview, ".koe-voice-meter")?.dataset["active"]).toBe("true");
+    expect(message(container)).toBeNull();
     act(() => r.voiceUi.set(on({ state: VoiceState.Capturing, level: 0.8, partial: "abre el fichero" })));
     const bubble = message(container)!;
-    expect(bubble).toBe(preview);
     expect(q(bubble, ".koe-voice-meter")).toBeNull();
     expect(bubble.dataset["kind"]).toBe("user");
     expect(bubble.dataset["provisional"]).toBe("speaking");

@@ -57,8 +57,8 @@
   flex: none;
   box-sizing: content-box;
   width: var(--koe-qr-size);
-  height: var(--koe-qr-size);
-  padding: var(--koe-qr-padding);
+  max-width: 100%;
+  aspect-ratio: 1;
   border-radius: var(--koe-radius-qr);
   background: var(--koe-qr-bg);
   color: var(--koe-qr-fg);
@@ -218,12 +218,11 @@
 .koe-device-indicator[data-state="connected"] .koe-device-indicator-dot, .koe-device-indicator[data-state="connected_multiple"] .koe-device-indicator-dot { opacity: 1; }
 .koe-device-indicator > .koe-icon, .koe-device-indicator-spinner { flex: none; }
 
-/* A short window (the app's minimum is 500 high): a smaller QR and smaller PIN boxes, so the QR and the PIN are in
-   sight without scrolling. */
+/* Leave the entire QR visible at the minimum window height. The dialog body
+   scrolls to the other pairing methods while the close button stays put. */
 @media (max-height: 640px) {
-  .koe-link-device-qr {
-    width: var(--koe-qr-size-compact);
-    height: var(--koe-qr-size-compact);
+  .koe-link-device[data-phase="open"] > :is(.koe-ui-dialog-title, .koe-ui-dialog-body, .koe-ui-dialog-footer) {
+    padding-block: var(--koe-space-6);
   }
 
   .koe-link-device-pin {

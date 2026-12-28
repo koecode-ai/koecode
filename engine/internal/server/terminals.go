@@ -660,7 +660,7 @@ func (d *Dispatcher) terminalUnsubscribe(call rpc.Call, m *koewire.TerminalUnsub
 
 // typeInto writes what a client typed in a terminal (terminal.in). A
 // subscriber that types takes the driver role (its terminal's reports do
-// not, and the session layer does not hear of them); a client that is not
+// not). The session also needs reports to resolve split Escapes. A client not
 // subscribed still reaches the PTY, as with the Mac app, when its process
 // runs: a terminal that is not running (a shell not opened, or an
 // on-demand agent terminal nobody watches, which is not started for input
@@ -678,7 +678,7 @@ func (d *Dispatcher) typeInto(c *Conn, sessionID, slot string, data []byte) erro
 		return err
 	}
 	routed := d.route(key.slot) != nil
-	if !routed && !term.IsReport(data) {
+	if !routed {
 		d.mgr.TerminalInput(key.session, key.slot, d.origin(c), data)
 	}
 	if s := d.subscription(c, key); s != nil {

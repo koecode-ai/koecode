@@ -119,6 +119,10 @@ func Session(id, name string) Origin {
 	return Origin{Kind: KindSession, SenderID: id, SenderName: name}
 }
 
+// FromClient reports direct input from a device or a local client.
+// It does not imply the authority of a paired device.
+func FromClient(o Origin) bool { return o.Kind == KindDevice || o.Kind == KindLocal }
+
 // FromApp tells whether a prompt of origin o is the engine's own: the
 // app's (a digest, a plan's notice), Koe's or another session's message. Its turn is a background one.
 func FromApp(o Origin) bool {
@@ -356,8 +360,11 @@ type Entry struct {
 	// Hash is the hex SHA-256 of the normalized text (Hash).
 	Hash string
 	// text is the normalized text itself, for Match.
-	text   string
-	Origin Origin
+	text string
+	// DraftSeparator is set only when this prompt was pasted after
+	// possible client input in an editor without a box reader.
+	DraftSeparator string
+	Origin         Origin
 	// Voice: the prompt was spoken; Language is the user's language code.
 	Voice    bool
 	Language string
@@ -472,12 +479,29 @@ func (r *Registry) Take(sessionID, id string) (Entry, bool) {
 	return Entry{}, false
 }
 
+// BindDraft identifies the one paste whose acknowledgement may include
+// a terminal draft before the text the engine typed.
+func (r *Registry) BindDraft(sessionID, id, separator string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	list := r.entries[sessionID]
+	for i := range list {
+		if list[i].ID == id {
+			list[i].DraftSeparator = separator
+			return
+		}
+	}
+}
+
 // Consume finds the oldest live entry of the session for text and removes
 // it: a prompt is accepted once. It is the lookup for text the agent
 // reports with no id of the engine's (typed into its terminal).
 func (r *Registry) Consume(sessionID, text string) (Entry, bool) {
-	hash := Hash(text)
-	return r.consume(sessionID, func(e Entry) bool { return e.Hash == hash })
+	text = normalized(text)
+	hash := hashOf(text)
+	return r.consume(sessionID, func(e Entry) bool { return e.Hash == hash }, func(e Entry) bool {
+		return e.DraftSeparator != "" && e.text != "" && strings.HasSuffix(text, e.DraftSeparator+e.text)
+	})
 }
 
 // Match is Consume for a text the agent reports wrapped, so that typed
@@ -489,15 +513,19 @@ func (r *Registry) Match(sessionID string, typed func(text string) bool) (Entry,
 
 // consume finds the session's oldest live entry that is the one and
 // removes it.
-func (r *Registry) consume(sessionID string, is func(Entry) bool) (Entry, bool) {
+func (r *Registry) consume(sessionID string, matches ...func(Entry) bool) (Entry, bool) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	list := prune(r.entries[sessionID], r.now())
-	for i, e := range list {
-		if is(e) {
-			list = append(list[:i:i], list[i+1:]...)
-			r.store(sessionID, list)
-			return e, true
+	// An exact submission takes precedence over a suffix, even if an
+	// older pending prompt ends the same way.
+	for _, is := range matches {
+		for i, e := range list {
+			if is(e) {
+				list = append(list[:i:i], list[i+1:]...)
+				r.store(sessionID, list)
+				return e, true
+			}
 		}
 	}
 	r.store(sessionID, list)
@@ -523,16 +551,7 @@ func (r *Registry) Peek(sessionID, id string) (Entry, bool) {
 // Drop removes the entry e Record returned, if still there: its prompt was
 // not typed, so nothing may match it later.
 func (r *Registry) Drop(e Entry) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	list := r.entries[e.SessionID]
-	for i, x := range list {
-		if x == e {
-			list = append(list[:i:i], list[i+1:]...)
-			r.store(e.SessionID, list)
-			return
-		}
-	}
+	r.Take(e.SessionID, e.ID)
 }
 
 // Forget drops every entry of a session (it was closed or deleted).

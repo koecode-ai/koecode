@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright © 2026 Think Big Labs S.L.
 
+import AppKit
 import CoreImage
 import XCTest
 @testable import KoeCode
@@ -39,7 +40,18 @@ final class PairingQRTests: XCTestCase {
         XCTAssertEqual(try PairingLink(parsing: text), link, "the link itself reads back")
 
         let image = try XCTUnwrap(EnginePairingModel.qrCode(for: text), "a QR for \(text.utf8.count) bytes")
-        let decoded = Self.decodeQR(image)
+        let grid = try XCTUnwrap(EnginePairingModel.qrCode(for: text, scale: 1))
+        let bitmap = NSBitmapImageRep(cgImage: grid)
+        let firstDark = (0..<grid.width).first { x in
+            bitmap.colorAt(x: x, y: 4)?.usingColorSpace(.deviceGray)?.whiteComponent == 0
+        }
+        XCTAssertEqual(firstDark, 4)
+
+        let context = try XCTUnwrap(CGContext(data: nil, width: 250, height: 250, bitsPerComponent: 8,
+                                             bytesPerRow: 0, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+        context.interpolationQuality = .none
+        context.draw(image, in: CGRect(x: 0, y: 0, width: 250, height: 250))
+        let decoded = Self.decodeQR(try XCTUnwrap(context.makeImage()))
         XCTAssertEqual(decoded, [text], "the QR of a \(text.utf8.count)-byte link reads back to the same text")
     }
 

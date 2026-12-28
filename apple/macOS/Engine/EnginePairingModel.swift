@@ -163,9 +163,13 @@ final class EnginePairingModel {
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(text.utf8)
         filter.correctionLevel = "M"
-        guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: scale, y: scale)) else {
-            return nil
-        }
+        guard let symbol = filter.outputImage else { return nil }
+        // Core Image includes one white module. Complete the four-module quiet
+        // zone before scaling so it stays proportional for every QR version.
+        let bounds = symbol.extent.insetBy(dx: -3, dy: -3)
+        let output = symbol.composited(over: CIImage(color: .white))
+            .cropped(to: bounds)
+            .transformed(by: CGAffineTransform(scaleX: scale, y: scale))
         return CIContext().createCGImage(output, from: output.extent)
     }
 

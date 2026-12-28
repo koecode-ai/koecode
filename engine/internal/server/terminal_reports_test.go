@@ -171,7 +171,11 @@ func TestTerminalAnswersDoNotHoldTheSessionInput(t *testing.T) {
 		t.Fatalf("the terminal's answers hold the session's input as typing: %v", h)
 	}
 
-	typeIn(t, mac.KoeWire, id, "agent", "x")
+	// Without the focus report the session would join Escape to the
+	// opening bracket and wait for the rest of a CSI instead of typing.
+	typeIn(t, mac.KoeWire, id, "agent", "\x1b")
+	typeIn(t, mac.KoeWire, id, "agent", "\x1b[I")
+	typeIn(t, mac.KoeWire, id, "agent", "[")
 	if _, err := f.m.WaitInput(ctx, id, func(h session.InputHolds) bool { return h.Has(session.HoldTyping) }); err != nil {
 		t.Fatalf("a key typed into the terminal does not hold the session's input: %v", err)
 	}

@@ -224,30 +224,42 @@ func (s *screen) dumpWithin(limit int) []byte {
 
 // text is the screen's rows as plain text, trailing spaces removed; faint
 // (dim) cells, as a CLI's placeholders and hints, read as spaces.
-func (s *screen) text() []string {
+func (s *screen) text() []string { return s.plainRows(false) }
+
+// For diagnostics include history and dim output and undo soft wrapping
+// before redaction. A value may straddle several terminal rows.
+func (s *screen) plainRows(history bool) []string {
 	var rows []string
 	s.guard("text", func() {
 		b := s.t.Buffer()
 		cell := s.cell
-		for y := 0; y < s.t.Rows(); y++ {
-			line := b.Lines.Get(b.YBase + y)
+		start := b.YBase
+		if history {
+			start = 0
+		}
+		var sb bytes.Buffer
+		for y := start; y < b.YBase+s.t.Rows(); y++ {
+			line := b.Lines.Get(y)
 			if line == nil {
 				rows = append(rows, "")
 				continue
 			}
-			var sb bytes.Buffer
 			for x := 0; x < line.Len; x++ {
 				line.LoadCell(x, cell)
 				if cell.GetWidth() == 0 {
 					continue
 				}
 				ch := cell.GetChars()
-				if ch == "" || cell.IsDim() != 0 {
+				if ch == "" || (!history && cell.IsDim() != 0) {
 					ch = " "
 				}
 				sb.WriteString(ch)
 			}
+			if history && y+1 < b.YBase+s.t.Rows() && b.Lines.Get(y+1).IsWrapped {
+				continue
+			}
 			rows = append(rows, string(bytes.TrimRight(sb.Bytes(), " ")))
+			sb.Reset()
 		}
 	})
 	return rows

@@ -241,19 +241,32 @@ func (m *Manager) TerminalInput(id string, slot term.Slot, origin provenance.Ori
 		tl = &typedLine{}
 		byOrigin[origin] = tl
 	}
-	lines := tl.feed(data)
+	wasCleared := tl.keys.DoubleEscape()
+	keys := tl.keys.LineKeys(data)
+	typed := len(keys) != 0 || tl.keys.DoubleEscape()
+	if !typed && !wasCleared {
+		m.typedMu.Unlock()
+		return
+	}
+	if typed && tl.submitted != "" {
+		// Keys held during a paste land after Enter, even if the hook
+		// acknowledging the previous draft has not arrived yet.
+		tl.reset()
+		tl.submitted = ""
+	}
+	lines := tl.feed(keys)
 	_, wasTyping := m.typing[id]
-	m.armTypingLocked(id)
-	unsent := false
-	for _, l := range byOrigin {
-		unsent = unsent || l.pending()
+	if typed {
+		m.armTypingLocked(id)
 	}
-	if unsent {
-		m.unsent[id] = true
-	} else {
-		delete(m.unsent, id)
-	}
+	m.updateUnsentLocked(id)
 	m.typedMu.Unlock()
+	if !typed {
+		// The second Escape opened a report. Restore the draft without
+		// counting the report itself as another key.
+		m.inputChanged(id)
+		return
+	}
 	if !wasTyping {
 		// What a client sent that holds the engine's own input for
 		// RecentTyping: its shape only, never its text.
@@ -272,6 +285,32 @@ func (m *Manager) TerminalInput(id string, slot term.Slot, origin provenance.Ori
 		l.typedAnswer(data)
 	}
 	m.inputChanged(id)
+}
+
+func (m *Manager) updateUnsentLocked(id string) {
+	for _, line := range m.typed[id] {
+		if line.pending() {
+			m.unsent[id] = true
+			return
+		}
+	}
+	delete(m.unsent, id)
+}
+
+// resolveDraft leaves later edits alone, including another device's.
+func (m *Manager) resolveDraft(id, promptID string, accepted bool) {
+	m.typedMu.Lock()
+	defer m.typedMu.Unlock()
+	for origin, line := range m.typed[id] {
+		if line.submitted == promptID {
+			if accepted {
+				delete(m.typed[id], origin)
+			} else {
+				line.submitted = ""
+			}
+		}
+	}
+	m.updateUnsentLocked(id)
 }
 
 // forgetTyped drops the lines being typed into a session's terminals.

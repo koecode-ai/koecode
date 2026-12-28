@@ -619,7 +619,7 @@ export interface TextArguments {
   readonly "chat_no_older": readonly [];
   /** Chat only */
   readonly "chat_only": readonly [];
-  /** This agent has no terminal: you use it from the chat. */
+  /** This session has no terminal. Use the chat. */
   readonly "chat_only_help": readonly [];
   /** Session {position} of {total} */
   readonly "chat_page_position": readonly [position: TextArgument, total: TextArgument];

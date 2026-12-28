@@ -97,7 +97,7 @@ describe("the work thread's capture screens", () => {
     ]);
     const commands = rest.filter((row) => row.row === "command");
     expect(commands.map((row) => [row.prompt, row.failure, row.answer])).toEqual([
-      ["$ npm install --save-dev msw", null, "Permitir una vez"],
+      ["$ npm install --save-dev msw", null, "Permitir"],
       ["$ npm test -- busqueda", null, null],
     ]);
 

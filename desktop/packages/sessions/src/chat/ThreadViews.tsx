@@ -242,7 +242,7 @@ function StepLine({ id, kind, icon, name, verb, group, object, fileName, mono = 
       </span>
       <span ref={label} className="koe-thread-label">
         {verb && !linkedDisclosure && <span className="koe-thread-spoken">{verb}</span>}
-        {(group?.parts ?? [{ name, object }]).map((part, index) => (
+        {group && titleOnly ? <span className="koe-thread-verb" aria-hidden="true">{group.acpTitle}</span> : (group?.parts ?? [{ name, object }]).map((part, index) => (
           <Fragment key={part.name}>
             {index > 0 && <span aria-hidden="true">·</span>}
             <span className="koe-thread-verb" aria-hidden={verb && !linkTitle ? true : undefined}>

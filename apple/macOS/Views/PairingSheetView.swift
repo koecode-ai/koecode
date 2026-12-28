@@ -19,6 +19,7 @@ struct EnginePairingSheetView: View {
     private var model: EnginePairingModel { macOSServices.enginePairing }
     /// The link shown as copied: «Nuevo código» gives another one, which is not.
     @State private var copiedLink: String?
+    @State private var contentHeight: CGFloat = 290
     @State private var copyFailed = false
     private var localNetwork: EngineLocalNetworkModel { macOSServices.engineLocalNetwork }
 
@@ -43,7 +44,19 @@ struct EnginePairingSheetView: View {
             } else {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(L10n.engineCardWindowTitle).font(.title2.bold())
-                    content
+                    if model.window != nil {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 12) { content }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                                    contentHeight = $0
+                                }
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
+                        .frame(height: min(contentHeight, availableHeight))
+                    } else {
+                        content
+                    }
                     HStack {
                         Spacer()
                         if model.canRenew && model.window == nil {
@@ -68,6 +81,13 @@ struct EnginePairingSheetView: View {
         }
     }
 
+    // Leave room for the title, close button, sheet insets and window toolbar.
+    private var availableHeight: CGFloat {
+        let parent = NSApp.mainWindow
+        let screen = parent?.screen ?? NSScreen.main
+        return max(290, min(parent?.frame.height ?? 800, screen?.visibleFrame.height ?? 800) - 160)
+    }
+
     private var renewTitle: String {
         if case .failed = model.phase { return L10n.retry }
         return L10n.pairingNewCode
@@ -88,7 +108,7 @@ struct EnginePairingSheetView: View {
                     Text(L10n.engineCardWindowQr).multilineTextAlignment(.center)
                     if window.relayState == .starting {
                         ProgressView(L10n.linkDeviceRelayStarting)
-                            .frame(maxWidth: .infinity, minHeight: 200)
+                            .frame(maxWidth: .infinity, minHeight: 250)
                     } else {
                         qrCode.frame(maxWidth: .infinity)
                     }
@@ -190,10 +210,8 @@ struct EnginePairingSheetView: View {
                 .interpolation(.none)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 200, height: 200)
-                .padding(8)
+                .frame(width: 250, height: 250)
                 .background(Color.white)
-                .cornerRadius(8)
         }
     }
 

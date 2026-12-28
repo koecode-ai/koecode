@@ -490,8 +490,7 @@
    * *-compact:        the QR and the PIN boxes in a short window (the app's 500 high minimum), where the Mac's sizes
    *                   would push the PIN below the fold. No symbol on top: it took the room of the QR (639e2b11). */
   --koe-pairing-sheet-w: 360px;
-  --koe-qr-size: 168px;
-  --koe-qr-padding: 8px;
+  --koe-qr-size: 250px;
   --koe-radius-qr: 8px;
   --koe-qr-bg: #ffffff;
   --koe-qr-fg: #000000;
@@ -501,7 +500,6 @@
   --koe-radius-pin-digit: 8px;
   --koe-pin-digit-fill: color-mix(in srgb, var(--koe-accent) 10%, transparent);
   --koe-pin-digit-size: 32px;
-  --koe-qr-size-compact: 120px;
   --koe-pin-digit-w-compact: 32px;
   --koe-pin-digit-h-compact: 40px;
   --koe-pin-digit-size-compact: 24px;

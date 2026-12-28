@@ -3,6 +3,11 @@ import type { AudioRouteFailureMessage } from "../route/AudioRouteEffect";
 /** The recognizers the user can choose from: on the desktop, Parakeet only. Its stable id. */
 export type RecognizerChoice = "parakeet";
 
+/** Whether the recognizer reports words before the utterance ends. */
+export const supportsPartialTranscription: Readonly<Record<RecognizerChoice, boolean>> = {
+  parakeet: false,
+};
+
 /** Whether a recognizer can transcribe a language here and now (the crate's `RecognizerAvailability`). */
 export type RecognizerAvailability =
   | { readonly kind: "Ready" }

@@ -98,6 +98,11 @@ agent_server_exited:
   args: { agent: string, exit_code: int }
   where: [ChatError.message]
 
+agent_terminal_unavailable:
+  en: "Could not open the {agent} terminal. The session continues without it."
+  args: { agent: string }
+  where: [ChatError.message]
+
 agent_terminal_untrusted:
   en: "This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted."
   args: { agent: string }
@@ -987,7 +992,7 @@ session_start_failed:
   where: [RpcError.detail]
 
 terminal_chat_only:
-  en: "{agent} works in chat only"
+  en: "In this session, {agent} is only available in chat"
   args: { agent: string }
   where: [RpcError.detail]
 

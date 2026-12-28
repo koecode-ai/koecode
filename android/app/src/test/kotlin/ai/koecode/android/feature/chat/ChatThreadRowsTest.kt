@@ -99,6 +99,11 @@ class ChatThreadRowsTest {
             call("3", ChatToolKind.Read, name = "Read"),
             call("4", ChatToolKind.Search, name = "Glob", input = mapOf("pattern" to KoeValue.Str("*.ts"))),
         )))
+        val located = ThreadGroupRow.of(ChatThreadStep.Group(listOf(
+            call("a", ChatToolKind.Read, name = "Viewing /project/a.ts", locations = listOf(ToolLocation("/project/a.ts"))),
+            call("b", ChatToolKind.Search, name = "Search", locations = listOf(ToolLocation("/project/b.ts"))),
+        )))
+        assertEquals("a.ts · b.ts", located.acpTitle)
         assertEquals(listOf("Read", "Grep", "Glob"), row.parts.map { it.name })
         assertEquals(listOf(ThreadText.Plural(R.plurals.thread_group_files, 2), ThreadText.Plain("X"), ThreadText.Plain("*.ts")), row.parts.map { it.value })
     }
@@ -365,8 +370,10 @@ class ChatThreadRowsTest {
     @Test
     fun anAnsweredPermissionShowsTheChosenOption() {
         val options = listOf(PermissionOption("o1", PermissionOptionKind.AllowOnce, "Permitir una vez"), PermissionOption("o2", PermissionOptionKind.RejectOnce))
+        val custom = listOf(PermissionOption("c", PermissionOptionKind.Unknown("custom"), "Review"))
+        assertEquals(ThreadText.Plain("Review"), ThreadPermissionAnswer.text(permission("pc", null, ChatPermissionOutcome.Allowed, custom, optionId = "c")))
         val named = permission("p1", "x1", ChatPermissionOutcome.Allowed, options, optionId = "o1")
-        assertEquals(ThreadText.Plain("Permitir una vez"), ThreadCommandRow.of(tool(call("x1", ChatToolKind.Execute), permission = named)).answer)
+        assertEquals(ThreadText.Res(R.string.allow), ThreadCommandRow.of(tool(call("x1", ChatToolKind.Execute), permission = named)).answer)
         val unnamed = permission("p2", "x1", ChatPermissionOutcome.Denied, options, optionId = "o2")
         assertEquals(ThreadText.Res(R.string.deny), ThreadPermissionAnswer.text(unnamed))
         assertEquals(ThreadText.Res(R.string.always), ThreadPermissionAnswer.text(permission("p3", null, ChatPermissionOutcome.AllowedAlways)))

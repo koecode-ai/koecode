@@ -207,14 +207,13 @@ object ThreadFormat {
 }
 
 /**
- * The answer an answered permission shows in grey at the end of its step: the option chosen by its name (the agent's,
- * else the app's for its kind), else the button its outcome stands for. Null when the request closed without an
- * answer the engine knows.
+ * Use the localized kind for answers, keeping agent labels for custom options.
+ * When no choice is recorded, use the outcome if known.
  */
 object ThreadPermissionAnswer {
     fun text(permission: ChatPermission): ThreadText? {
         val chosen = permission.optionId?.let { id -> permission.options?.firstOrNull { it.optionId == id } }
-        if (chosen != null) return ThreadPermissionButton.title(chosen)
+        if (chosen != null) return ThreadPermissionButton.title(chosen, answered = true)
         return when (permission.outcome) {
             ChatPermissionOutcome.Allowed -> ThreadText.Res(R.string.allow)
             ChatPermissionOutcome.AllowedAlways -> ThreadText.Res(R.string.always)
@@ -291,6 +290,7 @@ data class ThreadGroupRow(
     override val id: String,
     val icon: ThreadIcon,
     val parts: List<Part>,
+    val acpTitle: String,
     /** «Leyó 3 archivos», or «Buscó «X»» without reads. */
     val title: ThreadText,
     /** «y buscó «X»» after the reads; null without searches or without reads. */
@@ -350,7 +350,10 @@ data class ThreadGroupRow(
                 }
                 Part(ThreadStepLook.displayName(name), value)
             }
-            return ThreadGroupRow(group.id, icon, parts, title, detail, state, entries)
+            val acpTitle = group.calls.joinToString(" · ") { call ->
+                ThreadFormat.path(call)?.let(ThreadFormat::fileName) ?: ThreadFormat.subject(call)
+            }
+            return ThreadGroupRow(group.id, icon, parts, acpTitle, title, detail, state, entries)
         }
     }
 }
@@ -716,8 +719,8 @@ data class ThreadPermissionButton(
             }
 
         /** The agent's name for an option, else the app's name for its kind. */
-        fun title(option: PermissionOption): ThreadText {
-            option.name?.takeIf { it.isNotEmpty() }?.let { return ThreadText.Plain(it) }
+        fun title(option: PermissionOption, answered: Boolean = false): ThreadText {
+            if (!answered || !option.kind.isKnown) option.name?.takeIf { it.isNotEmpty() }?.let { return ThreadText.Plain(it) }
             return when (option.kind) {
                 PermissionOptionKind.AllowOnce -> ThreadText.Res(R.string.allow)
                 PermissionOptionKind.AllowAlways -> ThreadText.Res(R.string.always)

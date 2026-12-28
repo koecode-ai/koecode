@@ -206,9 +206,14 @@ func TestKeyboardReports(t *testing.T) {
 		if held {
 			k.holdClients()
 		}
-		const reports = "\x1b[?1;2c\x1b[I\x1b[O"
-		if err := k.ClientTyped([]byte(reports), write); err != nil {
-			t.Fatal(err)
+		const reports = "\x1b[<35;119;21M\x1b[<0;139;27M\x1b[?1;2c\x1b[I\x1b[O"
+		for _, part := range []string{reports[:6], reports[6:]} {
+			if err := k.ClientTyped([]byte(part), write); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if k.clientWaiting() {
+			t.Fatal("reports would cancel the prompt")
 		}
 		if held {
 			k.mu.Lock()
@@ -233,13 +238,64 @@ func TestPasteEditorRefusesClientKeysAtWrite(t *testing.T) {
 	k := NewKeyboard(typing, nil)
 	p := &termtest.FakePTY{}
 	k.Attach(p)
-	if err := k.ClientTyped([]byte("draft"), p.Write); err != nil {
+	const mouse = "\x1b[<35;119;21M"
+	client := func(data string) {
+		t.Helper()
+		if err := k.ClientTyped([]byte(data), p.Write); err != nil {
+			t.Fatal(err)
+		}
+	}
+	client(mouse)
+	if err := k.TypeText(t.Context(), "voice", false); err != nil {
 		t.Fatal(err)
 	}
+	const sent = mouse + "\x1b[200~voice\x1b[201~\r"
+	client("draft")
+	client(mouse)
 	if err := k.TypeText(t.Context(), "chat", false); !errors.Is(err, provider.ErrInputInUse) {
 		t.Fatalf("paste over draft = %v", err)
 	}
-	if keys, _, _ := p.Typed(); strings.Join(keys, "") != "draft" {
+	if keys, _, _ := p.Typed(); strings.Join(keys, "") != sent+"draft"+mouse {
 		t.Fatalf("keys = %q", keys)
+	}
+}
+
+type recordingBox struct {
+	Box
+	observed bool
+	keys     strings.Builder
+}
+
+func (b *recordingBox) ClientKeys(keys []byte) { b.observed = true; b.keys.Write(keys) }
+
+func TestKeyboardEscapeBeforeReport(t *testing.T) {
+	for _, held := range []bool{false, true} {
+		box := &recordingBox{}
+		k := NewKeyboard(fastTyping(), box)
+		var got strings.Builder
+		write := func(b []byte) error { got.Write(b); return nil }
+		client := func(data string) {
+			t.Helper()
+			if held {
+				k.holdClients()
+			}
+			if err := k.ClientTyped([]byte(data), write); err != nil {
+				t.Fatal(err)
+			}
+			if held {
+				k.mu.Lock()
+				k.releaseClients()
+				k.mu.Unlock()
+			}
+		}
+		client(keyEscape)
+		if !box.observed {
+			t.Errorf("held=%v: box missed Escape at write", held)
+		}
+		const mouse = "\x1b[<35;7;10M"
+		client(mouse)
+		if got.String() != keyEscape+mouse || box.keys.String() != keyEscape || !k.ClientInput() {
+			t.Errorf("held=%v: PTY %q, box %q, client input %v", held, got.String(), box.keys.String(), k.ClientInput())
+		}
 	}
 }

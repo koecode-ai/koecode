@@ -138,3 +138,46 @@ func TestDroppedPath(t *testing.T) {
 		}
 	}
 }
+
+func TestStartupTailLimit(t *testing.T) {
+	terminal := startTerm(t, "printf '\033]0;title\007'; printf '%0300d' 0")
+	if code := terminal.ExitCode(); code != 0 {
+		t.Fatal(code)
+	}
+	got := terminal.StartupTail(Spec{Env: []string{}})
+	if !slices.Equal(got, []string{strings.Repeat("0", 256)}) {
+		t.Fatalf("tail %q", got)
+	}
+}
+
+func TestStartupTail(t *testing.T) {
+	dir := t.TempDir()
+	shell := filepath.Join(dir, "login-shell")
+	const script = `#!/bin/sh
+echo old
+echo "unknown option '--plugin-dir'"
+echo 'Copilot 1.0.129 SHLVL=1'
+printf '\033[31mfailed\033[0m %s\n' "$TOKEN"
+echo '--token=argument-private'
+echo 'separate-private'
+exit 23
+`
+	if err := os.WriteFile(shell, []byte(script), 0700); err != nil {
+		t.Fatal(err)
+	}
+	spec := UserCommand(shell, []string{"fake", "--plugin-dir", "separate-private", "--token=argument-private"}, AfterProfile{})
+	spec.Env = []string{"HOME=" + dir, "TOKEN=environment-private", "SHLVL=1"}
+	spec.Cols, spec.Rows = 12, 3
+	terminal, err := StartTerminal(SlotAgent, spec, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer terminal.Close()
+	if code := terminal.ExitCode(); code != 23 {
+		t.Fatalf("profile exit %d", code)
+	}
+	want := []string{"unknown option '--plugin-dir'", "Copilot 1.0.129 [redacted]", "failed [redacted]", "--token=[redacted]", "[redacted]"}
+	if got := terminal.StartupTail(spec); !slices.Equal(got, want) {
+		t.Fatalf("tail %q, want %q", got, want)
+	}
+}

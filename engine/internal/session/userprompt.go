@@ -155,6 +155,16 @@ func (m *Manager) sendPrompt(ctx context.Context, l *liveSession, p Prompt, o se
 	l.apply(PromptTyped(origin, messageID, out.Text, p.Origin), nil, items...)
 	l.discardLeftInBox()
 	out.ID = entry.ID
+	if provenance.FromClient(p.Origin) {
+		out.BindDraft = func(separator string) {
+			m.prov.BindDraft(id, entry.ID, separator)
+			m.typedMu.Lock()
+			for _, line := range m.typed[id] {
+				line.submitted = entry.ID
+			}
+			m.typedMu.Unlock()
+		}
+	}
 	if err := l.ps.SendPrompt(ctx, out); err != nil {
 		if show != nil && !errors.Is(err, provider.ErrInputInUse) {
 			show()
@@ -164,6 +174,7 @@ func (m *Manager) sendPrompt(ctx context.Context, l *liveSession, p Prompt, o se
 		// cancel). It ends with no «turn finished»; a turn that already
 		// ran, or that the agent took, goes on.
 		m.prov.Drop(entry)
+		m.resolveDraft(id, entry.ID, false)
 		var unsupported *provider.CommandUnsupportedError
 		if errors.As(err, &unsupported) {
 			m.commandUnsupported(l, p, messageID, unsupported.Command)

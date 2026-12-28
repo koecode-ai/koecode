@@ -57,7 +57,7 @@
   "chat_message_hint": "Message the agent",
   "chat_no_older": "This is the beginning of the conversation",
   "chat_only": "Chat only",
-  "chat_only_help": "This agent has no terminal: you use it from the chat.",
+  "chat_only_help": "This session has no terminal. Use the chat.",
   "chat_page_position": "Session {position} of {total}",
   "@chat_page_position": {
     "placeholders": {

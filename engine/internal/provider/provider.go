@@ -462,7 +462,11 @@ var ErrPromptStopped = errors.New("provider: a cancel stopped a prompt before it
 
 // Prompt is one prompt for the agent.
 type Prompt struct {
-	Images []PromptImage
+	// BindDraft is supplied for direct user sends. An editor that cannot
+	// read its draft calls it before Enter with the separator it pasted,
+	// so the submit hook can identify the combined prompt.
+	BindDraft func(separator string)
+	Images    []PromptImage
 	// BindImages records the agent's transcript key before dispatch.
 	BindImages func(string) error
 	// Text is the prompt as the user wrote it, any number of lines and of

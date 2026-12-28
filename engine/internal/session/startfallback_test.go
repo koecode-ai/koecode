@@ -51,15 +51,23 @@ func fallbackProvider(t *testing.T, wait func(cfg provider.SessionConfig) error)
 // provider runs the same conversation another way, and the session runs,
 // without an agent terminal. A start that succeeds opens once.
 func TestStartFallback(t *testing.T) {
-	reason := texts.AgentStartFailed("Agent", "its terminal ended before it started")
-	t.Run("falls back", func(t *testing.T) {
-		p := fallbackProvider(t, func(provider.SessionConfig) error {
-			return &provider.FallbackError{Reason: reason, Err: errors.New("ended")}
+	reason := texts.AgentTerminalUnavailable("Agent")
+	t.Run("readiness timeout closes a running terminal", func(t *testing.T) {
+		var agent *term.Terminal
+		p := fallbackProvider(t, func(cfg provider.SessionConfig) error {
+			agent = cfg.Spawner.Get(string(term.SlotAgent))
+			if agent == nil || agent.Ended() {
+				return errors.New("expected a running terminal")
+			}
+			return &provider.FallbackError{Reason: reason, Err: context.DeadlineExceeded}
 		})
 		m := newStubManager(t, p, nil)
 		rec, err := m.Create(context.Background(), session.CreateRequest{Cwd: t.TempDir()})
 		if err != nil {
 			t.Fatal(err)
+		}
+		if !agent.Ended() {
+			t.Fatal("terminal not reaped on fallback")
 		}
 		if len(p.opened) != 2 {
 			t.Fatalf("opened %d times, want 2", len(p.opened))

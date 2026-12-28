@@ -1131,6 +1131,12 @@ func interruptedEnd(ev Input) TurnEnd {
 	return TurnEndInterrupted
 }
 
+// Some terminal agents only name their conversation in the first
+// submit hook, after the editor announced readiness without an ID.
+func firstConversationID(ev Input, ctx Context) bool {
+	return ctx.AgentSessionID == "" && ev.AgentSessionID != "" && ev.Source == ""
+}
+
 // newConversationEndsTurn reports whether ev, the agent's conversation
 // starting while the session processes, ends the open turn as not sent:
 // a new conversation of the agent (another id: a /clear, a /resume typed
@@ -1146,7 +1152,7 @@ func interruptedEnd(ev Input) TurnEnd {
 // (live.go).
 func newConversationEndsTurn(ev Input, ctx Context) bool {
 	return ctx.Turn.Open && !ctx.Turn.Confirmed && ev.Source != provider.SourceCompact &&
-		ev.AgentSessionID != ctx.AgentSessionID
+		ev.AgentSessionID != ctx.AgentSessionID && !firstConversationID(ev, ctx)
 }
 
 // notSentEnds reports whether EvPromptNotSent ends the open turn: the agent
@@ -1450,6 +1456,9 @@ func table(state State, ev Input, ctx Context) (State, ctxUpdate, bool) {
 			// The CLI runs the /clear after the turn (runQueuedClear).
 			return StateProcessing, queueClear, true
 		case EvSessionConnected:
+			if firstConversationID(ev, ctx) {
+				return StateProcessing, func(c Context) Context { c.AgentSessionID = ev.AgentSessionID; return c }, true
+			}
 			if newConversationEndsTurn(ev, ctx) {
 				id := ev.AgentSessionID
 				return StateReady, then(withTool(""), endTurn(TurnEndNotSent), func(c Context) Context { c.AgentSessionID = id; return c }), true

@@ -232,6 +232,12 @@ export type CatalogText =
    */
   | { readonly code: "agent_start_timeout"; readonly agent: string; readonly timeout: number; readonly error: string }
   /**
+   * `agent_terminal_unavailable`: Could not open the {agent} terminal. The session continues without it.
+   *
+   * Arguments: `agent` (string).
+   */
+  | { readonly code: "agent_terminal_unavailable"; readonly agent: string }
+  /**
    * `agent_terminal_untrusted`: This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted.
    *
    * Arguments: `agent` (string).
@@ -1202,7 +1208,7 @@ export type CatalogText =
    */
   | { readonly code: "subscription_usage_warning_near"; readonly agent: string; readonly window: CatalogText; readonly resetsAt: number }
   /**
-   * `terminal_chat_only`: {agent} works in chat only
+   * `terminal_chat_only`: In this session, {agent} is only available in chat
    *
    * Arguments: `agent` (string).
    */
@@ -1309,6 +1315,7 @@ export const catalogTextCodes: readonly string[] = [
   "agent_settings_not_unattended",
   "agent_start_failed",
   "agent_start_timeout",
+  "agent_terminal_unavailable",
   "agent_terminal_untrusted",
   "agent_unknown",
   "agent_version_timeout",
@@ -1547,6 +1554,7 @@ export const catalogTextEnglishTemplates: ReadonlyMap<string, string> = new Map<
   ["agent_settings_not_unattended", "{agent} cannot run unattended, so it cannot be allowed in plans"],
   ["agent_start_failed", "The {agent} server did not start: {error}"],
   ["agent_start_timeout", "The {agent} server did not answer within {timeout}: {error}"],
+  ["agent_terminal_unavailable", "Could not open the {agent} terminal. The session continues without it."],
   ["agent_terminal_untrusted", "This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted."],
   ["agent_unknown", "The engine has no agent {agent}"],
   ["agent_version_timeout", "{agent} did not answer in time: KoeCode waited {timeout} for its version. Try again in a moment"],
@@ -1732,7 +1740,7 @@ export const catalogTextEnglishTemplates: ReadonlyMap<string, string> = new Map<
   ["session_start_failed", "Could not start the session: {error}"],
   ["subscription_usage_warning", "{agent} has used {percent}% of its {window} limit; it resets at {resets_at}"],
   ["subscription_usage_warning_near", "{agent} is close to its {window} limit; it resets at {resets_at}"],
-  ["terminal_chat_only", "{agent} works in chat only"],
+  ["terminal_chat_only", "In this session, {agent} is only available in chat"],
   ["terminal_image_not_saved", "The engine couldn't save the pasted image"],
   ["terminal_image_refused", "The image can't be pasted: it must be a JPEG or PNG image that is not too large"],
   ["terminal_input_full", "Input queue full: the process is not reading what you type"],
@@ -1790,6 +1798,7 @@ export const catalogTextArguments: ReadonlyMap<string, readonly CatalogTextArgum
   ["agent_settings_not_unattended", [{ name: "agent", kind: "string" }]],
   ["agent_start_failed", [{ name: "agent", kind: "string" }, { name: "error", kind: "string" }]],
   ["agent_start_timeout", [{ name: "agent", kind: "string" }, { name: "timeout", kind: "duration_ms" }, { name: "error", kind: "string" }]],
+  ["agent_terminal_unavailable", [{ name: "agent", kind: "string" }]],
   ["agent_terminal_untrusted", [{ name: "agent", kind: "string" }]],
   ["agent_unknown", [{ name: "agent", kind: "string" }]],
   ["agent_version_timeout", [{ name: "agent", kind: "string" }, { name: "timeout", kind: "duration_ms" }]],
@@ -2178,6 +2187,11 @@ function typed(t: Text): CatalogText | undefined {
       const a2 = argString(t, "error");
       if (a0 === undefined || a1 === undefined || a2 === undefined) return undefined;
       return { code: "agent_start_timeout", agent: a0, timeout: a1, error: a2 };
+    }
+    case "agent_terminal_unavailable": {
+      const a0 = argString(t, "agent");
+      if (a0 === undefined) return undefined;
+      return { code: "agent_terminal_unavailable", agent: a0 };
     }
     case "agent_terminal_untrusted": {
       const a0 = argString(t, "agent");

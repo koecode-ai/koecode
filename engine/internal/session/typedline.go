@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"koecode.ai/engine/internal/term"
 )
 
 // maxTypedLine bounds the line followed for one terminal; a longer one is
@@ -24,10 +26,12 @@ const maxTypedLine = 64 << 10
 // with the cursor keys is not followed, and then the agent's prompt hook
 // simply finds no origin for it.
 type typedLine struct {
-	buf      []byte
-	overflow bool
-	paste    bool
-	esc      []byte // an escape sequence being read, from ESC
+	submitted string // prompt waiting for the CLI to acknowledge this line
+	keys      term.ClientKeys
+	buf       []byte
+	overflow  bool
+	paste     bool
+	esc       []byte // an escape sequence being read, from ESC
 }
 
 const (
@@ -85,7 +89,7 @@ func (l *typedLine) feed(data []byte) []string {
 
 // pending reports whether a line is being typed: text not submitted yet.
 func (l *typedLine) pending() bool {
-	return len(l.buf) > 0 || l.overflow
+	return !l.keys.DoubleEscape() && (len(l.buf) > 0 || l.overflow)
 }
 
 // escapeDone reports whether l.esc holds a whole escape sequence: CSI

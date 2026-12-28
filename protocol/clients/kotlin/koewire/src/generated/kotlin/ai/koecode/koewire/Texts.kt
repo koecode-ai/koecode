@@ -343,6 +343,15 @@ public sealed interface CatalogText {
     }
 
     /**
+     * `agent_terminal_unavailable`: Could not open the {agent} terminal. The session continues without it.
+     *
+     * Arguments: `agent` (string).
+     */
+    public data class AgentTerminalUnavailable(val agent: kotlin.String) : CatalogText {
+        override val code: kotlin.String get() = "agent_terminal_unavailable"
+    }
+
+    /**
      * `agent_terminal_untrusted`: This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted.
      *
      * Arguments: `agent` (string).
@@ -1868,7 +1877,7 @@ public sealed interface CatalogText {
     }
 
     /**
-     * `terminal_chat_only`: {agent} works in chat only
+     * `terminal_chat_only`: In this session, {agent} is only available in chat
      *
      * Arguments: `agent` (string).
      */
@@ -2020,6 +2029,7 @@ public sealed interface CatalogText {
             "agent_settings_not_unattended",
             "agent_start_failed",
             "agent_start_timeout",
+            "agent_terminal_unavailable",
             "agent_terminal_untrusted",
             "agent_unknown",
             "agent_version_timeout",
@@ -2258,6 +2268,7 @@ public sealed interface CatalogText {
             "agent_settings_not_unattended" to "{agent} cannot run unattended, so it cannot be allowed in plans",
             "agent_start_failed" to "The {agent} server did not start: {error}",
             "agent_start_timeout" to "The {agent} server did not answer within {timeout}: {error}",
+            "agent_terminal_unavailable" to "Could not open the {agent} terminal. The session continues without it.",
             "agent_terminal_untrusted" to "This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted.",
             "agent_unknown" to "The engine has no agent {agent}",
             "agent_version_timeout" to "{agent} did not answer in time: KoeCode waited {timeout} for its version. Try again in a moment",
@@ -2443,7 +2454,7 @@ public sealed interface CatalogText {
             "session_start_failed" to "Could not start the session: {error}",
             "subscription_usage_warning" to "{agent} has used {percent}% of its {window} limit; it resets at {resets_at}",
             "subscription_usage_warning_near" to "{agent} is close to its {window} limit; it resets at {resets_at}",
-            "terminal_chat_only" to "{agent} works in chat only",
+            "terminal_chat_only" to "In this session, {agent} is only available in chat",
             "terminal_image_not_saved" to "The engine couldn't save the pasted image",
             "terminal_image_refused" to "The image can't be pasted: it must be a JPEG or PNG image that is not too large",
             "terminal_input_full" to "Input queue full: the process is not reading what you type",
@@ -2501,6 +2512,7 @@ public sealed interface CatalogText {
             "agent_settings_not_unattended" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING)),
             "agent_start_failed" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING), CatalogTextArgument("error", CatalogTextArgumentKind.STRING)),
             "agent_start_timeout" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING), CatalogTextArgument("timeout", CatalogTextArgumentKind.DURATION_MS), CatalogTextArgument("error", CatalogTextArgumentKind.STRING)),
+            "agent_terminal_unavailable" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING)),
             "agent_terminal_untrusted" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING)),
             "agent_unknown" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING)),
             "agent_version_timeout" to listOf(CatalogTextArgument("agent", CatalogTextArgumentKind.STRING), CatalogTextArgument("timeout", CatalogTextArgumentKind.DURATION_MS)),
@@ -2842,6 +2854,10 @@ public sealed interface CatalogText {
                     val argTimeout = t.argInt("timeout") ?: return null
                     val argError = t.argString("error") ?: return null
                     return AgentStartTimeout(agent = argAgent, timeout = argTimeout, error = argError)
+                }
+                "agent_terminal_unavailable" -> {
+                    val argAgent = t.argString("agent") ?: return null
+                    return AgentTerminalUnavailable(agent = argAgent)
                 }
                 "agent_terminal_untrusted" -> {
                     val argAgent = t.argString("agent") ?: return null

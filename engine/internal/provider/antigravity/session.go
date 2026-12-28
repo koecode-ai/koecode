@@ -77,6 +77,7 @@ func Start(server *tuihooks.HookServer, host provider.Host, in tuihooks.LaunchIn
 	s.Current = cfg.AgentSessionID
 	typing := tuihooks.DefaultTyping
 	typing.BracketedPaste = true
+	typing.DraftEnd = "\x05" // Ctrl+E moves to the end of the input line.
 	typing.SubmitDelay = 0
 	s.Session = tuihooks.NewSession(p, cfg, tuihooks.SessionOptions{Extension: s, Keyboard: tuihooks.NewKeyboard(typing, nil)})
 	s.Host = host

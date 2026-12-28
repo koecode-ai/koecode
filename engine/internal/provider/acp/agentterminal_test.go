@@ -27,7 +27,7 @@ import (
 // own terminal: only an entry that names a terminal the catalogue was
 // given (qwen), on a system its profile passed on, with its CLI installed
 // at the profile's minimum version or newer, and no start in it that
-// failed with this same CLI. A failure is remembered until the CLI's
+// timed out with this same CLI. A timeout is remembered until the CLI's
 // version changes.
 func TestCatalogTerminal(t *testing.T) {
 	if !ownPATH {
@@ -68,6 +68,24 @@ func TestCatalogTerminal(t *testing.T) {
 	ctx := context.Background()
 	with := map[string]Terminal{"qwen": terminal}
 
+	t.Run("Copilot package changes without replacing the launcher", func(t *testing.T) {
+		profile := terminal
+		profile.MinVersion = agentkit.NewVersion(1, 0, 128)
+		c, sh := catalog(t, map[string]Terminal{"copilot": profile}, "linux")
+		sh.install(t, "copilot")
+		setVersion("1.0.30")
+		if _, ok := c.Terminal(ctx, "copilot"); ok {
+			t.Fatal("old package selected")
+		}
+		setVersion("1.0.129")
+		if choice, ok := c.Terminal(ctx, "copilot"); !ok || choice.Version != "1.0.129" {
+			t.Fatalf("cached package: %+v", choice)
+		}
+		setVersion("1.0.128")
+		if _, _, ok := c.UsageCLI(ctx, "copilot", agentkit.NewVersion(1, 0, 129)); ok {
+			t.Fatal("usage used a stale package version")
+		}
+	})
 	t.Run("profile", func(t *testing.T) {
 		setVersion("0.29.9")
 		for _, system := range terminal.Systems {
@@ -122,7 +140,7 @@ func TestCatalogTerminal(t *testing.T) {
 			}
 		}
 	})
-	t.Run("a failure is remembered until the version changes", func(t *testing.T) {
+	t.Run("a timeout is remembered until the version changes", func(t *testing.T) {
 		setVersion("0.29.9")
 		c, sh := catalog(t, with, "darwin")
 		sh.install(t, "qwen")
@@ -132,7 +150,7 @@ func TestCatalogTerminal(t *testing.T) {
 		mu.Lock()
 		before := reads
 		mu.Unlock()
-		c.TerminalFailed(ctx, "qwen", texts.AgentStartFailed("Qwen Code", "no SessionStart"))
+		c.TerminalFailed(ctx, "qwen", texts.AgentTerminalUnavailable("Qwen Code"))
 		if _, ok := c.Terminal(ctx, "qwen"); ok {
 			t.Fatal("chosen after its start failed with the same CLI")
 		}
@@ -167,7 +185,7 @@ func (terminalStub) Close() error { return nil }
 // there; a plan agent, a read of the history and an agent with no terminal
 // chosen open over ACP, with no status line. A terminal that cannot open
 // (a machine's defaults file that cannot be read) and a start in it that
-// failed (SessionConfig.StartFallback, which the catalogue is told) open
+// failed (SessionConfig.StartFallback) open
 // the same conversation over ACP with a status line that says why.
 func TestOpenTerminal(t *testing.T) {
 	type rigged struct {
@@ -282,32 +300,34 @@ func TestOpenTerminal(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		overACP(t, ps, texts.AgentStartFailed("Fake", "qwen: the machine's system defaults file cannot be read; it runs over ACP"))
+		overACP(t, ps, texts.AgentTerminalUnavailable("Fake"))
 		if len(r.failed) != 0 {
 			t.Fatal("a terminal that could not open was remembered as failed")
 		}
 	})
+	reason := texts.AgentTerminalUnavailable("Fake")
 	for _, c := range []struct {
-		name   string
-		reason koewire.Text
+		name       string
+		cause      error
+		remembered int
 	}{
-		{"fallback by the start bound", texts.AgentStartTimeout("Fake", time.Second, "no SessionStart from its terminal; it runs over ACP")},
-		{"fallback by a refused option", texts.AgentStartFailed("Fake", "its terminal ended before it started; it runs over ACP")},
+		{"fallback by the start bound", context.DeadlineExceeded, 1},
+		{"fallback by a refused option", errors.New("closed"), 0},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			r := newTerminalRig(t, true, nil)
 			ps, err := r.Open(r.p, nil, "s1", provider.SessionConfig{Agent: "fake",
-				StartFallback: &provider.FallbackError{Reason: c.reason}})
+				StartFallback: &provider.FallbackError{Reason: reason, Err: c.cause}})
 			if err != nil {
 				t.Fatal(err)
 			}
 			if len(r.opened) != 0 {
 				t.Fatal("the terminal that did not start was opened again")
 			}
-			if len(r.failed) != 1 || r.failed[0].Code != c.reason.Code {
+			if len(r.failed) != c.remembered || len(r.failed) > 0 && r.failed[0].Code != reason.Code {
 				t.Fatalf("the catalogue was told %+v", r.failed)
 			}
-			overACP(t, ps, c.reason)
+			overACP(t, ps, reason)
 		})
 	}
 }

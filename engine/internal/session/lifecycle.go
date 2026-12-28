@@ -806,12 +806,16 @@ func (m *Manager) openAgent(ctx context.Context, p provider.Provider, cfg provid
 			return ps, launch, nil
 		}
 		stop()
+		// Close waits for Terminal.Done even on a readiness timeout, so
+		// ExitCode below reads the final status without waiting for input.
 		_ = cfg.Spawner.Close(string(term.SlotAgent))
 		var fe *provider.FallbackError
 		if !errors.As(err, &fe) || cfg.StartFallback != nil {
 			return nil, provider.Launch{}, err
 		}
-		m.cfg.Log.Warn("the agent terminal did not start: opening the session another way", "session", cfg.SessionID, "err", err)
+		m.cfg.Log.Warn("the agent terminal did not start: opening the session another way",
+			"session", cfg.SessionID, "err", err, "exit_code", agent.ExitCode(),
+			"terminal_tail", agent.StartupTail(launch.Command))
 		cfg.StartFallback = fe
 	}
 }

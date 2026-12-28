@@ -59,6 +59,7 @@ Arguments travel by name, so a translation may put them in any order. The engine
 | `agent_settings_not_unattended` | `agent`: string | {agent} cannot run unattended, so it cannot be allowed in plans | [`RpcError.detail`](defs/RpcError.md) |
 | `agent_start_failed` | `agent`: string, `error`: string | The {agent} server did not start: {error} | [`ChatError.message`](defs/ChatError.md) |
 | `agent_start_timeout` | `agent`: string, `timeout`: duration_ms, `error`: string | The {agent} server did not answer within {timeout}: {error} | [`ChatError.message`](defs/ChatError.md) |
+| `agent_terminal_unavailable` | `agent`: string | Could not open the {agent} terminal. The session continues without it. | [`ChatError.message`](defs/ChatError.md) |
 | `agent_terminal_untrusted` | `agent`: string | This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted. | [`ChatError.message`](defs/ChatError.md) |
 | `agent_unknown` | `agent`: string | The engine has no agent {agent} | [`RpcError.detail`](defs/RpcError.md) |
 | `agent_version_timeout` | `agent`: string, `timeout`: duration_ms | {agent} did not answer in time: KoeCode waited {timeout} for its version. Try again in a moment | [`ChatError.message`](defs/ChatError.md), [`CatalogAgent.unavailable`](defs/CatalogAgent.md), [`RpcError.detail`](defs/RpcError.md) |
@@ -244,7 +245,7 @@ Arguments travel by name, so a translation may put them in any order. The engine
 | `session_start_failed` | `error`: string | Could not start the session: {error} | [`RpcError.detail`](defs/RpcError.md) |
 | `subscription_usage_warning` | `agent`: string, `window`: text, `percent`: int, `resets_at`: time_ms | {agent} has used {percent}% of its {window} limit; it resets at {resets_at} | [`SubscriptionWarning.message`](defs/SubscriptionWarning.md) |
 | `subscription_usage_warning_near` | `agent`: string, `window`: text, `resets_at`: time_ms | {agent} is close to its {window} limit; it resets at {resets_at} | [`SubscriptionWarning.message`](defs/SubscriptionWarning.md) |
-| `terminal_chat_only` | `agent`: string | {agent} works in chat only | [`RpcError.detail`](defs/RpcError.md) |
+| `terminal_chat_only` | `agent`: string | In this session, {agent} is only available in chat | [`RpcError.detail`](defs/RpcError.md) |
 | `terminal_image_not_saved` | — | The engine couldn't save the pasted image | [`RpcError.detail`](defs/RpcError.md) |
 | `terminal_image_refused` | — | The image can't be pasted: it must be a JPEG or PNG image that is not too large | [`RpcError.detail`](defs/RpcError.md) |
 | `terminal_input_full` | — | Input queue full: the process is not reading what you type | [`engine.notice.message`](messages/engine.notice.md), [`RpcError.detail`](defs/RpcError.md) |

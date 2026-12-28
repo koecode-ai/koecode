@@ -159,6 +159,11 @@ final class ChatThreadRowsTests: XCTestCase {
             call("1", name: "Read", kind: .read), call("2", name: "Grep", kind: .search, subject: "X"),
             call("3", name: "Read", kind: .read), call("4", name: "Glob", kind: .search, subject: "*.ts")
         ]))
+        let located = ThreadGroupRow(ChatThreadGroup(calls: [
+            call("a", name: "Viewing /project/a.ts", kind: .read, locations: [ThreadLocation(path: "/project/a.ts")]),
+            call("b", name: "Search", kind: .search, locations: [ThreadLocation(path: "/project/b.ts")])
+        ]))
+        XCTAssertEqual(located.acpTitle, "a.ts · b.ts")
         XCTAssertEqual(group.parts.map { $0.id }, ["Read", "Grep", "Glob"])
         XCTAssertEqual(group.parts.map { $0.object }, [L10n.threadGroupFiles(count: 2), "X", "*.ts"])
     }
@@ -425,20 +430,22 @@ final class ChatThreadRowsTests: XCTestCase {
             PermissionChoice(optionId: "once", kind: .allowOnce, name: "Permitir una vez"),
             PermissionChoice(optionId: "always", kind: .allowAlways, name: "Permitir siempre «npm install»"),
             PermissionChoice(optionId: "no", kind: .rejectOnce),
+            PermissionChoice(optionId: "custom", kind: .unknown("custom"), name: "Review"),
         ]
         func answered(_ outcome: ThreadPermission.Outcome?, _ optionId: String?) -> ThreadPermission {
             ThreadPermission(requestId: "r-x1", tool: "Bash", toolUseId: "x1", message: "npm install --save-dev msw", options: options,
                              outcome: outcome, optionId: optionId)
         }
-        XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.allowedAlways, "always")), "Permitir siempre «npm install»")
+        XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.allowedAlways, "always")), L10n.always)
         XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.denied, "no")), L10n.deny)
         XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.allowed, nil)), L10n.allow)
         XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.allowedAlways, nil)), L10n.always)
+        XCTAssertEqual(ThreadPermissionAnswer.text(of: answered(.allowed, "custom")), "Review")
         XCTAssertNil(ThreadPermissionAnswer.text(of: answered(.closed, nil)))
 
         let permission = thread("p1", .permission(answered(.allowed, "once")))
         let command = ThreadCommandRow(step(call("x1", name: "npm install --save-dev msw", kind: .execute), permission: permission))
-        XCTAssertEqual(command.answer, "Permitir una vez")
+        XCTAssertEqual(command.answer, L10n.allow)
         let alone = ThreadToolRow(answered: thread("p2", .permission(answered(.denied, "no"))))
         XCTAssertEqual(alone.object, "npm install --save-dev msw")
         XCTAssertEqual(alone.state, .failed)

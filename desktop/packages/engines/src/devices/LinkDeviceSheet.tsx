@@ -183,7 +183,7 @@ function OpenWindow({ window, linkDevice, renew }: { window: OpenPairingWindow; 
 
 /** The QR of `text`, one square per dark module, sharp at any size, black on white in both themes. */
 export function PairingQr({ text, label }: { text: string; label: string }): ReactNode {
-  const qr = useMemo(() => encode(text, { ecc: "M", border: 2 }), [text]);
+  const qr = useMemo(() => encode(text, { ecc: "M", border: 4 }), [text]);
   const path = useMemo(() => {
     let d = "";
     qr.data.forEach((row, y) =>

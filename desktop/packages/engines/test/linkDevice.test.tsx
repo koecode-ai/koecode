@@ -12,6 +12,7 @@ import { createTexts } from "@koe/texts";
 import { RpcMethods } from "@koecode/koewire";
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
 import jsQR from "jsqr";
+import pairingLinks from "../../../../protocol/schema/koewire/vectors/pairing-link.json";
 import { afterEach, describe, expect, it } from "vitest";
 import { LinkDeviceSheet, bindEngines, closeLinkDevice, countdownText, enginesFeature, linkDeviceFor, linkDeviceOpen, openLinkDevice } from "../src/index";
 import { FakeDevices, type FakeDevicesOptions, FakeRemoteAccess, type FakeRemoteAccessOptions } from "../src/testing";
@@ -38,7 +39,7 @@ async function mount(
   const own =
     remote === undefined
       ? new FakeEngine({ name: "laptop", domains: [devices] })
-      : new FakeEngine({ name: "laptop", domains: [devices, remote] });
+      : new FakeEngine({ name: "Studio MacBook Pro Development", domains: [devices, remote] });
   const studio = new FakeEngine({ name: "studio", engineId: STUDIO.id });
   transport.listen({ kind: "unix", path: SOCKET }, own);
   transport.listen({ kind: "tcp", hosts: [STUDIO.hosts[0]!], port: STUDIO.port, spkiSha256: STUDIO.spkiPin }, studio);
@@ -139,12 +140,15 @@ function readQr(svg: SVGElement): string | null {
   const size = Number(svg.getAttribute("data-size"));
   const dark = new Set<string>();
   for (const match of (svg.querySelector("path")?.getAttribute("d") ?? "").matchAll(/M(\d+) (\d+)h1v1h-1z/g)) dark.add(`${match[1]},${match[2]}`);
-  const scale = 4;
-  const width = size * scale;
+  const width = 250;
+  const scale = width / size;
+  const coordinates = [...dark].flatMap(point => point.split(",").map(Number));
+  expect(Math.min(...coordinates)).toBe(4);
+  expect(Math.max(...coordinates)).toBe(size - 5);
   const pixels = new Uint8ClampedArray(width * width * 4);
   for (let y = 0; y < width; y++) {
     for (let x = 0; x < width; x++) {
-      const value = dark.has(`${Math.floor(x / scale)},${Math.floor(y / scale)}`) ? 0 : 255;
+      const value = dark.has(`${Math.floor((x + 0.5) / scale)},${Math.floor((y + 0.5) / scale)}`) ? 0 : 255;
       pixels.set([value, value, value, 255], (y * width + x) * 4);
     }
   }
@@ -397,7 +401,11 @@ describe("«Vincular dispositivo»", () => {
 
 describe("«Vincular dispositivo» with the engine's remote access", () => {
   it("the QR and «Copiar el enlace» are exactly the engine's link with its tc, and nothing says remote access or shows its address", async () => {
-    const m = await mount({ devices: { hosts: ["192.168.1.20"], port: 8765 }, remote: {} });
+    const relay = pairingLinks.links.find(vector => (vector.expect?.tc?.length ?? 0) >= 150);
+    const m = await mount({
+      devices: { hosts: ["192.0.2.41", "198.51.100.22", "studio.local"], port: 8765 },
+      remote: { address: relay!.expect!.tc! },
+    });
     await m.openFromSettings();
     const sheet = m.sheet();
     const window = m.devices.window!;

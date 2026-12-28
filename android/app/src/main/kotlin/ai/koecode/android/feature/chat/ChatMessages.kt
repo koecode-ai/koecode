@@ -444,7 +444,7 @@ internal fun PeerMessage(entry: ChatEntry.Peer, modifier: Modifier) {
         return
     }
     if (peer.peerKind == ChatPeerKind.App) {
-        AppNotice(entry, modifier)
+        AppNotice(entry.id, entry.peer, modifier)
         return
     }
     val name = chatPeerName(peer)
@@ -478,11 +478,10 @@ internal fun PeerMessage(entry: ChatEntry.Peer, modifier: Modifier) {
 
 
 @Composable
-private fun AppNotice(entry: ChatEntry.Peer, modifier: Modifier) {
-    val peer = entry.peer
+internal fun AppNotice(id: String, peer: ai.koecode.koewire.ChatPeer, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
-    var expanded by rememberSaveable(entry.id) { mutableStateOf(false) }
+    var expanded by rememberSaveable(id) { mutableStateOf(false) }
     val foldable = remember(peer.text) { canFoldNotice(peer.text) }
     Surface(
         modifier = modifier,

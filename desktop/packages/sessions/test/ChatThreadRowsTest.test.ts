@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ChatEntry, PermissionEntry, ToolEntry } from "@koe/state";
 import { createTexts } from "@koe/texts";
-import { type ChatPermission, type ChatTool, type Diff, KoeValue, type PermissionOption, type Text } from "@koecode/koewire";
+import { type ChatPermission, type ChatTool, type Diff, KoeValue, type PermissionOption, PermissionOptionKind, type Text } from "@koecode/koewire";
 import { describe, expect, it } from "vitest";
 import { type ThreadBlock, type ThreadStep, threadBlocks } from "../src/chat/chatThread";
 import {
@@ -111,6 +111,10 @@ describe("the formats", () => {
 });
 
 describe("a group of reads and searches", () => {
+  it("uses the ACP location for the compact label", () => {
+    const row = rowOf(call("r", { kind: "read", name: "Viewing /project/a.ts", locations: [{ path: "/project/a.ts" }] }));
+    expect(row).toMatchObject({ row: "group", acpTitle: "a.ts" });
+  });
   const read = (id: string, path: string, line?: number) => call(id, { kind: "read", name: path, locations: [{ path, ...(line === undefined ? {} : { line }) }] });
   const search = (id: string, query: string) => call(id, { kind: "search", name: `${query} en src`, input: new Map([["pattern", KoeValue.str(query)]]) });
 
@@ -250,17 +254,19 @@ describe("other steps", () => {
     expect(rowOf(call("o", { kind: "other", name: "Bash", input: new Map([["command", KoeValue.str("ls")]]) }))).toMatchObject({ row: "tool", object: "ls", look: { icon: "terminal", verb: null }, opens: false });
   });
 
-  it("an answered permission shows the option chosen by its name, else the outcome's button; closed shows nothing", () => {
+  it("an answered permission shows the localized option kind, else the outcome's button; closed shows nothing", () => {
     const options: PermissionOption[] = [
       { optionId: "a", kind: "allow_once", name: "Permitir una vez" },
       { optionId: "r", kind: "reject_once" },
+      { optionId: "c", kind: PermissionOptionKind.of("custom"), name: "Review" },
     ];
-    expect(permissionAnswerText(t, permission("p", { outcome: "allowed", options, optionId: "a" }))).toBe("Permitir una vez");
+    expect(permissionAnswerText(t, permission("p", { outcome: "allowed", options, optionId: "c" }))).toBe("Review");
+    expect(permissionAnswerText(t, permission("p", { outcome: "allowed", options, optionId: "a" }))).toBe(t("allow"));
     expect(permissionAnswerText(t, permission("p", { outcome: "denied", options, optionId: "r" }))).toBe(t("deny"));
     expect(permissionAnswerText(t, permission("p", { outcome: "allowed_always" }))).toBe(t("always"));
     expect(permissionAnswerText(t, permission("p", { outcome: "closed" }))).toBeNull();
     const step = rowOf(call("x1", { kind: "execute", output: { text: "", truncated: false, exitCode: 0 } }), permission("perm-x1", { toolUseId: "x1", outcome: "allowed", options, optionId: "a" }));
-    expect(step).toMatchObject({ row: "command", answer: "Permitir una vez" });
+    expect(step).toMatchObject({ row: "command", answer: t("allow") });
     expect(answeredPermissionRow(t, permission("p", { outcome: "denied" }), engineText)).toMatchObject({ object: "¿Ejecutar?", state: "failed", answer: t("deny"), look: { icon: "terminal", verb: null } });
   });
 

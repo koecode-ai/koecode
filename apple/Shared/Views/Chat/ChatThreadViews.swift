@@ -424,7 +424,8 @@ private struct ThreadStepView: View {
         case .group(let group):
             Text(groupLabel(group))
                 .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(1)
+                .truncationMode(.tail)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text([group.title, group.detail].compactMap { $0 }.joined(separator: " ")))
         case .edit(let edit):
@@ -438,6 +439,7 @@ private struct ThreadStepView: View {
 
     private func groupLabel(_ group: ThreadGroupRow) -> AttributedString {
         var label = AttributedString()
+        if usesACPToolTitles { return AttributedString(group.acpTitle) }
         for part in group.parts {
             if !label.characters.isEmpty { label += AttributedString(" · ") }
             let name = ToolHelper.displayName(part.id)
@@ -445,7 +447,7 @@ private struct ThreadStepView: View {
             title.font = Font.subheadline.weight(.medium)
             title.foregroundColor = Color.primary
             label += title
-            if !usesACPToolTitles && part.object != name {
+            if part.object != name {
                 var object = AttributedString(" " + part.object)
                 object.foregroundColor = Color.secondary
                 label += object

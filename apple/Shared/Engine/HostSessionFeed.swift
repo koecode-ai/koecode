@@ -735,6 +735,9 @@ final class HostSessionFeed {
             }
             return text.map { ChatMessage(id: item.id, text: $0, type: .info, timestamp: date) }
         case .error:
+            if let notice = EngineSessionTranslator.terminalNotice(item) {
+                return ChatMessage.peer(notice, timestamp: date)
+            }
             guard let message = item.error?.message else { return nil }
             let text = EngineText.display(message)
             return text.isEmpty ? nil : ChatMessage(id: item.id, text: text, type: .assistant, timestamp: date)

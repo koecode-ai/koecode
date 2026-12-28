@@ -25,11 +25,11 @@ func WaitStarted(ctx context.Context, started, done <-chan struct{}, bound time.
 			return nil
 		default:
 		}
-		return &provider.FallbackError{Reason: texts.AgentStartFailed(name, "terminal closed before "+signal+", using ACP"), Err: fmt.Errorf("%s: terminal ended before %s", name, signal)}
+		return &provider.FallbackError{Reason: texts.AgentTerminalUnavailable(name), Err: fmt.Errorf("%s: terminal ended before %s", name, signal)}
 	case <-bounded.Done():
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		return &provider.FallbackError{Reason: texts.AgentStartTimeout(name, bound, "no "+signal+", using ACP"), Err: context.DeadlineExceeded}
+		return &provider.FallbackError{Reason: texts.AgentTerminalUnavailable(name), Err: context.DeadlineExceeded}
 	}
 }

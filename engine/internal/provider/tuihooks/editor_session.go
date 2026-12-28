@@ -5,9 +5,12 @@ package tuihooks
 
 import (
 	"context"
+	"sync"
 	"time"
 
+	"koecode.ai/engine/internal/provenance"
 	"koecode.ai/engine/internal/provider"
+	"koecode.ai/engine/internal/provider/agentkit"
 	"koecode.ai/engine/internal/wire/koewire"
 )
 
@@ -21,18 +24,68 @@ type EditorSession struct {
 	Current       string
 	confirming    string
 	confirmed     chan bool
+
+	historyMu sync.Mutex
+	prompts   agentkit.Recent[string, editorPrompt]
 }
 
 func (s *EditorSession) OpenedCapabilities() []koewire.ProviderCapability {
 	return []koewire.ProviderCapability{koewire.ProviderCapabilityAgentTerminal, koewire.ProviderCapabilityPTYTerminal, koewire.ProviderCapabilityHooks, koewire.ProviderCapabilityToolDeny, koewire.ProviderCapabilityResume, koewire.ProviderCapabilityCrossSessionMessaging, koewire.ProviderCapabilityInternalMessages, koewire.ProviderCapabilityAskUserQuestion}
 }
+
+// ACP replays user messages by conversation, text and occurrence. Its
+// transcript keys are independent of the IDs assigned by terminal hooks.
+type editorPrompt struct{ conversation, hash string }
+
+func (s *EditorSession) rememberPrompt(e provider.Event) {
+	if (e.Kind != provider.EvPromptSubmitted && e.Kind != provider.EvPromptAbsorbed) || e.MessageID == "" {
+		return
+	}
+	s.historyMu.Lock()
+	defer s.historyMu.Unlock()
+	s.prompts.Max = agentkit.PromptRecordMax
+	s.prompts.Set(e.MessageID, editorPrompt{e.AgentSessionID, provenance.Hash(e.Text)})
+}
+
+func (s *EditorSession) Translated(_ HookEvent, e *provider.Event) {
+	s.rememberPrompt(*e)
+}
+
 func (s *EditorSession) ReadHistory(ctx context.Context) ([]koewire.ChatItem, error) {
 	cfg := s.Config
 	cfg.AgentSessionID = s.AgentSessionID()
 	if s.HistoryReader == nil || cfg.AgentSessionID == "" {
 		return nil, nil
 	}
-	return s.HistoryReader(ctx, cfg)
+	// Snapshot before the read so a submission during replay cannot
+	// claim an earlier identical prompt in the snapshot.
+	s.historyMu.Lock()
+	ids := make(map[string][]string)
+	for _, id := range s.prompts.Keys() {
+		p := s.prompts.Value(id)
+		if p.conversation == cfg.AgentSessionID {
+			ids[p.hash] = append(ids[p.hash], id)
+		}
+	}
+	s.historyMu.Unlock()
+	items, err := s.HistoryReader(ctx, cfg)
+	// A resumed session may already contain the same text. Pair from
+	// the end, using each live ID only once.
+	for i := len(items) - 1; i >= 0 && len(ids) > 0; i-- {
+		if items[i].User == nil {
+			continue
+		}
+		hash := provenance.Hash(items[i].User.Text)
+		if matches := ids[hash]; len(matches) > 0 {
+			items[i].ID = matches[len(matches)-1]
+			if len(matches) == 1 {
+				delete(ids, hash)
+			} else {
+				ids[hash] = matches[:len(matches)-1]
+			}
+		}
+	}
+	return items, err
 }
 func (s *EditorSession) AnswerQuestion(context.Context, provider.QuestionAnswer) error {
 	return provider.ErrNotPending
@@ -41,6 +94,7 @@ func (s *EditorSession) AnswerQuestion(context.Context, provider.QuestionAnswer)
 func (s *EditorSession) Emit(e provider.Event) {
 	e.Time = time.Now()
 	e.AgentSessionID = s.Current
+	s.rememberPrompt(e)
 	s.Queue.Push(e)
 }
 

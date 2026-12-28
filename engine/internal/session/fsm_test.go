@@ -1085,3 +1085,17 @@ func TestNewConversationEndsATurnTheAgentNeverTook(t *testing.T) {
 		ignored(SessionConnected("agent-1000", provider.SourceResume), StateProcessing),
 	}))
 }
+
+func TestFirstConversationIDDuringSubmit(t *testing.T) {
+	run(t, []step{
+		ok(StartSession(), StateStarting),
+		ok(SessionConnected("", ""), StateReady),
+		ok(prompt(), StateProcessing),
+		okCheck(SessionConnected("first", ""), StateProcessing, func(t *testing.T, c Context) {
+			if c.AgentSessionID != "first" || !c.Turn.Open || c.Turn.PromptID != "C1" {
+				t.Fatalf("lost initial turn: %+v", c.Turn)
+			}
+		}),
+		ok(SessionConnected("second", provider.SourceClear), StateReady),
+	})
+}

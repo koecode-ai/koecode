@@ -1,6 +1,5 @@
 [argv]
 $REC/recexe
---no-auto-update
 --no-ask-user
 --plugin-dir
 $SESSION

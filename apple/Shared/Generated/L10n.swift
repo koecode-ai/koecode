@@ -430,7 +430,7 @@ nonisolated public enum L10n {
     /// Chat only
     public static let chatOnly = String(localized: "chat_only")
 
-    /// This agent has no terminal: you use it from the chat.
+    /// This session has no terminal. Use the chat.
     public static let chatOnlyHelp = String(localized: "chat_only_help")
 
     /// Session {position} of {total}

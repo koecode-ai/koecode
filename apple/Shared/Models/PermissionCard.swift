@@ -123,8 +123,8 @@ nonisolated struct PermissionCard: Equatable, Sendable {
     }
 
     /// The agent's name for an option, else the app's name for its kind.
-    static func title(of choice: PermissionChoice) -> String {
-        if let name = choice.name, !name.isEmpty { return name }
+    static func title(of choice: PermissionChoice, answered: Bool = false) -> String {
+        if (!answered || !choice.kind.isKnownToApp), let name = choice.name, !name.isEmpty { return name }
         switch choice.kind {
         case .allowOnce: return L10n.allow
         case .allowAlways: return L10n.always

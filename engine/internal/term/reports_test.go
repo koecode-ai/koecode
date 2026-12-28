@@ -109,3 +109,46 @@ func TestReplacedViewerKeepsTheDriverRole(t *testing.T) {
 	}
 	readOutputUntil(t, a, "x")
 }
+
+func TestClientKeys(t *testing.T) {
+	const mouse = "\x1b[<35;119;21M\x1b[<0;139;27M"
+	for _, tc := range []struct{ input, want string }{
+		{mouse + "\x1b[<0;139;27m", ""},
+		{"\x1b[<32;3120;1200M\x1b[<65;4;9M", ""},
+		{"\x1b[M !\xff\x1b[M#xy", ""},
+		{"\x1b[I\x1b[O\x1b[?1;2c\x1b[6;32;16t\x1b]11;rgb:1/2/3\x1b\\", ""},
+		{"\x1b\x1bx", "\x1b\x1bx"},
+		{"a" + mouse + "b\x1b[M !!c", "abc"},
+		{mouse + "\x1b[200~draft\x1b[201~", "\x1b[200~draft\x1b[201~"},
+		{"\x1b[<0;;1M", "\x1b[<0;;1M"},
+		{"\x1b[<0;1;2;3M", "\x1b[<0;1;2;3M"},
+		{"\x1b[<0;1;2X", "\x1b[<0;1;2X"},
+		{"\x1b[M \rx", "\x1b[M \rx"},
+		{"\x1b[1;2R\x1b[A", "\x1b[1;2R\x1b[A"},
+	} {
+		for i := 0; i <= len(tc.input); i++ {
+			var stream ClientKeys
+			got := string(stream.Feed([]byte(tc.input[:i]))) + string(stream.Feed([]byte(tc.input[i:])))
+			if got != tc.want || stream.Pending() {
+				t.Fatalf("%q split at %d: keys %q, pending %v, want %q", tc.input, i, got, stream.Pending(), tc.want)
+			}
+		}
+	}
+}
+
+func TestEscapeBeforeReport(t *testing.T) {
+	for _, report := range []string{"\x1b[<35;7;10M", "\x1b[I", "\x1b[?1;2c", "\x1b[M !!", "\x1b]11;rgb:1/2/3\x07"} {
+		for i := len(report); i >= 1; i-- {
+			var stream ClientKeys
+			got := string(stream.Feed([]byte("\x1b")))
+			got += string(stream.Feed([]byte(report[:i])))
+			if got != "\x1b" {
+				t.Fatalf("Escape before %q: keys %q", report[:i], got)
+			}
+			got += string(stream.Feed([]byte(report[i:])))
+			if got != "\x1b" || stream.Pending() {
+				t.Fatalf("Escape then %q split at %d: keys %q, pending %v", report, i, got, stream.Pending())
+			}
+		}
+	}
+}

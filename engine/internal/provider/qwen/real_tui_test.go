@@ -344,7 +344,7 @@ func realFallback(t *testing.T, budget *realtests.Meter, bin string, server *tui
 	start := time.Now()
 	err = tui.WaitStarted(testutil.Context(t, realWait))
 	var fe *provider.FallbackError
-	if !errors.As(err, &fe) || fe.Reason.Code != texts.AgentStartTimeout(Name, 0, "").Code {
+	if !errors.As(err, &fe) || fe.Reason.Code != texts.CodeAgentTerminalUnavailable {
 		t.Fatalf("start with the hooks off: %v, want a FallbackError by the start bound", err)
 	}
 	if took := time.Since(start); took > realStartBound+5*time.Second {
@@ -426,7 +426,7 @@ func TestRealQwenMissingResume(t *testing.T) {
 	s.Attach(rig.StartAgent(s, "missing", ""))
 	err = s.WaitStarted(testutil.Context(t, realWait))
 	var fe *provider.FallbackError
-	if !errors.As(err, &fe) || fe.Reason.Code != texts.CodeAgentStartFailed {
+	if !errors.As(err, &fe) || fe.Reason.Code != texts.CodeAgentTerminalUnavailable {
 		t.Fatalf("missing resume: %v", err)
 	}
 }

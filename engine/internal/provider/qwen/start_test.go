@@ -25,8 +25,8 @@ import (
 // TestWaitStarted: a session in Qwen Code's terminal has started once the
 // CLI's first SessionStart came; a CLI that ends before it (one that
 // refused an option) or that sends none within the start bound (its hooks
-// never reach the engine) is a *provider.FallbackError whose reason names
-// the case, so the engine opens the conversation through ACP. The engine's
+// never reach the engine) is a *provider.FallbackError with the same
+// notice, so the engine opens the conversation through ACP. The engine's
 // own context ending is not a fallback. A session in the terminal
 // announces the agent terminal's capabilities.
 func TestWaitStarted(t *testing.T) {
@@ -67,8 +67,8 @@ func TestWaitStarted(t *testing.T) {
 		s := open(t, cli(t, fakecli.Spec{Stderr: "error: unknown option\n", Exit: 1}), time.Minute)
 		err := s.WaitStarted(t.Context())
 		var fe *provider.FallbackError
-		if !errors.As(err, &fe) || fe.Reason.Code != texts.CodeAgentStartFailed {
-			t.Fatalf("WaitStarted: %v, want a fallback naming the start that failed", err)
+		if !errors.As(err, &fe) || errors.Is(fe, context.DeadlineExceeded) || fe.Reason.Code != texts.CodeAgentTerminalUnavailable {
+			t.Fatalf("WaitStarted: %v, want a terminal fallback notice", err)
 		}
 	})
 	t.Run("no SessionStart within the bound", func(t *testing.T) {
@@ -76,8 +76,8 @@ func TestWaitStarted(t *testing.T) {
 		start := time.Now()
 		err := s.WaitStarted(t.Context())
 		var fe *provider.FallbackError
-		if !errors.As(err, &fe) || fe.Reason.Code != texts.CodeAgentStartTimeout {
-			t.Fatalf("WaitStarted: %v, want a fallback naming the bound", err)
+		if !errors.As(err, &fe) || !errors.Is(fe, context.DeadlineExceeded) || fe.Reason.Code != texts.CodeAgentTerminalUnavailable {
+			t.Fatalf("WaitStarted: %v, want a terminal fallback notice", err)
 		}
 		if took := time.Since(start); took > 10*time.Second {
 			t.Fatalf("WaitStarted took %v with a bound of 200ms", took)

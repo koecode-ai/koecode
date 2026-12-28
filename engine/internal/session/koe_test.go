@@ -237,7 +237,23 @@ func TestMayType(t *testing.T) {
 			t.Fatalf("after %q: MayType %v (%q), want %v", data, got, m.CanTakeInput(id), want)
 		}
 	}
+	const mouse = "\x1b[<35;119;21M\x1b[<0;139;27M"
+	for _, part := range []string{mouse[:6], mouse[6:]} {
+		m.TerminalInput(id, term.SlotAgent, phone, []byte(part))
+	}
+	if !m.MayType(id) {
+		t.Fatalf("mouse held input: %v", m.CanTakeInput(id))
+	}
+	typing("\x1b", true)
+	typing(mouse, true)
+	typing("x", false)
+	typing("\x1b", false)
+	typing("\x1b", true)
+	typing(mouse[1:], false) // the second Escape opened a report
+	typing("\x1b", false)
+	typing("\x1b", true)
 	typing("hola", false)
+	typing(mouse, false)
 	m.TerminalInput(id, term.SlotShell, phone, []byte("\r"))
 	if m.MayType(id) {
 		t.Fatal("Enter in the shell submitted the agent's line")

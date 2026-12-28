@@ -97,15 +97,15 @@ describe("VoiceViewModelTest", () => {
     expect(spoken({ ...speaking, state: VoiceState.WaitingForAgent }, s1, VOICE_BEHAVIOR_DEFAULTS)).toBeNull();
   });
 
-  it("shows the meter only during capture before the first word", () => {
-    const parakeet = { recognizer: null, resolution: { kind: "Use", recognizer: "parakeet", isFallback: false } } as const;
+  it("skips the empty bubble for a final-only recognizer", () => {
+    const parakeet = { recognizer: "parakeet", resolution: { kind: "Use", recognizer: "parakeet", isFallback: false } } as const;
     const speaking = ui({ session: s1, running: true, state: VoiceState.Capturing, recognizer: parakeet });
     for (const partial of [null, " ", "…", "."]) {
-      expect(spoken({ ...speaking, partial }, s1, VOICE_BEHAVIOR_DEFAULTS)).toEqual({ text: "", transcribing: false });
+      expect(spoken({ ...speaking, partial }, s1, VOICE_BEHAVIOR_DEFAULTS)).toBeNull();
     }
     expect(spoken(speaking, s1, { ...VOICE_BEHAVIOR_DEFAULTS, showLiveTranscript: false })).toBeNull();
     expect(spoken({ ...speaking, state: VoiceState.Transcribing }, s1, VOICE_BEHAVIOR_DEFAULTS)).toBeNull();
-    // A long dictation: what was decoded so far, alone.
+    // Always show actual words if supplied.
     expect(spoken({ ...speaking, partial: "La primera parte" }, s1, VOICE_BEHAVIOR_DEFAULTS)).toEqual({ text: "La primera parte", transcribing: false });
   });
 

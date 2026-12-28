@@ -302,7 +302,7 @@ type Catalog struct {
 	// versions are the versions the agents' CLIs declared, by path
 	// (cliVersion).
 	versions map[string]cliVersion
-	// terminalFailed is the last start in its terminal that failed of each
+	// terminalFailed records the last terminal startup timeout for each
 	// agent (TerminalFailed).
 	terminalFailed map[string]terminalFailure
 }

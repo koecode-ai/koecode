@@ -68,6 +68,9 @@ func (m *Manager) promptAccepted(sessionID, text string, e provenance.Entry, ok 
 	if l == nil {
 		return
 	}
+	if ok && e.DraftSeparator != "" {
+		m.resolveDraft(l.id, e.ID, true)
+	}
 	l.noteAccepted(text, o)
 	l.mu.Lock()
 	l.lastPrompt = &LastPrompt{Voice: ok && e.Voice, Origin: o}

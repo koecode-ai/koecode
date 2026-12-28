@@ -167,6 +167,10 @@ public indirect enum CatalogText: Sendable, Equatable {
     ///
     /// Arguments: `agent` (string), `timeout` (duration_ms), `error` (string).
     case agentStartTimeout(agent: String, timeout: Int64, error: String)
+    /// `agent_terminal_unavailable`: Could not open the {agent} terminal. The session continues without it.
+    ///
+    /// Arguments: `agent` (string).
+    case agentTerminalUnavailable(agent: String)
     /// `agent_terminal_untrusted`: This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted.
     ///
     /// Arguments: `agent` (string).
@@ -767,7 +771,7 @@ public indirect enum CatalogText: Sendable, Equatable {
     ///
     /// Arguments: `agent` (string), `window` (text), `resets_at` (time_ms).
     case subscriptionUsageWarningNear(agent: String, window: CatalogText, resetsAt: Int64)
-    /// `terminal_chat_only`: {agent} works in chat only
+    /// `terminal_chat_only`: In this session, {agent} is only available in chat
     ///
     /// Arguments: `agent` (string).
     case terminalChatOnly(agent: String)
@@ -848,6 +852,7 @@ public indirect enum CatalogText: Sendable, Equatable {
         "agent_settings_not_unattended",
         "agent_start_failed",
         "agent_start_timeout",
+        "agent_terminal_unavailable",
         "agent_terminal_untrusted",
         "agent_unknown",
         "agent_version_timeout",
@@ -1086,6 +1091,7 @@ public indirect enum CatalogText: Sendable, Equatable {
         "agent_settings_not_unattended": "{agent} cannot run unattended, so it cannot be allowed in plans",
         "agent_start_failed": "The {agent} server did not start: {error}",
         "agent_start_timeout": "The {agent} server did not answer within {timeout}: {error}",
+        "agent_terminal_unavailable": "Could not open the {agent} terminal. The session continues without it.",
         "agent_terminal_untrusted": "This session works in chat. The {agent} terminal cannot open because the folder is not marked as trusted.",
         "agent_unknown": "The engine has no agent {agent}",
         "agent_version_timeout": "{agent} did not answer in time: KoeCode waited {timeout} for its version. Try again in a moment",
@@ -1271,7 +1277,7 @@ public indirect enum CatalogText: Sendable, Equatable {
         "session_start_failed": "Could not start the session: {error}",
         "subscription_usage_warning": "{agent} has used {percent}% of its {window} limit; it resets at {resets_at}",
         "subscription_usage_warning_near": "{agent} is close to its {window} limit; it resets at {resets_at}",
-        "terminal_chat_only": "{agent} works in chat only",
+        "terminal_chat_only": "In this session, {agent} is only available in chat",
         "terminal_image_not_saved": "The engine couldn't save the pasted image",
         "terminal_image_refused": "The image can't be pasted: it must be a JPEG or PNG image that is not too large",
         "terminal_input_full": "Input queue full: the process is not reading what you type",
@@ -1327,6 +1333,7 @@ public indirect enum CatalogText: Sendable, Equatable {
         "agent_settings_not_unattended": [.init(name: "agent", kind: .string)],
         "agent_start_failed": [.init(name: "agent", kind: .string), .init(name: "error", kind: .string)],
         "agent_start_timeout": [.init(name: "agent", kind: .string), .init(name: "timeout", kind: .durationMs), .init(name: "error", kind: .string)],
+        "agent_terminal_unavailable": [.init(name: "agent", kind: .string)],
         "agent_terminal_untrusted": [.init(name: "agent", kind: .string)],
         "agent_unknown": [.init(name: "agent", kind: .string)],
         "agent_version_timeout": [.init(name: "agent", kind: .string), .init(name: "timeout", kind: .durationMs)],
@@ -1648,6 +1655,9 @@ public indirect enum CatalogText: Sendable, Equatable {
                   let argTimeout = t.argInt("timeout"),
                   let argError = t.argString("error") else { return nil }
             return .agentStartTimeout(agent: argAgent, timeout: argTimeout, error: argError)
+        case "agent_terminal_unavailable":
+            guard let argAgent = t.argString("agent") else { return nil }
+            return .agentTerminalUnavailable(agent: argAgent)
         case "agent_terminal_untrusted":
             guard let argAgent = t.argString("agent") else { return nil }
             return .agentTerminalUntrusted(agent: argAgent)
@@ -2295,6 +2305,7 @@ public indirect enum CatalogText: Sendable, Equatable {
         case .agentSettingsNotUnattended: return "agent_settings_not_unattended"
         case .agentStartFailed: return "agent_start_failed"
         case .agentStartTimeout: return "agent_start_timeout"
+        case .agentTerminalUnavailable: return "agent_terminal_unavailable"
         case .agentTerminalUntrusted: return "agent_terminal_untrusted"
         case .agentUnknown: return "agent_unknown"
         case .agentVersionTimeout: return "agent_version_timeout"

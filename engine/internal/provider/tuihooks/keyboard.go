@@ -38,12 +38,14 @@ import (
 //     must take the first key before the next).
 type Typing struct {
 	BracketedPaste bool
-	PieceBytes     int
-	Interval       time.Duration
-	SubmitDelay    time.Duration
-	RawModeWait    time.Duration
-	RawModePoll    time.Duration
-	ConfirmDelay   time.Duration
+	// DraftEnd moves the insertion point before appending a user paste.
+	DraftEnd     string
+	PieceBytes   int
+	Interval     time.Duration
+	SubmitDelay  time.Duration
+	RawModeWait  time.Duration
+	RawModePoll  time.Duration
+	ConfirmDelay time.Duration
 	// ClearGap paces the keys that empty an agent's input box and the
 	// reads of the box that follow each, for an agent whose box is read
 	// (Box).
@@ -58,6 +60,7 @@ type Typing struct {
 // DefaultTyping is the common timing, which each agent's provider says it
 // measured for its CLI.
 var DefaultTyping = Typing{
+	DraftEnd:     "\x1b[1;5F", // Ctrl+End
 	PieceBytes:   128,
 	Interval:     10 * time.Millisecond,
 	SubmitDelay:  150 * time.Millisecond,
@@ -105,6 +108,8 @@ var (
 // through Write, Erase and AfterEscape.
 type Box interface {
 	// ClientKeys observes client writes, including those held during typing.
+	// An empty notification invalidates ownership of leftovers immediately
+	// while an Escape is still ambiguous. Only confirmed keys carry bytes.
 	ClientKeys(data []byte)
 	// Prepare parks a user's draft until submission or rollback.
 	Prepare(ctx context.Context, p provider.PTY) (restore func() bool, err error)
@@ -261,11 +266,15 @@ type heldKeys struct {
 	// lastKey is when a client's keys last reached the PTY.
 	lastKey     time.Time
 	clientInput bool
+	submitted   bool // client input included in a paste awaiting its hook
+	stream      term.ClientKeys
 }
 
 type heldWrite struct {
-	data  []byte
-	write func([]byte) error
+	observe bool
+	keys    []byte
+	data    []byte
+	write   func([]byte) error
 }
 
 // maxHeldKeys bounds the keys held during one prompt; past it a client's
@@ -322,12 +331,17 @@ func (k *Keyboard) ClientTyped(data []byte, write func([]byte) error) error {
 			h.mu.Unlock()
 			return fmt.Errorf("tuihooks: too many keys typed while the engine types a prompt: %w", term.ErrInputFull)
 		}
-		h.keys = append(h.keys, heldWrite{data: bytes.Clone(data), write: write})
+		data = bytes.Clone(data)
+	}
+	keys := h.stream.Feed(data)
+	typed := len(keys) > 0
+	observe := typed || h.stream.LoneEscape()
+	if h.prompts > 0 {
+		h.keys = append(h.keys, heldWrite{data: data, keys: keys, observe: observe, write: write})
 		h.size += len(data)
 		h.mu.Unlock()
 		return nil
 	}
-	typed := !term.IsReport(data)
 	h.writing++
 	if typed {
 		h.typing++
@@ -335,8 +349,8 @@ func (k *Keyboard) ClientTyped(data []byte, write func([]byte) error) error {
 	h.mu.Unlock()
 	k.mu.Lock()
 	_ = k.AfterEscape(context.Background())
-	if typed && k.box != nil {
-		k.box.ClientKeys(data)
+	if observe && k.box != nil {
+		k.box.ClientKeys(keys)
 	}
 	err := write(data)
 	k.escaped(data)
@@ -381,10 +395,10 @@ func (k *Keyboard) releaseClients() {
 		h.mu.Unlock()
 		typed := false
 		for _, w := range keys {
-			typed = typed || !term.IsReport(w.data)
+			typed = typed || len(w.keys) > 0
 			_ = k.AfterEscape(context.Background())
-			if k.box != nil && !term.IsReport(w.data) {
-				k.box.ClientKeys(w.data)
+			if k.box != nil && w.observe {
+				k.box.ClientKeys(w.keys)
 			}
 			_ = w.write(w.data)
 			k.escaped(w.data)
@@ -403,13 +417,18 @@ func (k *Keyboard) releaseClients() {
 func (k *Keyboard) ClientInput() bool {
 	k.held.mu.Lock()
 	defer k.held.mu.Unlock()
-	return k.held.clientInput || k.held.typing > 0
+	return k.held.clientInput || k.held.submitted || k.held.typing > 0 || k.held.stream.Pending()
 }
 
 // InputAccepted marks a structured acknowledgement from the agent.
 func (k *Keyboard) InputAccepted() {
 	k.held.mu.Lock()
 	defer k.held.mu.Unlock()
+	if k.held.submitted {
+		// Keys that reached the PTY after Enter belong to the next draft.
+		k.held.submitted = false
+		return
+	}
 	k.held.clientInput = false
 }
 
@@ -465,8 +484,13 @@ func TypedKeys(text string) string {
 // part of it in the box (Box.Left, provider.PromptLeftError). A cancel meanwhile (StopTyping) stops
 // it before its Enter, erases what it typed and makes it
 // ErrStoppedByCancel.
-func (k *Keyboard) TypeText(ctx context.Context, text string, guarded bool) (err error) {
-	keys := TypedKeys(text)
+func (k *Keyboard) TypeText(ctx context.Context, text string, guarded bool) error {
+	return k.typePrompt(ctx, provider.Prompt{Text: text, NewTurn: guarded})
+}
+
+func (k *Keyboard) typePrompt(ctx context.Context, prompt provider.Prompt) (err error) {
+	guarded := prompt.NewTurn
+	keys := TypedKeys(prompt.Text)
 	if strings.TrimSpace(keys) == "" {
 		return ErrEmptyPrompt
 	}
@@ -495,7 +519,20 @@ func (k *Keyboard) TypeText(ctx context.Context, text string, guarded bool) (err
 			err = left.Err
 		}
 	}()
-	err = k.typeKeys(ctx, stopCtx, p, keys, guarded, &typed, &restore)
+	// Check again after taking the keyboard. Client writes may have
+	// reached the PTY since PasteEditor checked readiness.
+	const separator = " "
+	join := k.Typing.BracketedPaste && k.ClientInput()
+	if join && prompt.BindDraft == nil {
+		return provider.ErrInputInUse
+	}
+	if join {
+		// Record which draft this paste submits before more client keys
+		// can queue behind it. A failed send drops its binding.
+		prompt.BindDraft(separator)
+		keys = separator + keys
+	}
+	err = k.typeKeys(ctx, stopCtx, p, keys, guarded, join, &typed, &restore)
 	if !k.submitting(tp) {
 		// Stopped before its Enter: the box is left as it was found.
 		if typed != "" {
@@ -505,13 +542,28 @@ func (k *Keyboard) TypeText(ctx context.Context, text string, guarded bool) (err
 		}
 		return ErrStoppedByCancel
 	}
-	if err == nil && !guarded && (k.box != nil || k.Typing.BracketedPaste) && k.clientWaiting() {
+	protect := k.box != nil && !guarded || k.Typing.BracketedPaste && prompt.BindDraft == nil
+	if err == nil && protect && k.clientWaiting() {
 		if err = k.Erase(ctx, p, typed); err == nil {
 			return provider.ErrInputInUse
 		}
 	}
 	if err == nil {
+		if join {
+			// A hook can arrive before WriteWait returns.
+			k.held.mu.Lock()
+			k.held.submitted, k.held.clientInput = true, false
+			if k.held.stream.LoneEscape() && len(k.held.keys) == 0 {
+				k.held.stream = term.ClientKeys{}
+			}
+			k.held.mu.Unlock()
+		}
 		err = p.WriteWait(ctx, []byte(KeyEnter))
+		if err != nil && join {
+			k.held.mu.Lock()
+			k.held.submitted, k.held.clientInput = false, true
+			k.held.mu.Unlock()
+		}
 	}
 	if err != nil && !errors.Is(err, provider.ErrInputInUse) && typed != "" {
 		k.left(typed)
@@ -526,7 +578,7 @@ func (k *Keyboard) clientWaiting() bool {
 	k.held.mu.Lock()
 	defer k.held.mu.Unlock()
 	for _, w := range k.held.keys {
-		if !term.IsReport(w.data) {
+		if len(w.keys) > 0 {
 			return true
 		}
 	}
@@ -547,15 +599,10 @@ func (k *Keyboard) left(typed string) {
 // in pieces. typed is what of keys reached the PTY and is still in the
 // box. Its waits end on stopCtx, its writes on ctx, so typed is always
 // known. mu is held.
-func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys string, guarded bool, typed *string, restore *func() bool) error {
+func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys string, guarded, join bool, typed *string, restore *func() bool) error {
 	// The box shows what was typed before only once the agent read it.
 	if err := k.mayType(stopCtx, p); err != nil {
 		return err
-	}
-	// A client may have typed between PasteEditor.Type checking the
-	// editor and holdClients taking ownership of the keyboard.
-	if k.Typing.BracketedPaste && k.ClientInput() {
-		return provider.ErrInputInUse
 	}
 	if k.box != nil {
 		if err := k.box.Clear(stopCtx, p); err != nil {
@@ -596,6 +643,14 @@ func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys s
 		}
 		if err := k.mayType(stopCtx, p); err != nil {
 			return err
+		}
+		if i == 0 && join && k.Typing.DraftEnd != "" {
+			if err := p.WriteWait(ctx, []byte(k.Typing.DraftEnd)); err != nil {
+				return err
+			}
+			if err := k.mayType(stopCtx, p); err != nil {
+				return err
+			}
 		}
 		wire := piece
 		if k.Typing.BracketedPaste {

@@ -300,6 +300,20 @@ final class EngineSessionTranslatorTests: XCTestCase {
                        [.processingFinished, .agentSessionEnded(reason: nil)])
     }
 
+    @MainActor
+    func testTerminalFallbackIsAnAppNotice() {
+        var t = EngineSessionTranslator(appSessionId: Self.appId)
+        let text = TextType(code: "agent_terminal_unavailable", args: ["agent": .string("GitHub Copilot CLI")],
+                            text: "Could not open the GitHub Copilot CLI terminal. The session continues without it.")
+        let item = Self.item("fallback", kind: .error, error: ChatError(message: text))
+        let events = types(t.apply(chatItem: item))
+        guard case .peerMessage(let notice)? = events.first else { return XCTFail("Expected an app notice") }
+        XCTAssertEqual(notice.peerName, L10n.appName)
+        XCTAssertEqual(notice.text, EngineText.display(text))
+        XCTAssertEqual(types(t.apply(chatItem: item)), [])
+        XCTAssertEqual(HostSessionFeed.messages(for: [item]).first?.text, notice.text)
+    }
+
     func testAnErrorItemIsTheAnswer() {
         var t = EngineSessionTranslator(appSessionId: Self.appId)
         let text = TextType(code: "not_a_known_code_for_tests", text: "rate limited")

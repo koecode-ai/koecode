@@ -49,6 +49,7 @@ const (
 	CodeAgentSettingsNotUnattended            = "agent_settings_not_unattended"
 	CodeAgentStartFailed                      = "agent_start_failed"
 	CodeAgentStartTimeout                     = "agent_start_timeout"
+	CodeAgentTerminalUnavailable              = "agent_terminal_unavailable"
 	CodeAgentTerminalUntrusted                = "agent_terminal_untrusted"
 	CodeAgentUnknown                          = "agent_unknown"
 	CodeAgentVersionTimeout                   = "agent_version_timeout"
@@ -768,6 +769,21 @@ func AgentStartTimeout(agent string, timeout time.Duration, error string) koewir
 			"error":   error,
 		},
 		Text: "The " + agent + " server did not answer within " + durationText(timeout.Milliseconds()) + ": " + error,
+	}
+}
+
+// AgentTerminalUnavailable is the text agent_terminal_unavailable:
+//
+//	Could not open the {agent} terminal. The session continues without it.
+//
+// It may go in ChatError.message.
+func AgentTerminalUnavailable(agent string) koewire.Text {
+	return koewire.Text{
+		Code: CodeAgentTerminalUnavailable,
+		Args: map[string]any{
+			"agent": agent,
+		},
+		Text: "Could not open the " + agent + " terminal. The session continues without it.",
 	}
 }
 
@@ -3405,7 +3421,7 @@ func SubscriptionUsageWarningNear(agent string, window koewire.Text, resetsAt ti
 
 // TerminalChatOnly is the text terminal_chat_only:
 //
-//	{agent} works in chat only
+//	In this session, {agent} is only available in chat
 //
 // It may go in RpcError.detail.
 func TerminalChatOnly(agent string) koewire.Text {
@@ -3414,7 +3430,7 @@ func TerminalChatOnly(agent string) koewire.Text {
 		Args: map[string]any{
 			"agent": agent,
 		},
-		Text: agent + " works in chat only",
+		Text: "In this session, " + agent + " is only available in chat",
 	}
 }
 

@@ -36,7 +36,7 @@
   "chat_message_hint": "Escribe al agente",
   "chat_no_older": "Este es el principio de la conversación",
   "chat_only": "Solo chat",
-  "chat_only_help": "Este agente no tiene terminal: se usa desde el chat.",
+  "chat_only_help": "Esta sesión no tiene terminal. Usa el chat.",
   "chat_page_position": "Sesión {position} de {total}",
   "chat_peer_background_task": "Una tarea en segundo plano",
   "chat_peer_from": "Mensaje de",

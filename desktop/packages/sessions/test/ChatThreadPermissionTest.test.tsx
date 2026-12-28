@@ -164,7 +164,7 @@ describe("ChatThreadPermissionTest, the card", () => {
       KoeWire.upsert(web(3, { activity: "working" })),
     );
     expect(cardsOf(chat())).toEqual([]);
-    expect(textsOf(one(chat(), '[data-step="x1"]'), ".koe-thread-answer")).toEqual(["Permitir siempre"]);
+    expect(textsOf(one(chat(), '[data-step="x1"]'), ".koe-thread-answer")).toEqual([es("always")]);
   });
 
   it("a request without an entry nor options is placed by the rule where its call is, with Permitir, Siempre and Rechazar; a button sends the option of its kind", async () => {

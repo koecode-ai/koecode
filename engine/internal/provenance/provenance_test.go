@@ -323,3 +323,35 @@ func TestLabel(t *testing.T) {
 		t.Errorf("label of %d characters = %q", MaxLabel+1, got)
 	}
 }
+
+func TestDraftSubmission(t *testing.T) {
+	r := New(time.Minute)
+	app := r.Record("s", "hello", Entry{Origin: Plan("p")})
+	user := r.Record("s", "hello", Entry{Origin: Device("d", "phone"), Voice: true, MessageID: "m"})
+	if _, ok := r.Consume("s", "draft hello"); ok {
+		t.Fatal("unbound suffix matched")
+	}
+	r.BindDraft("s", user.ID, " ")
+	exact := r.Record("s", "draft hello", Entry{})
+	if got, ok := r.Consume("s", "draft hello"); !ok || got.ID != exact.ID {
+		t.Fatal("suffix displaced exact match")
+	}
+	for _, other := range []string{"drafthello", "draft hello again"} {
+		if _, ok := r.Consume("s", other); ok {
+			t.Fatalf("matched %q", other)
+		}
+	}
+	h := Host{Registry: r}
+	if pc := h.PromptSubmitted("s", "draft hello"); pc.MessageID != "m" || !pc.Voice {
+		t.Fatal(pc)
+	}
+	if got, ok := r.Consume("s", "hello"); !ok || got.ID != app.ID {
+		t.Fatal("lost unrelated entry")
+	}
+	failed := r.Record("s", "again", Entry{Origin: Local("cli", "cli")})
+	r.BindDraft("s", failed.ID, " ")
+	r.Drop(failed)
+	if r.Len("s") != 0 {
+		t.Fatal("failed paste still registered")
+	}
+}

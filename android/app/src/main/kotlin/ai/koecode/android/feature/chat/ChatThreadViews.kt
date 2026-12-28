@@ -322,16 +322,18 @@ private fun StepLine(row: ThreadStepRow, open: Boolean, actions: ThreadActions, 
             if (row is ThreadGroupRow) {
                 val spoken = listOfNotNull(verb, row.detail?.text()).joinToString(" ")
                 val label = buildAnnotatedString {
-                    row.parts.forEachIndexed { index, part ->
+                    if (actions.usesACPToolTitles) append(row.acpTitle)
+                    else row.parts.forEachIndexed { index, part ->
                         if (index > 0) append(" · ")
                         append(part.name)
                         val value = part.value.text()
-                        if (!actions.usesACPToolTitles && value != part.name) {
+                        if (value != part.name) {
                             withStyle(SpanStyle(color = colors.onSurfaceVariant)) { append(" $value") }
                         }
                     }
                 }
                 Text(label, Modifier.clearAndSetSemantics { contentDescription = spoken },
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
             } else {
                 name?.let {

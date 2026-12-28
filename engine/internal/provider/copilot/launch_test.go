@@ -113,9 +113,11 @@ func TestCopilotLaunchOfEachMode(t *testing.T) {
 				t.Fatal(err)
 			}
 			r.Run(t, spec.Path, spec.Args, spec.Dir, spec.Env)
-			want := []string{r.Exe, "--no-auto-update", "--no-ask-user", "--plugin-dir", dir, "--session-id", "new"}
+			want := []string{r.Exe, "--no-ask-user", "--plugin-dir", dir}
 			if resume != "" {
-				want = append(want[:5], "--resume", resume)
+				want = append(want, "--resume", resume)
+			} else {
+				want = append(want, "--session-id", "new")
 			}
 			want = append(want, c.flags...)
 			if got := r.Result(t, true).Argv; !slices.Equal(got, want) {

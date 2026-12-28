@@ -9,6 +9,15 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 
 import ai.koecode.android.R
 import ai.koecode.connection.engine.PairingLink
+import android.util.Size
+import androidx.camera.core.Camera
+import androidx.camera.core.FocusMeteringAction
+import androidx.camera.core.MeteringPointFactory
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -90,6 +99,26 @@ internal fun CameraDenied(retry: Boolean, action: () -> Unit, paste: () -> Unit)
         if (retry) R.string.pairing_camera_allow else R.string.open_settings, action, R.string.welcome_connect_paste, paste)
 }
 
+internal fun qrAnalysis() = ImageAnalysis.Builder()
+    .setResolutionSelector(
+        ResolutionSelector.Builder()
+            .setAspectRatioStrategy(AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY)
+            .setResolutionStrategy(
+                ResolutionStrategy(Size(1280, 720), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)
+            )
+            .build()
+    )
+    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+    .build()
+
+internal fun Modifier.tapToFocus(factory: MeteringPointFactory, focus: (FocusMeteringAction) -> Unit) =
+    pointerInput(factory, focus) {
+        detectTapGestures { tap ->
+            val point = factory.createPoint(tap.x, tap.y)
+            focus(FocusMeteringAction.Builder(point, FocusMeteringAction.FLAG_AF).build())
+        }
+    }
+
 @Composable
 private fun CameraPreview(onLink: (String) -> Unit) {
     val context = LocalContext.current
@@ -97,13 +126,12 @@ private fun CameraPreview(onLink: (String) -> Unit) {
     val currentOnLink by rememberUpdatedState(onLink)
     val previewView = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
 
+    var camera by remember { mutableStateOf<Camera?>(null) }
     DisposableEffect(lifecycleOwner) {
         val executor = Executors.newSingleThreadExecutor()
         val reader = BarcodeReader().apply { options.formats = setOf(BarcodeReader.Format.QR_CODE) }
         val found = AtomicBoolean(false)
-        val analysis = ImageAnalysis.Builder()
-            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-            .build()
+        val analysis = qrAnalysis()
             .also {
                 it.setAnalyzer(executor) { image ->
                     image.use { frame ->
@@ -128,12 +156,13 @@ private fun CameraPreview(onLink: (String) -> Unit) {
             provider = cameras
             runCatching {
                 cameras.unbindAll()
-                cameras.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+                camera = cameras.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
             }
         }, ContextCompat.getMainExecutor(context))
 
         onDispose {
             disposed = true
+            camera = null
             provider?.unbind(preview, analysis)
             analysis.clearAnalyzer()
             executor.shutdown()
@@ -145,6 +174,11 @@ private fun CameraPreview(onLink: (String) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(16.dp)),
+            .clip(RoundedCornerShape(16.dp))
+            .tapToFocus(previewView.meteringPointFactory) { action ->
+                camera?.let {
+                    if (it.cameraInfo.isFocusMeteringSupported(action)) it.cameraControl.startFocusAndMetering(action)
+                }
+            },
     )
 }

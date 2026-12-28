@@ -182,15 +182,19 @@ export const CHAT_BAR_SCREENS: readonly ScreenEntry[] = [
       await voice(ctx, { state: VoiceState.Capturing, level: 0.7, partial: HEARD }, '.koe-chat-list .koe-voice-provisional[data-provisional="speaking"]');
     },
   },
-  // Before the first word the bubble shows the microphone level.
-  {
-    name: "chat-bar-voice-no-words",
+  // Parakeet returns only the final transcript.
+  ...([VoiceState.Capturing, VoiceState.Transcribing] as const).map((state) => ({
+    name: state === VoiceState.Capturing ? "chat-bar-voice-no-words" : "chat-bar-voice-decoding-no-words",
     sample: idle,
-    open: async (ctx) => {
+    open: async (ctx: ScreenContext) => {
       await chat(ctx);
-      await voice(ctx, { state: VoiceState.Capturing, level: 0.7 }, ".koe-chat-list .koe-voice-provisional .koe-voice-meter");
+      const capturing = state === VoiceState.Capturing;
+      await voice(ctx, {
+        state, level: capturing ? 0.7 : 0,
+        recognizer: { recognizer: "parakeet", resolution: { kind: "Use", recognizer: "parakeet", isFallback: false } },
+      }, `[data-tone="${capturing ? "hearing" : "busy"}"]`);
     },
-  },
+  })),
   // Voice, the user speaking with «Mostrar la transcripción mientras hablo» off: no provisional message, only voice's row.
   {
     name: "chat-bar-voice-no-transcript",

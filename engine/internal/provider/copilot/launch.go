@@ -77,7 +77,7 @@ func launch(in tuihooks.LaunchInput) (term.Spec, error) {
 	if exe == "" {
 		exe = "copilot"
 	}
-	args := []string{exe, "--no-auto-update", "--no-ask-user", "--plugin-dir", dir}
+	args := []string{exe, "--no-ask-user", "--plugin-dir", dir}
 	if in.Resume != "" {
 		args = append(args, "--resume", in.Resume)
 	} else {

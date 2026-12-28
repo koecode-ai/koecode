@@ -27,6 +27,7 @@ func UserCommand(shell string, argv []string, after AfterProfile) Spec {
 	}
 	spec := LoginShell(shell, after.prelude()+"exec "+strings.Join(quoted, " "))
 	spec.user = &after
+	spec.userArgs = argv
 	if len(argv) > 0 {
 		spec.Program = argv[0]
 	}

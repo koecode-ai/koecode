@@ -119,6 +119,7 @@ internal fun EngineTextTemplate.Companion.of(text: CatalogText): EngineTextTempl
     is CatalogText.AgentConversationUnknown -> EngineTextTemplate(R.string.engine_text_agent_conversation_unknown, Plain(text.agent))
     is CatalogText.AgentServerDisconnected -> EngineTextTemplate(R.string.engine_text_agent_server_disconnected, Plain(text.agent))
     is CatalogText.AgentServerExited -> EngineTextTemplate(R.string.engine_text_agent_server_exited, Plain(text.agent), Number(text.exitCode))
+    is CatalogText.AgentTerminalUnavailable -> EngineTextTemplate(R.string.engine_text_agent_terminal_unavailable, Plain(text.agent))
     is CatalogText.AgentTerminalUntrusted -> EngineTextTemplate(R.string.engine_text_agent_terminal_untrusted, Plain(text.agent))
     is CatalogText.AgentStartFailed -> EngineTextTemplate(R.string.engine_text_agent_start_failed, Plain(text.agent), Plain(text.error))
     is CatalogText.AgentStartTimeout -> EngineTextTemplate(R.string.engine_text_agent_start_timeout, Plain(text.agent), Duration(text.timeout), Plain(text.error))

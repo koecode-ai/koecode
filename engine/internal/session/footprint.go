@@ -77,7 +77,7 @@ var (
 // authority (TurnOpening.ByUser) is still the device's alone. Koe and the
 // sessions never deliver a prompt of origin local.
 func FootprintUserOrigin(o provenance.Origin) bool {
-	return o.Kind == provenance.KindDevice || o.Kind == provenance.KindLocal
+	return provenance.FromClient(o)
 }
 
 // KoeFootprint is the session's footprint: nil when it has none or is

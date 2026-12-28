@@ -188,13 +188,13 @@ public enum ThreadFormat {
 }
 
 /// The answer an answered permission shows in gray at the end of its step: the option chosen by
-/// its name (the agent's, else the app's for its kind), else the button its outcome stands for.
+/// its kind (the agent's name for an unknown kind), else the button its outcome stands for.
 /// Nil when the request closed without an answer the engine knows.
 public enum ThreadPermissionAnswer {
     public static func text(of permission: ThreadPermission) -> String? {
         if let optionId = permission.optionId,
            let choice = permission.options?.first(where: { $0.optionId == optionId }) {
-            return PermissionCard.title(of: choice)
+            return PermissionCard.title(of: choice, answered: true)
         }
         switch permission.outcome {
         case .allowed?: return L10n.allow
@@ -285,6 +285,7 @@ public struct ThreadGroupRow: Equatable {
         let object: String
     }
     let parts: [Part]
+    let acpTitle: String
     /// «Leyó 3 archivos», or «Buscó «X»» without reads.
     public let title: String
     /// «y buscó «X»» after the reads; nil without searches or without reads.
@@ -299,6 +300,9 @@ public struct ThreadGroupRow: Equatable {
         let reads = group.reads
         let searches = group.searches
         let query: String? = searches.count == 1 ? ThreadFormat.subject(of: searches[0]) : nil
+        acpTitle = group.calls.map { call in
+            ThreadFormat.path(of: call).map { ThreadFormat.fileName($0) } ?? ThreadFormat.subject(of: call)
+        }.joined(separator: " · ")
         let byName = Dictionary(grouping: group.calls) { $0.type.toolName ?? "" }
         var seen = Set<String>()
         parts = group.calls.compactMap { call in

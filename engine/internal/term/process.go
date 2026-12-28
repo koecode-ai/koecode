@@ -101,6 +101,8 @@ type Spec struct {
 	// user's environment and then these. On Unix the login shell gives it
 	// (they are in its line); on Windows the start does (prepareSpec).
 	user *AfterProfile
+	// Original words before shell quoting, for redacting startup diagnostics.
+	userArgs []string
 	// Program is the program UserCommand runs through the login shell
 	// (Path is then the shell), "" for any other spec: testguard checks it
 	// when the spec starts.

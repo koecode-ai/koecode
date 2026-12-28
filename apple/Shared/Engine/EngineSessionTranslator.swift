@@ -341,6 +341,10 @@ nonisolated struct EngineSessionTranslator {
             }
 
         case .error:
+            if let notice = Self.terminalNotice(item) {
+                if shownPeers.insert(item.id).inserted { types.append(.peerMessage(message: notice)) }
+                break
+            }
             // As a failed turn of the app's session (StopFailure): the error is the answer.
             if let message = item.error?.message {
                 let text = EngineText.display(message)
@@ -364,6 +368,12 @@ nonisolated struct EngineSessionTranslator {
     }
 
     // MARK: Chat items as the app's models (live and in the history)
+
+    static func terminalNotice(_ item: ChatItem) -> PeerMessageInfo? {
+        guard let message = item.error?.message, message.code == "agent_terminal_unavailable" else { return nil }
+        return PeerMessageInfo(id: item.id, peerName: L10n.appName, isOutgoing: false,
+                               text: EngineText.display(message), isSubagent: false, isKoe: false)
+    }
 
     /// The message of a `peer` item. Who sent it comes from its `peer_kind`, never from its
     /// text: an internal message of the engine (`app`) is KoeCode's, not the user's.

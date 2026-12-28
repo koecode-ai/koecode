@@ -458,6 +458,11 @@ internal fun ChatError.shown(texts: EngineTextRenderer): String = texts.render(m
 /** An error of the agent. */
 @Composable
 internal fun ErrorItem(entry: ChatEntry.Error, modifier: Modifier) {
+    if (entry.error.message.code == "agent_terminal_unavailable") {
+        val peer = ai.koecode.koewire.ChatPeer(entry.id, entry.error.shown(engineTextRenderer()), false, ai.koecode.koewire.ChatPeerKind.App)
+        AppNotice(entry.id, peer, modifier)
+        return
+    }
     EntryBox(modifier, color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer) {
         Row(modifier = Modifier.semantics(mergeDescendants = true) {}.padding(horizontal = 12.dp, vertical = 8.dp)) {
             Icon(Icons.Filled.Warning, contentDescription = stringResource(R.string.chat_error), modifier = Modifier.size(18.dp))

@@ -100,7 +100,7 @@ type Options struct {
 	// (Catalog.Terminal), when it is interactive; nil, or false, opens it
 	// over ACP.
 	Terminal func(ctx context.Context, id string) (TerminalChoice, bool)
-	// TerminalFailed gets the reason a start in agent id's terminal failed
+	// TerminalFailed gets the reason a start in agent id's terminal timed out
 	// (Catalog.TerminalFailed), when the engine opens the session again
 	// over ACP (SessionConfig.StartFallback). Nil drops it.
 	TerminalFailed func(ctx context.Context, id string, reason koewire.Text)
