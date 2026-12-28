@@ -189,7 +189,8 @@ jobs:
           disable-animations: true
           # An action's step does not take the workflow's defaults.run.working-directory.
           working-directory: android
-          script: ./gradlew --console=plain -Pkoewire.buildDir="$KOECODE_BUILD_DIR/koewire" connectedDebugAndroidTest "${FIRST_ENGINE_ARG:?}" "${SECOND_ENGINE_ARG:?}"
+          # The device's whole log goes with the reports: when the app dies, they only hold the last exception.
+          script: adb logcat -b main,system,crash -v threadtime > "$RUNNER_TEMP/logcat.txt" 2>&1 & ./gradlew --console=plain -Pkoewire.buildDir="$KOECODE_BUILD_DIR/koewire" connectedDebugAndroidTest "${FIRST_ENGINE_ARG:?}" "${SECOND_ENGINE_ARG:?}"
 
       - name: Stop the demo engines
         if: always() && env.FAKE_HOSTS_PID != ''
@@ -203,5 +204,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: smoke-test-reports
-          path: ${{ env.KOECODE_BUILD_DIR }}/app/reports/androidTests/
+          path: |
+            ${{ env.KOECODE_BUILD_DIR }}/app/reports/androidTests/
+            ${{ runner.temp }}/logcat.txt
           if-no-files-found: ignore
