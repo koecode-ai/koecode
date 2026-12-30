@@ -606,8 +606,11 @@ export class VoiceCoordinator implements VoiceModeControls {
    */
   private withHelp(error: VoiceError): VoiceError {
     if (error.kind !== "message" || error.help !== undefined) return error;
-    const { describe } = this.options.phrases;
-    const denied = [describe(VoiceAudioFailure.CaptureRefused(MIC_PERMISSION_DENIED)), describe(VoiceAudioFailure.Route(AudioRouteFailureMessage.MicPermissionRevoked))];
+    const { phrases } = this.options;
+    const denied = [
+      phrases.describe(VoiceAudioFailure.CaptureRefused(MIC_PERMISSION_DENIED)),
+      phrases.describe(VoiceAudioFailure.Route(AudioRouteFailureMessage.MicPermissionRevoked)),
+    ];
     return denied.includes(error.text) ? VoiceError.message(error.text, "microphonePrivacy") : error;
   }
 

@@ -3,6 +3,7 @@
 
 import SwiftUI
 import UIKit
+import WebKit
 import XCTest
 @testable import iOS
 
@@ -22,6 +23,105 @@ final class ChatFollowTests: XCTestCase {
         window?.endEditing(true)
         window?.isHidden = true
         window = nil
+    }
+
+    func testPhonePageOrder() {
+        let a = UUID(), b = UUID(), c = UUID(), d = UUID()
+        var order = PhoneSessionOrder()
+        func pages(_ active: [UUID]) -> [UUID] { order.pages(active) { $0.uuidString } }
+        XCTAssertEqual(pages([a, b, c]), [a, b, c])
+        order.record(a.uuidString)
+        order.record(b.uuidString)
+        XCTAssertEqual(pages([a, b, c]), [c, a, b])
+        order.record(a.uuidString)
+        XCTAssertEqual(pages([a, b, c]), [c, b, a])
+        XCTAssertEqual(pages([b, c]), [c, b])
+        XCTAssertEqual(pages([b, c, d]), [c, d, b])
+    }
+
+    func testPhonePageOrderKeepsSessionsWithTheSameKey() {
+        let a = UUID(), b = UUID(), c = UUID()
+        var order = PhoneSessionOrder()
+        func pages() -> [UUID] { order.pages([a, b, c]) { $0 == b ? "other" : "shared" } }
+        XCTAssertEqual(pages(), [a, b, c])
+        order.record("shared")
+        XCTAssertEqual(pages(), [b, a, c])
+    }
+
+    func testSwipeAcrossProjectsAndSend() async throws {
+        let detach = try AccessibilityProbe.attachAssistiveApp()
+        defer { detach() }
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: "recentPhoneSessions")
+        let filter = defaults.object(forKey: "sessionListFilter")
+        defer {
+            defaults.set(saved, forKey: "recentPhoneSessions")
+            defaults.set(filter, forKey: "sessionListFilter")
+        }
+        defaults.removeObject(forKey: "recentPhoneSessions")
+        defaults.set(SharedSessionListFilter.projects.rawValue, forKey: "sessionListFilter")
+        let api = DemoContent.Ids.recipesApi, shop = DemoContent.Ids.shop
+        var selections: [UUID?] = []
+        let host = try await show([], initial: shop) { selections.append($0) }
+        func visiblePage(_ index: Int, of count: Int) throws -> UIScrollView {
+            let pager = try XCTUnwrap(views(UIScrollView.self).first { $0.contentSize.width > 2 * self.window.bounds.width })
+            XCTAssertEqual(pager.contentSize.width, CGFloat(count) * pager.bounds.width, accuracy: 1)
+            XCTAssertEqual(pager.contentOffset.x, CGFloat(index) * pager.bounds.width, accuracy: 1)
+            let input = try XCTUnwrap(field)
+            let frame = input.convert(input.bounds, to: window)
+            XCTAssertTrue(window.bounds.contains(CGPoint(x: frame.midX, y: frame.midY)))
+            return pager
+        }
+        // Cold mount on the third page. Removing and restoring a page to its left moves its index.
+        _ = try visiblePage(2, of: 5)
+        for running in [false, true] {
+            state.updateSession(session) { $0.isRunning = running }
+            try await settled()
+            _ = try visiblePage(running ? 2 : 1, of: running ? 5 : 4)
+        }
+        XCTAssertEqual(selections, [shop])
+        host.userWantsSessionList = true
+        for name in [DemoText.Names.recipes, DemoText.Names.recipesApi] {
+            func row() -> NSObject? {
+                AccessibilityProbe.elements(window).first {
+                    $0.accessibilityTraits.contains(.button) && $0.accessibilityLabel?.contains(name) == true
+                }
+            }
+            try await waitUntil(name) { row() != nil && self.field == nil }
+            XCTAssertTrue(try XCTUnwrap(row()).accessibilityActivate())
+        }
+        try await waitUntil("project chat") { self.state.activeSessionId == api && self.field != nil }
+        try await settled()
+        let pager = try visiblePage(1, of: 5)
+        XCTAssertEqual(selections, [shop, api])
+        let width = pager.bounds.width
+        func swipe(_ step: CGFloat, to id: UUID) async throws {
+            pager.delegate?.scrollViewWillBeginDragging?(pager)
+            pager.setContentOffset(CGPoint(x: pager.contentOffset.x + step * width, y: 0), animated: false)
+            pager.delegate?.scrollViewDidEndDragging?(pager, willDecelerate: false)
+            try await waitUntil("swipe to \(id)") { self.state.activeSessionId == id }
+            try await settled()
+        }
+        func sendAndStay(_ id: UUID) async throws {
+            let before = selections
+            let input = try XCTUnwrap(field)
+            XCTAssertNotNil(host.sendPrompt("Hello", isVoice: false))
+            try await settled()
+            XCTAssertEqual(state.activeSessionId, id)
+            XCTAssertTrue(input === field)
+            XCTAssertEqual(selections, before)
+            _ = try visiblePage(4, of: 5)
+        }
+        try await swipe(1, to: shop)
+        try await swipe(-1, to: api)
+        try await sendAndStay(api)
+        try await swipe(-1, to: DemoContent.Ids.koe)
+        try await swipe(-1, to: DemoContent.Ids.travel)
+        try await swipe(-1, to: shop)
+        try await sendAndStay(shop)
+        try await swipe(-1, to: api)
+        try await sendAndStay(api)
+        try await swipe(-1, to: shop)
     }
 
     func testNewSessionFromProjectTitle() async throws {
@@ -103,6 +203,49 @@ final class ChatFollowTests: XCTestCase {
         try await waitUntil("the process preview appears over the active session") {
             self.state.pendingLinkPreview == nil && !self.views(PreviewWebView.self).isEmpty
         }
+    }
+
+    func testChatLinkLeavesAgentPreviewAlone() async throws {
+        let host = try await show(ChatConversation.rows(2))
+        let page = try XCTUnwrap(URL(string: "http://localhost:38471/agent"))
+        state.updateSession(session) { $0.webViewURL = page }
+        let agent = state.observedSession(for: session).preview(on: host)
+        agent.state.requestedURL = page
+        let link = try XCTUnwrap(URL(string: "http://localhost:38471/link"))
+        EngineLinkOpener.action(engine: host, appState: state)(link)
+        try await waitUntil("chat link visible") {
+            self.state.pendingLinkPreview == nil && !self.views(PreviewWebView.self).isEmpty
+        }
+        let visible = try XCTUnwrap(views(PreviewWebView.self).first)
+        XCTAssertFalse(visible === agent.view)
+        XCTAssertEqual(agent.state.requestedURL, page)
+        XCTAssertNil(WebViewRegistry.shared.state(for: session))
+    }
+
+    func testAgentNavigationKeepsTheVisibleScreen() async throws {
+        try await show(ChatConversation.rows(2))
+        let sinks = IOSDeviceSinks(appState: state, endVoice: { _ in false })
+        let rpc = HostDeviceRPCs(offersLoopbackTunnel: nil, setWebView: { _, _ in }, selectSession: { _ in })
+        rpc.sinks = sinks
+        func page(_ title: String) throws -> EngineDeviceURL {
+            let url = try XCTUnwrap(URL(string: "data:text/html,%3Ctitle%3E\(title)%3C/title%3E"))
+            return EngineDeviceURL(raw: url.absoluteString, url: url)
+        }
+        _ = try await rpc.openWebview(sessionId: session, url: page("First"), title: nil, presentation: nil)
+        try await waitUntil("first document") { self.views(PreviewWebView.self).first?.title == "First" }
+        let web = try XCTUnwrap(views(PreviewWebView.self).first)
+        var responder: UIResponder? = web
+        while let current = responder, !(current is UINavigationController) { responder = current.next }
+        let stack = try XCTUnwrap(responder as? UINavigationController)
+        try await waitUntil("first push finished") { stack.transitionCoordinator == nil }
+        let screen = try XCTUnwrap(stack.topViewController)
+        _ = try await rpc.navigateWebview(sessionId: session, url: page("Second"), navAction: nil)
+        try await waitUntil("second document") {
+            self.state.pendingWebView == nil && self.views(PreviewWebView.self).first?.title == "Second"
+                && stack.transitionCoordinator == nil
+        }
+        XCTAssertTrue(stack.topViewController === screen)
+        XCTAssertTrue(views(PreviewWebView.self).first === web)
     }
 
     func testAnAnswerGrowsAboveTheKeyboard() async throws {
@@ -421,7 +564,8 @@ final class ChatFollowTests: XCTestCase {
 
     /// The app's window on the demo's open session with `messages`, its chat shown.
     @discardableResult
-    private func show(_ messages: [ChatMessage], regular: Bool = false) async throws -> HostConnection {
+    private func show(_ messages: [ChatMessage], regular: Bool = false, initial: UUID = DemoContent.Ids.recipes,
+                      selected: ((UUID?) -> Void)? = nil) async throws -> HostConnection {
         let app = AppServices()
         Self.kept.append(app)
         let services = app.ios
@@ -431,8 +575,15 @@ final class ChatFollowTests: XCTestCase {
         _ = services.macRegistry.add(mac)
         addTeardownBlock { @MainActor in services.macRegistry.forget(id: mac.id) }
         DemoContent.fill(state, recipesWorking: false, messages: messages)
-        state.activeSessionId = session
-        state.observedSession(for: session).chooseAgentTerminal(false)
+        if let selected {
+            let changed = state.onActiveSessionChanged
+            state.onActiveSessionChanged = { old, new in
+                selected(new)
+                changed?(old, new)
+            }
+        }
+        state.activeSessionId = initial
+        state.observedSession(for: initial).chooseAgentTerminal(false)
         let identity = try ScreenshotDemo.makeCertificateService().identityCreatingIfAbsent(commonName: "KoeCode test", hasPairings: false)
         let host = HostConnection(configuration: .init(primary: EngineTCPEndpoint(host: "127.0.0.1", port: 1),
                                                        identity: EngineDeviceIdentity(identity), trust: .pinned(Data()),

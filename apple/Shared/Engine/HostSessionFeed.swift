@@ -244,6 +244,11 @@ final class HostSessionFeed {
             var translator = translators[id] ?? EngineSessionTranslator(appSessionId: id)
             if translator.session == session { continue }
             if let old = translator.session {
+                #if os(iOS)
+                // Only a transition between engine records confirms a close. The app snapshot
+                // can already contain a local open that the engine has not received yet.
+                if old.webView != nil && session.webView == nil { appState?.observedSession(for: id).webPreview = nil }
+                #endif
                 // A restarted engine numbers revisions again.
                 events += session.rev <= old.rev ? translator.reload(session: session) : translator.apply(session: session)
             } else {
@@ -781,6 +786,7 @@ final class HostSessionFeed {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || !images.isEmpty else { return nil }
         if appState?.containsMessage(id: messageId, for: sessionId) == true { return messageId }
+        appState?.onUserInteraction?(sessionId)
         dispatcher?.voiceFSMAdapter?.trackVoicePrompt(isVoice ? messageId : nil, in: sessionId)
         outbox.appState = appState
         let entry = outbox.entry(trimmed, messageId: messageId, sessionId: sessionId, isVoice: isVoice,
@@ -804,6 +810,7 @@ final class HostSessionFeed {
         guard let appState,
               let prompt = appState.messages(for: sessionId).first(where: { $0.id == messageId && $0.type == .user }),
               prompt.status == .failed else { return false }
+        appState.onUserInteraction?(sessionId)
         outbox.appState = appState
         let entry = outbox.entry(prompt.text, messageId: messageId, sessionId: sessionId, isVoice: false, images: prompt.pendingImages.map(\.image))
         guard isAuthenticated else {
@@ -1073,6 +1080,7 @@ final class HostSessionFeed {
     private func perform(_ call: EngineSessionCommands.Call, _ kind: EngineActionKind?, answering requestId: String? = nil,
                          in sessionId: UUID,
                          onSuccess: (@MainActor () -> Void)? = nil) {
+        if requestId != nil { appState?.onUserInteraction?(sessionId) }
         let client = client
         Task { @MainActor [weak self] in
             do {

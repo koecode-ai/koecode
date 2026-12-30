@@ -139,11 +139,9 @@ Los proyectos y las sesiones de cada motor salen juntos en la barra lateral, agr
 
 ## Pasar de una sesión a otra en el iPhone
 
-Dentro de una sesión, desliza a los lados. El deslizamiento recorre la lista de la que vienes:
+Desliza a los lados dentro de una sesión para recorrer todas las sesiones abiertas, aunque sean de otros proyectos. La más reciente queda a la derecha. Desliza el dedo hacia la derecha para volver a la anterior.
 
-- desde un proyecto, sus sesiones abiertas, con la principal primero;
-- desde **Lo que te espera**, sus sesiones: la que contestas sigue ahí mientras estás en ella y sale al pasar a otra, y las que empiezan a esperarte se añaden al final;
-- desde **Activas**, todas las abiertas, en su orden.
+Cuando envías un mensaje por escrito o por voz, respondes a una pregunta o contestas a una solicitud de permiso en este iPhone, esa sesión pasa al extremo derecho. Si solo miras o pasas de largo, el orden se mantiene. Las sesiones en las que aún no has hecho nada desde este iPhone quedan a la izquierda, en el orden de **Activas**.
 :::
 
 ## Pasar la voz de un dispositivo a otro

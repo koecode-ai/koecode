@@ -278,7 +278,7 @@ struct iPadContentView: View {
         .sheet(item: $linkPreview) { request in
             let engine = request.engineId.flatMap { services.activeHost.connections[$0] } ?? sessionHost
             // Registered for no session: the agent's web view tools act on the session's panel.
-            WebPreviewScreen(url: request.url, sessionId: nil, engine: engine)
+            WebPreviewScreen(url: request.url, sessionId: nil, engine: engine, preview: SessionWebPreview(engine: engine))
                 .presentationSizing(.page)
         }
         // «Abrir en Archivos» of the chat: the session's Files panel, as a tap on its tab does;

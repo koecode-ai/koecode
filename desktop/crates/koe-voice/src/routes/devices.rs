@@ -182,8 +182,7 @@ impl DeviceSnapshot {
     /// The inputs `cpal`'s default host sees now.
     pub fn read() -> Result<Self, String> {
         let host = cpal::default_host();
-        let default_input = host
-            .default_input_device()
+        let default_input = super::default_input(&host)
             .and_then(|d| d.id().ok())
             .map(|id| id.to_string());
         let devices = host.input_devices().map_err(|e| e.to_string())?;

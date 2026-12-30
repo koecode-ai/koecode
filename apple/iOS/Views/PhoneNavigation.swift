@@ -97,17 +97,12 @@ struct PhoneRouteDestination: View {
         case .processes(let projectId):
             ProjectProcessesScreen(projectId: projectId)
         case .web(let request):
-            // A process's link has no session: its page is registered for none, so the agent's
-            // web view tools never reach it.
             let sessionId = request.sessionId
             let engine = request.engineId.flatMap { services.activeHost.connections[$0] }
                 ?? sessionId.flatMap { services.activeHost.connection(forSession: $0) } ?? host
-            let preview = sessionId.flatMap { id -> SessionWebPreview? in
-                let session = appState.observedSession(for: id)
-                guard let url = session.webViewURL, engine.deviceEffects.loadedURL(url) == request.url else { return nil }
-                return session.preview(on: engine)
-            }
-            WebPreviewScreen(url: request.url, sessionId: sessionId, engine: engine, preview: preview)
+            let preview = sessionId.map { appState.observedSession(for: $0).preview(on: engine) }
+            WebPreviewScreen(url: request.url, sessionId: sessionId, engine: engine,
+                             preview: preview ?? SessionWebPreview(engine: engine))
                 .id(request.id)
         case .guide:
             GuideIndexList()

@@ -1,3 +1,4 @@
+import { hostOs } from "@koe/state";
 import type { AudioRouteController } from "../route/AudioRouteController";
 import { AudioRouteEvent, AudioStartOrigin } from "../route/AudioRouteEvent";
 import { AudioRouteState } from "../route/AudioRouteState";
@@ -94,6 +95,13 @@ export class AudioCapture {
             ? AudioRouteEvent.MediaServicesReset
             : AudioRouteEvent.InputDeviceDied;
         const byUser = this.routeController.context.value.startOrigin === AudioStartOrigin.User;
+        // On Linux the last input can become a speaker monitor. Retrying would replace the microphone
+        // message with a generic recovery failure, or reopen capture after the microphone comes back.
+        if (!byUser && !event.started && event.code === "no_device" && hostOs() === "linux") {
+          this.routeController.send(AudioRouteEvent.StopRequested);
+          this.onStartRefused(event.code, false);
+          return;
+        }
         this.routeController.send(routeEvent);
         // A start by the user the route machine gave up on without retrying (no microphone on Linux, one another app
         // holds): the machine only marks it, so the reason the engine gave is told.

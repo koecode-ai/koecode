@@ -31,7 +31,7 @@ import {
   AudioInterruptionCause,
 } from "../../src/index";
 import { StateValue } from "../../src/state/StateValue";
-import { Tone } from "../../src/adapter/VoiceAudioTypes";
+import { Tone, VoiceAudioFailure } from "../../src/adapter/VoiceAudioTypes";
 import { ES, FakeClock, FakeTimerScheduler, FakeVoiceEngine, ManualExecutor, SPEAKER_MARGIN_MS, phrase, type Frame } from "../../testFixtures/index";
 import { FakeHandoffLink } from "./fixtures";
 import { VOICE_BEHAVIOR_DEFAULTS, type VoiceBehavior } from "../../src/settings/VoiceBehavior";
@@ -134,7 +134,7 @@ class Rig {
   runningStarts = 0;
 
   /** @param settings the voice settings voice reads, made for this rig; fixed ones unless said. */
-  constructor(settings?: (rig: Rig) => () => VoiceAudioSettings, restored: SessionRef | null = null) {
+  constructor(settings?: (rig: Rig) => () => VoiceAudioSettings, restored: SessionRef | null = null, phrases: SpokenPhrases = PHRASES) {
     if (restored) this.behavior = { ...VOICE_BEHAVIOR_DEFAULTS, autoActivateVoice: true };
     this.client = new StateValue(this.world());
     this.coordinator = new VoiceCoordinator({
@@ -146,7 +146,7 @@ class Rig {
       clock: this.clock,
       timers: this.timers,
       settings: settings?.(this) ?? (() => SETTINGS),
-      phrases: PHRASES,
+      phrases,
       engineText: (text) => ENGINE_TEXT.engineText(text),
       handoffLink: this.handoffLink,
       behavior: () => this.behavior,
@@ -1923,7 +1923,7 @@ describe("VoiceCoordinator when the microphone or the headphones fail", () => {
   let r: Rig;
 
   beforeEach(() => {
-    r = new Rig();
+    r = new Rig(undefined, null, ENGINE_TEXT);
     r.publish();
   });
 
@@ -1951,7 +1951,7 @@ describe("VoiceCoordinator when the microphone or the headphones fail", () => {
     r.drain();
     expect(r.ui.state).toBe(VoiceState.Inactive);
     expect(r.ui.running).toBe(false);
-    expect(r.ui.error).toEqual(VoiceError.message("Sin auriculares: la voz se ha parado."));
+    expect(r.ui.error).toEqual(VoiceError.message(ENGINE_TEXT.headphonesLost()));
   });
 
   it("the headphones going with the setting off keep voice on the input left, and the bar says nothing", () => {
@@ -1970,14 +1970,27 @@ describe("VoiceCoordinator when the microphone or the headphones fail", () => {
     r.engine.failNextStart = { micHeld: false, code: "permission_denied" };
     activateIn(s1);
     expect(r.ui.state).toBe(VoiceState.Error);
-    expect(r.ui.error).toEqual(VoiceError.message("capture_refused:permission_denied", "microphonePrivacy"));
+    expect(r.ui.error).toEqual(VoiceError.message(ENGINE_TEXT.describe(VoiceAudioFailure.CaptureRefused("permission_denied")), "microphonePrivacy"));
   });
 
   it("no microphone at all (Linux without an input) is said without the privacy settings", () => {
     r.engine.failNextStart = { micHeld: false, code: "no_device" };
     activateIn(s1);
     expect(r.ui.state).toBe(VoiceState.Error);
-    expect(r.ui.error).toEqual(VoiceError.message("capture_refused:no_device"));
+    expect(r.ui.error).toEqual(VoiceError.message(ENGINE_TEXT.describe(VoiceAudioFailure.CaptureRefused("no_device"))));
+  });
+
+  it.runIf(process.platform === "linux")("losing the last input stops voice with the microphone message", () => {
+    r.listenIn(s1);
+    r.engine.failNextStart = { micHeld: false, code: "no_device" };
+    r.coordinator.routeController.send(AudioRouteEvent.InputDeviceChanged);
+    r.drain();
+    r.timers.advanceBy(1_000);
+    r.drain();
+    r.timers.advanceBy(500);
+    r.drain();
+    expect(r.ui.state).toBe(VoiceState.Error);
+    expect(r.ui.error).toEqual(VoiceError.message(ENGINE_TEXT.describe(VoiceAudioFailure.CaptureRefused("no_device"))));
   });
 
   // --- Settings › Conversation › «Comportamiento» ------------------------------------

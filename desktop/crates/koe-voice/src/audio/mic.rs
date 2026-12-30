@@ -152,8 +152,7 @@ impl MicSource {
                 host.device_by_id(&parsed)
                     .ok_or_else(|| no_device(format!("{id} is not connected")))
             }
-            None => host
-                .default_input_device()
+            None => crate::routes::default_input(host)
                 .ok_or_else(|| no_device("no input device".into())),
         }
     }

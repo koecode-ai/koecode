@@ -26,7 +26,7 @@ struct ProcessRemoteTerminal: View {
             isSubscribed: $isSubscribed,
             isReady: $isReady,
             openLink: { [host, appState] in
-                EngineLinkOpener.open($0, engine: host, sessionId: nil, appState: appState)
+                EngineLinkOpener.open($0, engine: host, appState: appState)
             }
         )
         .overlay {
@@ -110,8 +110,8 @@ struct RemoteTerminalView: View {
                 acceptsInput: host.isConnected,
                 isSubscribed: $isSubscribed,
                 isReady: $isTerminalReady,
-                openLink: { [host, appState, sessionId] in
-                    EngineLinkOpener.open($0, engine: host, sessionId: sessionId, appState: appState)
+                openLink: { [host, appState] in
+                    EngineLinkOpener.open($0, engine: host, appState: appState)
                 }
             )
 

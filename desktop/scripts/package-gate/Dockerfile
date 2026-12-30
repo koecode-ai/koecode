@@ -5,7 +5,7 @@
 # Nothing of KoeCode is in it: the gate installs the .deb with apt, or copies the AppImage into koe's home. What it
 # carries besides a clean system is what drives the app from outside: Xvfb (a display), WebKitWebDriver (Ubuntu's
 # webkit2gtk-driver) and tauri-driver, which sits in front of it; socat lets the Mac reach tauri-driver, which
-# only listens on the container's loopback; xdotool drives the native menus (GTK), which WebDriver cannot reach.
+# only listens on the container's loopback.
 # The same image also stands for a system without systemd when it runs with another PID 1. sudo is there only for Tauri's updater of the .deb: koe may run dpkg
 # as root without a password, and nothing else.
 #
@@ -29,7 +29,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends \
 		systemd systemd-sysv dbus dbus-user-session libpam-systemd polkitd \
-		ca-certificates git procps sudo socat xvfb xauth xdotool webkit2gtk-driver libasound2t64 \
+		ca-certificates git procps sudo socat xvfb xauth webkit2gtk-driver libasound2t64 \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& systemctl mask getty@tty1.service console-getty.service systemd-networkd-wait-online.service \
 	&& (userdel --remove ubuntu 2>/dev/null || true) \

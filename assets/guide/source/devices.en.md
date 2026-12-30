@@ -139,11 +139,9 @@ Each engine's projects and sessions show together in the sidebar, grouped by eng
 
 ## Moving between sessions on iPhone
 
-Inside a session, swipe sideways. Swiping goes through the list you came from:
+Swipe sideways inside a session to move through all open sessions, even those in other projects. The most recent session is on the far right. Swipe right to go back to the previous one.
 
-- from a project, its open sessions, main session first;
-- from **What's waiting for you**, its sessions: the one you answer stays while you are on it and leaves when you move to another, and sessions that start waiting for you are added at the end;
-- from **Active**, every open session, in that list's order.
+When you send a message by text or voice, answer a question or respond to a permission request on this iPhone, that session moves to the far right. Reading or swiping past a session leaves the order unchanged. Sessions you haven’t interacted with on this iPhone stay on the left in the order shown in **Active**.
 :::
 
 ## Moving voice between devices

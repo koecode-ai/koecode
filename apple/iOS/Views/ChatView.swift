@@ -44,7 +44,7 @@ struct ChatView: View {
                        onUnansweredTap: hidesKeyboard)
             .environment(\.imageSession, session)
             // A link to a page of the engine's computer opens in the app's preview.
-            .environment(\.openURL, EngineLinkOpener.action(engine: host, sessionId: sessionId, appState: appState))
+            .environment(\.openURL, EngineLinkOpener.action(engine: host, appState: appState))
             .environment(\.chatUnfoldsMessages, Self.unfoldsMessages)
             .environment(\.answerPermission, AnswerPermissionAction(sessionId: sessionId) { [actionDispatcher] in
                 actionDispatcher.dispatch($0)

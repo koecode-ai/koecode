@@ -400,6 +400,8 @@ public final class AppState {
         }
     }
 
+    @ObservationIgnored var onUserInteraction: ((UUID) -> Void)?
+
     /// The active session changed; the voice moves with it.
     @ObservationIgnored
     public var onActiveSessionChanged: ((_ oldSessionId: UUID?, _ newSessionId: UUID?) -> Void)?
@@ -910,8 +912,7 @@ public final class AppState {
 
 public extension AppState {
     /// `ids` in the order of the «Activas» list: project by project (the projects' order, main
-    /// session first), then loose sessions, then Koe (its band at the foot of the list). Shared by
-    /// the iPhone's swipe between sessions and the Apple Watch, so both go the same way.
+    /// session first), then loose sessions, then Koe (its band at the foot of the list).
     func idsInActiveListOrder(_ ids: [UUID]) -> [UUID] {
         var byProject: [UUID: [UUID]] = [:]
         var loose: [UUID] = []

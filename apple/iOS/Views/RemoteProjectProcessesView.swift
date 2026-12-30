@@ -38,7 +38,7 @@ enum RemoteProjectProcessActions {
     @MainActor
     static func make(projectId: UUID, host: HostConnection, appState: AppState) -> ProjectProcessActions {
         host.projectData.processActions(projectId: projectId) { raw in
-            if let url = URL(string: raw) { EngineLinkOpener.open(url, engine: host, sessionId: nil, appState: appState) }
+            if let url = URL(string: raw) { EngineLinkOpener.open(url, engine: host, appState: appState) }
         }
     }
 }

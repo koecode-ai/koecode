@@ -1,16 +1,15 @@
 /**
  * The package gate's hands on the packaged app (scripts/package-gate.sh): a small WebDriver client that talks to
  * tauri-driver in the gate's container, which opens the app as WebKitWebDriver's browser and drives its webview.
- * It only reads and presses what a person sees: the native menus of GTK are out of WebDriver's reach, so the
- * quit question is asked with Ctrl+Q through the webview.
+ * It only reads and presses what a person sees: the quit question is asked with Ctrl+Q through the webview.
  *
  *   node scripts/package-gate/webdriver.ts <driver URL> <state file> <command> [<argument>...]
  *
  *   open <application> [<arg>...]   starts the app (a new WebDriver session; its id goes to the state file) and
  *                                    goes through the welcome of a first launch when it shows
  *   connected                        waits until the sidebar says the own engine is connected; prints its state
- *   session <name>                   waits until the own engine's group has a session row with that name
- *   quit-dialog [<answer>]           Ctrl+Q, waits for the quit question and prints its choices (data-choice), one
+ *   session <project> <name>         opens the project and waits until the own engine's group has a session row with that name
+ *   quit-dialog [<answer>]           Ctrl+Q, waits for the quit question and prints its choices (primary and data-choice), one
  *                                    per line; then answers it: cancel (default), quit or quit_and_stop_sessions
  *   settings <category>              Ctrl+, and the category in Settings' sidebar (general, help…)
  *   sessions                         back from Settings to the sessions
@@ -68,6 +67,7 @@ class Driver {
     await this.call("POST", `/session/${this.session}/element/${id}/click`, {});
   }
 
+  // Send shortcuts directly. Clicking the body first activates whatever is at the window centre.
   /** Presses keys together (WebDriver's codes: \uE009 is Control) and lets them go in the reverse order. */
   async chord(...keys: string[]): Promise<void> {
     const actions = [...keys.map((value) => ({ type: "keyDown", value })), ...[...keys].reverse().map((value) => ({ type: "keyUp", value }))];
@@ -168,8 +168,12 @@ async function main(argv: readonly string[]): Promise<void> {
       return;
     }
     case "session": {
-      const [name] = args;
-      if (name === undefined) throw new Error("session needs the session's name");
+      const [project, name] = args;
+      if (!project || !name) throw new Error("session needs a project ID and a session name");
+      const card = `${OWN_GROUP} .koe-project-row[data-project-id="${project}"]`;
+      await waitFor(driver, card);
+      await driver.click(card);
+      await waitFor(driver, `${OWN_GROUP} [data-list="project"][data-project-id="${project}"]`);
       const row = await driver.until<string>(
         `a session row named ${name} under the own engine`,
         `for (const row of document.querySelectorAll('${OWN_GROUP} .koe-session-row')) {
@@ -185,20 +189,23 @@ async function main(argv: readonly string[]): Promise<void> {
     case "quit-dialog": {
       const answer = args[0] ?? "cancel";
       if (!["cancel", "quit", "quit_and_stop_sessions"].includes(answer)) throw new Error(`no answer ${answer}`);
-      // The window takes the keys from its body.
-      await driver.click("body");
       await driver.chord("\uE009", "q");
       const choices = await driver.until<string[]>(
         "the quit question",
         `const d = document.querySelector('[role="alertdialog"]');
-         return d ? [...d.querySelectorAll("[data-choice]")].map((b) => b.dataset.choice) : null;`,
+         if (!d || !d.querySelector(".koe-ui-dialog-cancel:enabled")) return null;
+         const choices = [...d.querySelectorAll("[data-choice]:enabled")].map((b) => b.dataset.choice);
+         if (d.querySelector(".koe-ui-dialog-primary:enabled")) choices.unshift("quit");
+         return choices;`,
       );
       for (const choice of choices) console.log(choice);
       if (answer === "cancel") {
-        await driver.click('[role="alertdialog"] button:not([data-choice])');
+        await driver.click('[role="alertdialog"] .koe-ui-dialog-cancel');
       } else {
+        if (!choices.includes(answer)) throw new Error(`missing quit choice ${answer}`);
+        const button = answer === "quit" ? ".koe-ui-dialog-primary" : `[data-choice="${answer}"]`;
         try {
-          await driver.click(`[role="alertdialog"] [data-choice="${answer}"]`);
+          await driver.click(`[role="alertdialog"] ${button}`);
         } catch (error) {
           // The app may be gone before WebKitWebDriver answers the click: the gate looks at its process.
           console.error(`(the click's answer: ${error instanceof Error ? error.message : String(error)})`);
@@ -209,16 +216,19 @@ async function main(argv: readonly string[]): Promise<void> {
     case "settings": {
       const [category] = args;
       if (category === undefined) throw new Error("settings needs a category");
-      await driver.click("body");
       await driver.chord("\uE009", ",");
-      await waitFor(driver, `.koe-settings-category[data-category="${category}"]`);
-      await driver.click(`.koe-settings-category[data-category="${category}"]`);
-      await waitFor(driver, `main.koe-settings[data-category="${category}"]`);
+      await waitFor(driver, `[data-settings-sidebar] [data-category="${category}"]`);
+      await driver.click(`[data-settings-sidebar] [data-category="${category}"]`);
+      await waitFor(driver, `main.koe-window-settings[data-category="${category}"]`);
       console.log(`settings: ${category}`);
       return;
     }
     case "sessions": {
-      await driver.click(".koe-settings-back");
+      // Back from the engine page to Engines, then out of Settings.
+      const back = '[data-screen="settings"] [data-action="back"]';
+      await driver.click(back);
+      await waitFor(driver, '[data-engines="list"]');
+      await driver.click(back);
       await waitFor(driver, ".koe-sidebar-groups");
       return;
     }

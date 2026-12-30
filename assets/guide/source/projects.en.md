@@ -66,7 +66,7 @@ The **other sessions** are for parallel work or for a specific part (the website
 
 | I want to… | How |
 |---|---|
-| Go to the next or previous open session | Its keyboard shortcut (below); on a phone, swipe sideways inside the session (it goes through the open ones of the list you came from) |
+| Go to the next or previous open session | Use the keyboard shortcut (below) or swipe sideways inside the session. On iPhone, you move through all open sessions in the order you interacted with them. On Android, you move through open sessions in the list you came from. |
 | Jump to another open session of the project | The drop-down of the session's title |
 | Go to the one that has waited longest for me | Its keyboard shortcut (below; repeat it for the next one), or say "take me to the next session that needs me" |
 | Change how the session list looks | At the top of the list: **Projects** (folder), **Active** (bolt, only open ones) or **What's waiting for you** (tray) |

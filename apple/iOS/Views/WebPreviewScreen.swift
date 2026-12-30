@@ -41,16 +41,16 @@ struct WebPreviewScreen: View {
     let engine: HostConnection
 
     @Environment(AnnotationService.self) private var annotationService
-    var preview: SessionWebPreview?
-    @State private var standalone = WebViewState()
-    private var webState: WebViewState { preview?.state ?? standalone }
+    // Keep the mounted WKWebView, its delegate and its overlays together until dismissal.
+    @State var preview: SessionWebPreview
+    private var webState: WebViewState { preview.state }
 
     var body: some View {
         // No title nor bars of its own: the page takes the whole screen, under the back button
         // (or the sheet's «Close»), and the address floats over it (`WebPreviewAddressBar`).
         AdaptiveScreen("") {
             GeometryReader { proxy in
-                WebViewRepresentable(url: url, state: webState, preview: preview, engine: engine,
+                WebViewRepresentable(url: url, preview: preview, engine: engine,
                                      obscuredBottom: Self.obscuredBottom(safeArea: proxy.safeAreaInsets),
                                      fillsScreen: true)
                     .ignoresSafeArea()
@@ -76,17 +76,7 @@ struct WebPreviewScreen: View {
                 )) {
                     WebAnnotationView()
                 }
-                .onAppear {
-                    if let sessionId {
-                        WebViewRegistry.shared.register(sessionId: sessionId, state: webState)
-                    }
-                }
-                .onDisappear {
-                    if let sessionId {
-                        WebViewRegistry.shared.unregister(sessionId: sessionId, state: webState)
-                    }
-                }
-                .modifier(LoopbackMirrorPresence(engine: engine, state: webState))
+                .modifier(LoopbackMirrorPresence(engine: engine, state: webState, sessionId: sessionId))
                 #if DEBUG
                 .modifier(ScreenshotAnnotationOpener(state: webState))
                 #endif
@@ -214,6 +204,8 @@ final class WebViewState: WebPageLoadState {
     /// scripts keep running.
     @ObservationIgnored var unloadPage: (() -> Void)?
 
+    // A replacement can appear before its predecessor disappears. Both screens share this state.
+    @ObservationIgnored fileprivate var presenceOwner: UUID?
     @ObservationIgnored private var foreground = false
     @ObservationIgnored private var recoveringProcess = false
 
@@ -304,8 +296,8 @@ private final class ScriptMessageHandlerProxy: NSObject, WKScriptMessageHandler 
 
 struct WebViewRepresentable: UIViewRepresentable {
     let url: URL
-    let state: WebViewState
-    let preview: SessionWebPreview?
+    let preview: SessionWebPreview
+    private var state: WebViewState { preview.state }
     /// The engine whose page this is. The web view is made with its website data store, so a
     /// view for another engine must be another view (`.id`).
     let engine: HostConnection
@@ -315,7 +307,8 @@ struct WebViewRepresentable: UIViewRepresentable {
     var fillsScreen = false
 
     func makeUIView(context: Context) -> WKWebView {
-        if let view = preview?.view { return view }
+        defer { loadIfNeeded() }
+        if let view = preview.view { return view }
         let config = WKWebViewConfiguration()
         config.websiteDataStore = WebPreviewDataStore.store(forEngine: engine.engineId)
         config.allowsInlineMediaPlayback = true
@@ -335,7 +328,7 @@ struct WebViewRepresentable: UIViewRepresentable {
         config.userContentController = userContentController
 
         let webView = PreviewWebView(frame: .zero, configuration: config)
-        preview?.view = webView
+        preview.view = webView
         webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
         webView.isInspectable = true
@@ -374,21 +367,20 @@ struct WebViewRepresentable: UIViewRepresentable {
         webView.backgroundColor = .systemBackground
         // The scroll view inherits WebKit's page color behind the status bar.
         if !fillsScreen { webView.scrollView.backgroundColor = .systemBackground }
-        state.requestedURL = url
-        state.loadURL?(url)
         return webView
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
         (webView as? PreviewWebView)?.receive(context.environment.panelKeyboardRequest)
         (webView as? PreviewWebView)?.obscuredBottom = obscuredBottom
-        // Only a new URL from outside loads: comparing with the web view's own URL would load the
-        // agent's page again on every update while a page is held for the mirror, or after the
-        // user followed a link.
-        if state.requestedURL != url {
-            state.requestedURL = url
-            state.loadURL?(url)
-        }
+        // A pushed route's URL is its initial page. Only the inline panel changes its input.
+        if !fillsScreen { loadIfNeeded() }
+    }
+
+    private func loadIfNeeded() {
+        guard state.requestedURL != url else { return }
+        state.requestedURL = url
+        state.loadURL?(url)
     }
 
     /// Every load of a page in the preview, so each goes through the gate the same way. The
@@ -403,9 +395,7 @@ struct WebViewRepresentable: UIViewRepresentable {
         webView.load(URLRequest(url: url))
     }
 
-    func makeCoordinator() -> Coordinator {
-        preview?.coordinator ?? Coordinator(state: state, engine: engine)
-    }
+    func makeCoordinator() -> Coordinator { preview.coordinator }
 
     class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         let state: WebViewState
@@ -593,7 +583,7 @@ struct iPadWebPreviewView: View {
 
             Divider()
 
-            WebViewRepresentable(url: url, state: webState, preview: preview, engine: engine)
+            WebViewRepresentable(url: url, preview: preview, engine: engine)
                 .overlay { WebLoadErrorOverlay(state: webState, retry: { webState.reload?() }) }
                 .overlay { LoopbackPreviewOverlay(gate: webState.loopbackGate, engineConnected: engine.tunnelsUsable, retry: { webState.reload?() }) }
         }
@@ -603,13 +593,7 @@ struct iPadWebPreviewView: View {
         )) {
             WebAnnotationView()
         }
-        .onAppear {
-            WebViewRegistry.shared.register(sessionId: sessionId, state: webState)
-        }
-        .onDisappear {
-            WebViewRegistry.shared.unregister(sessionId: sessionId, state: webState)
-        }
-        .modifier(LoopbackMirrorPresence(engine: engine, state: webState))
+        .modifier(LoopbackMirrorPresence(engine: engine, state: webState, sessionId: sessionId))
         #if DEBUG
         .modifier(ScreenshotAnnotationOpener(state: webState))
         #endif
@@ -649,31 +633,36 @@ private struct ScreenshotAnnotationOpener: ViewModifier {
 private struct LoopbackMirrorPresence: ViewModifier {
     let engine: HostConnection
     let state: WebViewState
+    let sessionId: UUID?
 
     @Environment(iOSServices.self) private var services
     @Environment(\.scenePhase) private var scenePhase
     @State private var id = UUID()
-    @State private var onScreen = false
 
     func body(content: Content) -> some View {
         content
             .onAppear {
-                onScreen = true
+                state.presenceOwner = id
+                if let sessionId { WebViewRegistry.shared.register(sessionId: sessionId, state: state) }
                 report()
             }
             .onDisappear {
-                onScreen = false
+                defer { engine.hideLoopbackPreview(id) }
+                guard state.presenceOwner == id else { return }
+                state.presenceOwner = nil
+                if let sessionId { WebViewRegistry.shared.unregister(sessionId: sessionId, state: state) }
                 state.setForeground(false, mirror: engine.loopbackMirrorSnapshot)
-                engine.hideLoopbackPreview(id)
             }
             .onReceive(services.previewAvailability) { _ in report() }
             .onChange(of: scenePhase) { _, _ in report() }
             .onChange(of: state.mirrorMainFrame) { _, _ in report() }
-            .onChange(of: engine.loopbackMirrorSnapshot) { _, snapshot in state.mirrorChanged(snapshot) }
+            .onChange(of: engine.loopbackMirrorSnapshot) { _, snapshot in
+                if state.presenceOwner == id { state.mirrorChanged(snapshot) }
+            }
     }
 
     private func report() {
-        guard onScreen else { return }
+        guard state.presenceOwner == id else { return }
         let available = services.previewAvailability.value
         state.updatePresence(scenePhase, available: available, mirror: engine.loopbackMirrorSnapshot)
         engine.showLoopbackPreview(id, mainFrame: state.mirrorMainFrame, foreground: available)
@@ -742,21 +731,19 @@ private struct LoopbackPreviewWaitPage: View {
 /// system browser. The engine's `web_view` of the session stays as it is.
 @MainActor
 enum EngineLinkOpener {
-    /// `sessionId` is the session the link comes from, nil for a process's.
-    static func open(_ url: URL, engine: HostConnection, sessionId: UUID?, appState: AppState) {
+    static func open(_ url: URL, engine: HostConnection, appState: AppState) {
         switch engine.deviceEffects.linkDestination(url) {
         case .browser(let url):
             UIApplication.shared.open(url)
         case .preview(let url):
-            appState.pendingLinkPreview = AppState.WebViewRequest(url: url, sessionId: sessionId,
-                                                                  engineId: engine.engineId)
+            appState.pendingLinkPreview = AppState.WebViewRequest(url: url, engineId: engine.engineId)
         }
     }
 
     /// The `openURL` action of an engine's views (the chat's links).
-    static func action(engine: HostConnection, sessionId: UUID?, appState: AppState) -> OpenURLAction {
+    static func action(engine: HostConnection, appState: AppState) -> OpenURLAction {
         OpenURLAction { url in
-            open(url, engine: engine, sessionId: sessionId, appState: appState)
+            open(url, engine: engine, appState: appState)
             return .handled
         }
     }

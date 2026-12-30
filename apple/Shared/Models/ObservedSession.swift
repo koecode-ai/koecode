@@ -419,9 +419,6 @@ public final class ObservedSession: SessionStatusFields, BelledSession {
         agentTerminalOpenOn = snapshot.agentTerminalOpenOn
         terminalDevice = snapshot.terminalDevice
         settleAgentTerminal()
-        #if os(iOS)
-        if snapshot.webViewURL == nil { webPreview = nil }
-        #endif
         update(\.webViewURL, \._webViewURL, snapshot.webViewURL)
         update(\.webViewTitle, \._webViewTitle, snapshot.webViewTitle)
         update(\.offersPlanApproval, \._offersPlanApproval, snapshot.offersPlanApproval)

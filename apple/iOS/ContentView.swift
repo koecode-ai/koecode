@@ -99,13 +99,6 @@ struct ContentView: View {
         nil
         #endif
     }()
-    /// Inbox the pager swipes through, taken when a session is opened from
-    /// «Te necesitan»: answering a session takes it out of the inbox, and a
-    /// live list would pull its page from under the user. An answered session
-    /// leaves when the user swipes away from it; new arrivals are appended
-    /// (also one that waits again); nil outside the inbox.
-    @State private var pagerInboxIds: [UUID]?
-
     // The key macOS, the iPad and WatchBridge also use.
     @AppStorage("sessionListFilter") private var sessionListFilterRaw: String = SharedSessionListFilter.projects.rawValue
 
@@ -384,10 +377,10 @@ struct ContentView: View {
         }
     }
 
-    /// Pushes a web page; one the agent opens while another is on show takes its place, as the
-    /// page it navigated to.
+    /// The device RPC has already navigated the visible session's web view.
     private func showWebPage(_ request: AppState.WebViewRequest) {
         if let webPageDepth, phonePath.count == webPageDepth {
+            if let id = request.sessionId, WebViewRegistry.shared.state(for: id)?.requestedURL == request.url { return }
             phonePath.removeLast()
         }
         push(.web(request))
@@ -403,9 +396,6 @@ struct ContentView: View {
             } else {
                 chatContentView
             }
-        }
-        .onChange(of: isShowingChat, initial: true) { _, showingChat in
-            updatePagerInbox(showingChat: showingChat)
         }
         .navigationTitle(currentSessionName)
         .navigationBarTitleDisplayMode(.inline)
@@ -666,8 +656,7 @@ struct ContentView: View {
 
     @ViewBuilder
     private var chatContentView: some View {
-        let pageIds = pagerSessionIds
-
+        let pageIds = services.pagerSessionIds
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 0) {
@@ -683,103 +672,19 @@ struct ContentView: View {
             .scrollPosition(id: Binding(
                 get: { appState.activeSessionId },
                 set: { newId in
-                    // Also fed by the programmatic scrollTo below after a tap;
-                    // selectSession drops the repeat for an id already sent.
                     if let id = newId {
                         host.selectSession(id)
                     }
                 }
-            ))
-            // scrollPosition(id:) can miss in the first layout, when content and position
-            // change together; scrollTo sets it. In onAppear because activeSessionId already
-            // has its value when the view mounts, so onChange does not fire.
-            .onAppear {
-                if let id = appState.activeSessionId {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        proxy.scrollTo(id, anchor: .leading)
-                    }
-                }
+            ), anchor: .leading)
+            .transaction(value: pageIds) { $0.disablesAnimations = true }
+            // The selection can predate the first layout or move with a reordered page.
+            .onChange(of: pageIds, initial: true) { _, _ in
+                if let id = appState.activeSessionId { proxy.scrollTo(id, anchor: .leading) }
             }
-            .onChange(of: appState.activeSessionId) { _, newId in
-                guard let id = newId else { return }
-                DispatchQueue.main.async {
-                    proxy.scrollTo(id, anchor: .leading)
-                }
-            }
-            .onChange(of: appState.activeSessionId) { previousId, _ in
-                // Leaving a session that no longer waits (the user answered
-                // it) takes it out of the swipe; while on it, it stays.
-                guard let previousId, let frozen = pagerInboxIds,
-                      !currentInboxIds().contains(previousId) else { return }
-                pagerInboxIds = frozen.filter { $0 != previousId }
-            }
-            .onChange(of: currentInboxIds()) { _, _ in
-                guard let frozen = pagerInboxIds else { return }
-                let arrivals = currentInboxIds().filter { !frozen.contains($0) }
-                if !arrivals.isEmpty { pagerInboxIds = frozen + arrivals }
-            }
-            .onChange(of: pageIds) { _, _ in
-                // The paged ScrollView can lose its position when a session joins, leaves or
-                // moves in the order: scroll back to the current one.
-                if let id = appState.activeSessionId {
-                    DispatchQueue.main.async {
-                        proxy.scrollTo(id, anchor: .leading)
-                    }
-                }
-            }
-            // The terminal handles its own keyboard; the chat needs the system's avoidance.
-            .ignoresSafeArea(activeSessionShowsTerminal ? .keyboard : [], edges: .bottom)
         }
-    }
-
-    /// The pager's pages: the running sessions plus the open one if it is not running yet
-    /// (Koe, or a stopped session while the engine starts it). Without its page the pager
-    /// would show another session's.
-    /// `runningSessionIds` only changes when a session starts/stops or the
-    /// order changes; `sortedSessions` would re-run this on every chat
-    /// event of any session.
-    ///
-    /// The swipe goes through the list the session was opened from: the
-    /// project's running sessions (main first), the frozen inbox, or every
-    /// running session in the «Activas» list's order. Only running ones: swiping onto a stopped session
-    /// would launch its agent.
-    private var pagerSessionIds: [UUID] {
-        let runningIds = scopedRunningSessionIds
-        guard let activeId = appState.activeSessionId, !runningIds.contains(activeId) else {
-            return runningIds
-        }
-        return runningIds + [activeId]
-    }
-
-    private var scopedRunningSessionIds: [UUID] {
-        let runningIds = appState.runningSessionIds
-        let activeId = appState.activeSessionId
-        if let projectId = selectedProjectId,
-           let activeId, appState.observedSession(for: activeId).projectId == projectId {
-            let mainId = appState.projects.first { $0.id == projectId }?.mainSessionId
-            return AppState.mainFirst(runningIds.filter { appState.observedSession(for: $0).projectId == projectId }, mainId)
-        }
-        if let inbox = pagerInboxIds, let activeId, inbox.contains(activeId) {
-            let running = Set(runningIds)
-            return inbox.filter { running.contains($0) }
-        }
-        return appState.idsInActiveListOrder(runningIds)
-    }
-
-    /// The sessions of «Lo que te espera», in its order (newest first), once each.
-    private func currentInboxIds() -> [UUID] {
-        var seen = Set<UUID>()
-        return EngineWaitingBoard.shared.items.compactMap(\.sessionID).filter { id in
-            appState.sessions[id] != nil && seen.insert(id).inserted
-        }
-    }
-
-    /// Freezes the inbox when the chat opens from «Lo que te espera» and drops it
-    /// when the user goes back to the list.
-    private func updatePagerInbox(showingChat: Bool) {
-        let fromInbox = selectedProjectId == nil
-            && SharedSessionListFilter(rawValue: sessionListFilterRaw) == .inbox
-        pagerInboxIds = showingChat && fromInbox ? currentInboxIds() : nil
+        // The terminal handles its own keyboard; the chat needs the system's avoidance.
+        .ignoresSafeArea(activeSessionShowsTerminal ? .keyboard : [], edges: .bottom)
     }
 
     /// One session's page (chat + terminal + overlay).

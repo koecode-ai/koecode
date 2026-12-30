@@ -80,12 +80,15 @@ struct AlertReplyResponder: Sendable {
     /// engine: the app lets go of what it brought up for the answer.
     var finished: @Sendable (_ engineID: String) async -> Void = { _ in }
 
+    var onAnswer: (@MainActor @Sendable (AlertAnswer) -> Void)? = nil
+
     /// Handles `action` of a notification titled `title` that carries `userInfo`.
     func respond(action: String, title: String, userInfo info: [String: String]) async -> Outcome {
         guard action != AlertReplies.dismissAction else { return .none }
         guard let answer = AlertReplies.answer(action: action, userInfo: info) else {
             return .open(AlertReplies.target(of: info))
         }
+        await onAnswer?(answer)
         let outcome = await deliver(answer, title: title, userInfo: info)
         await finished(answer.engineID)
         return outcome

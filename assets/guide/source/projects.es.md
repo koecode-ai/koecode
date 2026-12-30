@@ -66,7 +66,7 @@ Las **demás sesiones** sirven para trabajar en paralelo o en una parte concreta
 
 | Quiero… | Cómo |
 |---|---|
-| Ir a la siguiente o la anterior sesión abierta | Su atajo de teclado (abajo); en un móvil, desliza a los lados dentro de la sesión (recorre las abiertas de la lista de la que vienes) |
+| Ir a la siguiente o la anterior sesión abierta | Usa el atajo de teclado (abajo) o desliza a los lados dentro de la sesión. En el iPhone recorres todas las abiertas por orden de interacción. En Android recorres las abiertas de la lista de la que vienes. |
 | Saltar a otra sesión abierta del proyecto | El desplegable del título de la sesión |
 | Ir a la que más tiempo lleva esperándome | Su atajo de teclado (abajo; repítelo para la siguiente), o di «llévame a la siguiente que me necesita» |
 | Cambiar cómo se ve la lista de sesiones | Arriba de la lista: **Proyectos** (carpeta), **Activas** (rayo, solo las abiertas) o **Lo que te espera** (bandeja) |

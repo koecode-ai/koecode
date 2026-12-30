@@ -4,6 +4,42 @@
   "fields": "name, version, kind (library | model | voice), license (SPDX expression; LicenseRef-PublicDomain for public domain), attribution (the text the Licenses view shows), source (where the license was read), url, delivery (bundled: inside the app; downloaded: by the app, on demand), and crate (the Cargo crate, its version checked against Cargo.lock), model (the catalog's id), voice (the voice's id), target (linux | macos: only there)",
   "components": [
     {
+      "name": "pulseaudio",
+      "version": "0.3.2",
+      "kind": "library",
+      "license": "MIT",
+      "attribution": "pulseaudio, Copyright 2023 Colin Marc, licensed under the MIT License.",
+      "source": "https://crates.io/crates/pulseaudio/0.3.2",
+      "url": "https://github.com/colinmarc/pulseaudio-rs",
+      "delivery": "bundled",
+      "crate": "pulseaudio",
+      "target": "linux"
+    },
+    {
+      "name": "futures-lite",
+      "version": "2.6.1",
+      "kind": "library",
+      "license": "Apache-2.0 OR MIT",
+      "attribution": "futures-lite, the smol-rs contributors, licensed under Apache-2.0 or MIT.",
+      "source": "https://crates.io/crates/futures-lite/2.6.1",
+      "url": "https://github.com/smol-rs/futures-lite",
+      "delivery": "bundled",
+      "crate": "futures-lite",
+      "target": "linux"
+    },
+    {
+      "name": "async-io",
+      "version": "2.6.0",
+      "kind": "library",
+      "license": "Apache-2.0 OR MIT",
+      "attribution": "async-io, the smol-rs contributors, licensed under Apache-2.0 or MIT.",
+      "source": "https://crates.io/crates/async-io/2.6.0",
+      "url": "https://github.com/smol-rs/async-io",
+      "delivery": "bundled",
+      "crate": "async-io",
+      "target": "linux"
+    },
+    {
       "name": "sherpa-onnx",
       "version": "2.0.2",
       "kind": "library",

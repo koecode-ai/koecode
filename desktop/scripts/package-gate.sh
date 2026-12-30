@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The package gate: one command on this Mac that says whether the Linux packages still install and work on a
+# The package gate: one command that says whether the Linux packages still install and work on a
 # clean Ubuntu. It builds the packages with scripts/package.sh and tries them in containers that stand for a
 # clean machine (systemd as PID 1, an unprivileged user in a real login session, Xvfb), driving the packaged app
 # through its webview with WebDriver (tauri-driver and WebKitWebDriver, scripts/package-gate/webdriver.ts).
@@ -34,8 +34,8 @@
 #               conversation; kill -9 is back in less than 10 s and the window reconnects; closing the last login
 #               session stops the engine without linger, and leaves it running after «Mantener el motor con la
 #               sesión cerrada» (Linger=yes);
-#   licenses    the native Help menu (driven with xdotool: WebDriver only reaches the webview): «Acerca de» with
-#               the versions and its button to «Licencias», and «Licencias» itself: every entry of the list, and
+#   licenses    «Acerca de» from the main menu with
+#               the app version and its button to «Licencias», and «Licencias» from Settings: every entry of the list, and
 #               the full texts of one;
 #   updates     the local release server on 127.0.0.1:8099 in the machine: the same version and an older one are
 #               up to date and download nothing; the three bad manifests install nothing and say the signature is
@@ -100,8 +100,8 @@ done
 
 arch="$(docker version -f '{{.Server.Arch}}' 2>/dev/null)"
 case "$arch" in
-amd64) appimage_arch=x86_64 ;;
-arm64) appimage_arch=aarch64 ;;
+amd64) appimage_arch=amd64 updater_arch=x86_64 ;;
+arm64) appimage_arch=aarch64 updater_arch=aarch64 ;;
 *) die "unsupported Docker architecture «${arch}» (is Docker running?)" ;;
 esac
 
@@ -340,42 +340,6 @@ quit_app() {
 	RC=$gone
 }
 
-# help_item <machine> <log name> <index>: clicks that item (0 is the first) of the app's native Help menu, with
-# xdotool on the machine's display: the menu bar's first menu is opened with a click, Right moves to Help, and the
-# item's place comes from the height of the app menu's two items (Settings and Quit, fixed by the shell).
-help_item() {
-	local m="$1" name="$2" index="$3" ctr
-	ctr="$(eval echo "\$ctr_$m")"
-	RC=0
-	# shellcheck disable=SC2016 # expanded in the container.
-	OUT="$(docker exec -u koe -e DISPLAY=:99 "$ctr" bash -c '
-		popup() {
-			local w best=""
-			for w in $(xdotool search --onlyvisible --name "^koecode-desktop$" 2>/dev/null); do
-				eval "$(xdotool getwindowgeometry --shell "$w")"
-				[ "$HEIGHT" -gt 20 ] || continue
-				[ -z "$best" ] || [ "$X" -gt "${best%% *}" ] && best="$X $Y $WIDTH $HEIGHT"
-			done
-			[ -n "$best" ] && echo "$best"
-		}
-		w="$(xdotool search --onlyvisible --name "^KoeCode$" | head -1)"
-		[ -n "$w" ] || { echo "no window named KoeCode"; exit 1; }
-		xdotool mousemove --window "$w" 20 10 click 1
-		sleep 0.8
-		app="$(popup)" || { echo "the app menu did not open"; exit 1; }
-		xdotool key Right
-		sleep 0.8
-		help="$(popup)" || { echo "the Help menu did not open"; exit 1; }
-		read -r _ _ _ app_h <<<"$app"
-		read -r x y width h <<<"$help"
-		[ "$x" -gt "${app%% *}" ] || { echo "the Help menu did not open (still $app)"; exit 1; }
-		item=$((app_h / 2))
-		echo "Help menu at $x,$y (${width}x$h), items of $item px: item $1"
-		xdotool mousemove $((x + 40)) $((y + item * $1 + item / 2)) click 1
-	' help "$index" 2>&1)" || RC=$?
-	printf '# %s, koe: xdotool, Help menu item %s\n%s\n[exit %s]\n' "$ctr" "$index" "$OUT" "$RC" >"$logs/$name.log"
-}
-
 # serve <container> <site>: the local release server (devrelease serve, on 127.0.0.1:8099 as the test builds
 # expect) publishes $work/sites/<site>. It starts the first time; its log of requests is /tmp/updates-server.log.
 serve() {
@@ -394,12 +358,16 @@ serve() {
 # downloads <container>: how many packages the release server has handed out.
 downloads() { docker exec "$1" bash -c "grep -cE 'GET /.*\.(deb|AppImage)$' /tmp/updates-server.log || true"; }
 
-# install_claude <container>: the fake claude as `claude` (every prompt is answered «Recibido: <prompt>»).
+# install_claude <container>: the fake claude as `claude` (every prompt is answered «Received: <prompt>»).
 install_claude() {
 	docker exec "$1" mkdir -p /usr/local/lib/koecode-gate
 	docker cp "$work/bin/fakeclaude" "$1:/usr/local/lib/koecode-gate/fakeclaude" >/dev/null
 	docker cp "$work/bin/fakeclaude-script.json" "$1:/usr/local/lib/koecode-gate/script.json" >/dev/null
-	as_root "$1" "$2" "printf '%s\n' '#!/bin/sh' '# The fake claude of the engine repository, for the package gate.' 'export FAKECLAUDE_SCRIPT=/usr/local/lib/koecode-gate/script.json FAKECLAUDE_LOG=/tmp/fakeclaude.log' 'exec /usr/local/lib/koecode-gate/fakeclaude \"\$@\"' >/usr/local/bin/claude && chmod 755 /usr/local/bin/claude /usr/local/lib/koecode-gate/fakeclaude && chmod 644 /usr/local/lib/koecode-gate/script.json"
+	# The fake refuses to write transcripts in the login home. Give it a private
+	# home and expose its projects where the engine reads history after restart.
+	as_koe "$1" claude-home 'mkdir -m 700 -p ~/gate-fake-home/.claude/projects ~/.claude && ln -sT ~/gate-fake-home/.claude/projects ~/.claude/projects'
+	[[ "$RC" == 0 ]] || return
+	as_root "$1" "$2" "printf '%s\n' '#!/bin/sh' '# The fake claude of the engine repository, for the package gate.' 'export HOME=/home/koe/gate-fake-home FAKECLAUDE_SCRIPT=/usr/local/lib/koecode-gate/script.json FAKECLAUDE_LOG=/tmp/fakeclaude.log' 'exec /usr/local/lib/koecode-gate/fakeclaude \"\$@\"' >/usr/local/bin/claude && chmod 755 /usr/local/bin/claude /usr/local/lib/koecode-gate/fakeclaude && chmod 644 /usr/local/lib/koecode-gate/script.json"
 }
 
 # update_state <machine> <log name> <state>: waits until Settings › Help and About is in that state
@@ -423,7 +391,7 @@ echo "test keys of the updater in a temporary folder outside the repository (rem
 	die "cannot build the fake claude for linux/$arch"
 (cd "$root/engine" && GOOS=linux GOARCH="$arch" CGO_ENABLED=0 go build -o "$work/bin/devrelease" ./tools/devrelease) ||
 	die "cannot build the release server (engine/tools/devrelease) for linux/$arch"
-# The fake claude's script: empty, so every prompt gets its default turn (it answers «Recibido: <prompt>»).
+# The fake claude's script: empty, so every prompt gets its default turn (it answers «Received: <prompt>»).
 echo '{}' >"$work/bin/fakeclaude-script.json"
 
 # ---------------------------------------------------------------------------
@@ -463,13 +431,13 @@ check "packages: their updater signatures (.sig)" test -s "$deb.sig" -a -s "$app
 if [[ "$reuse" == 0 ]]; then
 	section "packages: the update manifests (scripts/write-manifest.ts), served on http://127.0.0.1:8099"
 	base=http://127.0.0.1:8099/
-	deb_key="linux-$appimage_arch-deb"
+	deb_key="linux-$updater_arch-deb"
 	# B, with its packages: the update.
 	mkdir -p "$work/sites/B"
 	cp "$deb_b" "$appimage_b" "$work/sites/B/"
 	node scripts/write-manifest.ts --base-url "$base" --out "$work/sites/B/latest.json" "$work/B" ||
 		die "scripts/write-manifest.ts failed for $VB"
-	check "packages: latest.json of $VB has the .deb and the AppImage of linux-$appimage_arch, signed" \
+	check "packages: latest.json of $VB has the .deb and the AppImage of linux-$updater_arch, signed" \
 		test "$(jq -r --arg v "$VB" '[.version == $v, (.platforms | keys | length == 2), (.platforms[] | .signature | length > 0)] | all' "$work/sites/B/latest.json")" = true
 	# A, the installed version, and an older one: nothing to update.
 	mkdir -p "$work/sites/same" "$work/sites/older"
@@ -479,7 +447,7 @@ if [[ "$reuse" == 0 ]]; then
 	# A signature swapped: the .deb's entry with the AppImage's signature (the same key, another file).
 	mkdir -p "$work/sites/swapped"
 	cp "$deb_b" "$work/sites/swapped/"
-	jq --arg k "$deb_key" --arg a "linux-$appimage_arch-appimage" '.platforms[$k].signature = .platforms[$a].signature' \
+	jq --arg k "$deb_key" --arg a "linux-$updater_arch-appimage" '.platforms[$k].signature = .platforms[$a].signature' \
 		"$work/sites/B/latest.json" >"$work/sites/swapped/latest.json"
 	# A package changed after it was signed: one byte more at its end.
 	mkdir -p "$work/sites/tampered"
@@ -582,10 +550,15 @@ check "deb: koecode client created a project" test -n "$project"
 as_koe "$d" session-create "koecode client session create '$project' --name gate-session --json"
 session="$(jq -r '.id // empty' <<<"$OUT" 2>/dev/null)"
 check "deb: koecode client created a session with the fake claude, and it is ready" test -n "$session" -a "$RC" = 0
-wd deb deb-session session gate-session
+if [[ -z "$session" || "$RC" != 0 ]]; then
+	as_koe "$d" session-state "koecode client sessions --json"
+	as_koe "$d" session-engine "tail -100 ~/.local/state/koecode/logs/engine.log"
+	as_koe "$d" session-agent "tail -50 /tmp/fakeclaude.log"
+fi
+wd deb deb-session session "$project" gate-session
 check "deb: the session shows in the sidebar, under the own engine" contains "$OUT" "own/$session"
 as_koe "$d" session-send "timeout 60 koecode client send '$session' 'gate A' --wait"
-check "deb: the session answers a prompt (its conversation)" contains "$OUT" "Recibido: gate A"
+check "deb: the session answers a prompt (its conversation)" contains "$OUT" "Received: gate A"
 
 # ---------------------------------------------------------------------------
 # The own engine in systemd: the same machine.
@@ -598,13 +571,13 @@ check "engine: «Salir» ends the app's process" same "$RC" 0
 check "engine: the unit is still active" same "$(unit "$d" ActiveState)" active
 check "engine: with the same pid of the engine ($pid1)" same "$(unit "$d" MainPID)" "$pid1"
 as_koe "$d" engine-quit-send "timeout 60 koecode client send '$session' 'sin ventana' --wait"
-check "engine: koecode client still drives the session" contains "$OUT" "Recibido: sin ventana"
+check "engine: koecode client still drives the session" contains "$OUT" "Received: sin ventana"
 
 section "engine: reopening the app adopts the running engine"
 wd deb engine-reopen open /usr/bin/koecode-desktop
 wd deb engine-reopen-connected connected
 check "engine: the reopened window says its own engine is connected" same "$RC" 0
-wd deb engine-reopen-session session gate-session
+wd deb engine-reopen-session session "$project" gate-session
 check "engine: with the session in the sidebar" contains "$OUT" "own/$session"
 check "engine: the unit was not restarted: the same pid ($pid1)" same "$(unit "$d" MainPID)" "$pid1"
 check "engine: and the same number of restarts ($restarts1)" same "$(unit "$d" NRestarts)" "$restarts1"
@@ -629,10 +602,10 @@ check "engine: the window says its own engine is connected" same "$RC" 0
 check "engine: the unit is active again" same "$(unit "$d" ActiveState)" active
 pid2="$(unit "$d" MainPID)"
 check "engine: with a new engine ($pid1 -> $pid2)" test -n "$pid2" -a "$pid2" != "$pid1" -a "$pid2" != 0
-wd deb engine-restart-session session gate-session
+wd deb engine-restart-session session "$project" gate-session
 check "engine: the session is back in the sidebar" contains "$OUT" "own/$session"
 as_koe "$d" engine-restart-history "koecode client history '$session' --json"
-check "engine: with its conversation" contains "$OUT" "Recibido: gate A"
+check "engine: with its conversation" contains "$OUT" "Received: gate A"
 
 section "engine: kill -9, and systemd brings it back"
 docker exec "$d" kill -9 "$pid2"
@@ -641,7 +614,7 @@ check "engine: after kill -9 the unit is active with a new engine in less than 1
 wd deb engine-kill-connected connected
 check "engine: the open window reconnects by itself" same "$RC" 0
 as_koe "$d" engine-kill-send "timeout 60 koecode client send '$session' 'tras kill' --wait"
-check "engine: and the session answers again" contains "$OUT" "Recibido: tras kill"
+check "engine: and the session answers again" contains "$OUT" "Received: tras kill"
 
 section "engine: closing the last login session, without linger and with it"
 check "engine: koe has no linger" contains "$(docker exec "$d" loginctl show-user koe -p Linger)" "Linger=no"
@@ -656,16 +629,16 @@ wd deb engine-linger-connected connected
 check "engine: the app starts the engine again" same "$RC" 0
 wd deb engine-linger-settings settings engines
 wd deb engine-linger-settings-card click '[data-navigates][data-kind="own"]'
-wd deb engine-linger-off wait '[data-setting="keep-engine"] input[role="switch"]:not(:checked):not(:disabled)'
+wd deb engine-linger-off wait '[data-setting="keep-engine"] button[role="switch"][aria-checked="false"]:not(:disabled)'
 check "engine: «Mantener el motor con la sesión cerrada» is off and can be changed" same "$RC" 0
-wd deb engine-linger-click click '[data-setting="keep-engine"] input[role="switch"]'
-wd deb engine-linger-on wait '[data-setting="keep-engine"] input[role="switch"]:checked'
+wd deb engine-linger-click click '[data-setting="keep-engine"] button[role="switch"]'
+wd deb engine-linger-on wait '[data-setting="keep-engine"] button[role="switch"][aria-checked="true"]'
 check "engine: switching it on" same "$RC" 0
 check "engine: loginctl show-user says Linger=yes" contains "$(docker exec "$d" loginctl show-user koe -p Linger)" "Linger=yes"
 wd deb engine-linger-back sessions
 wd deb engine-linger-again settings engines
 wd deb engine-linger-again-card click '[data-navigates][data-kind="own"]'
-wd deb engine-linger-shown wait '[data-setting="keep-engine"] input[role="switch"]:checked'
+wd deb engine-linger-shown wait '[data-setting="keep-engine"] button[role="switch"][aria-checked="true"]'
 check "engine: Settings shows it on again when reopened" same "$RC" 0
 pid4="$(unit "$d" MainPID)"
 quit_app deb engine-linger-quit quit
@@ -676,22 +649,24 @@ check "engine: with linger, the engine keeps running after koe's last session cl
 	test -n "$pid4" -a "$(docker exec "$d" pgrep -u koe -x koecode)" = "$pid4"
 start_driver deb
 
-section "licenses: «Acerca de» and «Licencias» from the native Help menu"
+section "licenses: «Acerca de» and «Licencias» from the main menu and Settings"
 wd deb licenses-open open /usr/bin/koecode-desktop
 wd deb licenses-connected connected
 check "licenses: the app opens again, with its engine connected" same "$RC" 0
 # Linger back off, from the switch.
 wd deb licenses-linger-settings settings engines
 wd deb licenses-linger-settings-card click '[data-navigates][data-kind="own"]'
-wd deb licenses-linger-click click '[data-setting="keep-engine"] input[role="switch"]:checked'
-wd deb licenses-linger-off wait '[data-setting="keep-engine"] input[role="switch"]:not(:checked)'
+wd deb licenses-engine-version wait '.koe-engine-page[data-kind="own"] [data-fact="version"]'
+check "licenses: the own engine page shows the bundled engine's version ($VA)" same "$OUT" "$VA"
+wd deb licenses-linger-click click '[data-setting="keep-engine"] button[role="switch"][aria-checked="true"]'
+wd deb licenses-linger-off wait '[data-setting="keep-engine"] button[role="switch"][aria-checked="false"]'
 check "engine: switching «Mantener el motor…» off again (Linger=no)" \
 	test "$RC" = 0 -a -n "$(docker exec "$d" loginctl show-user koe -p Linger | grep -x Linger=no)"
 wd deb licenses-sessions sessions
-help_item deb licenses-help-about 0
+wd deb licenses-main-menu click '[data-action="main-menu"]'
+wd deb licenses-help-about click '[data-entry="help.distribution.about"]'
 wd deb licenses-about wait '[role="dialog"][data-dialog="about"] [data-version="app"]'
-check "licenses: Help › «Acerca de KoeCode» opens «Acerca de», with the app's version ($VA)" same "$OUT" "$VA"
-check "licenses: and the bundled engine's version ($VA)" same "$OUT" "$VA"
+check "licenses: Main menu › «Acerca de KoeCode» opens «Acerca de», with the app's version ($VA)" same "$OUT" "$VA"
 wd deb licenses-about-copyright wait '[role="dialog"][data-dialog="about"] [data-about="copyright"]'
 check "licenses: and the copyright line" contains "$OUT" "Think Big Labs"
 wd deb licenses-about-button click '[role="dialog"][data-dialog="about"] [data-action="licenses"]'
@@ -699,9 +674,10 @@ wd deb licenses-from-about wait '[role="dialog"][data-dialog="licenses"] [data-l
 check "licenses: its button opens «Licencias»" same "$RC" 0
 wd deb licenses-close click '[role="dialog"][data-dialog="licenses"] .koe-ui-dialog-primary'
 wd deb licenses-closed gone '[role="dialog"]'
-help_item deb licenses-help-licenses 1
+wd deb licenses-settings settings help
+wd deb licenses-help-licenses click '[data-action="open-licenses"]'
 wd deb licenses-list wait '[role="dialog"][data-dialog="licenses"] [data-licenses="list"]' data-licenses
-check "licenses: Help › «Licencias» opens the list" same "$OUT" list
+check "licenses: Settings › Help and About › «Licencias» opens the list" same "$OUT" list
 wd deb licenses-count count '[data-licenses="list"] [data-license-entry]'
 entries="$(jq '.entries | length' packages/distribution/licenses/third-party-licenses.json)"
 check "licenses: with every entry of the list ($OUT of $entries)" same "$OUT" "$entries"
@@ -774,9 +750,9 @@ if [[ "$reuse" == 0 ]]; then
 	check "updates: the app asked engine.restart_when_idle once, without force" \
 		test "$(engine_log "$d" 'restart: a client asks to restart')" -eq $((restart_asks + 1)) -a "$(engine_log "$d" '"force":false,"role":"desktop_app"')" -ge 1
 	as_koe "$d" updates-b-history "koecode client history '$session' --json"
-	check "updates: the session keeps its conversation" contains "$OUT" "Recibido: gate A"
+	check "updates: the session keeps its conversation" contains "$OUT" "Received: gate A"
 	as_koe "$d" updates-b-send "timeout 60 koecode client send '$session' 'en B' --wait"
-	check "updates: and answers on the new engine" contains "$OUT" "Recibido: en B"
+	check "updates: and answers on the new engine" contains "$OUT" "Received: en B"
 	sleep 5
 	check "updates: the app asked only once for this pair of versions" \
 		test "$(engine_log "$d" 'restart: a client asks to restart')" -eq $((restart_asks + 1))
@@ -881,7 +857,7 @@ as_koe "$n" nosystemd-info "koecode client info --json"
 check "nosystemd: and it works (engine.info answers, $VA)" contains "$OUT" "\"engine_version\": \"$VA\""
 wd nosystemd nosystemd-settings settings engines
 wd nosystemd nosystemd-settings-card click '[data-navigates][data-kind="own"]'
-wd nosystemd nosystemd-keep wait '[data-setting="keep-engine"][data-unavailable="no_systemd"] input[role="switch"]:disabled:not(:checked)'
+wd nosystemd nosystemd-keep wait '[data-setting="keep-engine"][data-unavailable="no_systemd"] button[role="switch"]:disabled[aria-checked="false"]'
 check "nosystemd: «Mantener el motor con la sesión cerrada» is off and cannot be changed" same "$RC" 0
 wd nosystemd nosystemd-keep-why wait '[data-setting="keep-engine"] .koe-ui-form-row-detail'
 check "nosystemd: with its reason, localized" localized "$OUT" keep_engine_unavailable_no_systemd

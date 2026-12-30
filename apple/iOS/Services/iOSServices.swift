@@ -9,6 +9,23 @@ import Combine
 import UIKit
 import os
 
+struct PhoneSessionOrder {
+    var recent: [String] = []
+
+    mutating func record(_ key: String) {
+        recent.removeAll { $0 == key }
+        recent.append(key)
+    }
+
+    func pages(_ active: [UUID], key: (UUID) -> String) -> [UUID] {
+        // Until engine ownership arrives, several pages can share a key. Keep their list order.
+        var open = Dictionary(grouping: active, by: key)
+        let touched = recent.flatMap { open.removeValue(forKey: $0) ?? [] }
+        let seen = Set(touched)
+        return active.filter { !seen.contains($0) } + touched
+    }
+}
+
 /// Container of the iOS services.
 @MainActor
 @Observable
@@ -132,6 +149,13 @@ public class iOSServices {
         // Web Annotation
         self.annotationService = AnnotationService()
 
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            pager.recent = UserDefaults.standard.stringArray(forKey: "recentPhoneSessions") ?? []
+            appState.onUserInteraction = { [weak self] id in
+                self?.recordInteraction(EngineID.wire(id), engine: self?.appState.sessionEngines[id])
+            }
+        }
+
         // Configure cross-references
         configureServices()
         configureHostConnection()
@@ -139,6 +163,30 @@ public class iOSServices {
         configureNotificationTaps()
         followPushAccount()
         followBackgroundNeed()
+    }
+
+    private var pager = PhoneSessionOrder()
+
+    // A session's local alias can depend on which engine connected first.
+    private func pagerKey(_ session: String, engine: UUID?) -> String {
+        (engine?.uuidString ?? "") + "/" + session.lowercased()
+    }
+
+    private func recordInteraction(_ session: String, engine: UUID?) {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
+        let key = pagerKey(session, engine: engine)
+        guard pager.recent.last != key else { return }
+        pager.record(key)
+        UserDefaults.standard.set(pager.recent, forKey: "recentPhoneSessions")
+    }
+
+    var pagerSessionIds: [UUID] {
+        var ids = appState.runningSessionIds
+        // Keep the open chat on screen while its agent starts.
+        if let id = appState.activeSessionId, !ids.contains(id) { ids.append(id) }
+        return pager.pages(appState.idsInActiveListOrder(ids)) {
+            pagerKey(EngineID.wire($0), engine: appState.sessionEngines[$0])
+        }
     }
 
     /// Times a notification opened a session: the iPhone shows its chat with nothing pushed over
@@ -162,7 +210,15 @@ public class iOSServices {
                 guard let client = await self?.connection(ofEngine: engineID)?.client else { return nil }
                 return await client.untilConnected(timeout: .seconds(20)) ? client : nil
             },
-            finished: { _ in await MainActor.run { wake.end() } })
+            finished: { _ in await MainActor.run { wake.end() } },
+            onAnswer: { [weak self] answer in
+                switch answer.call {
+                case .permission(let id, _, _), .question(let id, _, _):
+                    guard let mac = self?.macRegistry.visibleMacs.first(where: { $0.engineId == answer.engineID }) else { return }
+                    self?.recordInteraction(id, engine: mac.id)
+                case .decision: break
+                }
+            })
         NotificationDelegate.shared.open = { [weak self] target in
             guard let self, let target else { return }
             self.openAlertTarget(target)
