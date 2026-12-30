@@ -23,7 +23,10 @@ final class EngineAgentDouble: EngineAgentRegistering, @unchecked Sendable {
     private var _restartCalls = 0
     private var _onRestart: (@Sendable () -> Void)?
 
-    init(status: EngineAgentStatus = .requiresApproval) {
+    private let startExitStatus: Int32
+
+    init(status: EngineAgentStatus = .requiresApproval, startExitStatus: Int32 = 0) {
+        self.startExitStatus = startExitStatus
         _status = status
     }
 
@@ -54,8 +57,9 @@ final class EngineAgentDouble: EngineAgentRegistering, @unchecked Sendable {
         set { lock.withLock { _startPID = newValue } }
     }
     func startIfNeeded() async throws -> pid_t? {
-        lock.withLock {
+        try lock.withLock {
             _startCalls += 1
+            if startExitStatus != 0 { throw SystemEngineAgent.RestartFailure(exitStatus: startExitStatus) }
             return _startPID
         }
     }

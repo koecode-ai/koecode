@@ -30,6 +30,20 @@ nonisolated protocol EngineAgentRegistering: AnyObject, Sendable {
     func restartRunningEngine() async throws
 }
 
+extension EngineAgentRegistering {
+    nonisolated func startOrReregisterIfMissing() async throws -> pid_t? {
+        do {
+            return try await startIfNeeded()
+        } catch let failure as SystemEngineAgent.RestartFailure where failure.exitStatus == 113 {
+            // After a reinstall SMAppService can still report enabled while launchd has
+            // no such service. Clear the stale registration first. RunAtLoad starts it.
+            try? await unregister()
+            try register()
+            return nil
+        }
+    }
+}
+
 /// `SMAppService.agent(plistName: "ai.koecode.engine.plist")`, the plist the app bundles
 /// in `Contents/Library/LaunchAgents`.
 nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Sendable {
@@ -62,7 +76,8 @@ nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Se
     }
 
     nonisolated struct RestartFailure: Error, CustomStringConvertible {
-        let description: String
+        let exitStatus: Int32
+        var description: String { "launchctl kickstart exited \(exitStatus)" }
     }
 
     func startIfNeeded() async throws -> pid_t? {
@@ -92,7 +107,7 @@ nonisolated final class SystemEngineAgent: EngineAgentRegistering, @unchecked Se
                 continuation.resume(throwing: error)
             }
         }
-        guard status == 0 else { throw RestartFailure(description: "launchctl kickstart exited \(status)") }
+        guard status == 0 else { throw RestartFailure(exitStatus: status) }
         // -p reports the PID even when the job was already running.
         let data = output.fileHandleForReading.readDataToEndOfFile()
         guard let pid = pid_t(String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)),

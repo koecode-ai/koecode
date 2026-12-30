@@ -692,15 +692,11 @@ struct KnowledgeEntryDetail: View {
         let updatedAt: Date?
     }
 
-    private var isEditing: Bool {
-        guard let draft else { return false }
-        return draft.entryId == entry?.id
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if isEditing, let binding = Binding($draft) {
-                editor(binding)
+            if let current = draft, current.entryId == entry?.id {
+                // A focused field can still read its binding after the editor closes.
+                editor(Binding(get: { draft ?? current }, set: { draft = $0 }))
             } else if let entry {
                 reader(entry)
             }

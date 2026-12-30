@@ -153,6 +153,21 @@ final class EngineServiceTests: XCTestCase {
         XCTAssertEqual(service.launchedPIDs.count, 2)
     }
 
+    func testReinstallRestoresMissingEnabledAgent() async throws {
+        let harness = try harnessFolders()
+        let agent = EngineAgentDouble(status: .enabled, startExitStatus: 113)
+        agent.statusAfterRegister = .enabled
+        let service = makeService(on: harness, agent: agent, timing: fastServiceTiming)
+        let opening = Task { try await service.engine() }
+        try await waitUntil(5, "agent re-registration") { agent.registerCalls == 1 }
+        try harness.start()
+        _ = try await opening.value
+        XCTAssertEqual(agent.unregisterCalls, 1)
+        XCTAssertEqual(agent.registerCalls, 1)
+        XCTAssertEqual(agent.status, .enabled)
+        XCTAssertEqual(agent.startCalls, 1)
+    }
+
     func testStartDemandDuringCleanAgentExit() async throws {
         let harness = try harnessFolders()
         let agent = EngineAgentDouble(status: .enabled)

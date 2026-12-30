@@ -387,13 +387,13 @@ final class EngineService {
             } else if !requested {
                 try checkNotShutDown()
                 requested = true
-                requestedPID = try? await configuration.agent.startIfNeeded()
+                requestedPID = try? await configuration.agent.startOrReregisterIfMissing()
             } else if let pid = requestedPID, Darwin.kill(pid, 0) == -1, errno == ESRCH {
                 // launchd can satisfy kickstart with the process still shutting down.
                 // SuccessfulExit:false leaves it down. Renew demand once after it exits.
                 try checkNotShutDown()
                 requestedPID = nil
-                _ = try? await configuration.agent.startIfNeeded()
+                _ = try? await configuration.agent.startOrReregisterIfMissing()
             }
             guard inTime else {
                 await client?.disconnect()
