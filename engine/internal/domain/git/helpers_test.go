@@ -75,6 +75,8 @@ func newRepo(t *testing.T, dir string) string {
 		t.Fatal(err)
 	}
 	gitRun(t, dir, "init", "-q", "-b", "main")
+	// Without git's background maintenance, which writes in .git after a commit has returned.
+	gitRun(t, dir, "config", "maintenance.auto", "false")
 	write(t, filepath.Join(dir, "f.txt"), "one\n")
 	gitRun(t, dir, "add", "f.txt")
 	gitRun(t, dir, "commit", "-q", "-m", "first")
