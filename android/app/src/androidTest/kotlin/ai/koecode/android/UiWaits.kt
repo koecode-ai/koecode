@@ -159,7 +159,7 @@ class UiWaits(private val compose: ComposeTestRule, private val timeoutMs: Long 
         waitForTag(ChatTestTags.page(ref))
     }
 
-    /** Opens [ref]'s chat from «Lo que te espera» (what waits is its pages), by the engine's item for the session. */
+    /** Opens [ref]'s chat from «Lo que te espera», by the engine's item for the session. */
     fun openFromInbox(ref: SessionRef) {
         showList(ref.engineId, SessionListFilter.Inbox)
         open(waitingTag(ref))

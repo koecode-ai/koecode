@@ -156,7 +156,7 @@ interface ChatActions : ChatWatcher {
 }
 
 /**
- * The chat: the open sessions of the list it was opened from ([scope]) as pages ([model]), the one on screen first
+ * The chat: all open sessions as pages ([model]), the one on screen first
  * ([opened], then [select]). Each page's history is loaded when it shows (once per connection), and
  * older pages on demand. When the session on screen is closed (its agent stopped, or the session
  * removed) [closed] fires and the screen goes back to the list.
@@ -165,8 +165,7 @@ class ChatViewModel(
     private val client: StateFlow<ClientState>,
     private val actions: ChatActions,
     opened: SessionRef,
-    /** The sessions the pager swipes through: the list the chat was opened from. */
-    scope: ChatScope = ChatScope.Running,
+    recent: Flow<List<String>> = flowOf(emptyList()),
     /** The sessions the app keeps a web page for ([ai.koecode.android.web.WebPages]): their «Web» entry. */
     webPages: Flow<Set<SessionRef>> = flowOf(emptySet()),
     /** The Terminal buttons whose terminal has not opened yet: the app's, shared with the chat's terminals. */
@@ -184,10 +183,7 @@ class ChatViewModel(
 
     private val current = MutableStateFlow(opened)
 
-    private val within = MutableStateFlow(scope)
-
-    /** Stopped sessions shown anyway: the one entered from the list while stopped (its history can be read). */
-    private val keepStopped = MutableStateFlow<Set<SessionRef>>(emptySet())
+    private val keepStopped = MutableStateFlow(client.value.session(opened)?.isRunning != true)
 
     /** Stopped sessions whose terminal the user opened, until they run ([TerminalStart]). */
     private val terminalStarts = MutableStateFlow<Map<SessionRef, TerminalStart>>(emptyMap())
@@ -216,34 +212,31 @@ class ChatViewModel(
     /** The session on screen was seen among the pages (a link may open it before its engine connects). */
     private var currentSeen = false
 
-    /**
-     * The pages, and what the state they were made from settles: the sessions kept while stopped that run in it, and
-     * the terminals' starts answered whose session runs in it. Pruned from that same state, never from a newer one
-     * the pages have not seen yet, which would drop a session from them before they see it run.
-     */
     private class Pages(
         val state: ClientState,
         val current: SessionRef,
-        val scope: ChatScope,
-        val keep: Set<SessionRef>,
+        val recent: List<String>,
+        val keep: Boolean,
         starts: Map<SessionRef, TerminalStart>,
         previous: Pages?,
     ) {
-        private val engine = state.engine(current.engineId)?.state
         // Chat deltas leave the ordered session and project maps in place.
-        val refs: List<SessionRef> = if (previous != null && previous.current == current && previous.scope == scope &&
-            previous.keep == keep && previous.engine?.sessions === engine?.sessions &&
-            previous.engine?.projects === engine?.projects
-        ) previous.refs else chatPages(state, current, scope, keep)
+        val refs: List<SessionRef> = if (previous != null && previous.current == current && previous.recent == recent &&
+            previous.keep == keep && previous.state.engines.size == state.engines.size &&
+            state.engines.indices.all { i ->
+                val old = previous.state.engines[i].state
+                val next = state.engines[i].state
+                old.engineId == next.engineId && old.sessions === next.sessions && old.projects === next.projects
+            }
+        ) previous.refs else chatPages(state, current, recent, keep)
 
-        val runningKept = keep.filterTo(HashSet()) { state.session(it).runs }
         val startedTerminals = starts.filter { (it, start) -> start == TerminalStart.Answered && state.session(it).runs }.keys
     }
 
     private val pages = flow {
         var previous: Pages? = null
-        combine(client, current, within, keepStopped, terminalStarts) { state, ref, scope, keep, starts ->
-            Pages(state, ref, scope, keep, starts, previous).also { previous = it }
+        combine(client, current, recent, keepStopped, terminalStarts) { state, ref, order, keep, starts ->
+            Pages(state, ref, order, keep, starts, previous).also { previous = it }
         }.collect { emit(it) }
     }.flowOn(modelDispatcher).shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
@@ -326,17 +319,7 @@ class ChatViewModel(
 
     init {
         if (openedByUser) showing(opened)
-        keepIfStopped(opened)
         followQueue(opened.engineId)
-        // A session that starts waiting while the chat is open from «Te necesitan» joins its pages.
-        if (scope is ChatScope.Inbox) {
-            viewModelScope.launch {
-                client.collect { state ->
-                    val inbox = within.value as? ChatScope.Inbox ?: return@collect
-                    state.engine(opened.engineId)?.let { within.value = inbox.withArrivals(it.state) }
-                }
-            }
-        }
         // An approval that went through is over once its session leaves `plan` or starts working on it.
         viewModelScope.launch {
             client.collect { state ->
@@ -347,7 +330,7 @@ class ChatViewModel(
         viewModelScope.launch {
             pages.collect { pages ->
                 // A session kept while stopped that runs is a page anyway: if it stops again, it is closed.
-                if (pages.runningKept.isNotEmpty()) keepStopped.update { it - pages.runningKept }
+                if (pages.keep && (pages.current != opened || pages.state.session(opened).runs)) keepStopped.value = false
                 // A terminal's start answered and its session running: an ordinary terminal from now on.
                 if (pages.startedTerminals.isNotEmpty()) terminalStarts.update { it - pages.startedTerminals }
             }
@@ -379,14 +362,8 @@ class ChatViewModel(
 
     /** The page on screen changed to [ref] (a swipe). */
     fun select(ref: SessionRef) {
-        val previous = current.value
-        if (previous == ref) return
-        keepIfStopped(ref)
+        if (current.value == ref) return
         followQueue(ref.engineId)
-        // An answered session of «Te necesitan» goes once the user leaves it (while on it, it stays).
-        (within.value as? ChatScope.Inbox)?.let { inbox ->
-            client.value.engine(previous.engineId)?.let { within.value = inbox.left(it.state, previous.sessionId) }
-        }
         current.value = ref
         showing(ref)
     }
@@ -598,12 +575,6 @@ class ChatViewModel(
                 )
             })
         }
-    }
-
-    private fun keepIfStopped(ref: SessionRef) {
-        val session = client.value.session(ref)
-        // Not known yet (a link, before its engine connects): kept until it is, in case it is stopped.
-        if (session?.isRunning != true) keepStopped.value += ref
     }
 }
 

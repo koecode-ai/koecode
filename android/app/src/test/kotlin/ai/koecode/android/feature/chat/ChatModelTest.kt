@@ -8,7 +8,6 @@ import ai.koecode.android.text.AppStrings
 import ai.koecode.koewire.ChatPeerKind
 import ai.koecode.koewire.ChatPeer
 import ai.koecode.koewire.SessionKoeFootprint
-import ai.koecode.android.TestFixtures.waitingOn
 import ai.koecode.android.feature.sessions.SessionAction
 import ai.koecode.testing.fixtures.KoeWireFixtures
 import ai.koecode.koewire.AgentLogin
@@ -66,7 +65,7 @@ class ChatModelTest {
     )
 
     @Test
-    fun `the pages are the open sessions of the opened one's engine in the Active list's order, plus the stopped ones kept`() {
+    fun `recent interactions follow Active across engines even with repeated keys`() {
         val client = state(
             TestFixtures.engine(
                 "e1",
@@ -82,29 +81,25 @@ class ChatModelTest {
         )
         fun refs(vararg ids: String) = ids.map { SessionRef("e1", it) }
         val a = SessionRef("e1", "a")
-        assertEquals("by project, then loose; not the other engine's", refs("b", "a", "loose"), chatPages(client, a, ChatScope.Running, emptySet()))
-        assertEquals(refs("z", "b", "a", "loose"), chatPages(client, a, ChatScope.Running, setOf(SessionRef("e1", "z"))))
-        assertEquals("the project open", refs("a"), chatPages(client, a, ChatScope.Project(TestFixtures.P2), emptySet()))
-        assertEquals("a session of another project: every one", refs("b", "a", "loose"), chatPages(client, a, ChatScope.Project(TestFixtures.P1), emptySet()))
-        assertEquals("the frozen inbox, its stopped ones out", refs("loose", "a"), chatPages(client, a, ChatScope.Inbox(listOf("loose", "z", "a")), emptySet()))
-        assertEquals("not in the inbox: every one", refs("b", "a", "loose"), chatPages(client, a, ChatScope.Inbox(listOf("loose")), emptySet()))
+        val other = SessionRef("e2", "c")
+        val active = refs("b", "a") + other + refs("loose")
+        assertEquals(active, chatPages(client, a, emptyList(), false))
+        assertEquals(refs("z") + active, chatPages(client, SessionRef("e1", "z"), emptyList(), true))
+        assertEquals(refs("b", "loose") + other + a, chatPages(client, a, listOf("e1/a", "e2/c", "e1/a"), false))
     }
 
     @Test
-    fun `a chat opened from the list swipes through the project open, or what waits for the user as the engine lists it then`() {
+    fun `sessions sharing an interaction key stay in Active order`() {
         val client = state(
-            TestFixtures.engine(
-                "e1",
-                sessions = listOf(
-                    TestFixtures.session("idle", sortOrder = 0),
-                    TestFixtures.session("asks", pending = TestFixtures.permission(), sortOrder = 1),
-                    TestFixtures.session("replied", awaitingSince = 5, sortOrder = 2),
-                ),
-            ).waitingOn("replied", "asks"),
+            TestFixtures.engine("one", sessions = listOf(TestFixtures.session("two/s"))),
+            TestFixtures.engine("one/two", sessions = listOf(TestFixtures.session("s"))),
+            TestFixtures.engine("other", sessions = listOf(TestFixtures.session("s"))),
         )
-        assertEquals(ChatScope.Project(TestFixtures.P1), ChatScope.of(client, "e1", TestFixtures.P1, fromInbox = true))
-        assertEquals("in the engine's order", ChatScope.Inbox(listOf("replied", "asks")), ChatScope.of(client, "e1", null, fromInbox = true))
-        assertEquals(ChatScope.Running, ChatScope.of(client, "e1", null, fromInbox = false))
+        val first = SessionRef("one", "two/s")
+        assertEquals(
+            listOf(SessionRef("other", "s"), first, SessionRef("one/two", "s")),
+            chatPages(client, first, listOf("one/two/s"), false),
+        )
     }
 
     @Test
@@ -159,7 +154,7 @@ class ChatModelTest {
         )
         val ref = SessionRef("e1", session.id)
         val client = state(TestFixtures.engine("e1", sessions = listOf(session)))
-        assertEquals(listOf(ref), chatPages(client, ref, ChatScope.Running, emptySet()))
+        assertEquals(listOf(ref), chatPages(client, ref, emptyList(), false))
         assertNull(page(session).signIn!!.command)
         assertNull(page(session.copy(status = SessionStatus.Running)).signIn)
     }

@@ -58,13 +58,13 @@ jobs:
     runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-latest' }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Build outputs outside the checkout, as on the Mac (scripts/check.sh passes it to koewire too).
       - name: Build directory
         run: echo "KOECODE_BUILD_DIR=$RUNNER_TEMP/build/android" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -79,14 +79,14 @@ jobs:
 
       # Only platform-tools: the action's default also asks for the old 'tools' package, which GitHub's image has
       # preinstalled but a clean SDK cannot install any more.
-      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           packages: platform-tools
 
       - name: Android platform
         run: sdkmanager "$ANDROID_PLATFORM"
 
-      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # Text("…") literals, the license headers, the guide, the Play documents, the agent icons, assembleDebug, lint, the
       # JVM tests of every module, koewire's tests, the release without the voice debug commands and the release builds.
@@ -95,7 +95,7 @@ jobs:
 
       - name: Reports
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: check-reports
           path: |
@@ -110,13 +110,13 @@ jobs:
     runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || github.event.pull_request.head.repo.full_name == github.repository) && vars.KOECODE_RUNNER_LINUX && fromJSON(vars.KOECODE_RUNNER_LINUX) || 'ubuntu-latest' }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Build outputs outside the checkout, as on the Mac (scripts/check.sh passes it to koewire too).
       - name: Build directory
         run: echo "KOECODE_BUILD_DIR=$RUNNER_TEMP/build/android" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -130,14 +130,14 @@ jobs:
 
       # Only platform-tools: the action's default also asks for the old 'tools' package, which GitHub's image has
       # preinstalled but a clean SDK cannot install any more.
-      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           packages: platform-tools
 
       - name: Android platform
         run: sdkmanager "$ANDROID_PLATFORM"
 
-      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # The API 35 image needs room for a 6 GiB userdata partition even on
       # a smaller AVD. Keep the default NDK for Gradle and release the others.
@@ -204,7 +204,7 @@ jobs:
 
       - name: Reports
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-test-reports
           path: |

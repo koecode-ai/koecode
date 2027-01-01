@@ -599,7 +599,7 @@ Origin: Rust crate (Cargo.lock)
 URL: https://github.com/RustCrypto/formats
 Texts: [074e6e32c86a4c0e] Apache-2.0, [73b9dc2e79c73089] MIT
 ------------------------------------------------------------------------------
-cookie 0.18.2
+cookie 0.18.3
 License: MIT OR Apache-2.0
 Copyright: Copyright 2017 Sergio Benitez
            Copyright 2014 Alex Chricton
@@ -1246,7 +1246,7 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/github.com/BurntSushi/toml
 Texts: [d21cb1c60785d6d3] MIT
 ------------------------------------------------------------------------------
-github.com/coder/websocket v1.8.15
+github.com/coder/websocket v1.8.17
 License: ISC
 Copyright: Copyright (c) 2025 Coder
 Origin: Go module (engine/go.sum)
@@ -1275,7 +1275,7 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/github.com/fsnotify/fsnotify
 Texts: [2dfbe6d2b5eb18b5] BSD-3-Clause
 ------------------------------------------------------------------------------
-github.com/fxamacker/cbor/v2 v2.9.3
+github.com/fxamacker/cbor/v2 v2.10.0
 License: MIT
 Copyright: Copyright (c) 2019-present Faye Amacker
 Origin: Go module (engine/go.sum)
@@ -1303,7 +1303,7 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/github.com/go-json-experiment/json
 Texts: [14a34c4db2d21bf9] BSD-3-Clause
 ------------------------------------------------------------------------------
-github.com/godbus/dbus/v5 v5.2.2
+github.com/godbus/dbus/v5 v5.2.4
 License: BSD-2-Clause
 Copyright: Copyright (c) 2013, Georg Reinke (<guelfey at gmail dot com>), Google
 Origin: Go module (engine/go.sum)
@@ -1379,7 +1379,7 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/github.com/mdp/qrterminal/v3
 Texts: [17117a0201bf610e] MIT
 ------------------------------------------------------------------------------
-github.com/miekg/dns v1.1.73
+github.com/miekg/dns v1.1.74
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors. All rights reserved. Use of this source code
            Copyright 2011 Miek Gieben. All rights reserved. Use of this source code is
@@ -1559,7 +1559,7 @@ Origin: Rust crate (Cargo.lock)
 URL: https://github.com/gtk-rs/gtk-rs-core
 Texts: [f9c4c77baa382800] MIT
 ------------------------------------------------------------------------------
-golang.org/x/crypto v0.60.0
+golang.org/x/crypto v0.61.0
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 Origin: Go module (engine/go.sum)
@@ -1573,7 +1573,7 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/golang.org/x/exp
 Texts: [911f8f5782931320] BSD-3-Clause, [96f408bfae65bf13] PATENTS
 ------------------------------------------------------------------------------
-golang.org/x/net v0.64.0
+golang.org/x/net v0.65.0
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 Origin: Go module (engine/go.sum)
@@ -1587,21 +1587,21 @@ Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/golang.org/x/sync
 Texts: [911f8f5782931320] BSD-3-Clause, [96f408bfae65bf13] PATENTS
 ------------------------------------------------------------------------------
-golang.org/x/sys v0.50.0
+golang.org/x/sys v0.51.0
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/golang.org/x/sys
 Texts: [911f8f5782931320] BSD-3-Clause, [96f408bfae65bf13] PATENTS
 ------------------------------------------------------------------------------
-golang.org/x/term v0.48.0
+golang.org/x/term v0.49.0
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 Origin: Go module (engine/go.sum)
 URL: https://pkg.go.dev/golang.org/x/term
 Texts: [911f8f5782931320] BSD-3-Clause, [96f408bfae65bf13] PATENTS
 ------------------------------------------------------------------------------
-golang.org/x/text v0.44.0
+golang.org/x/text v0.45.0
 License: BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 Origin: Go module (engine/go.sum)

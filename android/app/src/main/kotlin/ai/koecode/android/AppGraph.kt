@@ -97,6 +97,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.job
+import ai.koecode.android.common.key
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
 /**
@@ -288,7 +290,16 @@ class AppGraph(
     val client: ClientStore = ClientStore.following(connections, registry, appScope, connectionLogger)
 
     /** Every user action on a session, as a KoeWire call to its engine (by [ai.koecode.state.SessionRef]). */
-    val dispatcher: ClientDispatcher = ClientDispatcher(client, appScope, connectionLogger)
+    val dispatcher: ClientDispatcher = ClientDispatcher(client, appScope, connectionLogger, onInteraction = { ref ->
+        // Enqueue edits in dispatch order, even when voice and chat share the dispatcher.
+        appScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                settings.recordInteraction(ref.key)
+            } catch (_: java.io.IOException) {
+                connectionLogger.log("recent_sessions_write_failed")
+            }
+        }
+    })
 
     /** The projects' pictures (`project.image`), kept by hash in the cache: the session list draws them. */
     val projectImages: ProjectImages<ImageBitmap> =

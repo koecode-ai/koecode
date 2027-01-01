@@ -225,9 +225,6 @@ data class SessionOrder(
     /** Every session, as «Activas» lists them: the projects', the loose ones, then Koe. */
     val all: List<Session> get() = projects.flatMap { it.second } + loose + listOfNotNull(koe)
 
-    /** The sessions of project [projectId], its main one first. */
-    fun project(projectId: String): List<Session> = projects.firstOrNull { it.first.id == projectId }?.second.orEmpty()
-
     companion object {
         fun of(state: EngineState): SessionOrder {
             val sessions = state.sessions.values.sortedBy(Session::sortOrder)

@@ -136,12 +136,14 @@ Each engine's projects and sessions show together in the sidebar, grouped by eng
 | See a web page the agent opens | Yes | **Web** tab |
 | Create sessions | Yes | Yes |
 | Create projects | Yes | Yes |
+:::
 
-## Moving between sessions on iPhone
+::: ios android
+## Moving between sessions on iPhone and Android
 
 Swipe sideways inside a session to move through all open sessions, even those in other projects. The most recent session is on the far right. Swipe right to go back to the previous one.
 
-When you send a message by text or voice, answer a question or respond to a permission request on this iPhone, that session moves to the far right. Reading or swiping past a session leaves the order unchanged. Sessions you haven’t interacted with on this iPhone stay on the left in the order shown in **Active**.
+When you send a message by text or voice, answer a question or respond to a permission request on this phone, that session moves to the far right. Reading or swiping past a session leaves the order unchanged. Sessions you haven’t interacted with on this phone stay on the left in the order shown in **Active**.
 :::
 
 ## Moving voice between devices

@@ -3,6 +3,10 @@
 
 package ai.koecode.android
 
+import ai.koecode.android.common.key
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+
 import ai.koecode.android.FakeHosts.HostPair
 import ai.koecode.android.feature.chat.page
 import ai.koecode.android.navigation.AppLink
@@ -79,6 +83,7 @@ class NotificationActionTest(private val pair: HostPair?) {
         // The host took it: the prompt is gone, and the notification says so. The app never came up.
         // The host took it: the prompt is gone; the notification says so until the engine withdraws the alert.
         waitFor("the permission answered") { graph.client.state.value.session(api)?.pendingPermission == null }
+        waitFor("the reply moves the session last") { runBlocking { graph.settings.recentSessions.first().lastOrNull() == api.key } }
         waitFor("the notification with the outcome, or gone") { textOf(tag) in setOf(null, allowed()) }
         assertFalse("the app came to the foreground", graph.foreground.isForeground.value)
     }
@@ -94,6 +99,7 @@ class NotificationActionTest(private val pair: HostPair?) {
         notification.actions[1].actionIntent.send()
 
         waitFor("the question answered") { graph.client.state.value.session(infra)?.pendingPermission == null }
+        waitFor("the reply moves the session last") { runBlocking { graph.settings.recentSessions.first().lastOrNull() == infra.key } }
         waitFor("the notification gone or saying it was sent") {
             val shown = shownText(infra.engineId) { it.sessionId == infra.sessionId }
             shown == null || shown == context.getString(R.string.notification_answer_sent)

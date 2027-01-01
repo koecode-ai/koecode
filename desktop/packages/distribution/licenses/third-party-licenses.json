@@ -1067,7 +1067,7 @@
     },
     {
       "name": "cookie",
-      "version": "0.18.2",
+      "version": "0.18.3",
       "license": "MIT OR Apache-2.0",
       "copyright": "Copyright 2017 Sergio Benitez\nCopyright 2014 Alex Chricton\nCopyright (c) 2017 Sergio Benitez\nCopyright (c) 2014 Alex Crichton",
       "origin": "rust",
@@ -2191,7 +2191,7 @@
     },
     {
       "name": "github.com/coder/websocket",
-      "version": "v1.8.15",
+      "version": "v1.8.17",
       "license": "ISC",
       "copyright": "Copyright (c) 2025 Coder",
       "origin": "go",
@@ -2239,7 +2239,7 @@
     },
     {
       "name": "github.com/fxamacker/cbor/v2",
-      "version": "v2.9.3",
+      "version": "v2.10.0",
       "license": "MIT",
       "copyright": "Copyright (c) 2019-present Faye Amacker",
       "origin": "go",
@@ -2287,7 +2287,7 @@
     },
     {
       "name": "github.com/godbus/dbus/v5",
-      "version": "v5.2.2",
+      "version": "v5.2.4",
       "license": "BSD-2-Clause",
       "copyright": "Copyright (c) 2013, Georg Reinke (<guelfey at gmail dot com>), Google",
       "origin": "go",
@@ -2407,7 +2407,7 @@
     },
     {
       "name": "github.com/miekg/dns",
-      "version": "v1.1.73",
+      "version": "v1.1.74",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors. All rights reserved. Use of this source code\nCopyright 2011 Miek Gieben. All rights reserved. Use of this source code is\nCopyright 2014 CloudFlare. All rights reserved. Use of this source code is\nCopyright (c) 2009, The Go Authors. Extensions copyright (c) 2011, Miek Gieben.",
       "origin": "go",
@@ -2712,7 +2712,7 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "v0.60.0",
+      "version": "v0.61.0",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors.",
       "origin": "go",
@@ -2738,7 +2738,7 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "v0.64.0",
+      "version": "v0.65.0",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors.",
       "origin": "go",
@@ -2764,7 +2764,7 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "v0.50.0",
+      "version": "v0.51.0",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors.",
       "origin": "go",
@@ -2777,7 +2777,7 @@
     },
     {
       "name": "golang.org/x/term",
-      "version": "v0.48.0",
+      "version": "v0.49.0",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors.",
       "origin": "go",
@@ -2790,7 +2790,7 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "v0.44.0",
+      "version": "v0.45.0",
       "license": "BSD-3-Clause",
       "copyright": "Copyright 2009 The Go Authors.",
       "origin": "go",

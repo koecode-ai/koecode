@@ -3,6 +3,8 @@
 
 package ai.koecode.android
 
+import ai.koecode.android.common.key
+
 import ai.koecode.android.FakeHosts.HostPair
 import ai.koecode.android.feature.chat.page
 import ai.koecode.android.feature.common.ProjectPlace
@@ -47,6 +49,10 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.assertIsFocused
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ActivityScenario
@@ -250,6 +256,63 @@ class SessionsAndChatUiTest(private val pair: HostPair?) {
         // The prompt in the chat, then the agent's answer.
         ui.waitFor(page and hasText("Hola desde el emulador"))
         ui.waitFor(page and hasText("Recibido: Hola desde el emulador. Hecho.", substring = true))
+    }
+
+    @Test
+    fun swipeAcrossProjectsAndEnginesAndSend() {
+        val first = app.hosts.first.id
+        val docs = ref(first, "docs")
+        val earlier = ref(first, "koecode")
+        // The fake engines retain their identities across runs. Seed a known history
+        // with the last two sessions reversed from Active so the test observes it.
+        val second = app.hosts.second.id
+        runBlocking {
+            listOf(earlier, ref(first, "api"), ref(first, "web"), docs, ref(second, "infra"), ref(second, "backend"))
+                .forEach { graph.settings.recordInteraction(it.key) }
+        }
+        val pager = compose.onNode(hasTestTag(ChatTestTags.PAGER))
+        fun at(name: String, index: Int, count: Int = 6) {
+            val position = context.getString(R.string.chat_page_position, index, count)
+            ui.waitFor(hasStateDescription(position) and hasAnyDescendant(hasText(name)))
+            val engine = if (name == "backend" || name == "infra") app.hosts.second.id else first
+            compose.onNode(hasTestTag(ChatTestTags.page(ref(engine, name)))).assertIsDisplayed()
+        }
+        ui.openSession(docs)
+        at("docs", 4)
+        pager.performTouchInput { swipeRight() }
+        at("web", 3)
+        pager.performTouchInput { swipeRight() }
+        at("api", 2)
+        pager.performTouchInput { swipeLeft() }
+        at("web", 3)
+        pager.performTouchInput { swipeLeft() }
+        at("docs", 4)
+        pager.performTouchInput { swipeLeft() }
+        at("infra", 5)
+        pager.performTouchInput { swipeRight() }
+        at("docs", 4)
+
+        val page = hasAnyAncestor(hasTestTag(ChatTestTags.page(docs)))
+        val input = compose.onNode(page and hasTestTag(ChatTestTags.INPUT))
+        input.performClick()
+        awaitKeyboard(app.activity!!, input)
+        input.performTextInput("draft")
+        runBlocking { graph.dispatcher.close(earlier) }
+        at("docs", 3, 5)
+        runBlocking { graph.dispatcher.start(earlier) }
+        at("docs", 4)
+        input.assertIsFocused()
+        ui.waitFor(page and hasText("draft"))
+        compose.onNode(page and hasTestTag(ChatTestTags.SEND)).performClick()
+        at("docs", 6)
+        input.assertIsFocused()
+        awaitKeyboard(app.activity!!, input)
+        repeat(2) {
+            pager.performTouchInput { swipeRight() }
+            at("backend", 5)
+            pager.performTouchInput { swipeLeft() }
+            at("docs", 6)
+        }
     }
 
     @Test

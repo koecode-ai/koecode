@@ -49,7 +49,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.MaterialTheme
@@ -88,7 +88,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.withResumed
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /** [ref]'s page of the pager: its chat. */
@@ -242,30 +241,30 @@ private fun ChatPager(
     modifier: Modifier,
 ) {
     val pages = model.refs
-    val pagerState = rememberPagerState(initialPage = model.currentIndex.coerceAtLeast(0)) { pages.size }
-
-    // A swipe that settles on another session makes it the current one. Not restarted when the pages change:
-    // it would read the old settled index against the new pages before the pager moves to its key (leaving an
-    // answered session of «Te necesitan» skipped the next one).
+    // Restore the selected session, never a saved index from a different set of engines.
     val currentPages by rememberUpdatedState(pages)
+    val pagerState = remember { PagerState(currentPage = model.currentIndex) { currentPages.size } }
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.settledPage }
-            .distinctUntilChanged()
-            .collect { index -> currentPages.getOrNull(index)?.let { viewModel.select(it) } }
+        snapshotFlow { pagerState.isScrollInProgress }.collect { moving ->
+            if (!moving) currentPages.getOrNull(pagerState.settledPage)?.let(viewModel::select)
+        }
     }
-    // Sessions that come or go before it move the current one: the pager follows it.
-    LaunchedEffect(model.currentIndex) {
-        val index = model.currentIndex
-        if (index >= 0 && index != pagerState.currentPage && !pagerState.isScrollInProgress) pagerState.scrollToPage(index)
+    // A long move can put the key outside the pager's lookup window. Align before measurement.
+    val previous = remember { androidx.compose.runtime.mutableStateOf(pages) }
+    androidx.compose.runtime.SideEffect {
+        if (previous.value != pages) {
+            previous.value = pages
+            if (!pagerState.isScrollInProgress && pagerState.currentPage != model.currentIndex) {
+                pagerState.requestScrollToPage(model.currentIndex)
+            }
+        }
     }
-    // The page on screen and its neighbours come live (chat.watch); the list widens it again when it is back.
-    val settled = pagerState.settledPage
-    val visible = pages.filterIndexed { index, _ -> index in (settled - 1)..(settled + 1) }.toSet()
+    val visible = model.pages.mapTo(mutableSetOf()) { it.ref }
     LaunchedEffect(visible) { viewModel.watch(visible) }
 
     HorizontalPager(
         state = pagerState,
-        key = { index -> pages.getOrNull(index)?.key ?: index },
+        key = { index -> pages.getOrNull(index)?.let { arrayListOf(it.engineId, it.sessionId) } ?: index },
         beyondViewportPageCount = 0,
         modifier = modifier.fillMaxSize().testTag(ChatTestTags.PAGER),
     ) { index ->

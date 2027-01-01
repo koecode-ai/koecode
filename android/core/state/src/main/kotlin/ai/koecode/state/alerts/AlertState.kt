@@ -52,10 +52,6 @@ data class AlertState(
     }
 }
 
-/** The sessions «What's waiting for you» names, in its order, each once; empty while it is not loaded. */
-val AlertState.waitingSessionIds: List<String>
-    get() = waiting.orEmpty().mapNotNull { it.sessionId }.distinct()
-
 /** The alerts in force of an engine (`alert.list`), kept by `alert.upsert` and `alert.removed`. */
 data object AlertListRef : HeldList<AlertListParams, AlertListResult> {
     override val method get() = RpcMethods.AlertList

@@ -127,8 +127,7 @@ fun SessionsTestTags.action(action: SessionAction) = this.action(action.name.low
 @Composable
 fun SessionsScreen(
     viewModel: SessionsViewModel,
-    /** Opens a chat, with the project open in the list or «Te necesitan» as its view: what its pager swipes through. */
-    onOpen: (ref: SessionRef, projectId: String?, fromInbox: Boolean) -> Unit,
+    onOpen: (SessionRef) -> Unit,
     onPair: () -> Unit,
     onRepair: (String) -> Unit,
     onSettings: () -> Unit,
@@ -163,9 +162,7 @@ fun SessionsScreen(
     // The chats of the sessions on screen come live: the last message of each row.
     val visible = model.visible
     LaunchedEffect(visible) { viewModel.watch(visible) }
-    // As on the iPhone: the swipe goes through the project open, or the inbox when it is the view shown.
-    val open: (SessionRef) -> Unit = { ref -> onOpen(ref, project?.projectId, project == null && filter == SessionListFilter.Inbox) }
-    val opener by rememberUpdatedState(open)
+    val opener by rememberUpdatedState(onOpen)
     LaunchedEffect(viewModel) { viewModel.created.collect { opener(it) } }
     BackHandler(enabled = project != null && backClosesProject) { viewModel.openProject(null) }
 
@@ -253,11 +250,11 @@ fun SessionsScreen(
                             modifier = Modifier.weight(1f).testTag(SessionsTestTags.REFRESH),
                         ) {
                             SessionListBody(
-                                model, filter, project, open, onAction, viewModel::openProject, selected,
+                                model, filter, project, onOpen, onAction, viewModel::openProject, selected,
                                 InboxCallbacks { target ->
                                     when (target) {
                                         is WaitingTarget.Escalation -> viewModel.openDecision(target.item)
-                                        is WaitingTarget.Session -> open(target.ref)
+                                        is WaitingTarget.Session -> onOpen(target.ref)
                                         is WaitingTarget.Plan -> onPlan(target.engineId, target.projectId, target.planId)
                                         WaitingTarget.Nothing -> Unit
                                     }
@@ -292,7 +289,7 @@ fun SessionsScreen(
             onAnswer = { option, text -> viewModel.answer(item, option, text) },
             onGoToSession = {
                 viewModel.openDecision(null)
-                item.session?.let(open)
+                item.session?.let(onOpen)
             },
             onDismiss = { viewModel.openDecision(null) },
         )

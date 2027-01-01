@@ -16,7 +16,6 @@ import ai.koecode.android.feature.agents.AgentSettingsViewModel
 import ai.koecode.android.feature.agents.AgentsScreen
 import ai.koecode.android.feature.chat.AgentTerminals
 import ai.koecode.android.feature.chat.ChatActions
-import ai.koecode.android.feature.chat.ChatScope
 import ai.koecode.android.feature.chat.ChatScreen
 import ai.koecode.android.feature.chat.ChatViewModel
 import ai.koecode.android.feature.common.ConnectionAnnouncements
@@ -235,8 +234,7 @@ fun KoeCodeNavHost(
         when {
             leaves -> settings { it.select(route) }
             route is ChatRoute && navController.currentDestination?.hasRoute<ChatRoute>() == true -> {
-                // SingleTop reuses the previous chat's saved pager position, which can select
-                // the old session again. Replace just that entry, keeping the stack below it.
+                // Replace only the chat entry, keeping the stack below it.
                 if (graph.visibleSession.ref.value != SessionRef(route.engineId, route.sessionId)) {
                     navController.navigate(route) { popUpTo<ChatRoute> { inclusive = true } }
                 }
@@ -271,10 +269,10 @@ fun KoeCodeNavHost(
 
     // A session from the list: its chat on top of the list (with two panes, in place of the one open, or back
     // to it when it is the one marked).
-    val openSession: (SessionRef, String?, Boolean) -> Unit = { ref, projectId, fromInbox ->
+    val openSession: (SessionRef) -> Unit = { ref ->
         when (PaneOpen.of(ref, marked, chatInStack = chats.isNotEmpty())) {
             PaneOpen.BackToChat -> navController.popBackStack<ChatRoute>(inclusive = false)
-            PaneOpen.Replace -> navController.navigate(ChatRoute(ref.engineId, ref.sessionId, projectId, fromInbox)) {
+            PaneOpen.Replace -> navController.navigate(ChatRoute(ref.engineId, ref.sessionId)) {
                 popUpTo<SessionsRoute>()
                 launchSingleTop = true
             }
@@ -548,14 +546,13 @@ fun KoeCodeNavHost(
                     // Keyed by the session: a link to another chat while one is on top reuses this entry
                     // (launchSingleTop keeps its id and changes only its arguments), and must not get its model.
                     val viewModel = viewModel(key = "chat:${ref.key}") {
-                        val scope = ChatScope.of(graph.client.state.value, ref.engineId, route.projectId, route.fromInbox)
                         // The entry's mark outlives the process: a chat brought back when the app starts again was not
                         // opened by the user now.
                         val opened = "opened:${ref.key}"
                         val openedByUser = entry.savedStateHandle.get<Boolean>(opened) == null
                         entry.savedStateHandle[opened] = true
                         ChatViewModel(
-                            graph.client.state, ChatActions.of(graph.dispatcher), ref, scope, graph.webPages.offered, graph.agentTerminalTakes,
+                            graph.client.state, ChatActions.of(graph.dispatcher), ref, graph.settings.recentSessions, graph.webPages.offered, graph.agentTerminalTakes,
                             graph.ownSessionView, openedByUser, pictureStore = graph.chatPictures,
                         )
                     }

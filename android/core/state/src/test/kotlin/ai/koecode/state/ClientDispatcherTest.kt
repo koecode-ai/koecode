@@ -42,14 +42,14 @@ class ClientDispatcherTest {
 
     private fun StoreRig.chat() = store.state.value.chat(KoeWire.S1)
 
-    private fun TestScope.rig(connect: Boolean = true): StoreRig {
+    private fun TestScope.rig(connect: Boolean = true, onInteraction: (SessionRef) -> Unit = {}): StoreRig {
         val host = FakeHost("engine-1").apply {
             sessions = listOf(KoeWire.session())
             projects = listOf(KoeWire.project())
             seq = 10
         }
         val ids = generateSequence(1) { it + 1 }.map { "00000000-0000-4000-8000-%012d".format(it) }.iterator()
-        return storeRig(host, connect) { ClientDispatcher(it, backgroundScope, wallClock = { 42 }, newMessageId = { ids.next() }) }
+        return storeRig(host, connect) { ClientDispatcher(it, backgroundScope, wallClock = { 42 }, onInteraction = onInteraction, newMessageId = { ids.next() }) }
     }
 
     @Test
@@ -186,7 +186,8 @@ class ClientDispatcherTest {
 
     @Test
     fun `a dictated prompt carries its voice options, and a retry keeps them`() = runTest {
-        val r = rig()
+        val interactions = mutableListOf<SessionRef>()
+        val r = rig { interactions.add(it) }
         r.host.failing[RpcMethods.SessionSend.name] = RpcErrorCode.NotFound
         val voice = VoiceOptions(language = "es-ES")
         val id = r.dispatcher.send(r.ref, "hola", voice = voice)!!
@@ -202,6 +203,7 @@ class ClientDispatcherTest {
 
         // A typed prompt has none.
         val typed = r.dispatcher.send(r.ref, "escrito")!!
+        assertEquals(List(3) { r.ref }, interactions)
         runCurrent()
         assertFalse((r.chat()[typed] as ChatEntry.User).voice)
         assertNull(r.host.calls(RpcMethods.SessionSend.name).last().params(RpcMethods.SessionSend).voice)

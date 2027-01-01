@@ -111,6 +111,7 @@ class ClientDispatcher(
     private val logger: ConnectionLogger = ConnectionLogger.NONE,
     /** Milliseconds since 1970, for the local prompt's time. */
     private val wallClock: () -> Long = System::currentTimeMillis,
+    private val onInteraction: (SessionRef) -> Unit = {},
     /** A prompt's `message_id`: a lower-case UUID. */
     private val newMessageId: () -> String = { UUID.randomUUID().toString() },
 ) {
@@ -175,6 +176,7 @@ class ClientDispatcher(
     private val voiceOfPrompt = ConcurrentHashMap<String, VoiceOptions>()
 
     private fun deliver(store: EngineStore, params: SessionSendParams) {
+        onInteraction(SessionRef(store.engineId, params.sessionId))
         scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             var failureCode: String? = null
             val delivery = try {
@@ -225,24 +227,29 @@ class ClientDispatcher(
         requestId: String,
         decision: PermissionDecision,
         optionId: String?,
-    ): ActionResult<Unit> = perform(
-        ref.engineId,
-        EngineAction.AnswerPermission,
-        RpcMethods.PermissionAnswer,
-        PermissionAnswerParams(sessionId = ref.sessionId, requestId = requestId, decision = decision.wire, optionId = optionId),
-    )
+    ): ActionResult<Unit> {
+        onInteraction(ref)
+        return perform(
+            ref.engineId,
+            EngineAction.AnswerPermission,
+            RpcMethods.PermissionAnswer,
+            PermissionAnswerParams(sessionId = ref.sessionId, requestId = requestId, decision = decision.wire, optionId = optionId),
+        )
+    }
 
     /**
      * Answers part [questionIndex] (`Question.current_index`) of the question [requestId] with option [optionIndex]
      * (`question.answer`).
      */
-    suspend fun answerQuestion(ref: SessionRef, requestId: String, questionIndex: Long, optionIndex: Long): ActionResult<Unit> =
-        perform(
+    suspend fun answerQuestion(ref: SessionRef, requestId: String, questionIndex: Long, optionIndex: Long): ActionResult<Unit> {
+        onInteraction(ref)
+        return perform(
             ref.engineId,
             EngineAction.AnswerQuestion,
             RpcMethods.QuestionAnswer,
             QuestionAnswerParams(sessionId = ref.sessionId, requestId = requestId, questionIndex = questionIndex, optionIndex = optionIndex),
         )
+    }
 
     // --- The session's life --------------------------------------------------------------------------
 

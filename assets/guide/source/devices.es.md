@@ -136,12 +136,14 @@ Los proyectos y las sesiones de cada motor salen juntos en la barra lateral, agr
 | Ver una web que abre el agente | Sí | Pestaña **Web** |
 | Crear sesiones | Sí | Sí |
 | Crear proyectos | Sí | Sí |
+:::
 
-## Pasar de una sesión a otra en el iPhone
+::: ios android
+## Pasar de una sesión a otra en el iPhone y Android
 
 Desliza a los lados dentro de una sesión para recorrer todas las sesiones abiertas, aunque sean de otros proyectos. La más reciente queda a la derecha. Desliza el dedo hacia la derecha para volver a la anterior.
 
-Cuando envías un mensaje por escrito o por voz, respondes a una pregunta o contestas a una solicitud de permiso en este iPhone, esa sesión pasa al extremo derecho. Si solo miras o pasas de largo, el orden se mantiene. Las sesiones en las que aún no has hecho nada desde este iPhone quedan a la izquierda, en el orden de **Activas**.
+Cuando envías un mensaje por escrito o por voz, respondes a una pregunta o contestas a una solicitud de permiso en este teléfono, esa sesión pasa al extremo derecho. Si solo miras o pasas de largo, el orden se mantiene. Las sesiones en las que aún no has hecho nada desde este teléfono quedan a la izquierda, en el orden de **Activas**.
 :::
 
 ## Pasar la voz de un dispositivo a otro

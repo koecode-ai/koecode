@@ -6,7 +6,6 @@ package ai.koecode.android.feature.chat
 import ai.koecode.android.MainDispatcherRule
 import ai.koecode.android.RecordingActions
 import ai.koecode.android.TestFixtures
-import ai.koecode.android.TestFixtures.waitingOn
 import ai.koecode.android.common.ActionProblem
 import ai.koecode.android.common.EngineRefusal
 import ai.koecode.android.feature.agents.AgentFixtures
@@ -277,9 +276,7 @@ class ChatViewModelTest {
         status: EngineStatus = EngineStatus.Connected,
         sessions: List<ai.koecode.koewire.Session> = listOf(TestFixtures.session("a"), TestFixtures.session("b", sortOrder = 1)),
         chats: Map<String, SessionChat> = emptyMap(),
-        /** The sessions the engine lists in «Lo que te espera». */
-        waiting: List<String> = emptyList(),
-    ) = ClientState(listOf(TestFixtures.engine("e1", status = status, sessions = sessions, chats = chats).waitingOn(*waiting.toTypedArray())))
+    ) = ClientState(listOf(TestFixtures.engine("e1", status = status, sessions = sessions, chats = chats)))
 
     @Test
     fun `foreign events do not traverse histories and swiping only builds the new neighbour`() {
@@ -365,25 +362,14 @@ class ChatViewModelTest {
     }
 
     @Test
-    fun `from what waits for the user, an answered session stays until the user swipes away, and new ones join`() {
-        val asking = listOf(
-            TestFixtures.session("a", pending = TestFixtures.permission(), sortOrder = 0),
-            TestFixtures.session("b", pending = TestFixtures.permission(), sortOrder = 1),
-            TestFixtures.session("c", sortOrder = 2),
-        )
-        val state = MutableStateFlow(client(sessions = asking, waiting = listOf("a", "b")))
-        val viewModel = ChatViewModel(state, actions, a, ChatScope.of(state.value, "e1", null, fromInbox = true), modelDispatcher = dispatcher)
-        fun pages() = viewModel.model.value.pages.map { it.ref.sessionId }
-        assertEquals(listOf("a", "b"), pages())
-        state.value = client(sessions = listOf(asking[0].copy(pendingPermission = null), asking[1], asking[2]), waiting = listOf("b"))
-        assertEquals("answered, but on screen", listOf("a", "b"), pages())
+    fun `interacting moves the current page and swiping keeps the order`() {
+        val recent = MutableStateFlow(emptyList<String>())
+        val viewModel = ChatViewModel(MutableStateFlow(client()), actions, a, recent, modelDispatcher = dispatcher)
+        recent.value = listOf("e1/a")
+        assertEquals(a, viewModel.model.value.current)
+        assertEquals(listOf(b, a), viewModel.model.value.refs)
         viewModel.select(b)
-        assertEquals("left behind", listOf("b"), pages())
-        state.value = client(
-            sessions = listOf(asking[0].copy(pendingPermission = null), asking[1], asking[2].copy(pendingPermission = TestFixtures.permission())),
-            waiting = listOf("b", "c"),
-        )
-        assertEquals("a new one at the end", listOf("b", "c"), pages())
+        assertEquals(listOf(b, a), viewModel.model.value.refs)
     }
 
     @Test

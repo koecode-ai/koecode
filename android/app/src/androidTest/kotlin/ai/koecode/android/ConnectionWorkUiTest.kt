@@ -84,7 +84,7 @@ class ConnectionWorkUiTest(private val pair: FakeHosts.HostPair?) {
         compose.setContent {
             KoeCodeTheme(darkTheme = false) {
                 val model = viewModel { SessionsViewModel(client, SessionActions.of(graph.dispatcher), graph.settings) }
-                SessionsScreen(model, { _, _, _ -> }, {}, {}, {}, {}, { _, _ -> }, { _, _ -> })
+                SessionsScreen(model, {}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> })
             }
         }
         ui.waitForTag(SessionsTestTags.engine(target.engineId))
@@ -161,7 +161,7 @@ class ConnectionWorkUiTest(private val pair: FakeHosts.HostPair?) {
                             ChatScreen(model, {}, onRetryEngine = { retry.add(it) }, onRepair = { pairAgain.add(it) }, onEngineDetails = { details.add(it) })
                         } else {
                             val model = viewModel { SessionsViewModel(client, SessionActions.of(graph.dispatcher), graph.settings, retryEngine = { retry.add(it) }) }
-                            SessionsScreen(model, { _, _, _ -> }, {}, { pairAgain.add(it) }, {}, { details.add(it) }, { _, _ -> }, { _, _ -> })
+                            SessionsScreen(model, {}, {}, { pairAgain.add(it) }, {}, { details.add(it) }, { _, _ -> }, { _, _ -> })
                         }
                         ConnectionRegion(id, changes) { engine.name }
                     }

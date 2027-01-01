@@ -102,17 +102,8 @@ data class LicenseTextRoute(val componentId: String)
 @Serializable
 data class EngineDetailRoute(val engineId: String, val requestUnpair: Boolean = false)
 
-/**
- * A session's chat, by the engine it lives on and its id there; opened from the list, also the project open in
- * it ([projectId]) or «Te necesitan» ([fromInbox]): the sessions its pager swipes through ([ai.koecode.android.feature.chat.ChatScope]).
- */
 @Serializable
-data class ChatRoute(
-    val engineId: String,
-    val sessionId: String,
-    val projectId: String? = null,
-    val fromInbox: Boolean = false,
-)
+data class ChatRoute(val engineId: String, val sessionId: String)
 
 /** The project's tasks, as the session [sessionId] of engine [engineId] sees them. */
 @Serializable

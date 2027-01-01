@@ -53,6 +53,19 @@ class AppSettings(
     /** The system's (the default, also when none was ever chosen), light or dark. */
     val appearance: Flow<Appearance> = setting { Appearance.fromKey(it[APPEARANCE]) }
 
+    private fun Preferences.recentSessions() = this[RECENT_SESSIONS]?.lines().orEmpty()
+
+    val recentSessions = device.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { it.recentSessions() }.distinctUntilChanged()
+
+    suspend fun recordInteraction(key: String) {
+        device.edit { prefs ->
+            val recent = prefs.recentSessions()
+            if (recent.lastOrNull() != key) prefs[RECENT_SESSIONS] = (recent.filterNot { it == key } + key).joinToString("\n")
+        }
+    }
+
     val screenDuration = device.data
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { prefs -> ScreenDuration.entries.firstOrNull { it.minutes == prefs[SCREEN_DURATION] } ?: ScreenDuration.System }
@@ -271,6 +284,7 @@ class AppSettings(
         const val FILE_NAME = "settings"
 
         private val OPENING_VIEW = stringPreferencesKey("opening_view")
+        private val RECENT_SESSIONS = stringPreferencesKey("recentSessions")
         private val SCREEN_DURATION = intPreferencesKey("keepScreenMinutes")
         private val APPEARANCE = stringPreferencesKey("appearance")
         private val GIT_WHOLE_REPO = stringSetPreferencesKey("git_whole_repo")

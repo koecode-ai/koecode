@@ -47,6 +47,16 @@ class AppSettingsTest {
     )
 
     @Test
+    fun recentSessionsSurviveRestartInLastInteractionOrder() = runTest(UnconfinedTestDispatcher()) {
+        val file = File(folder.root, "settings.preferences_pb")
+        val scope = CoroutineScope(Job() + UnconfinedTestDispatcher(testScheduler))
+        val first = settings(scope, file)
+        for (key in listOf("a/1", "b/1", "a/1")) first.recordInteraction(key)
+        scope.coroutineContext.job.cancelAndJoin()
+        assertEquals(listOf("b/1", "a/1"), settings(backgroundScope, file).recentSessions.first())
+    }
+
+    @Test
     fun screenDurationDefaultsToSystemAndSurvivesRestart() = runTest(UnconfinedTestDispatcher()) {
         val file = File(folder.root, "settings.preferences_pb")
         val scope = CoroutineScope(Job() + UnconfinedTestDispatcher(testScheduler))

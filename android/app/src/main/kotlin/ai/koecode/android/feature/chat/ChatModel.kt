@@ -35,12 +35,11 @@ import ai.koecode.koewire.Text
 import ai.koecode.koewire.ToolApproval
 import ai.koecode.state.ClientState
 import ai.koecode.state.EngineAction
-import ai.koecode.state.EngineState
+import ai.koecode.android.common.key
 import ai.koecode.state.SessionBlock
 import ai.koecode.state.SessionOrder
 import ai.koecode.state.SessionPhase
 import ai.koecode.state.SessionRef
-import ai.koecode.state.alerts.waitingSessionIds
 import ai.koecode.state.block
 import ai.koecode.state.chat.ChatEntry
 import ai.koecode.state.chat.ChatThread
@@ -380,62 +379,19 @@ data class ChatPageModel(
     }
 }
 
-/**
- * The sessions the chat's pager swipes through: the list it was opened from, as on the iPhone
- * (`ContentView.pagerSessionIds`). Always of the opened session's engine, the one the list shows.
- */
-sealed interface ChatScope {
-    /** Every session of the engine, in «Activas» order (projects, their main session first; loose ones; Koe). */
-    data object Running : ChatScope
-
-    /** The sessions of project [projectId], the main one first: it was open in the list. */
-    data class Project(val projectId: String) : ChatScope
-
-    /**
-     * The sessions of «Lo que te espera» as it was when the chat opened ([sessionIds]), plus the ones that join it
-     * after: answering one takes it out of the engine's list, and its page must not go from under the user.
-     */
-    data class Inbox(val sessionIds: List<String>) : ChatScope {
-        /** [sessionIds] with the sessions of [state]'s «Lo que te espera» that were not in it yet, last. */
-        fun withArrivals(state: EngineState): Inbox {
-            val arrivals = state.alerts.waitingSessionIds.filterNot { it in sessionIds }
-            return if (arrivals.isEmpty()) this else Inbox(sessionIds + arrivals)
-        }
-
-        /** [sessionId] left behind: out, unless the engine still lists it in «Lo que te espera». */
-        fun left(state: EngineState, sessionId: String): Inbox =
-            if (sessionId in state.alerts.waitingSessionIds) this else Inbox(sessionIds - sessionId)
+/** Stable sorting keeps untouched sessions and ties in Active order across all engines. */
+fun chatPages(state: ClientState, current: SessionRef, recent: List<String>, keepStopped: Boolean): List<SessionRef> {
+    val orders = state.engines.map { SessionOrder.of(it.state) }
+    val active = mutableListOf<SessionRef>()
+    fun add(index: Int, session: Session) {
+        val ref = state.engines[index].state.ref(session.id)
+        if (session.isRunning || (ref == current && (keepStopped || session.needsSignIn))) active.add(ref)
     }
-
-    companion object {
-        /** The scope of a chat opened from the list: [projectId]'s when one was open, else the inbox frozen now [fromInbox], else every one. */
-        fun of(state: ClientState, engineId: String, projectId: String?, fromInbox: Boolean): ChatScope = when {
-            projectId != null -> Project(projectId)
-            fromInbox -> Inbox(emptyList()).let { inbox -> state.engine(engineId)?.let { inbox.withArrivals(it.state) } ?: inbox }
-            else -> Running
-        }
-    }
-}
-
-/**
- * The pages of the chat on [current] (the iPhone's pattern): the sessions of [scope] whose
- * agent is not stopped, plus the ones of [keepStopped] (a stopped session the user entered: its history can be
- * read). A scope that does not hold [current] (a session of another project, or no longer in the inbox)
- * gives way to every session of the engine.
- */
-fun chatPages(state: ClientState, current: SessionRef, scope: ChatScope, keepStopped: Set<SessionRef>): List<SessionRef> {
-    val engine = state.engine(current.engineId)?.state ?: return emptyList()
-    val order = SessionOrder.of(engine)
-    val opened = engine.sessions[current.sessionId]
-    val sessions = when {
-        scope is ChatScope.Project && opened?.projectId == scope.projectId -> order.project(scope.projectId)
-        scope is ChatScope.Inbox && current.sessionId in scope.sessionIds -> scope.sessionIds.mapNotNull { engine.sessions[it] }
-        else -> order.all
-    }
-    return sessions
-        .map { engine.ref(it.id) to it }
-        .filter { (ref, session) -> session.isRunning || ref in keepStopped || (ref == current && session.needsSignIn) }
-        .map { it.first }
+    orders.forEachIndexed { i, order -> order.projects.forEach { (_, sessions) -> sessions.forEach { add(i, it) } } }
+    orders.forEachIndexed { i, order -> order.loose.forEach { add(i, it) } }
+    orders.forEachIndexed { i, order -> order.koe?.let { add(i, it) } }
+    val rank = recent.withIndex().associate { it.value to it.index }
+    return active.sortedBy { rank[it.key] ?: -1 }
 }
 
 /** What the chat screen shows: the pages and the one on screen. */
