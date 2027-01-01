@@ -54,3 +54,5 @@ Keep the whole checkout together. Install the Go version in
 KoeCode is open source under [GPLv3 or later](LICENSE). The KoeWire
 schema and client packages and the signed formats use the MIT license. See [NOTICE](NOTICE),
 [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+
+<!-- Test of the contributor agreement check. Not to be merged. -->
