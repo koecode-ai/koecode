@@ -56,8 +56,12 @@ func clientJSON[T any](t *testing.T, r *serveRun, args ...string) T {
 func sendAsync(t *testing.T, r *serveRun, session, text string) <-chan client.Turn {
 	t.Helper()
 	done := make(chan client.Turn, 1)
+	// A failed assertion can skip waitTurn. Join the command before the
+	// subtest ends, with the same deadline as waitTurn.
+	t.Cleanup(func() { <-done })
 	go func() {
-		code, out, errOut := r.clientCLI(t, "send", session, text, "--wait", "--json")
+		defer close(done)
+		code, out, errOut := r.clientCLI(t, "send", session, text, "--wait", "--json", "--timeout", turnWait.String())
 		var turn client.Turn
 		if code != 0 || json.Unmarshal([]byte(out), &turn) != nil {
 			t.Errorf("send %q: code %d\n%s%s", text, code, out, errOut)
@@ -67,12 +71,14 @@ func sendAsync(t *testing.T, r *serveRun, session, text string) <-chan client.Tu
 	return done
 }
 
+const turnWait = 30 * time.Second
+
 func waitTurn(t *testing.T, ch <-chan client.Turn) client.Turn {
 	t.Helper()
 	select {
 	case turn := <-ch:
 		return turn
-	case <-time.After(30 * time.Second):
+	case <-time.After(turnWait):
 		t.Fatal("the turn did not end")
 	}
 	return client.Turn{}

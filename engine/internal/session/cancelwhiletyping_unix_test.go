@@ -70,12 +70,18 @@ func TestCancelWhileAPromptIsTypedInterruptsTheRunningTurn(t *testing.T) {
 	})
 	waitState(t, h.m, id, session.StateReady)
 	out := logs.String()
-	if want := `from=cancelling to=ready input=turnInterrupted`; !strings.Contains(out, want) {
-		t.Fatalf("the turn did not end on the agent's interruption; log lacks %q:\n%s", want, out)
+	// The agent can report the Escape before Cancel records UserCancelled.
+	if !strings.Contains(out, "from=processing to=ready input=turnInterrupted") &&
+		!strings.Contains(out, "from=cancelling to=ready input=turnInterrupted") {
+		t.Fatalf("the turn did not end on the agent's interruption:\n%s", out)
 	}
 	if strings.Contains(out, `input="promptNotSent(no turn)"`) {
 		t.Fatalf("the running turn was ended as one the agent did not run:\n%s", out)
 	}
-	// The prompt stopped before its Enter shows discarded.
-	waitFor(t, c, userDelivery("M2", koewire.ChatUserDeliveryDiscarded))
+	var discarded, cancelled bool
+	waitFor(t, c, func(e event) bool {
+		discarded = discarded || userDelivery("M2", koewire.ChatUserDeliveryDiscarded)(e)
+		cancelled = cancelled || statusItem(koewire.ChatStatusCodeCancelled)(e)
+		return discarded && cancelled
+	})
 }

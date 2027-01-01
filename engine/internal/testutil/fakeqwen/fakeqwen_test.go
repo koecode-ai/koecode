@@ -231,6 +231,9 @@ func (r *run) play(seg *segment) {
 			var in inputLine
 			_ = json.Unmarshal(l.Data, &in)
 			if in.RequestID != "" {
+				// A late answer must follow the terminal's control_response,
+				// even when the file reader runs before the key reader.
+				r.waitStreamed(seg, i)
 				k := slices.Index(recorded, in.RequestID)
 				var id string
 				testutil.Eventually(r.t, "the request of input line "+fmt.Sprint(i), replayWait, func() bool {
@@ -266,7 +269,7 @@ func (r *run) waitStreamed(seg *segment, i int) {
 			n++
 		}
 	}
-	testutil.Eventually(r.t, "the dual output before the keys", replayWait, func() bool {
+	testutil.Eventually(r.t, "the dual output before the next input", replayWait, func() bool {
 		r.mu.Lock()
 		defer r.mu.Unlock()
 		return len(r.stream) >= n
