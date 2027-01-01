@@ -4,6 +4,11 @@ KoeCode lets you work with coding agents on your own computer or server.
 Start a session at your desk and pick it up on your phone. The files,
 terminal and Git checkout stay on the computer running the agent.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/mac-dark.png">
+  <img src="assets/readme/mac-light.png" alt="KoeCode on a Mac: projects on the left and a coding agent fixing a slow recipe list in the terminal">
+</picture>
+
 ## What you can do
 
 | Feature | Example |
