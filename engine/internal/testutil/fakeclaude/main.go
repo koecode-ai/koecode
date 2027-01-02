@@ -487,6 +487,7 @@ func (f *fake) readPrompt() (string, bool) {
 				drawBox(f.input)
 			}
 			return string(buf), true
+		case 0x05: // Ctrl+E: the cursor is already at the end.
 		case 0x13:
 			buf, f.stash = []byte(f.stash), string(buf)
 		case '\n':

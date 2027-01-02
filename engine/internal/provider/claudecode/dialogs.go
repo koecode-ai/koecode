@@ -128,7 +128,7 @@ type dialogWatch struct {
 	emit func(provider.Dialog, provider.WaitSignal)
 	// typePrompt types a prompt that waited; opened tells whether it
 	// opened a turn (no other ran).
-	typePrompt func(ctx context.Context, text string, guarded bool) (opened bool, err error)
+	typePrompt func(ctx context.Context, p provider.Prompt) (opened bool, err error)
 	// asking reports whether the CLI asks the user something that is no
 	// dialog of the watch's (tuihooks.Session.Asking).
 	asking func() bool
@@ -159,18 +159,16 @@ type dialogWatch struct {
 // opened a turn, and why). Without it the prompt is the engine's own command
 // (ReloadKnowledge), which a cancel does not withdraw (drop).
 type queuedPrompt struct {
-	text string
+	prompt provider.Prompt
 	// order is its place among the prompts sent.
 	order int
 	// cut: part of it is in the input box, which must show before it is
 	// typed again: the box is emptied first (keyboard.Clear).
-	cut bool
-	// guarded: never glued to the user's draft (typePrompt).
-	guarded bool
-	failed  func(opened bool, err error)
+	cut    bool
+	failed func(opened bool, err error)
 }
 
-func newDialogWatch(poll time.Duration, emit func(provider.Dialog, provider.WaitSignal), typePrompt func(context.Context, string, bool) (bool, error), asking func() bool) *dialogWatch {
+func newDialogWatch(poll time.Duration, emit func(provider.Dialog, provider.WaitSignal), typePrompt func(context.Context, provider.Prompt) (bool, error), asking func() bool) *dialogWatch {
 	if poll <= 0 {
 		poll = DefaultDialogPoll
 	}
@@ -338,23 +336,27 @@ func (w *dialogWatch) requeue(q queuedPrompt, err error) bool {
 // It reports whether it queued it; then the caller does not see the error of
 // typing it, and failed hears it instead. A guarded prompt is not queued for
 // what the CLI asks (tuihooks.ErrAsking): the engine sends it again.
-func (w *dialogWatch) send(ctx context.Context, text string, guarded bool, failed func(opened bool, err error)) (queued bool, err error) {
+func (w *dialogWatch) send(ctx context.Context, p provider.Prompt, failed func(opened bool, err error)) (queued bool, err error) {
 	d := w.check()
 	asking := w.asking()
-	if asking && guarded {
+	if asking && p.NewTurn {
 		return false, tuihooks.ErrAsking
 	}
 	w.mu.Lock()
 	w.sent++
-	q := queuedPrompt{text: text, order: w.sent, guarded: guarded, failed: failed}
+	q := queuedPrompt{prompt: p, order: w.sent, failed: failed}
 	if d != provider.DialogNone || asking || len(w.queue) > 0 || w.typing {
+		if p.ClearContext {
+			w.mu.Unlock()
+			return false, provider.ErrBusy
+		}
 		w.queue = append(w.queue, q)
 		w.mu.Unlock()
 		return true, nil
 	}
 	w.mu.Unlock()
-	_, err = w.typePrompt(ctx, text, guarded)
-	if !guarded && w.requeue(q, err) {
+	_, err = w.typePrompt(ctx, p)
+	if !p.NewTurn && !p.ClearContext && w.requeue(q, err) {
 		return true, nil
 	}
 	return false, err
@@ -382,7 +384,7 @@ func (w *dialogWatch) flush() {
 		q := w.queue[0]
 		w.queue = w.queue[1:]
 		w.mu.Unlock()
-		if opened, err := w.typePrompt(ctx, q.text, q.guarded); err != nil && !w.requeue(q, err) && q.failed != nil {
+		if opened, err := w.typePrompt(ctx, q.prompt); err != nil && !w.requeue(q, err) && q.failed != nil {
 			q.failed(opened, err)
 		}
 		// A dialog may have opened meanwhile.
@@ -406,7 +408,7 @@ func (w *dialogWatch) drop(why error) int {
 	w.queue = kept
 	w.mu.Unlock()
 	for _, q := range dropped {
-		q.failed(!strings.HasPrefix(strings.TrimSpace(q.text), "/"), why)
+		q.failed(!strings.HasPrefix(strings.TrimSpace(q.prompt.Text), "/"), why)
 	}
 	return len(dropped)
 }

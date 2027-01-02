@@ -375,8 +375,9 @@ func (m *Manager) clear(ctx context.Context, id string) error {
 		return err
 	}
 	held := l.applyAccepted(ClearSent(), nil)
-	l.discardLeftInBox()
-	if err := l.ps.SendPrompt(ctx, provider.Prompt{Text: provider.ClearCommand}); err != nil {
+	state, _ := l.snapshot()
+	p := provider.Prompt{Text: provider.ClearCommand, ClearContext: true, DiscardDraft: held && state == StateRestarting}
+	if err := l.ps.SendPrompt(ctx, p); err != nil {
 		if held {
 			l.applyAccepted(ClearNotSent(), nil)
 		}

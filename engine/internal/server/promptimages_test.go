@@ -94,7 +94,7 @@ func TestSessionSendRefusesABadImage(t *testing.T) {
 	}
 }
 
-func TestSessionSendRefusesOccupiedDraft(t *testing.T) {
+func TestSessionSendJoinsVisibleDraftAndPreservesStash(t *testing.T) {
 	f := newDispatchFixture(t, script.Script{EchoInput: true})
 	c := testclient.ConnectKoeWire(t, f.dialLocal(t), true)
 	id := f.createSessionKoeWire(t, c, koewireCreateProject(t, c, f.cwd))
@@ -106,8 +106,18 @@ func TestSessionSendRefusesOccupiedDraft(t *testing.T) {
 		t.Fatal(err)
 	}
 	res := c.Call(koewire.MethodSessionSend, &koewire.SessionSendParams{SessionID: id, MessageID: "M1", Text: "chat"})
-	if res.Error == nil || res.Error.Code != koewire.RPCErrorCodeConflict || res.Error.Detail == nil ||
-		res.Error.Detail.Code != "session_input_in_use" {
-		t.Fatalf("refusal = %+v", res.Error)
+	if res.Error != nil {
+		t.Fatal(res.Error)
 	}
+	received := func(text string) {
+		t.Helper()
+		testclient.ExpectKoeWire(t, c, func(m *koewire.ChatUpsert) bool {
+			return m.Item.SessionID == id && m.Item.Assistant != nil && m.Item.Assistant.Text == "Received: "+text
+		})
+	}
+	received("second chat")
+	if err := terminal.Write([]byte("\r")); err != nil {
+		t.Fatal(err)
+	}
+	received("first")
 }

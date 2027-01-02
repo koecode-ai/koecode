@@ -462,6 +462,8 @@ var ErrPromptStopped = errors.New("provider: a cancel stopped a prompt before it
 
 // Prompt is one prompt for the agent.
 type Prompt struct {
+	// Only session.clear requires a standalone command and may discard idle input.
+	ClearContext, DiscardDraft bool
 	// BindDraft is supplied for direct user sends. An editor that cannot
 	// read its draft calls it before Enter with the separator it pasted,
 	// so the submit hook can identify the combined prompt.

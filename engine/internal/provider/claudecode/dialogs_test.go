@@ -79,6 +79,9 @@ func TestPromptWaitsForDialog(t *testing.T) {
 	pty.Show(replScreen + "\r\nTeach auto mode about your environment?\r\n1. Yes 2. Not now\r\nenter to confirm · esc to cancel")
 
 	ctx := context.Background()
+	if err := s.SendPrompt(ctx, provider.Prompt{Text: provider.ClearCommand, ClearContext: true}); err != provider.ErrBusy {
+		t.Fatalf("clear behind a dialog = %v", err)
+	}
 	for _, p := range []string{"uno", "dos"} {
 		if err := s.SendPrompt(ctx, provider.Prompt{Text: p}); err != nil {
 			t.Fatal(err)

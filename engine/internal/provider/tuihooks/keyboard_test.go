@@ -212,9 +212,6 @@ func TestKeyboardReports(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		if k.clientWaiting() {
-			t.Fatal("reports would cancel the prompt")
-		}
 		if held {
 			k.mu.Lock()
 			k.releaseClients()
@@ -232,7 +229,7 @@ func TestKeyboardReports(t *testing.T) {
 	}
 }
 
-func TestPasteEditorRefusesClientKeysAtWrite(t *testing.T) {
+func TestPasteEditorIgnoresMouseReports(t *testing.T) {
 	typing := fastTyping()
 	typing.BracketedPaste = true
 	k := NewKeyboard(typing, nil)
@@ -252,11 +249,40 @@ func TestPasteEditorRefusesClientKeysAtWrite(t *testing.T) {
 	const sent = mouse + "\x1b[200~voice\x1b[201~\r"
 	client("draft")
 	client(mouse)
-	if err := k.TypeText(t.Context(), "chat", false); !errors.Is(err, provider.ErrInputInUse) {
+	if err := k.TypeText(t.Context(), "peer", true); !errors.Is(err, provider.ErrInputInUse) {
 		t.Fatalf("paste over draft = %v", err)
 	}
 	if keys, _, _ := p.Typed(); strings.Join(keys, "") != sent+"draft"+mouse {
 		t.Fatalf("keys = %q", keys)
+	}
+}
+
+// A draft binding associates an acknowledgement with a chat item.
+// Whether a prompt can submit a draft depends only on who sent it.
+func TestDraftSubmission(t *testing.T) {
+	for _, paste := range []bool{false, true} {
+		typing := fastTyping()
+		typing.BracketedPaste = paste
+		typing.DraftEnd = "\x05"
+		k := NewKeyboard(typing, nil)
+		p := &termtest.FakePTY{}
+		k.Attach(p)
+		if err := k.ClientTyped([]byte("draft"), p.Write); err != nil {
+			t.Fatal(err)
+		}
+		if err := k.TypeText(t.Context(), "peer", true); !errors.Is(err, provider.ErrInputInUse) {
+			t.Errorf("paste=%v: background send = %v", paste, err)
+		}
+		if err := k.TypeText(t.Context(), "chat", false); err != nil {
+			t.Errorf("paste=%v: direct send = %v", paste, err)
+		}
+		want := " chat"
+		if paste {
+			want = "\x1b[200~" + want + "\x1b[201~"
+		}
+		if keys, _, _ := p.Typed(); strings.Join(keys, "") != "draft\x05"+want+"\r" {
+			t.Errorf("paste=%v: keys = %q", paste, keys)
+		}
 	}
 }
 

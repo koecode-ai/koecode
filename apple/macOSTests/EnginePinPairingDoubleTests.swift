@@ -430,12 +430,14 @@ final class EnginePinPairingDoubleTests: XCTestCase {
     private func certificate(_ name: String) throws -> Data {
         try IOSTestIdentity.make(commonName: name, in: root).certificateDER
     }
+}
 
+extension XCTestCase {
     /// The app's flow over in-memory engines, by host: each host's transports come from its
     /// `FakeEngine` and say they presented its certificate in TLS.
     @MainActor
-    private func makeFlow(_ sandbox: PairingSandbox, identity: IOSTestIdentity,
-                          engines: [String: (FakeEngine, Data)]) -> EnginePairingFlow {
+    func makeFlow(_ sandbox: PairingSandbox, identity: IOSTestIdentity,
+                  engines: [String: (FakeEngine, Data)]) -> EnginePairingFlow {
         var environment = EnginePairingFlow.Environment(
             identity: { identity.device }, deviceName: "Test iPhone", client: IOSClientScenarios.phoneInfo(),
             makeTransport: { primary, _, _ in
@@ -453,7 +455,9 @@ final class EnginePinPairingDoubleTests: XCTestCase {
         addTeardownBlock { @MainActor in flow.cancel() }
         return flow
     }
+}
 
+extension EnginePinPairingDoubleTests {
     private func pairingCalls(_ engine: FakeEngine) -> [String] {
         engine.transports.flatMap(\.sentFrames).compactMap { frame -> String? in
             if case .rpc(let rpc) = frame.message { return rpc.method }

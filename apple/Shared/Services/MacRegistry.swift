@@ -347,7 +347,9 @@ final class MacRegistry {
 
     /// Whether a pairing may begin now (`ProEngines.allowsPairing`).
     func allowsPairing(repairing: UUID?) -> Bool {
-        ProEngines.allowsPairing(macs, state: proState, repairing: repairing, home: home)
+        // Pairings from the old protocol have no engine ID and cannot use a phone's slot.
+        let current = home == .firstPaired ? macs.filter { $0.engineId != nil } : macs
+        return ProEngines.allowsPairing(current, state: proState, repairing: repairing, home: home)
     }
 
     /// The pairings out of view (`ProEngines.hiddenEngines`): never connected, but listed as needing Pro
@@ -424,6 +426,10 @@ final class MacRegistry {
 
     @discardableResult
     func add(_ mac: PairedMac) -> Bool {
+        save(mac, replacingLegacy: home == .firstPaired && mac.engineId != nil)
+    }
+
+    private func save(_ mac: PairedMac, replacingLegacy: Bool) -> Bool {
         guard mac.port > 0, mac.routes.isValid else { return false }
         var entries = macs
         if let index = entries.firstIndex(where: { $0.id == mac.id }) {
@@ -431,13 +437,18 @@ final class MacRegistry {
         } else {
             entries.append(mac)
         }
-        return commit(entries)
+        // The pin is already saved. Replace old profiles in the same write so a failed
+        // reconnect cannot leave the new engine hidden behind an old one.
+        guard replacingLegacy else { return commit(entries) }
+        guard commit(entries.filter { $0.engineId != nil }) else { return false }
+        for old in entries where old.engineId == nil { didRemove(id: old.id) }
+        return true
     }
 
     @discardableResult
     func update(_ mac: PairedMac) -> Bool {
         guard macs.contains(where: { $0.id == mac.id }) else { return false }
-        return add(mac)
+        return save(mac, replacingLegacy: false)
     }
 
     @discardableResult
@@ -483,6 +494,10 @@ final class MacRegistry {
             if let pushRegistrar { Task { await pushRegistrar.forget(engineID: engineID) } }
             Task { await EngineAlertPresenter.shared.withdrawAll(of: engineID) }
         }
+        didRemove(id: id)
+    }
+
+    private func didRemove(id: UUID) {
         do { try certificateService.removeTrustedDevice(id: id) } catch {
             Logger.pairing.error("The certificate of a removed Mac stays")
         }

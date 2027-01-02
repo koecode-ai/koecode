@@ -111,16 +111,12 @@ type Box interface {
 	// An empty notification invalidates ownership of leftovers immediately
 	// while an Escape is still ambiguous. Only confirmed keys carry bytes.
 	ClientKeys(data []byte)
-	// Prepare parks a user's draft until submission or rollback.
-	Prepare(ctx context.Context, p provider.PTY) (restore func() bool, err error)
+	// Draft reports whether the next prompt would join existing input.
+	Draft(ctx context.Context, p provider.PTY) (bool, error)
 	// Clear runs before the first key of a prompt: it may empty what the
 	// engine left in the box (a prompt cut off, or one the agent put back).
 	// An error stops the prompt with nothing of it typed.
 	Clear(ctx context.Context, p provider.PTY) error
-	// Free runs, for a guarded prompt, EscapeGap after the last Escape and
-	// before the first key: provider.ErrInputInUse when the box holds text
-	// of the user's.
-	Free(ctx context.Context, p provider.PTY) error
 	// Joined reports, for a prompt typed whole and before its
 	// Enter, that the box holds keys and more: the user's text glued to it.
 	Joined(p provider.PTY, keys string) bool
@@ -485,11 +481,11 @@ func TypedKeys(text string) string {
 // it before its Enter, erases what it typed and makes it
 // ErrStoppedByCancel.
 func (k *Keyboard) TypeText(ctx context.Context, text string, guarded bool) error {
-	return k.typePrompt(ctx, provider.Prompt{Text: text, NewTurn: guarded})
+	return k.TypePrompt(ctx, provider.Prompt{Text: text, NewTurn: guarded})
 }
 
-func (k *Keyboard) typePrompt(ctx context.Context, prompt provider.Prompt) (err error) {
-	guarded := prompt.NewTurn
+// TypePrompt retains the draft binding across a terminal send.
+func (k *Keyboard) TypePrompt(ctx context.Context, prompt provider.Prompt) error {
 	keys := TypedKeys(prompt.Text)
 	if strings.TrimSpace(keys) == "" {
 		return ErrEmptyPrompt
@@ -505,34 +501,8 @@ func (k *Keyboard) typePrompt(ctx context.Context, prompt provider.Prompt) (err 
 	defer k.mu.Unlock()
 	defer k.releaseClients()
 	var typed string
-	var restore func() bool
-	defer func() {
-		if restore == nil || err == nil {
-			return
-		}
-		if !restore() {
-			// The draft may still be parked. Show the terminal conflict
-			// even when the underlying write failed for another reason.
-			err = errors.Join(provider.ErrInputInUse, err)
-		} else if left, ok := err.(*provider.PromptLeftError); ok {
-			// The editor now holds the user's draft, not a failed write.
-			err = left.Err
-		}
-	}()
-	// Check again after taking the keyboard. Client writes may have
-	// reached the PTY since PasteEditor checked readiness.
-	const separator = " "
-	join := k.Typing.BracketedPaste && k.ClientInput()
-	if join && prompt.BindDraft == nil {
-		return provider.ErrInputInUse
-	}
-	if join {
-		// Record which draft this paste submits before more client keys
-		// can queue behind it. A failed send drops its binding.
-		prompt.BindDraft(separator)
-		keys = separator + keys
-	}
-	err = k.typeKeys(ctx, stopCtx, p, keys, guarded, join, &typed, &restore)
+	var join bool
+	err = k.typeKeys(ctx, stopCtx, p, keys, prompt, &typed, &join)
 	if !k.submitting(tp) {
 		// Stopped before its Enter: the box is left as it was found.
 		if typed != "" {
@@ -541,12 +511,6 @@ func (k *Keyboard) typePrompt(ctx context.Context, prompt provider.Prompt) (err 
 			}
 		}
 		return ErrStoppedByCancel
-	}
-	protect := k.box != nil && !guarded || k.Typing.BracketedPaste && prompt.BindDraft == nil
-	if err == nil && protect && k.clientWaiting() {
-		if err = k.Erase(ctx, p, typed); err == nil {
-			return provider.ErrInputInUse
-		}
 	}
 	if err == nil {
 		if join {
@@ -572,19 +536,6 @@ func (k *Keyboard) typePrompt(ctx context.Context, prompt provider.Prompt) (err 
 	return err
 }
 
-// clientWaiting checks the held queue at the submission boundary. Terminal
-// replies aren't edits. Later keys are delivered after Enter as usual.
-func (k *Keyboard) clientWaiting() bool {
-	k.held.mu.Lock()
-	defer k.held.mu.Unlock()
-	for _, w := range k.held.keys {
-		if len(w.keys) > 0 {
-			return true
-		}
-	}
-	return false
-}
-
 // left records that typed stays in the input box, for the next prompt to
 // empty it. mu is held.
 func (k *Keyboard) left(typed string) {
@@ -599,12 +550,12 @@ func (k *Keyboard) left(typed string) {
 // in pieces. typed is what of keys reached the PTY and is still in the
 // box. Its waits end on stopCtx, its writes on ctx, so typed is always
 // known. mu is held.
-func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys string, guarded, join bool, typed *string, restore *func() bool) error {
+func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys string, prompt provider.Prompt, typed *string, join *bool) error {
 	// The box shows what was typed before only once the agent read it.
 	if err := k.mayType(stopCtx, p); err != nil {
 		return err
 	}
-	if k.box != nil {
+	if k.box != nil && !prompt.ClearContext {
 		if err := k.box.Clear(stopCtx, p); err != nil {
 			return err
 		}
@@ -617,23 +568,32 @@ func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys s
 	if err := k.AfterEscape(stopCtx); err != nil {
 		return err
 	}
+	// Check under the keyboard lock, after clearing engine leftovers.
+	draft := k.ClientInput()
 	if k.box != nil {
 		var err error
-		if guarded {
-			err = k.box.Free(stopCtx, p)
-		} else {
-			*restore, err = k.box.Prepare(stopCtx, p)
-			if *restore != nil {
-				// Enter restores the editor automatically. Even a draft first
-				// observed on screen counts as client input from now on.
-				k.held.mu.Lock()
-				k.held.clientInput = true
-				k.held.mu.Unlock()
+		draft, err = k.box.Draft(stopCtx, p)
+		if err == nil && draft && prompt.DiscardDraft {
+			k.box.Left()
+			if err = k.box.Clear(stopCtx, p); err == nil {
+				draft, err = k.box.Draft(stopCtx, p)
 			}
 		}
 		if err != nil {
 			return err
 		}
+	}
+	guarded := prompt.NewTurn || prompt.ClearContext
+	if draft {
+		if guarded {
+			return provider.ErrInputInUse
+		}
+		const separator = " "
+		if prompt.BindDraft != nil {
+			prompt.BindDraft(separator)
+		}
+		keys = separator + keys
+		*join = true
 	}
 	for i, piece := range TypingPieces(keys, k.Typing.PieceBytes) {
 		if i > 0 {
@@ -644,7 +604,7 @@ func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys s
 		if err := k.mayType(stopCtx, p); err != nil {
 			return err
 		}
-		if i == 0 && join && k.Typing.DraftEnd != "" {
+		if i == 0 && draft && k.Typing.DraftEnd != "" {
 			if err := p.WriteWait(ctx, []byte(k.Typing.DraftEnd)); err != nil {
 				return err
 			}
@@ -670,7 +630,7 @@ func (k *Keyboard) typeKeys(ctx, stopCtx context.Context, p provider.PTY, keys s
 	if err := Sleep(stopCtx, k.Typing.SubmitDelay); err != nil {
 		return err
 	}
-	if k.box != nil && k.box.Joined(p, keys) {
+	if guarded && k.box != nil && k.box.Joined(p, keys) {
 		if err := k.Erase(ctx, p, *typed); err != nil {
 			return err
 		}

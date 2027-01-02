@@ -39,7 +39,6 @@ type fakePTY struct {
 	echo      bool
 	lateDraft string
 	submit    bool
-	stashed   string
 }
 
 // failAfter makes every write after the next n fail (0: none fails).
@@ -120,10 +119,8 @@ func (p *fakePTY) WriteWait(ctx context.Context, b []byte) error {
 					box = box[:len(box)-1]
 				}
 			case r == '\r' && p.submit:
-				box, p.stashed = []rune(p.stashed), ""
-			case r == 0x13 && p.submit:
-				box, p.stashed = []rune(p.stashed), string(box)
-			case r == '\r' || r == 0x1b:
+				box = nil
+			case r == '\r' || r == 0x05 || r == 0x1b:
 			default:
 				box = append(box, r)
 			}
@@ -408,13 +405,13 @@ func TestTypingCutOff(t *testing.T) {
 	ctx := context.Background()
 	text := strings.Repeat("palabra ", 40) // three pieces
 	pty.failAfter(1)
-	if _, err := s.typePrompt(ctx, text, false); !errors.Is(err, errPTYWrite) {
+	if _, err := s.typePrompt(ctx, provider.Prompt{Text: text}); !errors.Is(err, errPTYWrite) {
 		t.Fatalf("typing cut off: %v", err)
 	}
 	pty.holding(text[:128]) // the first piece stays in the box
 	pty.failAfter(0)
 	before, _, _ := pty.Typed()
-	if _, err := s.typePrompt(ctx, text, false); err != nil {
+	if _, err := s.typePrompt(ctx, provider.Prompt{Text: text}); err != nil {
 		t.Fatal(err)
 	}
 	writes, _, _ := pty.Typed()
@@ -819,8 +816,7 @@ func (stickyBox) ScreenText() []string {
 }
 
 // The engine's own message never goes glued to the user's text: a draft
-// in the box stops it before anything is typed. A user prompt must stop
-// if Ctrl+S does not clear the box. A late draft stops the engine's
+// in the box stops it before anything is typed. A late draft stops the engine's
 // message before Enter, with only the message itself erased.
 func TestMessageNotGluedToADraft(t *testing.T) {
 	ctx := context.Background()
@@ -836,9 +832,6 @@ func TestMessageNotGluedToADraft(t *testing.T) {
 	}
 	if k.dirty {
 		t.Fatal("the user's draft was taken for the engine's leftover")
-	}
-	if err := k.typePrompt(ctx, "del usuario"); !errors.Is(err, provider.ErrInputInUse) {
-		t.Fatalf("the user's own prompt: %v", err)
 	}
 
 	p = &fakePTY{echo: true, lateDraft: "borra"}
@@ -965,76 +958,27 @@ func TestTypingCutOffSaysWhatItLeft(t *testing.T) {
 	}
 }
 
-func TestDraftSubmission(t *testing.T) {
-	for _, draft := range []string{"", "mi", "one\ntwo", "[Pasted text #1]", "[Image #1]"} {
-		t.Run(draft, func(t *testing.T) {
-			p := &fakePTY{echo: true, submit: true}
-			p.holding(draft)
-			k := newKeyboard(fastTyping())
-			k.Attach(p)
-			for range 2 {
-				if err := k.typePrompt(t.Context(), "chat"); err != nil {
-					t.Fatal(err)
+func TestDirectSendWhileClientTypes(t *testing.T) {
+	p := &fakePTY{echo: true}
+	p.holding("mi")
+	k := newKeyboard(fastTyping())
+	k.Attach(p)
+	var once sync.Once
+	p.SetMode(func(_, writes int) bool {
+		if writes >= 2 {
+			once.Do(func() {
+				if err := k.ClientTyped([]byte("x"), p.Write); err != nil {
+					t.Error(err)
 				}
-				if got, _ := boxState(p); got != draft {
-					t.Fatalf("restored %q, want %q", got, draft)
-				}
-			}
-			one := "chat\r"
-			if draft != "" {
-				one = keyStash + one
-			}
-			if got := typedInto(p); got != one+one {
-				t.Fatalf("keys = %q", got)
-			}
-		})
+			})
+		}
+		return false
+	})
+	if err := k.typePrompt(t.Context(), "chat"); err != nil {
+		t.Fatal(err)
 	}
-}
-
-func TestDraftRefusal(t *testing.T) {
-	for _, reason := range []string{"occupied", "concurrent"} {
-		t.Run(reason, func(t *testing.T) {
-			p := &fakePTY{echo: true, submit: true}
-			k := newKeyboard(fastTyping())
-			k.Attach(p)
-			p.holding("mi")
-			if reason == "occupied" {
-				if err := k.ClientTyped([]byte(keyStash), p.Write); err != nil {
-					t.Fatal(err)
-				}
-				p.holding("second")
-			}
-			if reason == "concurrent" {
-				var once sync.Once
-				p.SetMode(func(_, writes int) bool {
-					if writes >= 2 {
-						once.Do(func() {
-							if err := k.ClientTyped([]byte("x"), p.Write); err != nil {
-								t.Error(err)
-							}
-						})
-					}
-					return false
-				})
-			}
-			if err := k.typePrompt(t.Context(), "chat"); !errors.Is(err, provider.ErrInputInUse) {
-				t.Fatalf("refusal = %v", err)
-			}
-			if strings.Contains(typedInto(p), "\r") {
-				t.Fatal("submitted despite refusal")
-			}
-			got, _ := boxState(p)
-			switch reason {
-			case "occupied":
-				if got != "second" || p.stashed != "mi" {
-					t.Fatalf("box %q, stash %q", got, p.stashed)
-				}
-			case "concurrent":
-				if got != "mix" {
-					t.Fatalf("box %q", got)
-				}
-			}
-		})
+	if got := typedInto(p); got != "\x05 chat\rx" {
+		t.Fatalf("keys = %q", got)
 	}
 }
 
@@ -1044,77 +988,49 @@ func TestUnreadableEditorUsesClientInput(t *testing.T) {
 	p := &fakePTY{}
 	k := s.kb
 	k.Attach(p)
-	send := func(want error) {
-		t.Helper()
-		before := typedInto(p)
-		if err := k.typePrompt(t.Context(), "chat"); !errors.Is(err, want) {
-			t.Fatalf("send = %v, want %v", err, want)
-		}
-		if want == nil {
-			before += "chat\r"
-		}
-		if got := typedInto(p); got != before {
-			t.Fatalf("typed %q, want %q", got, before)
-		}
-	}
-	send(nil)
 	if err := k.ClientTyped([]byte("mi"), p.Write); err != nil {
 		t.Fatal(err)
 	}
-	send(provider.ErrInputInUse)
-	if err := k.ClientTyped([]byte("\r"), p.Write); err != nil {
-		t.Fatal(err)
+	if err := k.typeMessage(t.Context(), "background"); !errors.Is(err, provider.ErrInputInUse) {
+		t.Fatalf("background = %v", err)
 	}
-	s.OnHook(tuihooks.HookEvent{HookEventName: "UserPromptSubmit", Prompt: "mi", PromptID: "p1"})
-	send(nil)
-
-	// A draft can also come from the CLI itself. Accepting a chat
-	// prompt does not acknowledge the draft restored by that same Enter.
-	p.echo, p.submit = true, true
-	p.holding("draft")
 	if err := k.typePrompt(t.Context(), "chat"); err != nil {
 		t.Fatal(err)
 	}
-	s.OnHook(tuihooks.HookEvent{HookEventName: "UserPromptSubmit", Prompt: "chat", PromptID: "p2", MessageID: "M2"})
-	p.box = nil
-	send(provider.ErrInputInUse)
-}
-
-type failChatWrite struct {
-	*fakePTY
-}
-
-func (p failChatWrite) WriteWait(ctx context.Context, data []byte) error {
-	if string(data) == "chat" {
-		return errPTYWrite
+	if got := typedInto(p); got != "mi\x05 chat\r" {
+		t.Fatalf("keys = %q", got)
 	}
-	return p.fakePTY.WriteWait(ctx, data)
+	s.OnHook(tuihooks.HookEvent{HookEventName: "UserPromptSubmit", Prompt: "mi chat", PromptID: "p", MessageID: "M"})
+	if k.ClientInput() {
+		t.Fatal("submitted draft still blocks background messages")
+	}
 }
 
-func TestDraftRollbackOnWriteFailure(t *testing.T) {
-	for _, broken := range []bool{false, true} {
-		p := &fakePTY{echo: true, submit: true}
-		p.holding("one\ntwo")
-		k := newKeyboard(fastTyping())
-		k.Attach(failChatWrite{p})
-		if broken {
-			p.failAfter(1) // Ctrl+S succeeds, but restoring will fail.
+func TestDirectSendsWithPersistentBoxText(t *testing.T) {
+	p := &fakePTY{}
+	p.holding("visible")
+	k := newKeyboard(fastTyping())
+	k.Attach(p)
+	for _, text := range []string{"chat", "voice"} {
+		if err := k.typePrompt(t.Context(), text); err != nil {
+			t.Errorf("%s: %v", text, err)
 		}
-		err := k.typePrompt(t.Context(), "chat")
-		if !errors.Is(err, errPTYWrite) || errors.Is(err, provider.ErrInputInUse) != broken {
-			t.Fatalf("broken=%v: write failure = %v", broken, err)
-		}
-		if broken {
-			if !k.stashUsed || p.stashed != "one\ntwo" {
-				t.Fatalf("unprotected stash: %q", p.stashed)
-			}
-			continue
-		}
-		if _, left := errors.AsType[*provider.PromptLeftError](err); left || k.dirty {
-			t.Fatal("restored draft marked for deletion")
-		}
-		if got, _ := boxState(p); got != "one\ntwo" {
-			t.Fatalf("restored %q", got)
-		}
+	}
+	if got := typedInto(p); got != "\x05 chat\r\x05 voice\r" {
+		t.Fatalf("keys = %q", got)
+	}
+}
+
+func TestMidTurnClearNeverEscapes(t *testing.T) {
+	p := &fakePTY{}
+	p.holding("draft")
+	k := newKeyboard(fastTyping())
+	k.Attach(p)
+	k.Left() // Even an earlier leftover must not trigger Escape during a turn.
+	if err := k.TypePrompt(t.Context(), provider.Prompt{Text: provider.ClearCommand, ClearContext: true}); !errors.Is(err, provider.ErrInputInUse) {
+		t.Fatalf("clear = %v", err)
+	}
+	if got := typedInto(p); got != "" {
+		t.Fatalf("typed %q during a turn", got)
 	}
 }

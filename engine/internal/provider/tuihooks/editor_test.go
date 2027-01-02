@@ -34,6 +34,7 @@ func TestPasteEditorGuards(t *testing.T) {
 		}
 	}
 	send(provider.Prompt{Text: "peer", NewTurn: true}, provider.ErrInputInUse)
+	send(provider.Prompt{Text: provider.ClearCommand, ClearContext: true, DiscardDraft: true}, provider.ErrInputInUse)
 	user := provider.Prompt{Text: "chat", BindDraft: func(string) { t.Fatal("bound a blocked paste") }}
 	busy = true
 	send(user, provider.ErrBusy)

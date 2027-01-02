@@ -75,9 +75,13 @@ struct EnginesSettingsView: View {
 
     private var localDetail: String {
         if case .connected(let info) = engineService.state {
-            return L10n.enginesThisComputerVersion(version: info.engineVersion)
+            return Self.localDetail(version: info.engineVersion)
         }
         return L10n.enginesThisComputer
+    }
+
+    static func localDetail(version: String) -> String {
+        L10n.enginesThisComputerVersion(version: version.hasPrefix("v") ? String(version.dropFirst()) : version)
     }
 
     private var localState: EngineLiveState {

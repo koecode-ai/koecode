@@ -74,10 +74,6 @@ func (s *PasteEditor) Type(ctx context.Context, p provider.Prompt, session *Sess
 			mu.Unlock()
 			return provider.ErrBusy
 		}
-		if p.BindDraft == nil && session.Keyboard.ClientInput() {
-			mu.Unlock()
-			return provider.ErrInputInUse
-		}
 		paste, cursor := s.Terminal.PasteMode()
 		if !paste {
 			mu.Unlock()
@@ -106,7 +102,7 @@ func (s *PasteEditor) Type(ctx context.Context, p provider.Prompt, session *Sess
 	// Serialize the write only. A successful PTY write is not evidence
 	// that the CLI has accepted a prompt or started a turn.
 	defer func() { mu.Lock(); s.Typing = false; mu.Unlock() }()
-	return session.Keyboard.typePrompt(ctx, p)
+	return session.Keyboard.TypePrompt(ctx, p)
 }
 
 // SendInitial uses the very same editor checks as later submissions.

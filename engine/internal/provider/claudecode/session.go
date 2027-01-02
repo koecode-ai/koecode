@@ -223,10 +223,9 @@ func (s *session) AfterHook(ev tuihooks.HookEvent) {
 // remembers it as the prompt the CLI puts back in its box if it drops the
 // turn (tuihooks.Extension).
 func (s *session) Translated(ev tuihooks.HookEvent, pe *provider.Event) {
-	// A terminal prompt gets its message id from the core after the hook.
-	// An acknowledgement of a chat prompt must not consume the draft the
-	// CLI restored, or keys another device typed after its Enter.
-	if ev.HookEventName == "UserPromptSubmit" && ev.AgentID == "" && ev.MessageID == "" &&
+	// Enter submits the draft along with the chat prompt. InputAccepted
+	// preserves keys that arrived after that Enter.
+	if ev.HookEventName == "UserPromptSubmit" && ev.AgentID == "" &&
 		(pe.Kind == provider.EvPromptSubmitted || pe.Kind == provider.EvPromptAbsorbed) {
 		s.kb.InputAccepted()
 	}

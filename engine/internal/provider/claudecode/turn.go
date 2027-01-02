@@ -35,7 +35,7 @@ func (s *session) TypePrompt(ctx context.Context, p provider.Prompt) error {
 	}
 	// The engine's own messages (NewTurn) are never glued to a draft of the
 	// user's (guarded, typePrompt).
-	_, err := s.dialogs.send(ctx, p.Text, p.NewTurn, func(opened bool, err error) {
+	_, err := s.dialogs.send(ctx, p, func(opened bool, err error) {
 		// It waited, and could not be typed once nothing held it, or a
 		// cancel withdrew it: the engine hears it, as it would have from SendPrompt.
 		undo()
@@ -69,7 +69,7 @@ const reloadSkillsCommand = "/reload-skills"
 // started. A local command never reaches the model. While the CLI shows a
 // dialog of its own or asks the user something it waits, as a prompt does.
 func (s *session) ReloadKnowledge(ctx context.Context) error {
-	_, err := s.dialogs.send(ctx, reloadSkillsCommand, false, nil)
+	_, err := s.dialogs.send(ctx, provider.Prompt{Text: reloadSkillsCommand}, nil)
 	return err
 }
 
@@ -78,16 +78,17 @@ func (s *session) ReloadKnowledge(ctx context.Context) error {
 // CLI's «new line» key, which does not submit it (tuihooks.TypedKeys).
 // Typing cut off once a piece was written may leave part of the prompt in
 // the input box: the box is then dirty, and the next prompt empties it
-// first. guarded is a message the engine sends on its own, never submitted
+// first. NewTurn is a message the engine sends on its own, never submitted
 // glued to the user's draft. opened tells whether the prompt could have
 // opened one: a slash command
 // (/reload-skills, /clear) may start none, and one that does says so with
 // its hook. The session's state machine decides what a prompt not typed
 // ends.
-func (s *session) typePrompt(ctx context.Context, text string, guarded bool) (opened bool, err error) {
+func (s *session) typePrompt(ctx context.Context, p provider.Prompt) (opened bool, err error) {
+	text := p.Text
 	opened = !strings.HasPrefix(strings.TrimSpace(text), "/")
 	s.drop.typing(text)
-	if err := s.kb.TypeText(ctx, text, guarded); err != nil {
+	if err := s.kb.TypePrompt(ctx, p); err != nil {
 		return opened, err
 	}
 	s.drop.took(text, "", "", false)

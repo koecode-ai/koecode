@@ -4,7 +4,6 @@
 package claudecode
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -75,8 +74,6 @@ type keyboard struct {
 	// engine's the CLI never took (session.DiscardInput). The next prompt
 	// empties it first (Clear).
 	dirty bool
-	// A user's stash may still be occupied. Only the CLI knows for sure.
-	stashUsed bool
 	// dropped is told what a dirty box holds before the next prompt
 	// empties it: the prompt of a turn the CLI dropped, which the session
 	// reports (session.boxDropped) when its watch did not yet.
@@ -85,6 +82,7 @@ type keyboard struct {
 
 // newKeyboard is a keyboard with typing's timing.
 func newKeyboard(typing Typing) *keyboard {
+	typing.DraftEnd = "\x05" // Ctrl+E moves to the end of the line.
 	k := &keyboard{}
 	k.Keyboard = tuihooks.NewKeyboard(typing, k)
 	return k
@@ -207,86 +205,19 @@ func (k *keyboard) Clear(ctx context.Context, p provider.PTY) error {
 	return nil
 }
 
-// Free is provider.ErrInputInUse when the input box shows text before a
-// message is typed (tuihooks.Box), read ClearGap after a client's last
-// keys, which may not show on the screen yet. The keyboard's lock is held.
-func (k *keyboard) Free(ctx context.Context, p provider.PTY) error {
-	box, known, err := k.readBox(ctx, p)
-	if known && box != "" {
-		return provider.ErrInputInUse
-	}
-	return err
-}
-
-func (k *keyboard) readBox(ctx context.Context, p provider.PTY) (string, bool, error) {
+// Draft waits for recent client keys to appear before reading the box.
+func (k *keyboard) Draft(ctx context.Context, p provider.PTY) (bool, error) {
 	if d := k.Typing.ClearGap - k.SinceClientKey(); d > 0 {
 		if err := tuihooks.Sleep(ctx, d); err != nil {
-			return "", false, err
+			return false, err
 		}
 	}
 	text, known := boxState(p)
-	return text, known, nil
+	return text != "" || !known && k.ClientInput(), nil
 }
 
-// ClientKeys runs at the actual terminal write, for every device. A Ctrl+S
-// in a paste also counts: overwriting a possible stash is irreversible.
-func (k *keyboard) ClientKeys(data []byte) {
-	// Once the user edits a leftover it is no longer ours to clear.
-	k.dirty = false
-	if bytes.Contains(data, []byte(keyStash)) || bytes.Contains(data, []byte("\x1b[115;5u")) {
-		k.stashUsed = true
-	}
-}
-
-const keyStash = "\x13"
-
-// Prepare uses Claude's own editor to preserve hidden rows and attachments.
-// The same redraw gap as Free and Clear applies to the stash toggle.
-func (k *keyboard) Prepare(ctx context.Context, p provider.PTY) (func() bool, error) {
-	text, known, err := k.readBox(ctx, p)
-	if err != nil {
-		return nil, err
-	}
-	if !known && k.ClientInput() {
-		return nil, provider.ErrInputInUse
-	}
-	if text == "" {
-		return nil, nil
-	}
-	if k.stashUsed || k.Asking() {
-		return nil, provider.ErrInputInUse
-	}
-	k.stashUsed = true
-	if err := k.Write(ctx, p, keyStash); err != nil {
-		return nil, err
-	}
-	// Finish the toggle even if a concurrent cancel stopped the prompt.
-	// Returning the rollback lets the caller restore before releasing keys.
-	_ = tuihooks.Sleep(context.Background(), k.Typing.ClearGap)
-	if text, known := boxState(p); !known || text != "" {
-		return nil, provider.ErrInputInUse
-	}
-	k.stashUsed = false
-	return func() bool {
-		// Never toggle over text left by a partial write or a dialog.
-		k.stashUsed = true
-		_ = tuihooks.Sleep(context.Background(), k.Typing.ClearGap)
-		if text, known := boxState(p); !known || text != "" || k.Asking() {
-			return false
-		}
-		if k.Write(context.Background(), p, keyStash) != nil {
-			return false
-		}
-		_ = tuihooks.Sleep(context.Background(), k.Typing.ClearGap)
-		if restored, visible := boxState(p); !visible || restored == "" {
-			return false
-		}
-		// A failed write may have marked the editor dirty. What is in
-		// it now belongs to the user and must survive the next Clear.
-		k.dirty, k.stashUsed = false, false
-		return true
-	}, nil
-}
+// ClientKeys releases ownership of leftovers once the user edits them.
+func (k *keyboard) ClientKeys([]byte) { k.dirty = false }
 
 // Joined reports that the input box, read from the screen once a message
 // was typed, holds it and more (tuihooks.Box, foreignText).

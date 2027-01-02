@@ -21,6 +21,7 @@ import (
 	"koecode.ai/engine/internal/testutil"
 	"koecode.ai/engine/internal/testutil/fakeclaude/fakeprovider"
 	"koecode.ai/engine/internal/testutil/fakeclaude/script"
+	"koecode.ai/engine/internal/wire/koewire"
 )
 
 // Claude Code may read a message's Enter as part of a paste, so the message
@@ -64,7 +65,7 @@ func TestMessageAfterAnUnacknowledgedOneGoesAlone(t *testing.T) {
 	}
 }
 
-func TestChatPreservesTerminalDraft(t *testing.T) {
+func TestChatSubmitsTerminalDraft(t *testing.T) {
 	h := newHarnessOn(t, fakeprovider.New(t, script.Script{EchoInput: true}), nil)
 	c := connect(t, h.m)
 	id := open(t, h, c)
@@ -82,14 +83,14 @@ func TestChatPreservesTerminalDraft(t *testing.T) {
 	}
 	typeKeys("mi")
 	const text = "Oye, y si se pierde la conexión"
-	if err := h.m.SendPrompt(t.Context(), id, session.Prompt{Text: text, MessageID: "M1"}); err != nil {
+	if err := h.m.SendPrompt(t.Context(), id, session.Prompt{Text: text, MessageID: "M1", Origin: device}); err != nil {
 		t.Fatal(err)
 	}
 	first := waitFor(t, c, func(e event) bool {
 		it := e.item()
 		return it != nil && it.Assistant != nil && strings.HasPrefix(it.Assistant.Text, "Received: ")
 	})
-	if !hasReply(first, "Received: "+text) {
+	if !hasReply(first, "Received: mi "+text) {
 		t.Fatalf("agent received %q", first[len(first)-1].item().Assistant.Text)
 	}
 	users := func() []string {
@@ -104,28 +105,104 @@ func TestChatPreservesTerminalDraft(t *testing.T) {
 	if got := users(); !slices.Equal(got, []string{"user:" + text}) {
 		t.Fatalf("chat users = %q", got)
 	}
+	typeKeys("first\x13second")
 	voice := session.Prompt{Text: "dictated", MessageID: "M2", Voice: true, Origin: provenance.Device("d3", "phone")}
 	if err := h.m.SendPrompt(t.Context(), id, voice); err != nil {
 		t.Fatal(err)
 	}
-	waitFor(t, c, reply("Received: dictated"))
-	typeKeys("\r")
-	waitFor(t, c, reply("Received: mi"))
-	typeKeys("first\x13second")
-	retry := session.Prompt{Text: "retry", MessageID: "M3"}
-	if err := h.m.Deliver(t.Context(), id, retry); !errors.Is(err, provider.ErrInputInUse) {
-		t.Fatalf("occupied stash: %v", err)
+	waitFor(t, c, reply("Received: second dictated"))
+	if got := users(); !slices.Equal(got, []string{"user:" + text, "user:dictated"}) {
+		t.Fatalf("chat users = %q", got)
 	}
-	if got := users(); slices.Contains(got, "user:retry") {
-		t.Fatalf("refused message published: %q", got)
+	if last, ok := h.m.LastPrompt(id); !ok || !last.Voice || last.Origin != voice.Origin {
+		t.Fatalf("lost voice origin: %+v", last)
 	}
-	typeKeys("\r")
-	waitFor(t, c, reply("Received: second"))
-	// Submitting the second draft restored the user's own stash.
+	// Claude restores the user's own stash after submission.
 	typeKeys("\r")
 	waitFor(t, c, reply("Received: first"))
-	if err := h.m.Deliver(t.Context(), id, retry); err != nil {
-		t.Fatal(err)
+}
+
+// A slash command sent as chat joins the draft. Only session.clear
+// discards it and starts a new conversation.
+func TestCommandsWithTerminalDraft(t *testing.T) {
+	for _, tc := range []struct {
+		name, command, draft string
+	}{
+		{"chat-compact", "/compact", "draft"},
+		{"chat-clear", "/clear", "draft"},
+		{"clear-draft", "", "draft"},
+		{"clear-empty", "", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := newHarnessOn(t, fakeprovider.New(t, script.Script{EchoInput: true}), nil)
+			c := connect(t, h.m)
+			id := open(t, h, c)
+			if tc.draft != "" {
+				terminal, err := h.m.Terminal(id, term.SlotAgent)
+				if err != nil {
+					t.Fatal(err)
+				}
+				keys := []byte(tc.draft)
+				h.m.TerminalInput(id, term.SlotAgent, provenance.Device("mac", "Mac"), keys)
+				if err := terminal.Write(keys); err != nil {
+					t.Fatal(err)
+				}
+			}
+			before, _ := h.m.Store().Session(id)
+			if tc.command == "" {
+				call(t, c, koewire.MethodSessionClear, &koewire.SessionClearParams{SessionID: id})
+			} else {
+				send(t, c, id, tc.command, "m1")
+			}
+			seen := waitFor(t, c, func(e event) bool {
+				it := e.item()
+				return it != nil && it.Assistant != nil || statusItem(koewire.ChatStatusCodeSessionStarted)(e) && strOf(it.Status.Text) == "clear"
+			})
+			after, _ := h.m.Store().Session(id)
+			cleared := indexOf(seen, statusItem(koewire.ChatStatusCodeContextCleared)) >= 0
+			changed := after.AgentSessionID != "" && after.AgentSessionID != before.AgentSessionID
+			if cleared != (tc.command == "") || changed != cleared {
+				t.Fatalf("context cleared status = %v, new conversation = %v", cleared, changed)
+			}
+			if tc.command != "" && !hasReply(seen, "Received: draft "+tc.command) {
+				t.Fatalf("expected a combined prompt, got %s", types(seen))
+			}
+		})
 	}
-	waitFor(t, c, reply("Received: retry"))
+}
+
+func TestClearRefusesOccupiedTerminal(t *testing.T) {
+	// This text is drawn independently of the editor, so Escape cannot
+	// remove it. During a turn the provider must not even try.
+	const box = "\r\n──────\r\n❯ draft\r\n──────\r\n"
+	for name, running := range map[string]bool{"running": true, "sticky": false} {
+		t.Run(name, func(t *testing.T) {
+			sc := script.Script{Steps: []script.Step{script.Print(box)}, Turns: [][]script.Step{script.DefaultTurn()}}
+			if running {
+				sc = script.Script{Turns: [][]script.Step{{script.Print(box), script.Say("working"), {AwaitKey: true}}}}
+			}
+			h := newHarnessOn(t, fakeprovider.New(t, sc), nil)
+			c := connect(t, h.m)
+			id := open(t, h, c)
+			if running {
+				send(t, c, id, "start", "m1")
+				waitFor(t, c, reply("working"))
+			}
+			testutil.Eventually(t, "draft visible", 5*time.Second, func() bool { return h.m.CanTakeInput(id).Has(session.HoldInputBox) })
+			err := h.m.Clear(t.Context(), id)
+			if err == nil || running && !errors.Is(err, provider.ErrInputInUse) {
+				t.Fatalf("running=%v: clear = %v", running, err)
+			}
+			res := call(t, c, koewire.MethodChatHistory, &koewire.ChatHistoryParams{SessionID: id})
+			page, err := koewire.RPCChatHistory.ParseResult(res)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, it := range page.Items {
+				if it.Status != nil && it.Status.Code == koewire.ChatStatusCodeContextCleared {
+					t.Fatal("failed clear announced success")
+				}
+			}
+		})
+	}
 }

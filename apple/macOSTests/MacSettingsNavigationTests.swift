@@ -13,6 +13,12 @@ import XCTest
 /// app's whole window moves that window's stack.
 @MainActor
 final class MacSettingsNavigationTests: XCTestCase {
+    func testLocalEngineVersionHasOnePrefix() {
+        for version in ["3.0.0", "v3.0.0"] {
+            XCTAssertTrue(EnginesSettingsView.localDetail(version: version).hasSuffix(" · v3.0.0"))
+        }
+    }
+
     private var engines: MacEngines!
     private var manager: MacOpenPanels!
 

@@ -409,7 +409,7 @@ func replayDir(t *testing.T, dir string, version agentkit.Version, keep func(rec
 				if err := s.SendPrompt(ctx, provider.Prompt{Text: b.Prompt}); err != nil {
 					t.Fatalf("sending %q: %v", b.Prompt, err)
 				}
-			} else if _, err := s.typePrompt(ctx, b.Prompt, false); err != nil {
+			} else if _, err := s.typePrompt(ctx, provider.Prompt{Text: b.Prompt}); err != nil {
 				t.Fatalf("typing %q: %v", b.Prompt, err)
 			}
 		case "(escape)", "(deny)":

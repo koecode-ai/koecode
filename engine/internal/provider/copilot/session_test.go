@@ -466,7 +466,7 @@ func TestCopilotClientInput(t *testing.T) {
 	if err := r.Keyboard.ClientTyped([]byte("draft"), r.p.Write); err != nil {
 		t.Fatal(err)
 	}
-	if err := r.SendPrompt(t.Context(), provider.Prompt{Text: "test"}); !errors.Is(err, provider.ErrInputInUse) {
+	if err := r.SendPrompt(t.Context(), provider.Prompt{Text: "test", NewTurn: true}); !errors.Is(err, provider.ErrInputInUse) {
 		t.Fatal(err)
 	}
 	r.hook(1)

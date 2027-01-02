@@ -117,7 +117,7 @@ func TestCancelRightAfterTheEnterWatchesTheBox(t *testing.T) {
 	w.s.OnHook(tuihooks.HookEvent{HookEventName: "PreToolUse", ToolName: "Bash", ToolUseID: "T1", PromptID: "P1"})
 	w.s.OnHook(tuihooks.HookEvent{HookEventName: "Stop", PromptID: "P1"})
 
-	if _, err := w.s.typePrompt(ctx, "dos", false); err != nil {
+	if _, err := w.s.typePrompt(ctx, provider.Prompt{Text: "dos"}); err != nil {
 		t.Fatal(err)
 	}
 	if err := w.s.Cancel(ctx); err != nil {

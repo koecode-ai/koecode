@@ -47,7 +47,7 @@ final class ProEnginesTests: XCTestCase {
 
     private static func engine(_ name: String, addedAt: Date, connectedAt: Date? = nil) -> PairedMac {
         PairedMac(id: UUID(), name: name, localHost: "\(name.lowercased()).local", remoteHost: nil, port: 40001,
-                  deviceId: UUID(), addedAt: addedAt, lastConnectedAt: connectedAt)
+                  deviceId: UUID(), addedAt: addedAt, lastConnectedAt: connectedAt, engineId: name)
     }
 
     /// A, B and C paired in that order, C the one in front (selected and connected last).
@@ -61,6 +61,58 @@ final class ProEnginesTests: XCTestCase {
         registry.add(c)
         registry.activeMacId = c.id
         return (a, b, c)
+    }
+
+    func testReplacingPhonePairingFrom21WhenSaved() async throws {
+        for (state, expected) in [(ProState.noPro, EnginePairingFlow.Phase.success), (.pro, .success),
+                                  (.noPro, .failed(.reconnectFailed)), (.noPro, .awaitingPin)] {
+            let (storage, pins) = try isolatedStorage()
+            let old = UUID()
+            let json = """
+            [{"id":"\(old)","name":"Old","localHost":"old.local","port":40001,
+              "deviceId":"\(UUID())","addedAt":700000000}]
+            """
+            try Data(json.utf8).write(to: storage.storeURL)
+            let dir = storage.storeURL.deletingLastPathComponent()
+            let cert = try IOSTestIdentity.make(commonName: "Old", in: dir).certificateDER
+            try pins.addTrustedDevice(id: old, name: "Old", certificateDER: cert)
+            let registry = MacRegistry(certificateService: pins, pushRegistrar: nil, proState: state,
+                                       storage: storage, home: .firstPaired)
+            registry.activeMacId = old
+            let sandbox = PairingSandbox(registry: registry, pins: pins, storeURL: storage.storeURL)
+            let phone = try IOSTestIdentity.make(commonName: "Phone", in: dir)
+            let pin = try IOSTestIdentity.make(commonName: "New", in: dir).certificateDER
+            let fake = FakeEngine()
+            fake.welcome = FakeEngine.makeWelcome(authenticated: false)
+            fake.rpcResponder = CPaceResponderDouble(pin: "123456", serverCertificate: pin,
+                                                     clientCertificate: phone.certificateDER)
+                .responder(engineCertificate: pin, engine: fake.welcome.engine)
+            let flow = makeFlow(sandbox, identity: phone, engines: ["mac.test": (fake, pin)])
+            await flow.connect(host: "mac.test", port: 9)
+            XCTAssertEqual(flow.phase, .awaitingPin)
+            fake.welcome.authenticated = true
+            if expected == .failed(.reconnectFailed) {
+                fake.openError = .connectionFailed(posixCode: ECONNREFUSED, description: "refused")
+            }
+            await flow.pair(pin: expected == .awaitingPin ? "654321" : "123456")
+            XCTAssertEqual(flow.phase, expected)
+            let saved = MacRegistry(certificateService: pins, pushRegistrar: nil, proState: state,
+                                    storage: storage, home: .firstPaired)
+            if expected == .awaitingPin {
+                XCTAssertEqual(flow.pinError, .wrongPin)
+                XCTAssertEqual(saved.macs.map(\.id), [old])
+                XCTAssertEqual(pins.pinnedCertificate(for: old), cert)
+                continue
+            }
+            let new = try XCTUnwrap(flow.pairedMac)
+            XCTAssertEqual(registry.visibleMacs.map(\.id), [new.id])
+            XCTAssertEqual(saved.macs.map(\.id), [new.id])
+            XCTAssertEqual(saved.visibleMacs.map(\.id), [new.id])
+            XCTAssertEqual(saved.activeMacId, new.id)
+            XCTAssertNil(pins.pinnedCertificate(for: old))
+            XCTAssertEqual(pins.pinnedCertificate(for: new.id), pin)
+            XCTAssertEqual(saved.allowsPairing(repairing: nil), state == .pro)
+        }
     }
 
     // MARK: The rule

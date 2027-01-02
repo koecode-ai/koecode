@@ -366,7 +366,7 @@ func TestAtRestAfterAnEndDropsNothing(t *testing.T) {
 	s.OnHook(tuihooks.HookEvent{HookEventName: "PostCompact", Trigger: "manual"})
 	s.OnProgramStatus(report(term.StatusIdle))
 
-	if _, err := s.typePrompt(t.Context(), "/model haiku", false); err != nil {
+	if _, err := s.typePrompt(t.Context(), provider.Prompt{Text: "/model haiku"}); err != nil {
 		t.Fatal(err)
 	}
 	s.OnProgramStatus(report(term.StatusWorking))
